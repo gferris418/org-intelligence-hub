@@ -17,6 +17,8 @@ department_owners: []     # optional: departments accountable, e.g. [Operations,
 stage: null               # optional lifecycle stage when it differs from status
 security_classification: null   # optional: Public | Internal | Confidential-NDA | Restricted (defaults to confidentiality_tier)
 sharepoint_folder: null   # optional pointer, e.g. SharePoint/<OWN-COMPANY-SLUG>/03-Active-Projects/PRJ-YYYY-NNN_<short-slug>/
+file_store_uri: null     # optional vendor-neutral pointer to the PORT-FILES folder (policies/tool-portability.md); sharepoint_folder is a backward-compatible alias
+external_refs: {}        # optional vendor IDs by adapter, e.g. {linear: "<issue id>"}; never used as primary keys or cross-record links
 related_entities: []      # optional Obsidian/Graphify wikilinks, e.g. ["[[OPP-YYYY-NNN]]", "[[ENT-BUY-BD-NAVY]]"]
 owner: null
 status: mobilizing

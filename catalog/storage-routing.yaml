@@ -123,3 +123,25 @@ workspace_layout:
       archive: "04-Archive/ (closed or lost opportunities and completed projects keep their canonical-ID folder)"
     win_to_delivery: "When an OPP-* is won, link or copy its folder into 03-Active-Projects/PRJ-* and record origin_opportunity_id (PRJ opportunity_id) in Git."
     sensitivity: "Raw Confidential-NDA, Restricted, HR, and Finance files stay in scoped SharePoint folders; Git holds only the sanitized card and sharepoint_folder pointer."
+
+# Tool portability: ports and replaceable adapters (policies/tool-portability.md).
+port_adapters:
+  switchboard: catalog/port-adapters.yaml
+  policy: policies/tool-portability.md
+  swap_skill: skills/swap-tool/SKILL.md
+  rule: "Routes name capabilities. To replace a vendor, change the switchboard, this routing file, and vault pointers; active OPP-* / PRJ-* records stay unchanged."
+
+# Live Neon database: non-secret metadata only. The connection string is a secret (env:DB_PRIMARY_URL).
+live_database:
+  provider: neon
+  project_name: org-intelligence-hub
+  project_id: dawn-paper-29377443
+  region: aws-ap-southeast-1
+  branch: main
+  branch_id: br-wandering-silence-bik1qqw3
+  database: neondb
+  postgres_version: "17.12"
+  schema_version: v12
+  tier: free
+  status: live
+  credential_pointer: "env:DB_PRIMARY_URL (GitHub Secrets or local .env)"
