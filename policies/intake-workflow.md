@@ -22,6 +22,17 @@ Hybrid questioning: **batch** independent clarifying questions together, and **w
 5. **Suppliers** — Research manufacturers/suppliers; map to `ENT-SUP-*`; present ranked shortlist with sources.
 6. **Assignment & outreach** — After owner approval, create staff task; prepare outreach draft. External sends always need human approval.
 
+## Upstream pre-solicitation opportunities
+
+Opportunities can be tracked before a formal solicitation, in public, private, and institutional markets:
+- `signal`: an early indication (a stated need, programme, project, budget line, or approval) that a procurement or commercial opportunity may emerge.
+- `hypothesis`: a reasoned expectation that it will materialize, recorded with `hypothesis_rationale` and a provenance tier (`verified`, `reported`, `inferred`).
+- `pre_solicitation`: a known upcoming solicitation, for example after an RFI or market sounding (`upstream_signal_type`, `programme_ref`, `expected_solicitation_date`).
+
+Upcoming contract renewals (`v_upcoming_renewals`) are a source of upstream signals.
+
+Upstream records follow the same discipline as formal opportunities: canonical `OPP-*` IDs, dimension tags, canonical entity IDs, provenance, and the same owner confirmation before an `OPP-*` record is created. When the formal solicitation appears, update the same record's status (for example to `intake`) instead of creating a duplicate.
+
 ## Knowledge loop (research requests)
 
 1. Query internal knowledge first (`knowledge/` packs for the active slice, registry, Neon) by dimensions and canonical ID.

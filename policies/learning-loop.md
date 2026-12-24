@@ -14,6 +14,8 @@ How the hub learns from outcomes and improves its rules. Domain-neutral: applies
 - Evaluation results and replay cases (`evals/`).
 - Telemetry `classification_metrics` and `cascade_metrics` (`telemetry/schema.json`).
 - Forecast calibration metrics (`policies/forecasting-and-calibration.md`): Brier score, MAE, and factor-drift attribution (external factor shock vs. weight/model error) from resolved `FCST-*` forecasts, summarized in telemetry `calibration_metrics`.
+- Commercial-performance metrics (telemetry `commercial_performance`: hypotheses created and converted to solicitation, bids submitted, awards won and lost, win rate, pipeline and realized value, median cycle days to award).
+- Post-award outcomes for all tracked opportunities (`AWD-*` records; `opportunity_awards`, `v_upcoming_renewals`), including winners, awarded values, and renewal windows.
 
 ## 3. Single-loop learning (improve within current rules)
 

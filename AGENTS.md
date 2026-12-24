@@ -79,3 +79,5 @@ Before ending or handing off:
 | Database | `db/` |
 | Platform tiers, capabilities, and integrations | `catalog/platforms.md`, `catalog/platform-capabilities.yaml`, `catalog/platform-integrations.yaml` |
 | JSON Schemas | `schemas/` (incl. `schemas/person.schema.json`, `schemas/party-role.schema.json`, `schemas/taxonomy.schema.json`) |
+
+**360° commercial intelligence:** track opportunities across public, private, and institutional markets from upstream signals (`signal`, `hypothesis`, `pre_solicitation`) through award and post-award outcomes (`AWD-*`), recording competitors and partnerability by canonical organization IDs (see `templates/opportunity.md` and `policies/master-entity-registry.md`, section 7).

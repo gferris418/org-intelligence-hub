@@ -192,3 +192,5 @@ Until then, governance rests on two free layers:
 **Forecasting and calibration:** bitemporal history, multi-scale indicators, first-class forecasts (`FCST-*`, `templates/forecast.md`), and shadow-tested recalibration are described in `policies/forecasting-and-calibration.md`.
 
 **Capability & Outcome Registry:** `catalog/capabilities.yaml` (schema `schemas/capabilities.schema.json`) is the machine-readable source of truth for what each AI agent, skill, persona, platform, application, connector/plugin, and tool can do, its limits, integrations, approval gates, and fallbacks, and for the end-to-end `outcome_routes`. Human-readable companion: `catalog/connectors-skills.md`.
+
+**360° commercial intelligence:** across public, private, and institutional markets, the hub tracks the full commercial cycle for every operating company and country: upstream pre-solicitation signals and hypotheses (`signal`, `hypothesis`, `pre_solicitation`), formal opportunities, competitors and partnerability, post-award outcomes for won, lost, and no-bid opportunities (`AWD-*`, `opportunity_awards`, `v_upcoming_renewals`), and commercial-performance metrics feeding the learning loop.

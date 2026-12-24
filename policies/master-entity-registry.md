@@ -79,3 +79,12 @@ How finely to split records, and how to merge duplicates. Domain-neutral.
 - **Organizations (`OWN-*` / `ENT-*`):** create a separate child organization unit (`parent_org_id` + `unit_type`) only when that unit independently issues tenders, signs contracts, or holds distinct `party_roles`. Otherwise record it as an alias or attribute of its parent.
 - **Intelligence notes:** one note per source document or email. Split only when parts carry different `confidentiality_tier` values or belong to different `own_company_ids`.
 - **Merges:** never hard-delete a duplicate. Mark the duplicate as `superseded`, pointing to the surviving canonical ID, and keep its names as aliases.
+
+## 7. Competitors and partnerability
+
+Following the Party-Role model, an organization's role depends on the opportunity: the same `ENT-SUP-*` (or other `ENT-*` / `OWN-*`) record can be a supplier or partner on one opportunity and a competitor on another.
+
+- **No duplicate organization records and no separate competitor ID prefix.** Competitors are referenced by their existing canonical IDs.
+- On an opportunity, `competitor_ids` lists canonical organization IDs expected to compete, and the Competitors section (`templates/opportunity.md`; `competitors` JSONB in `opportunities`) records `{org_id, is_incumbent, expected_role, estimated_strength, notes}`.
+- Competition between organizations is recorded with the approved relation `competes_with` (`registry/relations.yaml`).
+- **Partnerability** is optional metadata on supplier records (`registry/suppliers.yaml`, schema `schemas/entity.schema.json`): `partner_types` (`oem`, `supplier`, `solution_provider`, `contractor`, `distributor`, `system_integrator`, `jv_partner`, `local_agent`) and `partnerability` (`exclusivity_status`, `local_representation`, `compliance_status`, `responsiveness`, `co_bid_history_note`). It describes how an organization can partner with us; it does not fix its role.

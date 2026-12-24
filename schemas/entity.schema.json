@@ -423,6 +423,76 @@
               null
             ],
             "description": "Position/kind of this unit in its organization tree"
+          },
+          "partner_types": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "oem",
+                "supplier",
+                "solution_provider",
+                "contractor",
+                "distributor",
+                "system_integrator",
+                "jv_partner",
+                "local_agent"
+              ]
+            },
+            "uniqueItems": true,
+            "description": "Optional partner roles this supplier organization can play (OEMs, suppliers, solution providers, contractors, JV/consortium partners). Context-dependent: the same organization can be a partner on one opportunity and a competitor on another."
+          },
+          "partnerability": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "description": "Optional partnerability assessment for this supplier organization.",
+            "properties": {
+              "exclusivity_status": {
+                "enum": [
+                  "none",
+                  "non_exclusive",
+                  "exclusive_territory",
+                  "exclusive_opportunity",
+                  "unknown",
+                  null
+                ]
+              },
+              "local_representation": {
+                "enum": [
+                  "direct",
+                  "authorized_local_agent",
+                  "needs_local_partner",
+                  "unknown",
+                  null
+                ]
+              },
+              "compliance_status": {
+                "enum": [
+                  "cleared",
+                  "pending_review",
+                  "restricted",
+                  "unknown",
+                  null
+                ]
+              },
+              "responsiveness": {
+                "enum": [
+                  "high",
+                  "medium",
+                  "low",
+                  "unknown",
+                  null
+                ]
+              },
+              "co_bid_history_note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
           }
         }
       }

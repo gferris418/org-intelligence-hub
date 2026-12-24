@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gferris418/org-intelligence-hub/schemas/opportunity-award.schema.json",
+  "title": "Post-award record (AWD-*)",
+  "description": "Post-award intelligence for any tracked opportunity outcome (won, lost, no-bid, cancelled, withdrawn, pending). Mirrors the opportunity_awards table in db/neon-schema.sql (v10).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "award_id",
+    "opportunity_id",
+    "our_outcome"
+  ],
+  "properties": {
+    "award_id": {
+      "type": "string",
+      "pattern": "^AWD-[0-9]{4}-[0-9]{4,}$"
+    },
+    "opportunity_id": {
+      "type": "string",
+      "pattern": "^OPP-[0-9]{4}-[0-9]{3,}$"
+    },
+    "own_company_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$"
+    },
+    "our_outcome": {
+      "enum": [
+        "won",
+        "lost",
+        "no_bid",
+        "cancelled",
+        "withdrawn",
+        "pending"
+      ]
+    },
+    "winner_entity_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(OWN|ENT-BUY|ENT-SUP)-[A-Z]{2}-[A-Z0-9-]+$",
+      "description": "Canonical ID of the winner, if known"
+    },
+    "winner_name_raw": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Winner name as written in the source"
+    },
+    "awarded_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 currency code"
+    },
+    "award_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "contract_start_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "contract_end_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "renewal_window_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "post_award_status": {
+      "enum": [
+        "active",
+        "delayed",
+        "extended",
+        "disputed",
+        "completed",
+        "terminated",
+        "unknown"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recorded_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "confidentiality_tier": {
+      "enum": [
+        "Public",
+        "Internal",
+        "Confidential-NDA",
+        "Restricted"
+      ]
+    },
+    "retention_class": {
+      "enum": [
+        "permanent",
+        "project_plus_5y",
+        "tender_plus_2y",
+        "ephemeral_90d",
+        null
+      ]
+    }
+  },
+  "if": {
+    "required": [
+      "awarded_value"
+    ],
+    "properties": {
+      "awarded_value": {
+        "type": "number"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "currency"
+    ],
+    "properties": {
+      "currency": {
+        "type": "string"
+      }
+    }
+  }
+}
