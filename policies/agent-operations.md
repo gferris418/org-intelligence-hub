@@ -40,3 +40,11 @@ If a check fails, fix it or state the gap explicitly.
 - Log each run to telemetry (`telemetry/schema.json`), including failures and stalls.
 - Save failures as replay cases (`evals/README.md`).
 - Track the 8 lean metrics; avoid vanity counts.
+
+## 5. Platform tiers
+
+- Before proposing new tools or invoking platform features, check `catalog/platform-capabilities.yaml` (summary in `catalog/platforms.md`).
+- Exhaust Free/Current-tier capabilities first.
+- Never assume a paid-only feature is available on a free account.
+- If a paid feature is genuinely needed, cite the exact `upgrade_triggers` entry for that platform and ask the owner. Purchases, plan changes, and enabling paid features always need owner approval (`policies/security-approvals.md`).
+- Quotas change: if `verified_at` is old or a limit matters for a decision, re-check the official `source_url`.

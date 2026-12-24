@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-24 (Asia/Dhaka)
-Updated by: Grok (full repository audit and cleanup)
+Updated by: Grok (platform tier capabilities)
 Paper definition version: v0.3
 
 ## Summary
@@ -16,7 +16,8 @@ The private repository `org-intelligence-hub` holds the policy and context hub f
 - **Agent entrypoints:** `AGENTS.md` is the single source of truth; `CLAUDE.md` and `GEMINI.md` point to it. Skills use the layout `skills/<slug>/SKILL.md`.
 - **Governance:** `CONTRIBUTING.md`, `.github/CODEOWNERS`, `.github/pull_request_template.md`. After the initial bootstrap, every change goes through a branch and a pull request; nobody pushes directly to `main`.
 - **GitHub Free limits:** this is a private repository on GitHub Free, so GitHub does not enforce branch protection or blocking CODEOWNERS reviews (that needs GitHub Pro or a paid organization). Governance relies on the policy branch + PR workflow and the `Validate repository` CI check. See `CONTRIBUTING.md`.
-- **Validation:** `scripts/validate.py` runs all checks (YAML/JSON syntax, canonical IDs, governance files and skills layout, JSON Schemas, internal Markdown links and repository paths, secret scan). CI runs the same script on every pull request and push.
+- **Validation:** `scripts/validate.py` runs all checks (YAML/JSON syntax, canonical IDs, governance files and skills layout, JSON Schemas, internal Markdown links and repository paths, secret scan, platform capabilities catalog). CI runs the same script on every pull request and push.
+- **Platform tiers:** `catalog/platform-capabilities.yaml` records, for GitHub, Microsoft 365 Business Basic, Neon, Cloudflare, Linear, and Replit, the free/current-tier capabilities, paid-tier unlocks, upgrade triggers, and agent guidance, each with `verified_at: "2026-12-24"` and official `source_url`s. `catalog/platforms.md` has the human-readable comparison. `AGENTS.md` and `policies/agent-operations.md` require agents to check the file and use Free/Current-tier capabilities first. CI validates the file.
 - **Audit fixes:** aligned field names and enums across templates, registers, schemas, telemetry, and SQL; fixed the README repository tree; removed leftover database-choice wording; scoped subscription candidates to the starter domain pack. History is in `state/handoff-log.md`.
 
 ## Confirmed decisions
