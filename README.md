@@ -190,3 +190,5 @@ Until then, governance rests on two free layers:
 **Learning loop:** outcomes, evaluations, and lessons learned feed a quarterly review (plus ad-hoc reviews) described in `policies/learning-loop.md`; resulting changes ship as owner-approved pull requests and are logged as `DEC-*` decisions.
 
 **Forecasting and calibration:** bitemporal history, multi-scale indicators, first-class forecasts (`FCST-*`, `templates/forecast.md`), and shadow-tested recalibration are described in `policies/forecasting-and-calibration.md`.
+
+**Capability & Outcome Registry:** `catalog/capabilities.yaml` (schema `schemas/capabilities.schema.json`) is the machine-readable source of truth for what each AI agent, skill, persona, platform, application, connector/plugin, and tool can do, its limits, integrations, approval gates, and fallbacks, and for the end-to-end `outcome_routes`. Human-readable companion: `catalog/connectors-skills.md`.

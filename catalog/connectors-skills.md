@@ -2,6 +2,8 @@
 
 Every connected platform, connector, skill, and role is listed with its purpose and allowed actions so no agent guesses what it may touch. Approval rules: `policies/security-approvals.md`.
 
+**Machine-readable source of truth:** `catalog/capabilities.yaml` (schema `schemas/capabilities.schema.json`) records each AI agent, skill, persona, platform, application, connector/plugin, and tool with its capabilities, limitations, processing model, integrations, approval gates, and fallbacks, plus end-to-end `outcome_routes`. This page is the human-readable companion; if the two differ, check `catalog/capabilities.yaml` and update this page. CI validates the registry (`scripts/validate.py`, check "Check capability and outcome registry").
+
 ## Skills (in this repository)
 
 Skills follow the open Agent Skills convention: `skills/<slug>/SKILL.md` with `name` and `description` frontmatter (see `skills/README.md`).
@@ -26,7 +28,9 @@ Skills follow the open Agent Skills convention: `skills/<slug>/SKILL.md` with `n
 | Neon | Structured data and vector search | Read queries | Writes to business tables | Not yet provisioned |
 | Microsoft 365 (Outlook, SharePoint, Teams) | Email sync, document archive, notifications | Read scoped mailboxes/documents once configured | Any send; changing sync scope | Scope not yet decided |
 | Power Automate | Email/SharePoint flows, notifications | Run approved flows | New flows or external sends | Planned |
-| Linear | Tasks and milestones | Read | Create/assign tasks | Planned |
+| Linear | Tasks and milestones | Read | Create/assign tasks | Connected |
+| HubSpot | CRM | Read | Writes and any external action (hub usage not yet documented) | Connected |
+| X (public data plugin) | Public X data for research | Read public data | Any posting or messaging | Connected |
 | Cloudflare Workers | Webhooks, monitors, ingestion | Run deployed workers | Deploy or change workers | Planned |
 | Web search | Research gaps | Search public sources | — | Available to assistants |
 
