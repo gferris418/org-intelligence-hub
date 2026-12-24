@@ -29,10 +29,10 @@ routes:
   - id: ROUTE-STRUCTURED-DB
     data_class: "Structured entities, aliases, edges, opportunities, projects, scores, intelligence notes, decisions, subscriptions, telemetry"
     location: cloud
-    destination: "Neon (Serverless Postgres + pgvector)"
-    credential_pointer: "env:DB_PRIMARY_URL (GitHub Secrets or local .env)"
+    destination: "Neon (Serverless Postgres + pgvector) — resolved via datastore_topology"
+    credential_pointer: "Resolved via datastore_topology.datastores[].credential_pointer (default: env:DB_PRIMARY_URL)"
     handling: "Relational tables + pgvector; queried and updated by authorized workers and approved agents."
-    availability_check: "Connection succeeds and required tables exist (see db/neon-schema.sql)."
+    availability_check: "Resolved datastore connection succeeds and required tables exist (see db/neon-schema.sql)."
 
   - id: ROUTE-M365-DOCS
     data_class: "Emails, tender PDFs, supplier brochures, contracts"
@@ -141,7 +141,48 @@ live_database:
   branch_id: br-wandering-silence-bik1qqw3
   database: neondb
   postgres_version: "17.12"
-  schema_version: v13 # owner-reported live on Neon Postgres 17.12; repository schema is v14 (db/neon-schema.sql), not deployed
+  schema_version: v13 # owner-reported live on Neon Postgres 17.12; repository schema is v15 (db/neon-schema.sql), not deployed
   tier: free
   status: live
   credential_pointer: "env:DB_PRIMARY_URL (GitHub Secrets or local .env)"
+
+# Flexible company <-> datastore topology (M:N routing).
+# Supports: (1) one shared DB for multiple companies, (2) one dedicated DB per company,
+# or (3) multiple DBs for one company (split by data class, sensitivity, or residency).
+# Design for M:N flexibility in config, but run on 1 shared DB (DS-PRIMARY-SHARED) until
+# a concrete split trigger is approved by the owner.
+datastore_topology:
+  schema_version: 1
+  default_datastore_id: DS-PRIMARY-SHARED
+  supported_modes:
+    - shared_multi_company      # One database holds multiple OWN-* companies (default today on Free tier)
+    - dedicated_per_company     # One database dedicated to a single OWN-* company
+    - multi_db_per_company      # One OWN-* company routes different data classes, sensitivities, or regions to separate DBs
+  datastores:
+    - datastore_id: DS-PRIMARY-SHARED
+      port_id: PORT-DB
+      provider: neon
+      engine: postgres_pgvector
+      postgres_version: "17.12"
+      region: aws-ap-southeast-1
+      tier: free
+      isolation_mode: shared_multi_company
+      status: live
+      credential_pointer: "env:DB_PRIMARY_URL (GitHub Secrets or local .env)"
+      schema_ref: "db/neon-schema.sql"
+      notes: "Default shared database for all OWN-* companies until a concrete split trigger is approved by the owner."
+  bindings:
+    - binding_id: BIND-DEFAULT-ALL
+      own_company_id: "*"
+      data_class: "*"
+      sensitivity: ["Public", "Internal"]
+      datastore_id: DS-PRIMARY-SHARED
+      priority: 100
+      notes: "Default catch-all binding; specificity ranks first, then lower numeric priority."
+  resolution_rules:
+    - "Match all supplied selectors; rank by number of non-wildcard selectors, then lowest numeric priority. Missing or tied best match, missing required context, unverified readiness or authorization: stop and escalate; never fall back."
+    - "One authoritative writer per company and data-class partition; replicas and archives never become competing writers."
+    - "Resolve each own_company_ids member independently; multi-company records require a common authorized destination or stop."
+    - "Every structured database MUST retain canonical company attribution (own_company_id or existing own_company_ids array) on company-scoped tables so any company or slice can move between shared and dedicated databases without schema rewrites."
+    - "Confidential-NDA and Restricted raw bodies remain governed by policies/security-approvals.md; never route them to a shared DB without explicit owner approval."
+    - "Split triggers (owner approval required before provisioning an additional datastore): jurisdiction/data-residency mandate, JV or external partner boundary, Restricted-NDA isolation, or entity carve-out/exit."

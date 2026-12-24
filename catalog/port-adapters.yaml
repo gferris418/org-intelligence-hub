@@ -128,3 +128,129 @@ ports:
     max_cutover_rto: "2h"
     rollback_cooldown_days: 14
     swap_notes: "Viewers read the Git clone directly; swapping a viewer changes no records."
+
+
+# Flexible M:N binding topology across ports.
+# Mirrors catalog/storage-routing.yaml datastore_topology: design for M:N now,
+# run the shared default today, and split only on an explicit owner-approved trigger.
+# Existing port entries above are unchanged. No new port_id is introduced.
+# Credential pointers only; never store secrets, tokens, or connection strings here.
+binding_topology:
+  schema_version: 1
+  default_mode: shared
+  split_requires: owner_approval
+  split_triggers:
+    - jurisdiction_or_data_residency_mandate
+    - jv_or_external_partner_boundary
+    - restricted_nda_isolation
+    - entity_carve_out_or_exit
+  resolution: "Match all supplied selectors; rank by number of non-wildcard selectors, then lowest numeric priority. Missing or tied best match, missing required context, unverified readiness or authorization: stop and escalate; never fall back."
+  sensitive_routing: "Confidential-NDA and Restricted require explicit scoped owner authorization and verified approved destination; deny by default. Native permissions remain authoritative."
+  attribution: "Resolve each own_company_ids member independently; multi-company records require a common authorized destination or stop. Never duplicate authoritative writes."
+  topology_rules:
+    - port_id: PORT-REPO
+      topology_mode: singleton
+      scope: "Canonical registry (registry/*.yaml) and policy hub"
+      notes: "One canonical repository. Global IDs (OWN-*, ENT-*, PRD-*, PER-*) and policies never fragment across instances."
+    - port_id: PORT-DB
+      topology_mode: many_to_many
+      delegates_to: "catalog/storage-routing.yaml datastore_topology"
+      binding_keys: [own_company_id, data_class, sensitivity, country_code]
+      notes: "Database routing is defined only in datastore_topology; do not duplicate datastore bindings here."
+    - port_id: PORT-FILES
+      topology_mode: many_to_many
+      binding_keys: [own_company_id, sensitivity]
+      notes: "SharePoint sites or local vaults. Shared default today; Restricted and Confidential-NDA bodies stay in scoped folders."
+    - port_id: PORT-EMAIL
+      topology_mode: many_to_many
+      binding_keys: [own_company_id, purpose, country_code]
+      notes: "Mailboxes or Microsoft 365 tenants. Shared default today."
+    - port_id: PORT-CRM
+      topology_mode: many_to_many
+      binding_keys: [own_company_id, relationship]
+      notes: "Shared CRM, or a per-company or JV CRM instance after an approved split."
+    - port_id: PORT-TASKS
+      topology_mode: many_to_many
+      binding_keys: [own_company_id, relationship]
+      notes: "Shared Linear workspace, or per-company or JV teams/projects after an approved split. Git registers remain the record."
+    - port_id: PORT-SECRETS
+      topology_mode: many_to_many
+      binding_keys: [own_company_id, instance_id]
+      notes: "Vault scopes only. Pointers in Git; secret values never enter the repository."
+    - capability: ai_model_routing
+      topology_mode: many_to_many
+      binding_keys: [sensitivity]
+      notes: "Not a PORT-* entry. Route Public and Internal content to the default model path; Confidential-NDA and Restricted content stay on an owner-approved restricted path and is never sent to an unapproved model."
+  instances:
+    - instance_id: INST-FILES-SHARED
+      port_id: PORT-FILES
+      adapter: sharepoint
+      status: configured_default
+      credential_pointer: "oauth:m365_graph (Power Automate / connector vault)"
+    - instance_id: INST-EMAIL-SHARED
+      port_id: PORT-EMAIL
+      adapter: outlook_m365
+      status: configured_default
+      credential_pointer: "oauth:m365_graph (Power Automate / connector vault)"
+    - instance_id: INST-CRM-SHARED
+      port_id: PORT-CRM
+      adapter: hubspot
+      status: configured_default
+      credential_pointer: "oauth:hubspot (connector vault)"
+    - instance_id: INST-TASKS-SHARED
+      port_id: PORT-TASKS
+      adapter: linear
+      status: configured_default
+      credential_pointer: "oauth:linear (connector vault)"
+    - instance_id: INST-SECRETS-SHARED
+      port_id: PORT-SECRETS
+      adapter: vault_and_github_secrets
+      status: configured_default
+      credential_pointer: "vault pointers and GitHub Secrets names only"
+    - instance_id: INST-AI-DEFAULT
+      capability: ai_model_routing
+      status: configured_default
+      notes: "Default model path for Public and Internal content."
+    - instance_id: INST-AI-RESTRICTED
+      capability: ai_model_routing
+      status: owner_approval_required
+      notes: "Confidential-NDA and Restricted path. Not provisioned by this change."
+  bindings:
+    - binding_id: BIND-FILES-DEFAULT
+      port_id: PORT-FILES
+      own_company_id: "*"
+      sensitivity: ["Public", "Internal"]
+      instance_id: INST-FILES-SHARED
+      priority: 100
+    - binding_id: BIND-EMAIL-DEFAULT
+      port_id: PORT-EMAIL
+      own_company_id: "*"
+      purpose: "*"
+      country_code: "*"
+      instance_id: INST-EMAIL-SHARED
+      priority: 100
+    - binding_id: BIND-CRM-DEFAULT
+      port_id: PORT-CRM
+      own_company_id: "*"
+      instance_id: INST-CRM-SHARED
+      priority: 100
+    - binding_id: BIND-TASKS-DEFAULT
+      port_id: PORT-TASKS
+      own_company_id: "*"
+      instance_id: INST-TASKS-SHARED
+      priority: 100
+    - binding_id: BIND-SECRETS-DEFAULT
+      port_id: PORT-SECRETS
+      own_company_id: "*"
+      instance_id: INST-SECRETS-SHARED
+      priority: 100
+    - binding_id: BIND-AI-PUBLIC-INTERNAL
+      capability: ai_model_routing
+      sensitivity: ["Public", "Internal"]
+      instance_id: INST-AI-DEFAULT
+      priority: 100
+    - binding_id: BIND-AI-RESTRICTED
+      capability: ai_model_routing
+      sensitivity: ["Confidential-NDA", "Restricted"]
+      instance_id: INST-AI-RESTRICTED
+      priority: 10

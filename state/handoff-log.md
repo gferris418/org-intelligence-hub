@@ -304,3 +304,16 @@ Format:
 - Files touched: `db/neon-schema.sql`, `db/migrations/014-authenticated-tenant-scope.sql`, `db/tests/tenant-isolation.sql`, `db/README.md`, `catalog/platform-integrations.yaml`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: Preserve native PostgreSQL authentication, explicit owner-wide login mapping and separate narrowly scoped service-login mapping; unmapped access fails closed. Accept company status `unknown` in SQL, matching the canonical registry. No new custom IAM, production database writes, or platform purchases.
 - Open items: Validate repository CI and owner review; assess existing production grants/roles before authorized deployment, obtain current company evidence and verify seeded buyers/products. Grok reviews after merge.
+
+## 2026-12-25 03:30 (Asia/Dhaka, UTC+6) — Grok
+
+- Summary: Extended the flexible M:N topology on branch `architecture/flexible-datastore-topology` (tip was `ae4da6a`, not merged; `main` is `3b40fe8`, merge of PR #35). Added `binding_topology` to `catalog/port-adapters.yaml` and documented the shared-default and singleton rules.
+- Files touched: `catalog/port-adapters.yaml`, `catalog/storage-routing.yaml`, `policies/workspace-layout.md`, `db/README.md`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: Shared instances remain the default. A split requires explicit owner approval for jurisdiction or residency, a JV or partner boundary, Restricted-NDA isolation, or an entity carve-out. `PORT-REPO`, the canonical registry, and the policy hub stay singleton. `PORT-DB` delegates to `datastore_topology`. Existing port entries are unchanged. No schema, registry, or live database changes.
+- Open items: Owner review of this branch. Do not deploy schema v15 without explicit owner approval.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- Summary: PHA-60 topology review corrections on existing architecture branch: fail-closed selection, Confidential-NDA handling, readiness distinction, canonical scalar/array attribution and single-writer rule; v15 documentation cleanup.
+- Files touched: catalog/port-adapters.yaml, catalog/storage-routing.yaml, policies/workspace-layout.md, db/README.md, README.md, catalog/operational-readiness.md, state/current.md, state/handoff-log.md.
+- Open items: executable topology validation and CI evidence; owner review and merge. No production changes.

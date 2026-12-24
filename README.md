@@ -10,7 +10,7 @@ This repository is the **policy and context hub** for the AI Intelligence & Oppo
 
 The core is **multi-company, multi-country, multi-sector, and domain-neutral**. Country-, sector-, and domain-specific knowledge lives in pluggable packs under `knowledge/domains/`.
 
-Primary structured database: **Neon (Serverless Postgres + pgvector)**, chosen by the owner; live on Neon Postgres 17.12 with schema v13 (owner-reported). The repository schema is v14 (`db/neon-schema.sql`), which is not deployed. See `db/README.md` and `db/neon-schema.sql`. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown/YAML/SQL.
+Primary structured database: **Neon (Serverless Postgres + pgvector)**, chosen by the owner; live on Neon Postgres 17.12 with schema v13 (owner-reported). The repository schema is v15 (`db/neon-schema.sql`), which is not deployed. See `db/README.md` and `db/neon-schema.sql`. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown/YAML/SQL.
 
 ---
 
@@ -156,8 +156,8 @@ org-intelligence-hub/
 ├── schemas/                      # JSON Schemas for registry files (incl. person, party-role, taxonomy) and decision records
 ├── db/
 │   ├── README.md                 # Neon provisioning and usage guidelines
-│   ├── neon-schema.sql           # Neon Postgres + pgvector schema (v14 in repository)
-│   ├── migrations/               # Reviewed migrations (014-authenticated-tenant-scope.sql: v13 -> v14)
+│   ├── neon-schema.sql           # Neon Postgres + pgvector schema (v15 in repository)
+│   ├── migrations/               # Reviewed migrations (014-authenticated-tenant-scope.sql: v13 -> v15)
 │   └── tests/                    # tenant-isolation.sql regression test (run in CI)
 ├── telemetry/
 │   └── schema.json               # Run log format for the 8 lean telemetry metrics
@@ -200,7 +200,7 @@ Country- and domain-specific scope lives in `knowledge/domains/`, indexed in `kn
 
 ## Status
 
-As of Dec 25, 2026: PRs #1–#32 are merged into `main`. Schema v14 is in the repository and validated in CI but not deployed; live Neon runs schema v13 (owner-reported). No own companies, opportunities, suppliers, projects, decisions, or forecasts have been recorded yet. See `state/current.md` for open decisions.
+As of Dec 25, 2026: PRs #1–#32 are merged into `main`. Schema v15 is in the repository and validated in CI but not deployed; live Neon runs schema v13 (owner-reported). No own companies, opportunities, suppliers, projects, decisions, or forecasts have been recorded yet. See `state/current.md` for open decisions.
 
 ## Governance on GitHub Free (private repository)
 
