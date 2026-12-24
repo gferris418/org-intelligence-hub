@@ -1,0 +1,39 @@
+# Policy: Master Entity Registry and Party-Role Separation
+
+Rules for canonical identities in `registry/` and for the roles those parties hold over time. Domain-neutral: applies to every operating company, country, sector, and domain.
+
+## 1. Canonical identities
+
+| Object | ID format | File |
+|---|---|---|
+| Own operating company | `OWN-<COUNTRY>-<SLUG>` | `registry/companies.yaml` |
+| Buyer | `ENT-BUY-<COUNTRY>-<SLUG>` | `registry/buyers.yaml` |
+| Supplier | `ENT-SUP-<COUNTRY>-<SLUG>` | `registry/suppliers.yaml` |
+| Product | `PRD-<DOMAIN>-<SLUG>` | `registry/products.yaml` |
+| Project | `PRJ-<YEAR>-<SEQ>` | `registry/projects.yaml` |
+| Person | `PER-<COUNTRY>-<SLUG>` | `registry/people.yaml` |
+| Party role | `ROLE-<YEAR>-<SEQ>` | `registry/party-roles.yaml` |
+
+- IDs are immutable, never reused, and never renamed. Name variants are aliases.
+- Every registry object carries Business Ontology metadata: `version`, `steward`, `source_of_record`, `verified_at`.
+- Creating or changing canonical IDs, or merging aliases, needs owner approval (`policies/security-approvals.md`).
+
+## 2. Party-Role Separation
+
+A **party** is a person or an organization with one immutable canonical identity. A **party role** is a time-bounded relationship that a party holds in or towards an organization. Identity and roles are stored separately.
+
+- **Identities:** people live in `registry/people.yaml` (`PER-<COUNTRY>-<SLUG>`); organizations are `OWN-*` and `ENT-*` entries. A person record never carries a fixed role.
+- **Roles:** `registry/party-roles.yaml` (`ROLE-<YEAR>-<SEQ>`) links `party_type` (`person` | `organization`) and `party_id` (`PER-*`, `OWN-*`, `ENT-*`) to `target_org_id` (`OWN-*` or `ENT-*`), with `role_type`, `valid_from`, `valid_to`, `is_current`, and `status`.
+- **Never duplicate a person:** when a person's role changes, keep the same `PER-*` ID. Do not create a new person record for a new job, title, or organization.
+- **Never overwrite role history:** to change a role, close the old `ROLE-*` row (set `valid_to`, `is_current: false`, `status: ended`) and add a new `ROLE-*` row. Past roles stay readable.
+- **Concurrent overlapping roles:** one party may hold several roles at the same time, for example `employee` and `shareholder` of the same company, or roles in different organizations.
+- **Organization-to-organization roles:** an organization may hold several roles towards another, for example `supplier` and `jv_partner`.
+- **Authority and access by active role:** signing authority, decision authority (`authority_limit`), and access rights are read from the party's **active** roles (`status: active`, `valid_to` null or in the future) scoped to the relevant `own_company_id`. An ended, suspended, or planned role grants no authority or access.
+- **Conflict-of-interest checks:** before recommending a supplier, partner, evaluator, or approver, check whether the person holds active or recent roles across the counterparties involved (for example a role with our company and a role with a bidding supplier). Flag any overlap to the owner; do not decide it yourself.
+- **Personal data:** record only what is needed about a person, tag `confidentiality_tier`, and never store credentials, identity document numbers, or other secrets.
+
+## 3. Resolution
+
+- Resolve names of people and organizations to canonical IDs before recording anything.
+- If a person cannot be resolved, mark it `unresolved` and propose a match or a new `PER-*` entry; never create silent duplicates.
+- Merge duplicates by marking one identity as superseded and keeping its aliases, then repoint its `ROLE-*` rows.

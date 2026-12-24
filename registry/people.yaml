@@ -1,0 +1,42 @@
+# Canonical person identities (Party-Role pattern, Business Ontology)
+# ID format: PER-<COUNTRY>-<SLUG>   (COUNTRY = ISO 3166-1 alpha-2)
+# Validated by schemas/person.schema.json.
+#
+# Party-Role separation (see policies/master-entity-registry.md):
+# - A person record is the immutable canonical identity of one real person.
+# - Roles (employee, shareholder, director, contact, ...) are NOT stored here.
+#   They are time-bounded assignments in registry/party-roles.yaml that point
+#   to the PER-* ID. One person can hold several roles at once or over time.
+# - Never create a second PER-* for the same person because a role changed.
+# - IDs are immutable once assigned. Name variants go in aliases.
+#
+# Personal data: record only what is needed, tag confidentiality_tier, and
+# never store credentials, identity document numbers, or other secrets here.
+#
+# Fields:
+#   id                   PER-<COUNTRY>-<SLUG> (required, immutable, unique)
+#   display_name         Name as commonly written (required)
+#   aliases              Other spellings, transliterations, local-language names
+#   country_code         ISO 3166-1 alpha-2 (required)
+#   status               active | inactive | unverified
+#   confidentiality_tier Public | Internal | Confidential-NDA | Restricted
+#   retention_class      permanent | project_plus_5y | tender_plus_2y | ephemeral_90d
+#   notes                Free text (no secrets)
+#   version, steward, source_of_record, verified_at   Business Ontology metadata
+#
+# Commented example (placeholder values, not a real person):
+#   - id: PER-<COUNTRY>-<SLUG>
+#     display_name: "<Display name>"
+#     aliases: ["<Alternate spelling>"]
+#     country_code: <CC>
+#     status: unverified
+#     confidentiality_tier: Internal
+#     retention_class: permanent
+#     notes: null
+#     version: 1
+#     steward: owner
+#     source_of_record: "<Source>"
+#     verified_at: null
+schema_version: 1
+id_format: "PER-<COUNTRY>-<SLUG>"
+people: []

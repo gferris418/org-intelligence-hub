@@ -1,5 +1,5 @@
 -- org-intelligence-hub: Neon (Serverless Postgres + pgvector) schema
--- Schema version: 4 (adds retention_class and confidentiality_tier; integrations and information science upgrades)
+-- Schema version: 5 (adds Party-Role pattern: people and party_roles)
 -- Apply to a fresh Neon database (see db/README.md):
 --   psql "$DB_PRIMARY_URL" -f db/neon-schema.sql
 -- The connection string is a secret: keep it in GitHub Secrets / local .env only.
@@ -12,6 +12,7 @@
 --       OWN-*  our operating companies      ENT-BUY-*  buyers
 --       ENT-SUP-*  suppliers                PRD-*  products
 --       OPP-*  opportunities                PRJ-*  projects        DEC-*  decisions
+--       PER-*  people (canonical identity)  ROLE-*  party-role assignments
 --   * Dimensions on records: own_company_id(s), country_code, sector, domain, industry.
 --   * Business Ontology metadata: version, steward, source_of_record, verified_at.
 --   * Decision Ontology: a decision is ABOUT an object (target_type, target_id),
@@ -350,6 +351,76 @@ CREATE TABLE IF NOT EXISTS telemetry_runs (
 CREATE INDEX IF NOT EXISTS telemetry_runs_started_idx ON telemetry_runs (started_at);
 CREATE INDEX IF NOT EXISTS telemetry_runs_status_idx ON telemetry_runs (status);
 CREATE INDEX IF NOT EXISTS telemetry_runs_dims_idx ON telemetry_runs (own_company_id, country_code, domain);
+
+
+-- ---------------------------------------------------------------------------
+-- People (PER-*)  -- Party-Role pattern: immutable canonical person identity
+-- Roles are NOT stored here; see party_roles. Personal data only as needed;
+-- never store credentials or identity document numbers.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS people (
+    id                   text PRIMARY KEY CHECK (id ~ '^PER-[A-Z]{2}-[A-Z0-9-]+$'),
+    display_name         text NOT NULL,
+    aliases              text[] NOT NULL DEFAULT '{}',
+    country_code         text CHECK (country_code ~ '^[A-Z]{2}$'),
+    status               text NOT NULL DEFAULT 'unverified' CHECK (status IN ('active', 'inactive', 'unverified')),
+    confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted')),
+    retention_class      text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d')),
+    notes                text,
+    attributes           jsonb NOT NULL DEFAULT '{}'::jsonb,
+    version              integer NOT NULL DEFAULT 1,
+    steward              text,
+    source_of_record     text,
+    verified_at          date,
+    captured_at          timestamptz NOT NULL DEFAULT now(),
+    updated_at           timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS people_name_trgm_idx ON people USING gin (display_name gin_trgm_ops);
+
+-- ---------------------------------------------------------------------------
+-- Party roles (ROLE-*)  -- Party-Role pattern: time-bounded, many-to-many roles
+-- party (person or organization) --role_type--> target organization.
+-- party_id / target_org_id may point to people, own_companies, or entities,
+-- so they are stored as text; referential integrity is checked by CI for YAML.
+-- Role changes close the old row (valid_to, status 'ended') and add a new row.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS party_roles (
+    id                   text PRIMARY KEY CHECK (id ~ '^ROLE-[0-9]{4}-[0-9]{3,}$'),
+    party_type           text NOT NULL CHECK (party_type IN ('person', 'organization')),
+    party_id             text NOT NULL,
+    target_org_id        text NOT NULL,
+    role_type            text NOT NULL,
+    own_company_id       text REFERENCES own_companies (id),
+    valid_from           date NOT NULL,
+    valid_to             date,
+    is_current           boolean NOT NULL DEFAULT true,
+    status               text NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'ended', 'suspended', 'planned')),
+    authority_limit      text,
+    ownership_pct        numeric CHECK (ownership_pct IS NULL OR ownership_pct BETWEEN 0 AND 100),
+    confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted')),
+    retention_class      text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d')),
+    notes                text,
+    version              integer NOT NULL DEFAULT 1,
+    steward              text,
+    source_of_record     text,
+    verified_at          date,
+    captured_at          timestamptz NOT NULL DEFAULT now(),
+    updated_at           timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT party_roles_party_id_matches_type CHECK (
+        (party_type = 'person'       AND party_id ~ '^PER-[A-Z]{2}-[A-Z0-9-]+$') OR
+        (party_type = 'organization' AND party_id ~ '^(OWN|ENT-BUY|ENT-SUP)-[A-Z]{2}-[A-Z0-9-]+$')
+    ),
+    CONSTRAINT party_roles_target_org_format CHECK (target_org_id ~ '^(OWN|ENT-BUY|ENT-SUP)-[A-Z]{2}-[A-Z0-9-]+$'),
+    CONSTRAINT party_roles_valid_range CHECK (valid_to IS NULL OR valid_to >= valid_from),
+    CONSTRAINT party_roles_ended_not_current CHECK (status <> 'ended' OR is_current = false)
+);
+
+CREATE INDEX IF NOT EXISTS party_roles_party_idx ON party_roles (party_id);
+CREATE INDEX IF NOT EXISTS party_roles_target_idx ON party_roles (target_org_id);
+CREATE INDEX IF NOT EXISTS party_roles_role_type_idx ON party_roles (role_type);
+CREATE INDEX IF NOT EXISTS party_roles_active_idx ON party_roles (party_id, target_org_id) WHERE valid_to IS NULL;
+CREATE INDEX IF NOT EXISTS party_roles_own_company_idx ON party_roles (own_company_id);
 
 
 -- ---------------------------------------------------------------------------

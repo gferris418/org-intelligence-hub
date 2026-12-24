@@ -26,6 +26,16 @@ If a dimension is unknown, record it as `unknown` rather than guessing. Domain p
 - Resolve names to IDs before storing. If unresolved, mark as `unresolved` and propose a match or new entry; never create silent duplicates.
 - IDs are never reused or renamed. Merge duplicates by recording one as superseded, keeping its aliases.
 
+## 2a. Party-Role separation in the entity model
+
+The Business Ontology separates immutable canonical identity from time-bounded roles:
+
+- People are canonical identities (`PER-<COUNTRY>-<SLUG>`, `registry/people.yaml`); organizations are `OWN-*` and `ENT-*`.
+- Roles are separate, time-bounded assignments (`ROLE-<YEAR>-<SEQ>`, `registry/party-roles.yaml`) that may overlap and change over time.
+- Role changes never duplicate a person and never overwrite role history.
+
+See `policies/master-entity-registry.md`, section 2.
+
 ## 3. Business Ontology object metadata
 
 Every registry object carries:
@@ -74,7 +84,7 @@ Items are classified along **orthogonal facets**: each facet is independent, and
 | Sector | Buyer or market segment | Short label | `sector` |
 | Domain | Broad subject area | Short label from the relevant domain pack | `domain` |
 | Industry | Commercial industry | Short label | `industry` |
-| Entity type | Kind of object | own company, buyer, supplier, product, opportunity, project, decision, intelligence note | `entity_type` (SQL `entities.entity_type` for buyers, suppliers, products) |
+| Entity type | Kind of object | own company, buyer, supplier, product, person, party role, opportunity, project, decision, intelligence note | `entity_type` (SQL `entities.entity_type` for buyers, suppliers, products) |
 | Lifecycle stage | Where the item is in its lifecycle | Record status (e.g., opportunity `intake` … `won`/`lost`; decision `proposed`/`active`/`superseded`) | `status` / `state` |
 | Provenance tier | How well a fact is supported | `verified`, `reported`, `inferred` | `provenance_tier` |
 | Confidentiality tier | Who may see the item | `Public`, `Internal`, `Confidential-NDA`, `Restricted` (section 11) | `confidentiality_tier` |

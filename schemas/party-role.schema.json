@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gferris418/org-intelligence-hub/schemas/party-role.schema.json",
+  "title": "registry/party-roles.yaml — time-bounded party-role assignments (Party-Role pattern)",
+  "description": "Links a party (person PER-*, or organization OWN-*/ENT-*) to a target organization (OWN-*/ENT-*) for a period. Roles may overlap and change over time without duplicating identities.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id_format",
+    "party_roles"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "id_format": {
+      "const": "ROLE-<YEAR>-<SEQ>"
+    },
+    "entry_schema": {
+      "type": "object"
+    },
+    "party_roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "party_type",
+          "party_id",
+          "target_org_id",
+          "role_type",
+          "valid_from",
+          "valid_to",
+          "is_current",
+          "status",
+          "version",
+          "steward",
+          "source_of_record",
+          "verified_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ROLE-[0-9]{4}-[0-9]{3,}$"
+          },
+          "party_type": {
+            "enum": [
+              "person",
+              "organization"
+            ]
+          },
+          "party_id": {
+            "type": "string",
+            "pattern": "^(PER|OWN|ENT-BUY|ENT-SUP)-[A-Z]{2}-[A-Z0-9-]+$"
+          },
+          "target_org_id": {
+            "type": "string",
+            "pattern": "^(OWN|ENT-BUY|ENT-SUP)-[A-Z]{2}-[A-Z0-9-]+$"
+          },
+          "role_type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "description": "Lower snake_case role label, e.g. employee, shareholder, director, contact, supplier, customer, jv_partner, local_agent"
+          },
+          "own_company_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date",
+            "description": "YYYY-MM-DD"
+          },
+          "valid_to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "YYYY-MM-DD or null"
+          },
+          "is_current": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "ended",
+              "suspended",
+              "planned"
+            ]
+          },
+          "authority_limit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ownership_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "confidentiality_tier": {
+            "enum": [
+              "Public",
+              "Internal",
+              "Confidential-NDA",
+              "Restricted",
+              null
+            ]
+          },
+          "retention_class": {
+            "enum": [
+              "permanent",
+              "project_plus_5y",
+              "tender_plus_2y",
+              "ephemeral_90d",
+              null
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Definition/record version"
+          },
+          "steward": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_of_record": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "YYYY-MM-DD or null"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "party_type": {
+                  "const": "person"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "party_id": {
+                  "pattern": "^PER-[A-Z]{2}-[A-Z0-9-]+$"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "party_type": {
+                  "const": "organization"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "party_id": {
+                  "pattern": "^(OWN|ENT-BUY|ENT-SUP)-[A-Z]{2}-[A-Z0-9-]+$"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "ended"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "is_current": {
+                  "const": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -24,7 +24,7 @@ Any connected AI assistant starts a session by reading, in this order:
    - Also check `catalog/platform-capabilities.yaml` before proposing new tools or using platform features: use Free/Current-tier capabilities first.
    - See `catalog/platform-integrations.yaml` for cross-platform integrations available on the free/current tier.
 6. The persona file for the role you were asked to play (`personas/`).
-7. The skill for the task (`skills/`, see `skills/README.md`), plus `registry/` files needed to resolve entities to canonical IDs.
+7. The skill for the task (`skills/`, see `skills/README.md`), plus `registry/` files needed to resolve entities and people to canonical IDs (`PER-*` in `registry/people.yaml`, roles in `registry/party-roles.yaml`).
 8. Only the `knowledge/domains/` packs matching the active `own_company_id`, `country_code`, and `domain` slice; check internal knowledge before going to the web.
 
 If a file you need does not exist or is empty, say so and ask. Do not fill gaps from generic model memory and present them as system facts.
@@ -112,7 +112,9 @@ org-intelligence-hub/
 │   ├── buyers.yaml               # Canonical buyer/organization IDs + aliases
 │   ├── suppliers.yaml            # Canonical vendor/manufacturer IDs + aliases
 │   ├── products.yaml             # Canonical product & capability taxonomy
-│   └── projects.yaml             # PRJ-* master index
+│   ├── projects.yaml             # PRJ-* master index
+│   ├── people.yaml               # Canonical person identities (PER-*), Party-Role pattern
+│   └── party-roles.yaml          # Time-bounded role assignments (ROLE-*)
 ├── registers/
 │   ├── opportunities/            # OPP-* pursuit records (Markdown + frontmatter)
 │   ├── projects/                 # PRJ-* delivery workspaces
@@ -121,11 +123,11 @@ org-intelligence-hub/
 │   ├── domains/                  # Pluggable country/sector/domain packs (starter: bangladesh-maritime-gov.md)
 │   └── patterns/                 # Evaluated analytical & database patterns
 ├── skills/                       # Agent Skills: skills/<slug>/SKILL.md (see skills/README.md)
-├── policies/                     # Information science, intake, scoring, security & approvals, agent operations
+├── policies/                     # Information science, intake, scoring, security & approvals, agent operations, master entity registry
 ├── personas/                     # CEO advisor, researcher, project coordinator
 ├── catalog/                      # Platforms (platform-capabilities.yaml: free/current vs paid tiers; platform-integrations.yaml: cross-platform integrations), connectors/skills, storage routing, subscriptions
 ├── templates/                    # Opportunity, project delivery, intelligence note, decision
-├── schemas/                      # JSON Schemas for registry files and decision records
+├── schemas/                      # JSON Schemas for registry files (incl. person, party-role) and decision records
 ├── db/
 │   ├── README.md                 # Neon provisioning and usage guidelines
 │   └── neon-schema.sql           # Neon Postgres + pgvector schema
@@ -153,8 +155,12 @@ org-intelligence-hub/
 | Opportunity | `OPP-<YEAR>-<SEQ>` | `OPP-<YEAR>-001` |
 | Project (Won) | `PRJ-<YEAR>-<SEQ>` | `PRJ-<YEAR>-001` |
 | Decision | `DEC-<YEAR>-<SEQ>` | `DEC-<YEAR>-001` |
+| Person (canonical identity) | `PER-<COUNTRY>-<SLUG>` | `PER-<COUNTRY>-<SLUG>` |
+| Party role (time-bounded) | `ROLE-<YEAR>-<SEQ>` | `ROLE-<YEAR>-001` |
 
 `<COUNTRY>` is an ISO 3166-1 alpha-2 code. IDs are immutable once assigned. Names, spellings, abbreviations, and local-language names are stored as aliases.
+
+**Party-Role separation:** people (`registry/people.yaml`, `schemas/person.schema.json`) and organizations keep one immutable identity; the roles they hold are time-bounded assignments in `registry/party-roles.yaml` (`schemas/party-role.schema.json`). See `policies/master-entity-registry.md`.
 
 ## Domain packs
 

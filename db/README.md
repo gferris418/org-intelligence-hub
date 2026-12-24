@@ -43,6 +43,8 @@ Tables:
 | `intelligence_notes` | Normalized emails, articles, tenders, documents |
 | `decisions` | Decision Ontology records |
 | `telemetry_runs` | Agent/automation run logs and lean metrics |
+| `people` | Canonical person identities (`PER-*`), Party-Role pattern |
+| `party_roles` | Time-bounded, many-to-many role assignments (`ROLE-*`) linking people or organizations to target organizations |
 
 Dimension columns across tables: `own_company_id` (or `own_company_ids`), `country_code`, `sector`, `domain`, `industry`.
 
