@@ -33,7 +33,14 @@
         "PRD",
         "OPP",
         "PRJ",
-        "DEC"
+        "DEC",
+        "LL",
+        "FCST",
+        "AWD",
+        "TEV",
+        "OBS",
+        "NOTE",
+        "ROLE"
       ]
     },
     "relation": {

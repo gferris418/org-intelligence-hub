@@ -30,7 +30,7 @@ Skills follow the open Agent Skills convention: `skills/<slug>/SKILL.md` with `n
 |---|---|---|---|---|
 | GitHub | Read/write this policy hub | Read; propose commits | Policy/registry/approval-rule changes | Connected by owner |
 | Neon | Structured data and vector search | Read queries | Writes to business tables | Not yet provisioned |
-| Microsoft 365 (Outlook, SharePoint, Teams) | Email sync, document archive, notifications | Read scoped mailboxes/documents once configured | Any send; changing sync scope | Scope not yet decided |
+| Microsoft 365 (Outlook, SharePoint, Teams) | Email sync, document archive, notifications | Read scoped mailboxes/documents once configured | Any send; changing sync scope | Active subscription; automated sync scope_pending |
 | Power Automate | Email/SharePoint flows, notifications | Run approved flows | New flows or external sends | Planned |
 | Linear | Tasks and milestones | Read | Create/assign tasks | Connected |
 | HubSpot | CRM | Read | Writes and any external action (hub usage not yet documented) | Connected |
@@ -45,3 +45,5 @@ Skills follow the open Agent Skills convention: `skills/<slug>/SKILL.md` with `n
 - **Tools:** governed writes to registers/Neon, Linear task creation, email draft creation
 
 Update this catalog whenever a connector or skill is added or removed.
+
+**Replit:** deprecated and replaced by Cloudflare Pages for dashboards (see `catalog/platform-integrations.yaml`, `github-to-cloudflare-dashboard`). Do not propose Replit.

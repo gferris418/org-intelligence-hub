@@ -21,10 +21,50 @@ jobs:
           python-version: "3.12"
 
       - name: Install validators
-        run: pip install pyyaml jsonschema
+        run: pip install -r requirements-dev.txt
 
       - name: Run validation checks
         run: python scripts/validate.py
 
       - name: Run deterministic helper tests
         run: python -m unittest -v scripts/test_helpers.py
+
+  validate-sql:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: oih
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d oih"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: oih
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Load schema (fresh database)
+        run: psql -v ON_ERROR_STOP=1 -f db/neon-schema.sql
+
+      - name: Load schema again (idempotency check)
+        run: psql -v ON_ERROR_STOP=1 -f db/neon-schema.sql
+
+      - name: Confirm v11 columns, RLS, and security_invoker views
+        run: |
+          test "$(psql -Atc "select count(*) from pg_class where relname in ('opportunities','decisions','projects','intelligence_notes','temporal_events','indicators','forecasts','opportunity_awards') and relrowsecurity and relforcerowsecurity")" = "8"
+          test "$(psql -Atc "select count(*) from pg_policies where policyname = 'tenant_isolation'")" = "8"
+          test "$(psql -Atc "select count(*) from pg_class where relkind = 'v' and relname like 'v_%' and 'security_invoker=true' = any(reloptions)")" = "4"
+          test "$(psql -Atc "select count(*) from information_schema.columns where (table_name, column_name) in (('opportunity_awards','confidentiality_tier'),('opportunity_awards','retention_class'),('intelligence_notes','content_state'),('intelligence_notes','steward'),('opportunities','lots'),('opportunities','decision_ids'),('temporal_events','notes'),('indicators','notes'),('forecasts','notes'))")" = "9"
+          echo "SQL v11 checks passed"

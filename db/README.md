@@ -76,7 +76,7 @@ Dimension columns across tables: `own_company_id` (or `own_company_ids`), `count
 
 ## 7. Loading registry seed data (optional)
 
-After the schema is applied, `registry/*.yaml` entries can be loaded into `own_companies`, `entities`, and `entity_aliases`. Define the sync direction (YAML → Neon or Neon → YAML) before automating it; until then, YAML remains the human-readable registry.
+After the schema is applied, `registry/*.yaml` entries can be loaded into `own_companies`, `entities`, and `entity_aliases`. The sync direction is fixed: **Git (YAML) is the sole source of truth**, and sync is one way, Git → Neon (see section 12).
 
 ## 8. Hybrid search: RRF, language-aware full-text search, and chunking
 
@@ -113,3 +113,39 @@ See `policies/forecasting-and-calibration.md`.
 - **Post-award:** `opportunity_awards` (`award_id` matches `^AWD-[0-9]{4}-[0-9]{4,}$`, `opportunity_id` references `opportunities`) records `our_outcome`, winner, `awarded_value` with ISO 4217 `currency`, award and contract dates, `renewal_window_date`, and `post_award_status`.
 - **View `v_upcoming_renewals`:** awards whose `renewal_window_date` or `contract_end_date` is today or later, excluding `terminated`, with `next_renewal_date`. These feed future pre-solicitation signals.
 - **Upgrades:** the v10 section is safe to re-run. On a database created by v9 or earlier, it replaces the old `opportunities_status_check` once with the extended list and adds the new columns, constraints, table, and view.
+
+## 12. Schema v11: missing columns, tenant Row-Level Security, and source-of-truth authority
+
+### New columns (all `ADD COLUMN IF NOT EXISTS`, safe for a v10 → v11 upgrade)
+
+| Table | Columns |
+|---|---|
+| `opportunity_awards` | `confidentiality_tier` (default Internal; Public, Internal, Confidential-NDA, Restricted), `retention_class` (permanent, project_plus_5y, tender_plus_2y, ephemeral_90d) |
+| `intelligence_notes` | `content_state` (default active; draft, reviewed, active, superseded, archived), `steward` |
+| `opportunities` | `lots` (jsonb array, default []), `decision_ids` (text[], default {}) |
+| `temporal_events`, `indicators`, `forecasts` | `notes` |
+
+### Tenant isolation (Row-Level Security)
+
+RLS is enabled and forced on `opportunities`, `decisions`, `projects`, `intelligence_notes`, `temporal_events`, `indicators`, `forecasts`, and `opportunity_awards`. Each has a `tenant_isolation` policy keyed on the session variable `app.own_company_id`.
+
+```sql
+BEGIN;
+SET LOCAL app.own_company_id = 'OWN-BD-A';   -- the active own company; '__ADMIN__' for admin/migration roles
+SELECT forecast_id, own_company_id FROM v_open_forecasts;
+COMMIT;
+```
+
+- A row is visible when the session is `__ADMIN__`, or the row's `own_company_id` equals the session value (for `intelligence_notes`: the session value is in `own_company_ids`), or the row is shared (`own_company_id` IS NULL, or `own_company_ids` empty) **and** its `confidentiality_tier` is Public or Internal.
+- With no session variable set, only shared Public/Internal rows are visible.
+- Writes are checked with the same rule (`WITH CHECK`), so one company cannot insert or move rows into another company's scope.
+- `FORCE ROW LEVEL SECURITY` applies the policies to table owners too. Superusers and roles with `BYPASSRLS` always bypass RLS, so application roles must be neither.
+- The four views (`v_current_temporal_events`, `v_latest_indicators`, `v_open_forecasts`, `v_upcoming_renewals`) use `security_invoker = true` (PostgreSQL 15+), so they enforce the caller's policies instead of the view owner's.
+- The views are dropped and recreated with explicit column lists, so re-running the file stays idempotent after columns are added.
+
+### Source-of-truth authority
+
+Each data class has exactly one authority; sync is one way, from the authority to any mirror.
+
+- **Git is the sole source of truth** (one-way sync Git → Neon when Neon is live): `policies/`, `frameworks/`, `skills/`, `schemas/`, `catalog/`, `registry/*.yaml`, `knowledge/`, `registers/decisions/DEC-*.md`, `registers/opportunities/OPP-*.md`, `registers/projects/PRJ-*.md`. Pre-Neon, also `registers/forecasts/FCST-*.md`, `AWD-*` summaries in the Post-award section of the linked `OPP-*.md`, and `LL-*` records beside the linked `OPP-*` or `PRJ-*`.
+- **Neon is the sole source of truth** once provisioned: `intelligence_notes` (large/overnight ingested corpus and vectors), `temporal_events` (`TEV-*`), `indicators` (`OBS-*`), `telemetry_runs`. Before Neon is provisioned these are `neon_only_deferred`.

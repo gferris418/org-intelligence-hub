@@ -36,6 +36,26 @@ Each criterion is scored 0–5 with a written justification and sources.
 
 Missing information: score the criterion as unknown, state it, and lower confidence rather than guessing.
 
+### Incomplete scores (early-stage opportunities)
+
+When one or more criteria are unknown (common for `signal` or `hypothesis` records), `scripts/score_rubric.py` returns `status: "incomplete"` and `fit_score: null`, and also:
+
+- `partial_score`: the weighted average over the **known** criteria only, scaled to 0-100 (null if every criterion is unknown).
+- `score_range`: `[min_possible, max_possible]`: the known contributions, with unknown criteria counted as 0 (minimum) or as their full weight (maximum).
+
+Report `partial_score` together with `score_range` and the unknown criteria, so early-stage opportunities can be ranked transparently. A partial score is not a fit score.
+
+### Reporting bands
+
+Bands are a reporting convention for ranking, not decisions:
+
+| Fit score (0-100) | Band |
+|---|---|
+| 80-100 | `strong` |
+| 60-79.99 | `moderate` |
+| 40-59.99 | `weak` |
+| below 40 | `poor` |
+
 ## Step 3: Confidence and provenance
 
 - Record the provenance tier of the key evidence (`verified`, `reported`, `inferred`).

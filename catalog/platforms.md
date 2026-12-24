@@ -9,11 +9,13 @@ Cross-platform integrations that work on the free/current tier are mapped in `ca
 | Platform | Tier | Primary role | Status |
 |---|---|---|---|
 | GitHub | Free | Policy hub, Markdown knowledge mirror, version history, GitHub Actions for scheduled batches and validation, GitHub Secrets for credentials | In use (this repository, private) |
-| Microsoft 365 Business Basic | Existing subscription | Outlook email sync (owner & staff), Power Automate included flows, SharePoint document archive, Teams notifications | Existing; mailbox scope for sync not yet decided |
+| Microsoft 365 Business Basic | Existing subscription | Outlook email sync (owner & staff), Power Automate included flows, SharePoint document archive, Teams notifications | Active subscription; automated sync scope_pending (mailbox scope not yet decided) |
 | Neon | Free tier | Chosen primary structured relational database for canonical entities, aliases, edges, opportunities, projects, intelligence notes, decisions, and telemetry; `pgvector` for embeddings | Selected; provisioning deferred until the owner is ready (see `db/README.md`) |
 | Cloudflare Workers | Free tier | Lightweight webhook receivers, scheduled web/RSS monitors, telemetry ingestion; possible future MCP server | Planned |
-| Linear | Free tier | Task assignments for employees, opportunity pursuit checklists, won-project milestone tracking | Planned |
-| Replit | Paid (Core); no free plan for new builders | Interactive telemetry dashboard and internal utility views | Planned |
+| Linear | Free tier | Task assignments for employees, opportunity pursuit checklists, won-project milestone tracking | Connected |
+| Replit | Paid (Core); no free plan for new builders | Formerly considered for an interactive telemetry dashboard and internal utility views | Deprecated: replaced by Cloudflare Pages (`github-to-cloudflare-dashboard`) |
+| HubSpot | Connected CRM connector | CRM application; hub workflows, data mapping, and sync rules not yet documented | Connected |
+| X (public data plugin) | Connected plugin | Public X data for research | Connected |
 
 ## Free/current tier vs paid tier (verified 2026-12-24)
 

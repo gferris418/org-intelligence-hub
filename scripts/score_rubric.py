@@ -11,7 +11,7 @@ Matches policies/scoring-rubric.md (version 0.2, provisional):
   Unknown scores are NOT zero: a null/missing score yields fit_score null, status
   "incomplete", and lists the unknown criteria.
 
-Bands (a reporting convention of this script, not defined by the rubric):
+Bands (reporting convention, documented in policies/scoring-rubric.md):
   >= 80 strong, >= 60 moderate, >= 40 weak, < 40 poor.
 
 Weights may be overridden with "weights" (percent, must sum to 100; or fractions
@@ -19,6 +19,8 @@ summing to 1, which are converted to percent). Invalid scales are refused.
 
 CLI: python3 scripts/score_rubric.py [file.json]   (or JSON on stdin)
 Input:  {"scores": {"focus_fit": 4, ...}, "weights": {... optional ...}}
+Incomplete results also carry partial_score (weighted average over known criteria, 0-100)
+and score_range [min_possible, max_possible].
 Output: {"fit_score": float|null, "band": str|null, "status": "complete"|"incomplete",
          "unknown": [...], "weights": {...}, "contributions": {...}}
 Errors print {"error": ...} to stderr and exit 2.
@@ -97,12 +99,25 @@ def score_rubric(scores, weights=None):
             raise RubricError(f"score for {k} is outside the 0-5 scale: {s}")
         contributions[k] = (s / 5.0) * w[k]
     if unknown:
+        # Partial view for early-stage opportunities (signal/hypothesis):
+        #   partial_score = weighted average over the KNOWN criteria, scaled to 0-100
+        #                   (null if every criterion is unknown)
+        #   score_range   = [min_possible, max_possible]: known contributions plus 0 for
+        #                   unknown criteria (min) or their full weight (max).
+        known = [k for k in DEFAULT_WEIGHTS if k not in unknown]
+        known_sum = sum(contributions[k] for k in known)
+        known_weight = sum(w[k] for k in known)
+        unknown_weight = sum(w[k] for k in unknown)
+        partial = (known_sum / known_weight * 100.0) if known_weight > 0 else None
         return {"fit_score": None, "band": None, "status": "incomplete", "unknown": unknown,
+                "partial_score": None if partial is None else _round2(partial),
+                "score_range": [_round2(known_sum), _round2(min(100.0, known_sum + unknown_weight))],
                 "weights": w, "contributions": contributions}
     total = sum(contributions.values())
     total = min(100.0, max(0.0, total))
     return {"fit_score": _round2(total), "band": band_for(total), "status": "complete",
-            "unknown": [], "weights": w,
+            "unknown": [], "partial_score": _round2(total),
+            "score_range": [_round2(total), _round2(total)], "weights": w,
             "contributions": {k: _round2(v) for k, v in contributions.items()}}
 
 

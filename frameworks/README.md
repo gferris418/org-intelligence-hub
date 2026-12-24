@@ -16,7 +16,7 @@ Model-agnostic specifications that let any AI assistant (Grok, Claude, Gemini, a
 
 ```
 prompts/bootstrap.md
-  -> AGENTS.md -> state/current.md -> frameworks/context-and-memory.md -> catalog/capabilities.yaml
+  -> AGENTS.md -> state/current.md -> frameworks/context-and-memory.md -> (catalog/capabilities.yaml on demand)
   -> frameworks/prompt-intake.md        (understand the request)
   -> skills/<slug>/SKILL.md             (the procedure for the task)
   -> frameworks/retrieval-protocol.md   (gather and grade evidence)

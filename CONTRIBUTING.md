@@ -52,8 +52,9 @@ Follow `policies/security-approvals.md`. In short:
 CI runs `.github/workflows/validate.yml` on every push and PR. To run the same checks locally (requires Python 3 with `pyyaml` and `jsonschema`):
 
 ```bash
-pip install pyyaml jsonschema
+pip install -r requirements-dev.txt   # pins pyyaml and jsonschema
 python scripts/validate.py
+python -m unittest -v scripts/test_helpers.py
 ```
 
 The checks cover:

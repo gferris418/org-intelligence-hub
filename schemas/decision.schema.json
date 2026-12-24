@@ -51,12 +51,20 @@
       ]
     },
     "target_id": {
-      "type": "string",
-      "minLength": 1
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "May be null only while state is proposed; required (non-null) when state is active or superseded."
     },
     "own_company_id": {
-      "type": "string",
-      "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$"
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$",
+      "description": "May be null only while state is proposed; required (non-null) when state is active or superseded."
     },
     "country_code": {
       "type": [
@@ -85,12 +93,20 @@
       ]
     },
     "owner": {
-      "type": "string",
-      "minLength": 1
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "May be null only while state is proposed; required (non-null) when state is active or superseded."
     },
     "authority_limit": {
-      "type": "string",
-      "minLength": 1
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "May be null only while state is proposed; required (non-null) when state is active or superseded."
     },
     "recommended_by": {
       "type": [
@@ -218,6 +234,41 @@
           "decided_on": {
             "type": "string",
             "format": "date"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "active",
+              "superseded"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "authority_limit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "own_company_id": {
+            "type": "string",
+            "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$"
           }
         }
       }

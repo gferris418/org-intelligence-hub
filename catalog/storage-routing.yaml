@@ -70,3 +70,35 @@ task_routing_hints:
     route: ROUTE-TASKS
   - task: "Access sensitive local drafts or offline archives"
     route: ROUTE-LOCAL
+
+# Source-of-truth authority (one authority per data class; sync one way from the authority).
+source_of_truth:
+  git_sole_authority:
+    sync: "one-way Git -> Neon when Neon is live"
+    data:
+      - "policies/"
+      - "frameworks/"
+      - "skills/"
+      - "schemas/"
+      - "catalog/"
+      - "registry/*.yaml"
+      - "knowledge/"
+      - "registers/decisions/DEC-*.md"
+      - "registers/opportunities/OPP-*.md"
+      - "registers/projects/PRJ-*.md"
+      - "registers/forecasts/FCST-*.md (pre-Neon home; Git -> Neon later)"
+      - "AWD-* summaries in the Post-award section of the linked OPP-*.md (pre-Neon)"
+      - "LL-* records beside the linked OPP-* or PRJ-* record"
+  neon_sole_authority:
+    status_pre_neon: neon_only_deferred
+    data:
+      - "intelligence_notes (large/overnight ingested corpus and vectors)"
+      - "temporal_events (TEV-*)"
+      - "indicators (OBS-*)"
+      - "telemetry_runs"
+  m365_sole_authority:
+    data:
+      - "Raw emails, tender PDFs, brochures, contracts, and Confidential-NDA / Restricted bodies"
+  vault_sole_authority:
+    data:
+      - "Credentials and secrets (pointers only in this repository)"

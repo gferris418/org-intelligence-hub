@@ -1,5 +1,5 @@
 -- org-intelligence-hub: Neon (Serverless Postgres + pgvector) schema
--- Schema version: 10 (adds upstream opportunity stages, competitor and partnerability fields, and post-award intelligence)
+-- Schema version: 11 (adds missing lifecycle/confidentiality columns, tenant Row-Level Security, and security_invoker views)
 -- Apply to a fresh Neon database (see db/README.md):
 --   psql "$DB_PRIMARY_URL" -f db/neon-schema.sql
 -- The connection string is a secret: keep it in GitHub Secrets / local .env only.
@@ -742,7 +742,8 @@ CREATE INDEX IF NOT EXISTS forecasts_own_company_idx ON forecasts (own_company_i
 
 -- Live-present views.
 -- Current temporal events: not superseded by any later record, valid now, not a retraction.
-CREATE OR REPLACE VIEW v_current_temporal_events AS
+DROP VIEW IF EXISTS v_current_temporal_events;
+CREATE VIEW v_current_temporal_events AS
 SELECT e.*
 FROM temporal_events e
 WHERE NOT EXISTS (SELECT 1 FROM temporal_events s WHERE s.supersedes_event_id = e.event_id)
@@ -751,14 +752,16 @@ WHERE NOT EXISTS (SELECT 1 FROM temporal_events s WHERE s.supersedes_event_id = 
   AND (e.valid_to IS NULL OR e.valid_to > now());
 
 -- Latest non-superseded observation per indicator and subject.
-CREATE OR REPLACE VIEW v_latest_indicators AS
+DROP VIEW IF EXISTS v_latest_indicators;
+CREATE VIEW v_latest_indicators AS
 SELECT DISTINCT ON (i.indicator_id, coalesce(i.subject_id, ''), coalesce(i.own_company_id, '')) i.*
 FROM indicators i
 WHERE NOT EXISTS (SELECT 1 FROM indicators s WHERE s.supersedes_obs_id = i.obs_id)
 ORDER BY i.indicator_id, coalesce(i.subject_id, ''), coalesce(i.own_company_id, ''),
          coalesce(i.valid_from, i.recorded_at) DESC, i.recorded_at DESC, i.obs_id DESC;
 
-CREATE OR REPLACE VIEW v_open_forecasts AS
+DROP VIEW IF EXISTS v_open_forecasts;
+CREATE VIEW v_open_forecasts AS
 SELECT f.*
 FROM forecasts f
 WHERE f.status = 'open';
@@ -863,8 +866,229 @@ CREATE INDEX IF NOT EXISTS opportunity_awards_contract_end_idx ON opportunity_aw
 
 -- Awards whose renewal window or contract end is today or later, excluding terminated contracts.
 -- Feeds future pre-solicitation signals and hypotheses (policies/intake-workflow.md).
-CREATE OR REPLACE VIEW v_upcoming_renewals AS
+DROP VIEW IF EXISTS v_upcoming_renewals;
+CREATE VIEW v_upcoming_renewals AS
 SELECT a.*,
+       LEAST(coalesce(a.renewal_window_date, a.contract_end_date), coalesce(a.contract_end_date, a.renewal_window_date)) AS next_renewal_date
+FROM opportunity_awards a
+WHERE a.post_award_status <> 'terminated'
+  AND (a.renewal_window_date >= current_date OR a.contract_end_date >= current_date);
+
+-- ---------------------------------------------------------------------------
+-- v11: missing columns, tenant Row-Level Security, and security_invoker views.
+-- Safe to re-run. Columns are added if missing. Policies are dropped and recreated.
+--
+-- Tenant isolation uses the session variable app.own_company_id:
+--   BEGIN;
+--   SET LOCAL app.own_company_id = 'OWN-BD-A';   -- or '__ADMIN__' for admin/migration roles
+--   SELECT * FROM v_open_forecasts;
+--   COMMIT;
+-- A row is visible when
+--   * the session is '__ADMIN__', or
+--   * the row belongs to the session's own company, or
+--   * the row is shared (own_company_id IS NULL, or own_company_ids is empty for
+--     intelligence_notes) and its confidentiality_tier is 'Public' or 'Internal'.
+-- With no session variable set, only shared Public/Internal rows are visible.
+-- FORCE ROW LEVEL SECURITY makes the policies apply to the table owner too.
+-- Superusers and roles with BYPASSRLS always bypass RLS; application roles must be neither.
+-- ---------------------------------------------------------------------------
+
+ALTER TABLE opportunity_awards ADD COLUMN IF NOT EXISTS confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted'));
+ALTER TABLE opportunity_awards ADD COLUMN IF NOT EXISTS retention_class text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d'));
+
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS content_state text NOT NULL DEFAULT 'active' CHECK (content_state IN ('draft', 'reviewed', 'active', 'superseded', 'archived'));
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS steward text;
+
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS lots jsonb NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS decision_ids text[] NOT NULL DEFAULT '{}';
+
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'opportunities_lots_array' AND conrelid = 'opportunities'::regclass
+    ) THEN
+        ALTER TABLE opportunities ADD CONSTRAINT opportunities_lots_array CHECK (jsonb_typeof(lots) = 'array');
+    END IF;
+END
+$$;
+
+ALTER TABLE temporal_events ADD COLUMN IF NOT EXISTS notes text;
+ALTER TABLE indicators      ADD COLUMN IF NOT EXISTS notes text;
+ALTER TABLE forecasts       ADD COLUMN IF NOT EXISTS notes text;
+
+-- Row-Level Security on tenant-scoped tables.
+ALTER TABLE opportunities      ENABLE ROW LEVEL SECURITY;
+ALTER TABLE opportunities      FORCE  ROW LEVEL SECURITY;
+ALTER TABLE decisions          ENABLE ROW LEVEL SECURITY;
+ALTER TABLE decisions          FORCE  ROW LEVEL SECURITY;
+ALTER TABLE projects           ENABLE ROW LEVEL SECURITY;
+ALTER TABLE projects           FORCE  ROW LEVEL SECURITY;
+ALTER TABLE intelligence_notes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE intelligence_notes FORCE  ROW LEVEL SECURITY;
+ALTER TABLE temporal_events    ENABLE ROW LEVEL SECURITY;
+ALTER TABLE temporal_events    FORCE  ROW LEVEL SECURITY;
+ALTER TABLE indicators         ENABLE ROW LEVEL SECURITY;
+ALTER TABLE indicators         FORCE  ROW LEVEL SECURITY;
+ALTER TABLE forecasts          ENABLE ROW LEVEL SECURITY;
+ALTER TABLE forecasts          FORCE  ROW LEVEL SECURITY;
+ALTER TABLE opportunity_awards ENABLE ROW LEVEL SECURITY;
+ALTER TABLE opportunity_awards FORCE  ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS tenant_isolation ON opportunities;
+CREATE POLICY tenant_isolation ON opportunities
+    USING (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR own_company_id = current_setting('app.own_company_id', true)
+        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+    )
+    WITH CHECK (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR own_company_id = current_setting('app.own_company_id', true)
+        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+    );
+
+DROP POLICY IF EXISTS tenant_isolation ON decisions;
+CREATE POLICY tenant_isolation ON decisions
+    USING (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR own_company_id = current_setting('app.own_company_id', true)
+        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+    )
+    WITH CHECK (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR own_company_id = current_setting('app.own_company_id', true)
+        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+    );
+
+DROP POLICY IF EXISTS tenant_isolation ON projects;
+CREATE POLICY tenant_isolation ON projects
+    USING (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR own_company_id = current_setting('app.own_company_id', true)
+        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+    )
+    WITH CHECK (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR own_company_id = current_setting('app.own_company_id', true)
+        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+    );
+
+-- intelligence_notes scopes companies with the array own_company_ids.
+DROP POLICY IF EXISTS tenant_isolation ON intelligence_notes;
+CREATE POLICY tenant_isolation ON intelligence_notes
+    USING (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR current_setting('app.own_company_id', true) = ANY (own_company_ids)
+        OR (cardinality(own_company_ids) = 0 AND confidentiality_tier IN ('Public', 'Internal'))
+    )
+    WITH CHECK (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR current_setting('app.own_company_id', true) = ANY (own_company_ids)
+        OR (cardinality(own_company_ids) = 0 AND confidentiality_tier IN ('Public', 'Internal'))
+    );
+
+DROP POLICY IF EXISTS tenant_isolation ON temporal_events;
+CREATE POLICY tenant_isolation ON temporal_events
+    USING (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR own_company_id = current_setting('app.own_company_id', true)
+        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+    )
+    WITH CHECK (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR own_company_id = current_setting('app.own_company_id', true)
+        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+    );
+
+-- indicators is tenant-scoped too and feeds v_latest_indicators.
+DROP POLICY IF EXISTS tenant_isolation ON indicators;
+CREATE POLICY tenant_isolation ON indicators
+    USING (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR own_company_id = current_setting('app.own_company_id', true)
+        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+    )
+    WITH CHECK (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR own_company_id = current_setting('app.own_company_id', true)
+        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+    );
+
+DROP POLICY IF EXISTS tenant_isolation ON forecasts;
+CREATE POLICY tenant_isolation ON forecasts
+    USING (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR own_company_id = current_setting('app.own_company_id', true)
+        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+    )
+    WITH CHECK (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR own_company_id = current_setting('app.own_company_id', true)
+        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+    );
+
+DROP POLICY IF EXISTS tenant_isolation ON opportunity_awards;
+CREATE POLICY tenant_isolation ON opportunity_awards
+    USING (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR own_company_id = current_setting('app.own_company_id', true)
+        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+    )
+    WITH CHECK (
+        current_setting('app.own_company_id', true) = '__ADMIN__'
+        OR own_company_id = current_setting('app.own_company_id', true)
+        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+    );
+
+-- Views are recreated with explicit column lists (so re-runs stay idempotent after columns
+-- are added) and security_invoker = true: they run with the caller's permissions, so the
+-- caller's RLS policies apply (PostgreSQL 15+). Nothing depends on these views.
+DROP VIEW IF EXISTS v_current_temporal_events;
+CREATE VIEW v_current_temporal_events WITH (security_invoker = true) AS
+SELECT e.event_id, e.scale_level, e.event_type, e.subject_type, e.subject_id, e.related_ids,
+       e.title, e.summary, e.valid_from, e.valid_to, e.recorded_at, e.supersedes_event_id,
+       e.is_retraction, e.provenance_tier, e.own_company_id, e.country_code, e.sector,
+       e.domain, e.industry, e.confidentiality_tier, e.retention_class, e.source_of_record,
+       e.notes
+FROM temporal_events e
+WHERE NOT EXISTS (SELECT 1 FROM temporal_events s WHERE s.supersedes_event_id = e.event_id)
+  AND NOT e.is_retraction
+  AND e.valid_from <= now()
+  AND (e.valid_to IS NULL OR e.valid_to > now());
+
+DROP VIEW IF EXISTS v_latest_indicators;
+CREATE VIEW v_latest_indicators WITH (security_invoker = true) AS
+SELECT DISTINCT ON (i.indicator_id, coalesce(i.subject_id, ''), coalesce(i.own_company_id, ''))
+       i.obs_id, i.indicator_id, i.indicator_name, i.scale_level, i.subject_id, i.value_numeric,
+       i.value_text, i.unit, i.currency, i.valid_from, i.valid_to, i.recorded_at,
+       i.supersedes_obs_id, i.provenance_tier, i.own_company_id, i.country_code, i.sector,
+       i.domain, i.industry, i.confidentiality_tier, i.retention_class, i.source_of_record,
+       i.notes
+FROM indicators i
+WHERE NOT EXISTS (SELECT 1 FROM indicators s WHERE s.supersedes_obs_id = i.obs_id)
+ORDER BY i.indicator_id, coalesce(i.subject_id, ''), coalesce(i.own_company_id, ''),
+         coalesce(i.valid_from, i.recorded_at) DESC, i.recorded_at DESC, i.obs_id DESC;
+
+DROP VIEW IF EXISTS v_open_forecasts;
+CREATE VIEW v_open_forecasts WITH (security_invoker = true) AS
+SELECT f.forecast_id, f.title, f.subject_type, f.subject_id, f.scale_level, f.prediction_type,
+       f.made_at, f.horizon_days, f.target_date, f.predicted_probability, f.predicted_value,
+       f.lower_bound, f.upper_bound, f.predicted_label, f.predicted_date_from, f.predicted_date_to,
+       f.unit, f.currency, f.confidence_level, f.factor_snapshot, f.model_version, f.status,
+       f.actual_numeric, f.actual_label, f.resolved_at, f.error_metric_name, f.error_value,
+       f.factor_attribution, f.own_company_id, f.country_code, f.sector, f.domain, f.industry,
+       f.confidentiality_tier, f.retention_class, f.version, f.steward, f.source_of_record,
+       f.verified_at, f.notes
+FROM forecasts f
+WHERE f.status = 'open';
+
+DROP VIEW IF EXISTS v_upcoming_renewals;
+CREATE VIEW v_upcoming_renewals WITH (security_invoker = true) AS
+SELECT a.award_id, a.opportunity_id, a.own_company_id, a.our_outcome, a.winner_entity_id,
+       a.winner_name_raw, a.awarded_value, a.currency, a.award_date, a.contract_start_date,
+       a.contract_end_date, a.renewal_window_date, a.post_award_status, a.notes, a.source_ref,
+       a.recorded_at, a.confidentiality_tier, a.retention_class,
        LEAST(coalesce(a.renewal_window_date, a.contract_end_date), coalesce(a.contract_end_date, a.renewal_window_date)) AS next_renewal_date
 FROM opportunity_awards a
 WHERE a.post_award_status <> 'terminated'
