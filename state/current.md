@@ -15,7 +15,7 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 - Startup contract: `AGENTS.md`; universal boot prompt: `prompts/bootstrap.md`.
 - Frameworks: `frameworks/` (ecosystem-only context, intake, retrieval, analysis, output contracts; on-demand platform assessment).
 - Policies: `policies/`. Registry: `registry/`. Registers: `registers/` (including `registers/forecasts/` for pre-Neon `FCST-*`).
-- Database: `db/neon-schema.sql` (schema v14 proposed on remediation branch), `db/README.md`. Neon Postgres 17.12 is live (project `dawn-paper-29377443`, SQL v13 applied).
+- Database: `db/neon-schema.sql` (schema v14 in repository; deployment pending), `db/README.md`. Neon Postgres 17.12 is live (project `dawn-paper-29377443`, SQL v13 applied).
 - Source-of-truth authority: `catalog/storage-routing.yaml` (`source_of_truth`) and `frameworks/context-and-memory.md` section 5.
 
 ## Confirmed decisions
@@ -43,7 +43,7 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Active work
 
-- Security remediation branch awaiting owner review and CI. Live database v14 deployment is not authorized or verified. Initial platform assessment queue complete (8 assessments).
+- PRs #27–29 merged; reconciliation of missing regression and migration changes is in progress. Platform-managed single-owner access is authoritative. Live database v14 deployment is not authorized or verified. Initial platform assessment queue complete (8 assessments).
 
 ## Open questions / next decisions
 
@@ -58,4 +58,4 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Next steps
 
-- Owner reviews security remediation and the open questions above.
+- Review reconciliation PR, verify CI, and track remaining integration and supply-chain work in Linear.
