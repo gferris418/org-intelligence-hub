@@ -169,3 +169,15 @@ All changes are additive and safe to re-run.
 - Company status now accepts `unknown` to match `schemas/company.schema.json` and `registry/companies.yaml`. Existing status values are retained. The legacy migration also replaces the earlier status check without deleting records.
 - SQL CI exercises the fresh schema twice, authenticates owner/scoped/unmapped role fixtures, and upgrades the immutable v13 baseline. A successful CI run is necessary before merge; it does not establish live Neon rollout readiness.
 - **Rollout gate:** live Neon is reported at v13; this PR does not execute a deployment. Before applying to production, obtain owner approval, inspect actual deployed schema and grants, choose an owner database login, back up data, stage/review login mapping and least-privilege grants, and test in a disposable copy. Never attach confidential documents or credentials to Git.
+
+## 16. Datastore topology (flexible M:N)
+
+`catalog/storage-routing.yaml` defines `datastore_topology` with three modes:
+
+- `shared_multi_company`: one database holds multiple `OWN-*` companies. This is the default today (`DS-PRIMARY-SHARED`).
+- `dedicated_per_company`: one database is dedicated to a single `OWN-*` company.
+- `multi_db_per_company`: one `OWN-*` company routes different data classes, sensitivities, or regions to separate databases.
+
+Every company-scoped table in every database must keep `own_company_id`, so a company or slice can move between shared and dedicated databases without a schema rewrite. Design for M:N in configuration now, and run one shared database today. An additional datastore is provisioned only after owner approval of a split trigger: jurisdiction or data residency, a JV or partner boundary, Restricted-NDA isolation, or an entity carve-out.
+
+This informs PHA-55 and schema v15 RLS: on a shared database, a login listed in `oih_security.owner_logins` has consolidated access across `own_company_id` values, while a scoped service login in `oih_security.login_scope` stays limited to its assigned company. Unmapped logins fail closed. This section does not deploy schema changes.

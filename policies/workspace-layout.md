@@ -78,3 +78,13 @@ Templates: `templates/opportunity.md` and `templates/project-delivery.md`.
 
 - Raw `Confidential-NDA`, `Restricted`, HR, and Finance files stay in scoped SharePoint folders.
 - Git/Obsidian holds only the sanitized Markdown card and its `sharepoint_folder` pointer, never the confidential body. Cross-company isolation still applies (`policies/security-approvals.md`).
+
+## 4. Flexible M:N topology
+
+Datastores, files, email, CRM, tasks, and secrets use a flexible many-to-many topology. The shared instance is the default today. A split happens only after explicit owner approval, and only for one of these triggers: a jurisdiction or data-residency mandate, a JV or external partner boundary, Restricted-NDA isolation, or an entity carve-out or exit.
+
+- Database routing is defined in `catalog/storage-routing.yaml` under `datastore_topology`.
+- File, email, CRM, task, secret, and AI-model routing is defined in `catalog/port-adapters.yaml` under `binding_topology`. `PORT-DB` delegates to `datastore_topology`.
+- AI model routing follows sensitivity: `Public` and `Internal` use the default model path; `Restricted` stays on an owner-approved restricted path.
+- The canonical registry (`registry/*.yaml`) and the policy hub stay `topology_mode: singleton` on `PORT-REPO`, so global IDs (`OWN-*`, `ENT-*`, `PRD-*`, `PER-*`) and policies never fragment.
+- Every company-scoped record keeps `own_company_id`, so a company or slice can move between shared and dedicated instances without rewriting identities.
