@@ -7,7 +7,7 @@
 # Every record elsewhere can be tagged with own_company_id so the hub works
 # across multiple operating companies. IDs are immutable once assigned.
 #
-# This list is intentionally empty. Add a company only with owner confirmation,
+# Add a company only with owner confirmation,
 # and record its source of record.
 schema_version: 1
 id_format: "OWN-<COUNTRY>-<SLUG>"
@@ -25,11 +25,33 @@ entry_schema:
   domains: "Domains the company works in"
   industries: "Industries the company operates in"
   aliases: "Trade names, abbreviations, local-language names"
-  status: "active | inactive | planned"
+  status: "active | inactive | planned | unknown"
   # Business Ontology object metadata (required on every object)
   version: "Definition version of this entry, e.g. 1"
   steward: "Person or role accountable for this entry being correct"
   source_of_record: "System or document that is authoritative for this entry"
   verified_at: "YYYY-MM-DD when last verified, or null if not yet verified"
   notes: "Free text"
-companies: []
+companies:
+  - id: OWN-BD-ACCESS-ASIA
+    name: Access Asia Limited
+    country_code: BD
+    org_type: corporation
+    unit_type: legal_entity
+    status: unknown
+    version: 1
+    steward: Managing Director
+    source_of_record: "Owner-supplied RJSC Certificate of Incorporation, C-166107/2020, 2020-11-25"
+    verified_at: null
+    notes: "Reported from supplied certificate: incorporated 2020-11-25 under Companies Act 1994. Current standing, operations and ownership relationships unconfirmed."
+  - id: OWN-AE-ACCESS-ASIA-MENA
+    name: AccessAsia MENA FZCO
+    country_code: AE
+    org_type: corporation
+    unit_type: legal_entity
+    status: unknown
+    version: 1
+    steward: Managing Director
+    source_of_record: "Owner-supplied DWTC commercial license L-4218, 2025-09-24"
+    verified_at: null
+    notes: "Reported from supplied license: Free Zone Company; licensed activity Investment in Commercial Enterprises & Management; license expiry 2026-09-23. Renewal, current standing, operations and ownership relationships unconfirmed."
