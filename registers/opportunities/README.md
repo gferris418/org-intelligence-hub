@@ -18,19 +18,29 @@ One Markdown file per opportunity: `OPP-<YEAR>-<SEQ>.md` (e.g., `OPP-2026-001.md
 ```yaml
 id: OPP-2026-001
 title: ""
-status: signal | hypothesis | pre_solicitation | intake | qualifying | pursuing | submitted | won | lost | no_bid | cancelled
-own_company_id: OWN-...
+status: intake         # signal | hypothesis | pre_solicitation | intake | qualifying | pursuing | submitted | won | lost | no_bid | cancelled
+own_company_id: null   # OWN-<COUNTRY>-<SLUG>
 buyer_id: ENT-BUY-...
-country_code: <CC>
+country_code: null    # ISO 3166-1 alpha-2
 sector: null
 domain: null
 industry: null
 product_ids: []
+lots: []               # optional: one OPP per tender reference; list lots here unless scored, bid, or awarded independently
+                       # - {lot_no: 1, title: "<lot title>", product_ids: [PRD-...], estimated_value: null, currency: null}
 supplier_candidates: []
+competitors: []        # details per competitor, e.g. [{org_id: ENT-..., is_incumbent: false, expected_role: null, estimated_strength: unknown, notes: null}]
+competitor_ids: []     # canonical org IDs (ENT-BUY-*, ENT-SUP-*, OWN-*) expected to compete; an organization can be a partner on one bid and a competitor on another
+# Upstream pre-solicitation provenance (optional; used while status is signal, hypothesis, or pre_solicitation)
+upstream_signal_type: null       # need | programme | project | budget | approval | rfi_market_sounding | formal_solicitation | other
+programme_ref: null              # programme, project, or budget line reference
+hypothesis_rationale: null       # why we believe a procurement/commercial opportunity will materialize
+hypothesis_provenance_tier: null # verified | reported | inferred
+expected_solicitation_date: null # YYYY-MM-DD, optional
 tender_reference: null
-deadline: null
+deadline: null         # date; record submission time and time zone in the Submission deadline row below
 estimated_value: null
-currency: null
+currency: null         # ISO 4217, 3 uppercase letters, e.g. USD, BDT
 source_refs: []
 focus_pack: null
 focus_status: in_focus | out_of_focus | no_focus_list
@@ -49,8 +59,11 @@ updated_at: YYYY-MM-DD
 retention_class: null      # permanent | project_plus_5y | tender_plus_2y | ephemeral_90d
 confidentiality_tier: Internal   # Public | Internal | Confidential-NDA | Restricted
 ```
-```
 
 ## Sequence
 
 Next sequence for 2026: `001` (no opportunities recorded yet).
+
+## Pre-Neon award summaries
+
+Until Neon is provisioned, `AWD-*` award summaries live in the **Post-award** section of the linked `OPP-*` record. Git stays the source of truth for these records; they sync one way, Git to Neon, once Neon is live (see `db/README.md`).

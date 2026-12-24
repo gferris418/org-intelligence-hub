@@ -7,6 +7,9 @@ Metrics (policies/forecasting-and-calibration.md):
   mae(pred, actual) = mean |pred - actual|.
   mape(pred, actual) = mean |pred - actual| / |actual| * 100; actual == 0 is refused
     (guard against division by zero) unless zero_actual="skip", which drops those pairs.
+  log_loss(p, outcome) = mean of -(o*ln(p) + (1-o)*ln(1-p)); p clipped to [1e-15, 1-1e-15].
+  exact_match(predicted, actual) = 1.0 if equal else 0.0 (strings: case-insensitive, stripped);
+    lists return the share of matches.
   days_error(predicted_date, actual_date) = predicted - actual in days (signed;
     positive = predicted later than actual). Absolute value also returned.
   rrf(lists, k=60): score(d) = sum over lists of 1 / (k + rank_in_list(d)), ranks start at 1.
@@ -18,6 +21,8 @@ Input examples:
   {"metric": "mae", "predictions": [10, 12], "actuals": [11, 12]}
   {"metric": "mape", "predictions": [10], "actuals": [8], "zero_actual": "error"}
   {"metric": "days_error", "predicted": "2026-12-20", "actual": "2026-12-24"}
+  {"metric": "log_loss", "predictions": [0.8, 0.3], "actuals": [1, 0]}
+  {"metric": "exact_match", "predictions": ["Won", "lost"], "actuals": ["won", "no_bid"]}
   {"metric": "rrf", "lists": [["a", "b"], ["b", "c"]], "k": 60}
 Output: JSON with the metric name and value(s).
 Errors print {"error": ...} to stderr and exit 2.
@@ -88,6 +93,45 @@ def mape(preds, acts, zero_actual="error"):
     return {"mape": sum(errs) / len(errs), "skipped_zero_actual": skipped}
 
 
+LOG_LOSS_EPS = 1e-15
+
+
+def log_loss(preds, acts, eps=LOG_LOSS_EPS):
+    """Binary log loss: mean of -(o*ln(p) + (1-o)*ln(1-p)), with p clipped to [eps, 1-eps]."""
+    if not isinstance(preds, list):
+        preds, acts = [preds], [acts]
+    eps = _num(eps, "eps")
+    if not 0 < eps < 0.5:
+        raise ForecastError("eps must be between 0 and 0.5")
+    losses = []
+    for p_, o in _pairs(preds, acts):
+        p_ = _num(p_, "probability")
+        if not 0.0 <= p_ <= 1.0:
+            raise ForecastError(f"probability out of range 0..1: {p_}")
+        if isinstance(o, bool) or o not in (0, 1):
+            raise ForecastError(f"outcome must be 0 or 1: {o!r}")
+        pc = min(max(p_, eps), 1.0 - eps)
+        losses.append(-(o * math.log(pc) + (1 - o) * math.log(1.0 - pc)))
+    return sum(losses) / len(losses)
+
+
+def _norm_label(x):
+    if isinstance(x, str):
+        return x.strip().casefold()
+    if isinstance(x, bool) or x is None or not isinstance(x, (int, float)):
+        raise ForecastError(f"labels must be strings or numbers: {x!r}")
+    return x
+
+
+def exact_match(preds, acts):
+    """1.0 if equal else 0.0; strings compared case-insensitively after stripping.
+    Lists: mean over pairs (share of exact matches)."""
+    if not isinstance(preds, list):
+        preds, acts = [preds], [acts]
+    hits = [1.0 if _norm_label(p_) == _norm_label(a) else 0.0 for p_, a in _pairs(preds, acts)]
+    return sum(hits) / len(hits)
+
+
 def days_error(predicted, actual):
     try:
         p = dt.date.fromisoformat(str(predicted)[:10])
@@ -132,9 +176,13 @@ def run(payload):
         return {"metric": m, **r}
     if m == "days_error":
         return {"metric": m, **days_error(payload.get("predicted"), payload.get("actual"))}
+    if m == "log_loss":
+        return {"metric": m, "log_loss": log_loss(payload.get("predictions"), payload.get("actuals"), payload.get("eps", LOG_LOSS_EPS))}
+    if m == "exact_match":
+        return {"metric": m, "exact_match": exact_match(payload.get("predictions"), payload.get("actuals"))}
     if m == "rrf":
         return {"metric": m, "k": payload.get("k", 60), "results": rrf(payload.get("lists"), payload.get("k", 60))}
-    raise ForecastError("metric must be one of brier_score, mae, mape, days_error, rrf")
+    raise ForecastError("metric must be one of brier_score, mae, mape, log_loss, days_error, exact_match, rrf")
 
 
 def main(argv=None):

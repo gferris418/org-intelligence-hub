@@ -12,6 +12,7 @@ product_ids: []
 lots: []               # optional: one OPP per tender reference; list lots here unless scored, bid, or awarded independently
                        # - {lot_no: 1, title: "<lot title>", product_ids: [PRD-...], estimated_value: null, currency: null}
 supplier_candidates: []
+competitors: []        # details per competitor, e.g. [{org_id: ENT-..., is_incumbent: false, expected_role: null, estimated_strength: unknown, notes: null}]
 competitor_ids: []     # canonical org IDs (ENT-BUY-*, ENT-SUP-*, OWN-*) expected to compete; an organization can be a partner on one bid and a competitor on another
 # Upstream pre-solicitation provenance (optional; used while status is signal, hypothesis, or pre_solicitation)
 upstream_signal_type: null       # need | programme | project | budget | approval | rfi_market_sounding | formal_solicitation | other

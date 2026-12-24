@@ -21,20 +21,21 @@ Core invariant: **no durable fact lives in an AI assistant's private memory.** E
 | Skills | `skills/<slug>/SKILL.md` | Task procedures |
 | Personas | `personas/` | Role instructions |
 | Capabilities and outcome routes | `catalog/capabilities.yaml` | Machine-readable registry |
-| Canonical entities (companies, buyers, suppliers, products, projects index) | `registry/*.yaml`; Neon `own_companies`, `entities`, `entity_aliases`, `entity_edges` | YAML is the human-readable registry; Neon is provisioned later |
+| Canonical entities (companies, buyers, suppliers, products, projects index) | **Git**: `registry/*.yaml` | Neon mirrors it (one-way Git to Neon) once provisioned |
 | People and roles | `registry/people.yaml` (`PER-*`), `registry/party-roles.yaml` (`ROLE-*`); Neon `people`, `party_roles` | Party-Role model |
 | Taxonomy and relations | `registry/taxonomy.yaml`, `registry/relations.yaml` | Controlled vocabularies |
 | Active state and handoffs | `state/current.md`, `state/handoff-log.md` | Read at start; write at end |
-| Opportunities and awards | `registers/opportunities/` (`OPP-*`); Neon `opportunities`, `opportunity_awards` (`AWD-*`) | Includes upstream stages and post-award outcomes |
-| Decisions | `registers/decisions/` (`DEC-*`); Neon `decisions` | Agents only propose (`state: proposed`) |
-| Projects | `registers/projects/` (`PRJ-*`); Neon `projects` | Delivery plans |
-| Lessons learned | `LL-*` records from `templates/lessons-learned.md`, stored in the repository with the linked `OPP-*` / `PRJ-*` record | Knowledge Management, `policies/information-science.md` section 17 |
-| Forecasts | `FCST-*` records from `templates/forecast.md`; Neon `forecasts` | Prediction and `factor_snapshot` never rewritten |
-| Temporal events and indicators | Neon `temporal_events`, `indicators` (append-only, bitemporal) | Views `v_current_temporal_events`, `v_latest_indicators` |
-| Intelligence notes | Markdown notes from `templates/intelligence-note.md`; Neon `intelligence_notes` | Normalized emails, articles, tenders |
+| Opportunities | **Git**: `registers/opportunities/OPP-*.md` | Includes upstream stages; Neon `opportunities` mirrors it (Git to Neon) |
+| Awards | Pre-Neon: **Git**, Post-award section of the linked `OPP-*.md`; Neon `opportunity_awards` (`AWD-*`) once provisioned | Git to Neon sync |
+| Decisions | **Git**: `registers/decisions/DEC-*.md` | Agents only propose (`state: proposed`); Neon `decisions` mirrors it (Git to Neon) |
+| Projects | **Git**: `registers/projects/PRJ-*.md` | Delivery plans; Neon `projects` mirrors it (Git to Neon) |
+| Lessons learned | **Git**: `LL-*` records from `templates/lessons-learned.md`, beside the linked `OPP-*` or `PRJ-*` record | Knowledge Management, `policies/information-science.md` section 17 |
+| Forecasts | Pre-Neon: **Git** `registers/forecasts/FCST-*.md` (from `templates/forecast.md`); Neon `forecasts` once provisioned | Sync Git to Neon; prediction and `factor_snapshot` never rewritten |
+| Temporal events and indicators | **Neon** `temporal_events` (`TEV-*`), `indicators` (`OBS-*`), append-only, bitemporal | `neon_only_deferred` until Neon is provisioned; views `v_current_temporal_events`, `v_latest_indicators` |
+| Intelligence notes | **Neon** `intelligence_notes` (large / overnight ingested corpus and vectors); small notes may be drafted from `templates/intelligence-note.md` | `neon_only_deferred` until Neon is provisioned |
 | Raw emails and documents | Microsoft 365 SharePoint and Outlook | Raw files stay there; notes link back |
 | Staff tasks and milestones | Linear (mirror only) | Registers remain the source of truth |
-| Telemetry | Neon `telemetry_runs`; `telemetry/schema.json` | Run metrics |
+| Telemetry | **Neon** `telemetry_runs`; format `telemetry/schema.json` | `neon_only_deferred` until Neon is provisioned |
 | Credentials and secrets | Secret vault, GitHub Secrets, or git-ignored local `.env` | Never in the repository or in assistant memory |
 
 Routing details: `catalog/storage-routing.yaml`.
@@ -42,9 +43,9 @@ Routing details: `catalog/storage-routing.yaml`.
 ## 3. Cold-start boot sequence
 
 1. Read `AGENTS.md`.
-2. Read `state/current.md`, then the latest entries of `state/handoff-log.md`.
+2. Read `state/current.md`, then only the latest 5 entries of `state/handoff-log.md`.
 3. Read this file (`frameworks/context-and-memory.md`).
-4. Read `catalog/capabilities.yaml` to see what each component can do and which outcome route applies.
+4. Load `catalog/capabilities.yaml` only on demand, when routing across tools or platforms or checking integrations (not at boot).
 5. Read `policies/security-approvals.md` and `policies/agent-operations.md`.
 6. Parse the request with `frameworks/prompt-intake.md`.
 7. Load the matching `skills/<slug>/SKILL.md` and the frameworks the task needs (`retrieval-protocol.md`, `analytical-methods.md`).
@@ -59,3 +60,15 @@ Routing details: `catalog/storage-routing.yaml`.
 - [ ] Save or update the relevant register records (`OPP-*`, `PRJ-*`, `DEC-*`, `LL-*`, `FCST-*`, `AWD-*`) through a branch and pull request, with owner approval where required.
 - [ ] Record any durable preference, rule, or fact discovered during the session in its canonical location (section 2), not in assistant memory.
 - [ ] Confirm no secrets were written anywhere in the repository.
+
+## 5. Source-of-truth authority (Git vs Neon)
+
+Each data class has exactly one authority. Sync is one way, from the authority to any mirror.
+
+- **Git is the sole source of truth** (one-way sync Git to Neon when Neon is live): `policies/`, `frameworks/`, `skills/`, `schemas/`, `catalog/`, `registry/*.yaml`, `knowledge/`, `registers/decisions/DEC-*.md`, `registers/opportunities/OPP-*.md`, `registers/projects/PRJ-*.md`, plus pre-Neon `registers/forecasts/FCST-*.md`, `AWD-*` summaries in the linked `OPP-*.md`, and `LL-*` records beside the linked `OPP-*` or `PRJ-*`.
+- **Neon is the sole source of truth** once provisioned: `intelligence_notes` (large/overnight ingested corpus and vectors), `temporal_events` (`TEV-*`), `indicators` (`OBS-*`), and `telemetry_runs`. Before Neon is provisioned these are marked `neon_only_deferred`: they have no Git home, and agents say so rather than inventing one.
+- Raw emails and documents stay in SharePoint/Microsoft 365; credentials stay in the vault.
+
+## 6. Confidential content in shared state
+
+`state/current.md`, `state/handoff-log.md`, and Git commits must never contain `Confidential-NDA` or `Restricted` bodies, pricing, or sensitive personal PII. Use canonical IDs and sanitized status only. NDA/Restricted bodies stay in scoped SharePoint/Microsoft 365 or in RLS-protected Neon (`policies/security-approvals.md`).

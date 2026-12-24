@@ -612,7 +612,7 @@ components:
 - id: app-m365-outlook
   name: Microsoft 365 Outlook
   kind: application
-  status: available
+  status: active
   summary: Business email for owner and staff (Microsoft 365 Business Basic). Mailbox scope for automated sync is not yet
     decided.
   capabilities:
@@ -647,7 +647,7 @@ components:
 - id: app-m365-sharepoint
   name: Microsoft 365 SharePoint
   kind: application
-  status: available
+  status: active
   summary: Document archive for raw emails, tender PDFs, supplier brochures, and contracts; raw files stay in place.
   capabilities:
   - Store raw documents
@@ -678,7 +678,7 @@ components:
 - id: app-m365-teams
   name: Microsoft 365 Teams
   kind: application
-  status: available
+  status: active
   summary: Chat, calls, and meetings; planned channel for internal notifications.
   capabilities:
   - Internal chat and meetings

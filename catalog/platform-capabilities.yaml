@@ -88,6 +88,7 @@ platforms:
     name: Microsoft 365 Business Basic
     current_tier: "Business Basic (existing paid subscription)"
     status: active
+    automation_scope: scope_pending   # automated email sync: mailbox scope not yet decided
     free_or_current_capabilities:
       - feature: Exchange / Outlook
         limit: "Business-class email and calendaring with custom business email"
@@ -226,7 +227,7 @@ platforms:
   - id: PLAT-LINEAR
     name: Linear
     current_tier: "Free"
-    status: optional
+    status: connected
     free_or_current_capabilities:
       - feature: Members
         limit: "Unlimited members"
@@ -263,9 +264,9 @@ platforms:
       - "https://linear.app/docs/github"
 
   - id: PLAT-REPLIT
-    name: Replit
+    name: Replit (deprecated; replaced by Cloudflare Pages)
     current_tier: "No free plan for new builders (Starter closed to new builders as of November 2026); Core is paid"
-    status: optional
+    status: deprecated
     free_or_current_capabilities:
       - feature: Starter plan (legacy)
         limit: "No longer available to new builders as of November 2026. Existing Starter accounts: limited Free Mode allowance, monthly credits for production databases and object storage, 1 published app kept 30 days, no third-party connectors"
@@ -282,7 +283,7 @@ platforms:
     upgrade_triggers:
       - "A dashboard or internal tool is needed and cannot be built on GitHub Pages (public only on Free), Cloudflare Pages, or another current free capability"
     agent_guidance:
-      - "Do not assume a free Replit tier exists for new accounts; check with the owner before proposing Replit."
+      - "Deprecated: Replit is replaced by Cloudflare Pages for dashboards. Do not propose Replit."
       - "For dashboards, first consider GitHub Actions artifacts, Cloudflare Pages, or static exports that fit current free tiers."
     verified_at: "2026-12-24"
     source_url:

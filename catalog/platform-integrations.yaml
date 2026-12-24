@@ -44,7 +44,7 @@ integrations:
       - "GitHub main: dashboard source and exported telemetry summaries live in the repository or are produced by GitHub Actions"
       - "Cloudflare Pages: builds and deploys the static dashboard on push (Free: 500 builds per month)"
       - "Cloudflare Workers (optional): serve small JSON endpoints for telemetry within Free limits (100,000 requests/day, 10 ms CPU)"
-    use_case: "Internal telemetry dashboard at no cost, replacing the earlier Replit idea because Replit closed its free Starter plan to new builders."
+    use_case: "Internal telemetry dashboard at no cost, replacing Replit, which is deprecated for this hub, because Replit closed its free Starter plan to new builders."
     setup_status: optional
     constraints:
       - "A Cloudflare Pages site is reachable by URL; internal telemetry must not be published without access control and owner approval."

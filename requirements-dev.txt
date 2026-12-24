@@ -1,0 +1,4 @@
+# Development and CI dependencies for scripts/validate.py
+# Install: pip install -r requirements-dev.txt
+pyyaml==6.0.5
+jsonschema==4.26.0

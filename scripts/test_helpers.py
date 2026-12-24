@@ -4,6 +4,7 @@
 Run: python3 -m unittest scripts/test_helpers.py
 """
 import io
+import math
 import json
 import os
 import re
@@ -185,6 +186,72 @@ class ScoreForecastTests(unittest.TestCase):
         self.assertEqual(len(json.loads(r.stdout)["results"]), 1)
         r = cli("score_forecast.py", stdin=json.dumps({"metric": "nope"}))
         self.assertEqual(r.returncode, 2)
+
+
+class PartialScoreTests(unittest.TestCase):
+    def test_partial_score_and_range(self):
+        s = dict(FULL)
+        s["commercial_attractiveness"] = None  # weight 10
+        r = sr.score_rubric(s)
+        self.assertEqual(r["status"], "incomplete")
+        self.assertIsNone(r["fit_score"])
+        # known contributions: 20 + 16 + 12 + 6 + 15 = 69 over known weight 90
+        self.assertAlmostEqual(r["partial_score"], round(69 / 90 * 100, 2))
+        self.assertEqual(r["score_range"], [69.0, 79.0])
+
+    def test_all_unknown(self):
+        r = sr.score_rubric({k: None for k in FULL})
+        self.assertEqual(r["status"], "incomplete")
+        self.assertIsNone(r["partial_score"])
+        self.assertEqual(r["score_range"], [0.0, 100.0])
+
+    def test_complete_has_partial_fields(self):
+        r = sr.score_rubric(FULL)
+        self.assertEqual(r["partial_score"], 69.0)
+        self.assertEqual(r["score_range"], [69.0, 69.0])
+
+    def test_cli_partial(self):
+        s = dict(FULL, supplier_access=None)
+        r = cli("score_rubric.py", stdin=json.dumps({"scores": s}))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.loads(r.stdout)
+        self.assertIn("partial_score", out)
+        self.assertEqual(len(out["score_range"]), 2)
+
+
+class LogLossAndExactMatchTests(unittest.TestCase):
+    def test_log_loss(self):
+        self.assertAlmostEqual(sf.log_loss(0.8, 1), -math.log(0.8))
+        self.assertAlmostEqual(sf.log_loss([0.8, 0.3], [1, 0]),
+                               (-math.log(0.8) - math.log(0.7)) / 2)
+
+    def test_log_loss_clipping(self):
+        self.assertTrue(math.isfinite(sf.log_loss(0.0, 1)))
+        self.assertAlmostEqual(sf.log_loss(1.0, 1), -math.log(1 - 1e-15), places=12)
+        self.assertAlmostEqual(sf.log_loss(0.0, 0), 0.0, places=12)
+
+    def test_log_loss_invalid(self):
+        for p_, o in [(1.5, 1), (0.5, 2), (0.5, True)]:
+            with self.assertRaises(sf.ForecastError):
+                sf.log_loss(p_, o)
+
+    def test_exact_match(self):
+        self.assertEqual(sf.exact_match(" Won ", "won"), 1.0)
+        self.assertEqual(sf.exact_match("lost", "no_bid"), 0.0)
+        self.assertEqual(sf.exact_match(3, 3), 1.0)
+        self.assertEqual(sf.exact_match(["Won", "lost"], ["won", "no_bid"]), 0.5)
+
+    def test_exact_match_invalid(self):
+        with self.assertRaises(sf.ForecastError):
+            sf.exact_match(None, "won")
+
+    def test_cli_new_metrics(self):
+        r = cli("score_forecast.py", stdin=json.dumps({"metric": "log_loss", "predictions": [0.8], "actuals": [1]}))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertAlmostEqual(json.loads(r.stdout)["log_loss"], -math.log(0.8))
+        r = cli("score_forecast.py", stdin=json.dumps({"metric": "exact_match", "predictions": "Won", "actuals": "won"}))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(json.loads(r.stdout)["exact_match"], 1.0)
 
 
 if __name__ == "__main__":
