@@ -200,7 +200,15 @@ def propose(ledger, expected, spec):
         top += 1
         if top > 9999999999:
             raise ValueError("serial space exhausted")
-        mnemonic = re.sub("[^A-Z0-9]+", "-", obj["mnemonic"].upper()).strip("-")[:48].rstrip("-") or "ITEM"
+        # Remove only known legacy business-ID prefixes from NEW allocations.
+        # Existing serial UIDs, including their frozen mnemonic, are never rewritten.
+        raw = obj["mnemonic"]
+        prefix = {"OWN":"OWN", "BUY":"ENT-BUY", "SUP":"ENT-SUP", "PRD":"PRD"}.get(obj["type"])
+        if prefix:
+            qualified = f"{prefix}-{obj['scope']}-"
+            if raw.upper().startswith(qualified) and raw[len(qualified):]:
+                raw = raw[len(qualified):]
+        mnemonic = re.sub("[^A-Z0-9]+", "-", raw.upper()).strip("-")[:48].rstrip("-") or "ITEM"
         row = dict(uid=f"OIH-{top:010d}-{obj['type']}-{obj['scope']}-{mnemonic}",
                    locator=loc, parent_uid=None, aliases=obj["aliases"],
                    status="active", previous_locators=[])

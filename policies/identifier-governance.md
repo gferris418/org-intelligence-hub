@@ -2,6 +2,24 @@
 
 Owner approved additive universal serial identifiers on 2026-12-25. The hub uses the format OIH-0000000001-OWN-BD-ACCESS-ASIA: namespace, globally unique ten-digit serial, controlled type, frozen scope and frozen mnemonic. The full UID and serial are immutable. Existing canonical IDs and native platform identifiers remain authoritative for their existing uses; no re-keying or mass renames. A UID grants no access or approval.
 
+## Architectural decision: why additive rather than replacement
+
+**Status:** Accepted by owner on 2026-12-25. Initial implementation merged in PR #43 (a168595); related follow-up PHA-72.
+
+The hub needs one durable, globally unique serial identity across logical business objects and physical repository assets, while existing canonical IDs, filenames, platform IDs and database keys already participate in working contracts.
+
+| Alternative | Assessment |
+|---|---|
+| Replace all native IDs and rename paths | Simpler single identifier format, but breaks or requires migrating foreign keys, existing links, skill conventions, integrations, history and external references. Unnecessary migration risk. |
+| Retain only the existing fragmented IDs | Lowest immediate effort, but no uniform way to discover and relate heterogeneous objects, detect cross-catalog identity collisions or inventory every managed asset. |
+| Add a universal UID and explicit crosswalk | Chosen: stable serial identity, compatibility, incremental onboarding, portable discovery and knowledge-graph joins without changing source authority. |
+
+The universal identifier is the durable joining and discovery key; native identifiers remain valid in their own authority boundaries. A logical resource and its file/folder representations are separate managed objects with explicit links. One organization's multiple business roles must not become duplicate organizational identities.
+
+**Consequences:** the crosswalk, source selectors and lifetime allocation ledger require stewardship, reconciliation, review and CI. UID uniqueness alone does not prove entity equivalence, permissions, current business status or provenance. Frozen mnemonic/scope segments are hints at allocation time, not current classification. Resolve sensitive records only through authorized sources. Preserve all old UIDs verbatim even when a formatting convention improves; for newly allocated OWN, BUY, SUP and PRD records, omit an already-represented exact legacy type-and-scope prefix from the mnemonic (e.g. OWN-BD-EXAMPLE becomes a suffix of EXAMPLE). This is a forward-only allocator convention, not a mandate to edit historical IDs.
+
+Reconsider only when a demonstrated interoperability, scalability or integrity requirement cannot be met by additive aliases/adapters. Any alternative migration requires an explicit owner-approved decision, dependency impact analysis, compatibility and recovery tests, and a staged rollback plan. No automatic re-keying, source-of-truth consolidation or broad permissions follow from this decision.
+
 ## Scope and authority
 
 The Git ledger `registry/identifiers.json` is authoritative for universal allocations; `catalog/identifier-types.yaml` defines the type codes, scope codes and discovery rules. Business facts remain in their existing authoritative registries. Each tracked file and implied folder (including root) receives a separate identifier. A managed logical object has a distinct UID even if declared in a file with its own UID. Git does not track empty directories; ignored files and Git internals are excluded.
