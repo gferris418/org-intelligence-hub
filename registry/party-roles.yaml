@@ -22,6 +22,8 @@
 #   target_org_id        OWN-* | ENT-* (required)
 #   role_type            e.g. employee, shareholder, director, contact,
 #                        supplier, customer, jv_partner, local_agent (required)
+#   influence_type       optional: formal_approver | committee_voter |
+#                        technical_recommender | informal_influencer | gatekeeper
 #   own_company_id       OWN-* of our operating company this role is scoped to, or null
 #   valid_from           YYYY-MM-DD (required)
 #   valid_to             YYYY-MM-DD or null (null = open-ended)
@@ -110,3 +112,50 @@
 schema_version: 1
 id_format: "ROLE-<YEAR>-<SEQ>"
 party_roles: []
+#
+# (d) Formal authority vs informal influence, and matrix/committee roles
+#     (placeholder IDs, not real people or organizations):
+#   - id: ROLE-2026-007
+#     party_type: person
+#     party_id: PER-<COUNTRY>-<SLUG>
+#     target_org_id: ENT-BUY-<COUNTRY>-<SLUG>
+#     role_type: director
+#     influence_type: formal_approver        # formal authority to approve
+#     valid_from: 2025-01-01
+#     valid_to: null
+#     is_current: true
+#     status: active
+#     ...metadata...
+#   - id: ROLE-2026-008
+#     party_type: person
+#     party_id: PER-<COUNTRY>-<SLUG>-B
+#     target_org_id: ENT-BUY-<COUNTRY>-<SLUG>
+#     role_type: adviser
+#     influence_type: informal_influencer    # influence without formal authority
+#     valid_from: 2025-01-01
+#     valid_to: null
+#     is_current: true
+#     status: active
+#     ...metadata...
+#   - id: ROLE-2026-009
+#     party_type: person
+#     party_id: PER-<COUNTRY>-<SLUG>         # same person as ROLE-2026-007:
+#     target_org_id: ENT-BUY-<COUNTRY>-<SLUG>-TEC   # committee role held concurrently
+#     role_type: committee_member
+#     influence_type: committee_voter
+#     valid_from: 2026-02-01
+#     valid_to: 2026-06-30
+#     is_current: true
+#     status: active
+#     ...metadata...
+#   - id: ROLE-2026-010
+#     party_type: person
+#     party_id: PER-<COUNTRY>-<SLUG>-C
+#     target_org_id: ENT-BUY-<COUNTRY>-<SLUG>-TEC
+#     role_type: technical_evaluator
+#     influence_type: technical_recommender
+#     valid_from: 2026-02-01
+#     valid_to: null
+#     is_current: true
+#     status: active
+#     ...metadata...

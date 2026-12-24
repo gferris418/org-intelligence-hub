@@ -193,6 +193,48 @@
             ],
             "format": "date",
             "description": "YYYY-MM-DD or null"
+          },
+          "org_type": {
+            "enum": [
+              "corporation",
+              "government_ministry",
+              "armed_forces",
+              "hybrid_soe",
+              "international_org",
+              "ngo",
+              "partnership",
+              "cooperative",
+              "educational_institution",
+              "voluntary_association",
+              "committee",
+              null
+            ],
+            "description": "Kind of organization"
+          },
+          "parent_org_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(OWN|ENT-BUY|ENT-SUP)-[A-Z]{2}-[A-Z0-9-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Parent organization (OWN-* or ENT-*), or null. Cannot equal own id; no cycles (checked by scripts/validate.py)."
+          },
+          "unit_type": {
+            "enum": [
+              "legal_entity",
+              "ministry",
+              "directorate",
+              "department",
+              "committee",
+              "branch",
+              "subsidiary",
+              null
+            ],
+            "description": "Position/kind of this unit in its organization tree"
           }
         }
       }
@@ -339,6 +381,48 @@
             ],
             "format": "date",
             "description": "YYYY-MM-DD or null"
+          },
+          "org_type": {
+            "enum": [
+              "corporation",
+              "government_ministry",
+              "armed_forces",
+              "hybrid_soe",
+              "international_org",
+              "ngo",
+              "partnership",
+              "cooperative",
+              "educational_institution",
+              "voluntary_association",
+              "committee",
+              null
+            ],
+            "description": "Kind of organization"
+          },
+          "parent_org_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(OWN|ENT-BUY|ENT-SUP)-[A-Z]{2}-[A-Z0-9-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Parent organization (OWN-* or ENT-*), or null. Cannot equal own id; no cycles (checked by scripts/validate.py)."
+          },
+          "unit_type": {
+            "enum": [
+              "legal_entity",
+              "ministry",
+              "directorate",
+              "department",
+              "committee",
+              "branch",
+              "subsidiary",
+              null
+            ],
+            "description": "Position/kind of this unit in its organization tree"
           }
         }
       }
