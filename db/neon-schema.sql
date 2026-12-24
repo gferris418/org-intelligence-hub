@@ -1047,6 +1047,25 @@ CREATE POLICY tenant_isolation ON opportunity_awards
         AND own_company_id = oih_security.company_id()
     );
 
+
+-- Additional tenant-owned tables: unscoped rows are administrator-only.
+ALTER TABLE public.own_companies ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.own_companies FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_scope ON public.own_companies;
+CREATE POLICY tenant_scope ON public.own_companies USING (id = oih_security.company_id()) WITH CHECK (id = oih_security.company_id());
+ALTER TABLE public.entity_edges ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.entity_edges FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_scope ON public.entity_edges;
+CREATE POLICY tenant_scope ON public.entity_edges USING (own_company_id = oih_security.company_id()) WITH CHECK (own_company_id = oih_security.company_id());
+ALTER TABLE public.telemetry_runs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.telemetry_runs FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_scope ON public.telemetry_runs;
+CREATE POLICY tenant_scope ON public.telemetry_runs USING (own_company_id = oih_security.company_id()) WITH CHECK (own_company_id = oih_security.company_id());
+ALTER TABLE public.party_roles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.party_roles FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_scope ON public.party_roles;
+CREATE POLICY tenant_scope ON public.party_roles USING (own_company_id = oih_security.company_id()) WITH CHECK (own_company_id = oih_security.company_id());
+
 -- Views are recreated with explicit column lists (so re-runs stay idempotent after columns
 -- are added) and security_invoker = true: they run with the caller's permissions, so the
 -- caller's RLS policies apply (PostgreSQL 15+). Nothing depends on these views.
