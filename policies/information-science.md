@@ -207,3 +207,29 @@ Records or tags produced by classification may carry:
 - Keep these fields so labels stay auditable and different classifiers or versions can be compared on the same items.
 - Low-confidence and `unclassified` items go to a human review queue; do not silently accept them.
 - Run counts can be logged in telemetry under `classification_metrics` (`telemetry/schema.json`).
+
+## 14. Metadata subtypes and rights
+
+Metadata on intelligence notes and source records is organized into five standard classes. All fields below are optional unless stated otherwise. Domain-neutral.
+
+| Class | Purpose | Fields |
+|---|---|---|
+| **Descriptive** | Discovery and identification | `title`, `summary`, `format`, dimension tags (`own_company_ids`, `country_code`, `sector`, `domain`, `industry`), `entity_ids`, `language` (ISO 639-1, e.g. `en`, `bn`) |
+| **Structural** | How a compound source is put together (attachments and parts) | `attachments`: list of `{name, mime_type, storage_uri, content_hash}`; the raw files stay in their storage route (`catalog/storage-routing.yaml`) |
+| **Administrative** | Managing the resource: type, integrity, life cycle | `mime_type`, `page_count`, `content_hash` (SHA-256 of the normalized content, 64 lowercase hex characters), `retention_class`, `confidentiality_tier`, `captured_at`, `captured_by` |
+| **Provenance** | Where the information came from and how it changed | `source`, `published_at`, `effective_date`, `provenance_tier`, `publisher`, `author`, `dateline`, `article_type` (`breaking_news`, `report`, `tender_notice`, `official_release`, `analysis`, `opinion`, `correspondence`, `other`), `source_role` (`primary` \| `secondary`), `canonical_url`, `supersedes_note_id`, `correction_note` |
+| **Rights** | Who may use or share the content | `rights_status`: `public`, `licensed`, `confidential`, `unknown` |
+
+Rules:
+- `source_role: primary` means the original issuer, an official publication, or a first-hand account; `secondary` means a source that reports or summarizes another source. Prefer primary sources (section 5).
+- `rights_status` is separate from `confidentiality_tier`: rights describe permission to use or redistribute the content; confidentiality describes who inside the organization may see it. When `rights_status` is `unknown`, do not redistribute the content outside the organization.
+- `canonical_url` is the normalized source URL (tracking parameters and fragments removed).
+- Opinion pieces and analysis are labelled with their `article_type`; do not treat them as factual reports.
+
+## 15. Deduplication and correction lineage
+
+- **Exact duplicate:** if a new item has the same `canonical_url` or the same `content_hash` (SHA-256) as an existing note **within the same `own_company_ids` scope**, it is a duplicate. Do not store a second copy. Record the duplicate against the existing note (for example in the run log or telemetry) and link any new source reference to the existing note.
+- **Near-duplicate:** items that are substantially the same but not identical, such as wire-service syndication, a forwarded or re-sent email, or a lightly edited repost, are stored only if they add something, and are linked to the canonical copy with `duplicate_of`. Do not store unlinked copies.
+- **Updates, corrections, retractions:** store the new version as a new note with `supersedes_note_id` pointing to the earlier note and `correction_note` describing what changed. Never overwrite the earlier note, so the audit history stays readable. Later analysis uses the latest version and can still trace earlier ones.
+- `duplicate_of` and `supersedes_note_id` must not point to the note itself.
+- Deduplication is scoped per own company: different own companies may hold separate notes for the same public source, following the cross-company isolation rules (`policies/security-approvals.md`). Database indexes on `content_hash` and `canonical_url` are therefore lookup indexes, not unique constraints.

@@ -61,3 +61,11 @@ If a check fails, fix it or state the gap explicitly.
 - **Never invent unapproved taxonomy slugs during intake.** If no approved term fits, use `unclassified` and record the free-text idea in `proposed_tags`.
 - Record `classified_by` and `classification_confidence` when a classifier assigns labels, and set `needs_review: true` below the task's threshold.
 - New taxonomy terms come only from periodic review of `unclassified` / `proposed_tags`, through a pull request with owner approval. See `policies/information-science.md`, section 13.
+
+## 8. Deduplication and correction lineage
+
+Before storing an intelligence note, check for existing notes in the same `own_company_ids` scope:
+- Same `canonical_url` or same `content_hash` (SHA-256): exact duplicate. Do not store it again; log the duplicate (run log or telemetry) against the existing note.
+- Near-duplicate (wire syndication, forwarded email, lightly edited repost): link it to the canonical copy with `duplicate_of` instead of storing an unlinked copy.
+- Update, correction, or retraction: store a new note with `supersedes_note_id` and `correction_note`. Never overwrite the earlier note.
+- Record metadata by subtype when available: `language`, `mime_type`, `page_count`, `content_hash`, `attachments`, `publisher`, `author`, `dateline`, `article_type`, `source_role`, `canonical_url`, `rights_status` (see `policies/information-science.md`, sections 14 and 15).
