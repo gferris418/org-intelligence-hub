@@ -26,7 +26,8 @@ Load only the registry entries, records, and `knowledge/domains/` packs for that
 - **Approvals:** obey `policies/security-approvals.md`. Agents draft and propose; writes to registries/records need owner confirmation where stated; external sends, publishing, deletion, and payments always need explicit human approval.
 - **Operations:** apply `policies/agent-operations.md` (model routing, context trimming, reranking, output guardrails).
 - **Platform tiers:** before proposing new tools or invoking platform features, check `catalog/platform-capabilities.yaml`. Exhaust Free/Current-tier capabilities first, never assume a paid-only feature is available on a free account, and cite the exact `upgrade_triggers` entry if a paid feature is genuinely needed. Purchases and plan changes need owner approval.
-- **Canonical IDs:** resolve names to IDs in `registry/` (`OWN-*`, `ENT-BUY-*`, `ENT-SUP-*`, `PRD-*`, `OPP-*`, `PRJ-*`, `DEC-*`). Never invent IDs or create silent duplicates.
+- **Canonical IDs:** resolve names to IDs in `registry/` (`OWN-*`, `ENT-BUY-*`, `ENT-SUP-*`, `PRD-*`, `OPP-*`, `PRJ-*`, `DEC-*`, `PER-*`, `ROLE-*`). Never invent IDs or create silent duplicates.
+- **Party-Role separation:** people are canonical identities in `registry/people.yaml` (`PER-*`, schema `schemas/person.schema.json`); roles are time-bounded assignments in `registry/party-roles.yaml` (`ROLE-*`, schema `schemas/party-role.schema.json`). When a role changes, keep the same `PER-*`, close the old role, and add a new `ROLE-*`; never duplicate a person or overwrite role history. See `policies/master-entity-registry.md`.
 - **Two Ontologies:**
   - Business Ontology (`registry/`): what exists. Objects carry `version`, `steward`, `source_of_record`, `verified_at`.
   - Decision Ontology (`registers/decisions/`): what was decided. A decision is ABOUT an object, BINDS an owner, and SUPERSEDES an older one. Agents may only propose decisions (`state: proposed`).
@@ -64,11 +65,11 @@ Before ending or handing off:
 | Collaboration workflow | `CONTRIBUTING.md` |
 | Current state / handoffs | `state/` |
 | Policies | `policies/` |
-| Canonical IDs and companies | `registry/` |
+| Canonical IDs, companies, people, and roles | `registry/` (incl. `registry/people.yaml`, `registry/party-roles.yaml`) |
 | Records (opportunities, projects, decisions) | `registers/` |
 | Domain knowledge packs | `knowledge/domains/` |
 | Skills | `skills/` |
 | Templates | `templates/` |
 | Database | `db/` |
 | Platform tiers, capabilities, and integrations | `catalog/platforms.md`, `catalog/platform-capabilities.yaml`, `catalog/platform-integrations.yaml` |
-| JSON Schemas | `schemas/` |
+| JSON Schemas | `schemas/` (incl. `schemas/person.schema.json`, `schemas/party-role.schema.json`) |

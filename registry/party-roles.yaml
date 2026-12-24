@@ -1,0 +1,112 @@
+# Party-role assignments (Party-Role pattern)
+# ID format: ROLE-<YEAR>-<SEQ>   (SEQ = 3-digit sequence within the year)
+# Validated by schemas/party-role.schema.json.
+#
+# A party role is a time-bounded, many-to-many assignment:
+#   party (person or organization)  --role_type-->  target organization
+#
+# - party_type     person | organization
+# - party_id       PER-* (person) or OWN-* / ENT-* (organization)
+# - target_org_id  OWN-* or ENT-* organization the role is held in/towards
+# - Roles overlap: one party can hold several roles at the same time.
+# - Roles change over time: end the old role (set valid_to, is_current: false,
+#   status: ended) and add a new ROLE-* row. Never duplicate the PER-* identity
+#   and never overwrite role history.
+# - Signing/decision authority and access are scoped to active roles per
+#   own_company_id (see policies/master-entity-registry.md).
+#
+# Fields:
+#   id                   ROLE-<YEAR>-<SEQ> (required, immutable, unique)
+#   party_type           person | organization (required)
+#   party_id             PER-* | OWN-* | ENT-* (required)
+#   target_org_id        OWN-* | ENT-* (required)
+#   role_type            e.g. employee, shareholder, director, contact,
+#                        supplier, customer, jv_partner, local_agent (required)
+#   own_company_id       OWN-* of our operating company this role is scoped to, or null
+#   valid_from           YYYY-MM-DD (required)
+#   valid_to             YYYY-MM-DD or null (null = open-ended)
+#   is_current           true | false
+#   status               active | ended | suspended | planned
+#   authority_limit      Signing/decision limit for this role, or null
+#   ownership_pct        0..100 for ownership roles, or null
+#   confidentiality_tier Public | Internal | Confidential-NDA | Restricted
+#   retention_class      permanent | project_plus_5y | tender_plus_2y | ephemeral_90d
+#   notes                Free text (no secrets)
+#   version, steward, source_of_record, verified_at   Business Ontology metadata
+#
+# Commented examples (placeholder IDs, not real people or organizations):
+#
+# (a) One person holding employee and shareholder at the same time:
+#   - id: ROLE-2026-001
+#     party_type: person
+#     party_id: PER-<COUNTRY>-<SLUG>
+#     target_org_id: OWN-<COUNTRY>-<SLUG>
+#     role_type: employee
+#     own_company_id: OWN-<COUNTRY>-<SLUG>
+#     valid_from: 2024-01-01
+#     valid_to: null
+#     is_current: true
+#     status: active
+#     authority_limit: null
+#     ownership_pct: null
+#     ...metadata...
+#   - id: ROLE-2026-002
+#     party_type: person
+#     party_id: PER-<COUNTRY>-<SLUG>        # same person, no duplicate PER-*
+#     target_org_id: OWN-<COUNTRY>-<SLUG>
+#     role_type: shareholder
+#     own_company_id: OWN-<COUNTRY>-<SLUG>
+#     valid_from: 2024-06-01
+#     valid_to: null
+#     is_current: true
+#     status: active
+#     ownership_pct: 10
+#     ...metadata...
+#
+# (b) A person changing roles over time (close the old role, add a new one):
+#   - id: ROLE-2026-003
+#     party_type: person
+#     party_id: PER-<COUNTRY>-<SLUG>
+#     target_org_id: ENT-BUY-<COUNTRY>-<SLUG>
+#     role_type: contact
+#     valid_from: 2022-03-01
+#     valid_to: 2025-08-31
+#     is_current: false
+#     status: ended
+#     ...metadata...
+#   - id: ROLE-2026-004
+#     party_type: person
+#     party_id: PER-<COUNTRY>-<SLUG>        # same PER-*, history kept
+#     target_org_id: ENT-BUY-<COUNTRY>-<SLUG>
+#     role_type: director
+#     valid_from: 2025-09-01
+#     valid_to: null
+#     is_current: true
+#     status: active
+#     ...metadata...
+#
+# (c) An organization holding multiple roles towards another organization:
+#   - id: ROLE-2026-005
+#     party_type: organization
+#     party_id: ENT-SUP-<COUNTRY>-<SLUG>
+#     target_org_id: OWN-<COUNTRY>-<SLUG>
+#     role_type: supplier
+#     valid_from: 2023-01-01
+#     valid_to: null
+#     is_current: true
+#     status: active
+#     ...metadata...
+#   - id: ROLE-2026-006
+#     party_type: organization
+#     party_id: ENT-SUP-<COUNTRY>-<SLUG>    # same organization
+#     target_org_id: OWN-<COUNTRY>-<SLUG>
+#     role_type: jv_partner
+#     valid_from: 2025-01-01
+#     valid_to: null
+#     is_current: true
+#     status: active
+#     ownership_pct: 50
+#     ...metadata...
+schema_version: 1
+id_format: "ROLE-<YEAR>-<SEQ>"
+party_roles: []

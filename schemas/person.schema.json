@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gferris418/org-intelligence-hub/schemas/person.schema.json",
+  "title": "registry/people.yaml — canonical person identities (Party-Role pattern, Business Ontology)",
+  "description": "A person record is the immutable canonical identity (PER-*). Roles are stored separately in registry/party-roles.yaml.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id_format",
+    "people"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "id_format": {
+      "const": "PER-<COUNTRY>-<SLUG>"
+    },
+    "entry_schema": {
+      "type": "object"
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "display_name",
+          "country_code",
+          "status",
+          "version",
+          "steward",
+          "source_of_record",
+          "verified_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^PER-[A-Z]{2}-[A-Z0-9-]+$"
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "country_code": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "inactive",
+              "unverified"
+            ]
+          },
+          "confidentiality_tier": {
+            "enum": [
+              "Public",
+              "Internal",
+              "Confidential-NDA",
+              "Restricted",
+              null
+            ]
+          },
+          "retention_class": {
+            "enum": [
+              "permanent",
+              "project_plus_5y",
+              "tender_plus_2y",
+              "ephemeral_90d",
+              null
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Definition/record version"
+          },
+          "steward": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_of_record": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "YYYY-MM-DD or null"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "role"
+              ]
+            },
+            {
+              "required": [
+                "roles"
+              ]
+            },
+            {
+              "required": [
+                "role_type"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

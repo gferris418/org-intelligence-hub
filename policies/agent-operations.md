@@ -48,3 +48,9 @@ If a check fails, fix it or state the gap explicitly.
 - Never assume a paid-only feature is available on a free account.
 - If a paid feature is genuinely needed, cite the exact `upgrade_triggers` entry for that platform and ask the owner. Purchases, plan changes, and enabling paid features always need owner approval (`policies/security-approvals.md`).
 - Quotas change: if `verified_at` is old or a limit matters for a decision, re-check the official `source_url`.
+
+## 6. People and roles
+
+- Always resolve people to canonical `PER-*` IDs in `registry/people.yaml` before recording or citing them.
+- Record roles and role transitions in `registry/party-roles.yaml` (`ROLE-*`). When a role changes, close the old role and add a new one; never create a duplicate person and never overwrite role history.
+- Read signing authority, decision authority, and access from active roles scoped to the relevant `own_company_id`, and flag possible conflicts of interest when a person holds active or recent roles across counterparties (see `policies/master-entity-registry.md`).

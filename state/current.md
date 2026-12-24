@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-24 (Asia/Dhaka)
-Updated by: Grok (integrations map, freshness check, information science upgrades)
+Updated by: Grok (Party-Role model)
 Paper definition version: v0.3
 
 ## Summary
@@ -21,6 +21,7 @@ The private repository `org-intelligence-hub` holds the policy and context hub f
 - **Integrations map:** `catalog/platform-integrations.yaml` maps five free/current-tier cross-platform integrations (`m365-to-hub`, `github-to-cloudflare-dashboard`, `github-pr-to-neon-branch`, `github-to-linear-sync`, `github-codespaces-dev`). Referenced from `catalog/platforms.md`, `AGENTS.md`, and `README.md`.
 - **Freshness check:** `catalog/platform-capabilities.yaml` sets `review_interval_days: 90`; `scripts/validate.py` warns (without failing CI) when a platform's `verified_at` is older. A monthly freshness routine is noted in `catalog/platforms.md` but not scheduled yet.
 - **Information science upgrades:** faceted classification, controlled vocabulary (`broader_term`, `narrower_terms`, `related_terms`; provisional relationships on the 4 seeded products), retention classes, four confidentiality tiers with cross-company isolation rules, retrieval precision/recall targets and a zero-hit query loop (`zero_hit_queries` in `telemetry/schema.json`), and source-signal metrics for subscriptions.
+- **Party-Role model:** `registry/people.yaml` (`PER-<COUNTRY>-<SLUG>`) holds canonical person identities, and `registry/party-roles.yaml` (`ROLE-<YEAR>-<SEQ>`) holds time-bounded, overlapping role assignments for people and organizations. Both are empty (no records yet). Schemas: `schemas/person.schema.json`, `schemas/party-role.schema.json`. Rules are in `policies/master-entity-registry.md` (new file). `db/neon-schema.sql` is schema version 5 with `people` and `party_roles` tables. CI validates the new registries and their references.
 - **Audit fixes:** aligned field names and enums across templates, registers, schemas, telemetry, and SQL; fixed the README repository tree; removed leftover database-choice wording; scoped subscription candidates to the starter domain pack. History is in `state/handoff-log.md`.
 
 ## Confirmed decisions
