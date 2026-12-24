@@ -2,6 +2,8 @@
 
 On-demand map of how the owner, AI assistants, and platforms connect. It is **not** loaded at cold-start boot. The machine-readable edge list is `catalog/platform-integrations.yaml`; platform limits are in `catalog/platform-capabilities.yaml`; data-class authority is in `catalog/storage-routing.yaml`.
 
+Capability maturity and evidence rules are defined in `catalog/operational-readiness.md`. Legacy setup_status values describe integration configuration, not database provisioning.
+
 ## How to read the graph
 
 - **`agent_to_platform`** (dashed edges): an AI assistant or contributor acts on a platform, for example `Grok → GitHub` or `Grok → Linear`.
@@ -69,8 +71,8 @@ Dashed edges are agent actions or optional, not-yet-configured links. Solid edge
 | `m365-to-hub` | `platform_to_platform` | Outlook → Power Automate → SharePoint → hub | Optional; mailbox scope pending | Power Automate flow for the archive |
 | `github-to-cloudflare-workers-events` | `platform_to_platform` | GitHub → Cloudflare Workers | Optional | Worker for event handling |
 | `github-to-cloudflare-dashboard` | `platform_to_platform` | GitHub → Cloudflare Pages | Optional | Cloudflare Pages deployment |
-| `compute-to-neon` | `platform_to_platform` | Workers and Actions → Neon | Deferred until Neon | Scheduled Actions batch for bulk ingestion |
-| `github-pr-to-neon-branch` | `platform_to_platform` | GitHub PRs ↔ Neon branches | Deferred until Neon | Actions workflow for the PR branch |
+| `compute-to-neon` | `platform_to_platform` | Workers and Actions → Neon | Deferred; integration configuration pending | Scheduled Actions batch for bulk ingestion |
+| `github-pr-to-neon-branch` | `platform_to_platform` | GitHub PRs ↔ Neon branches | Deferred; integration configuration pending | Actions workflow for the PR branch |
 | `infisical-to-github-actions` | `platform_to_platform` | Infisical → GitHub Actions | Optional backup | Infisical sync |
 | `cloudflare-to-alerts` | `platform_to_platform` | Workers → Teams / Telegram | Optional | Detecting Worker |
 
