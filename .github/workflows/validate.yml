@@ -71,3 +71,8 @@ jobs:
 
       - name: Verify tenant identity regression
         run: psql -v ON_ERROR_STOP=1 -f db/tests/tenant-isolation.sql
+
+      - name: Exercise migration and recheck isolation
+        run: |
+          psql -v ON_ERROR_STOP=1 -f db/migrations/014-authenticated-tenant-scope.sql
+          psql -v ON_ERROR_STOP=1 -f db/tests/tenant-isolation.sql
