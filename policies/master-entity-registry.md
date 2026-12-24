@@ -69,3 +69,13 @@ Optional fields on own companies (`registry/companies.yaml`), buyers (`registry/
 
 - **Formal authority vs informal influence:** decision rights come from formal, active roles (`formal_approver`, `committee_voter`) and their `authority_limit`. Informal influence (`informal_influencer`, `gatekeeper`, `technical_recommender`) explains how decisions are shaped but does not grant authority. Record informal influence only when there is a sourced basis, tag it with the right `confidentiality_tier`, and never treat it as decision authority.
 - **Principal-agent alignment:** the principal (the organization or owner on whose behalf a decision is made) and the agent (the person or body acting for it) may have different incentives. When assessing a decision, note whose interests the approvers, voters, recommenders, influencers, and gatekeepers serve, and flag possible misalignment or conflicts of interest (see section 2) to the owner.
+
+## 6. Granularity Standards (Split vs. Merge Rules)
+
+How finely to split records, and how to merge duplicates. Domain-neutral.
+
+- **Products (`PRD-*`):** one `PRD-*` per capability or product family. Record specific models or SKUs as attributes or aliases, unless a model is bid or procured independently; then give it its own `PRD-*` and link it with `broader_term` / `narrower_terms`.
+- **Opportunities and multi-lot tenders (`OPP-*`):** one `OPP-*` per tender reference. Record individual lots in the optional `lots` list (`lot_no`, `title`, `product_ids`, `estimated_value`, `currency`; see `templates/opportunity.md`). Split lots into separate `OPP-*` records only when they are scored, bid, or awarded independently.
+- **Organizations (`OWN-*` / `ENT-*`):** create a separate child organization unit (`parent_org_id` + `unit_type`) only when that unit independently issues tenders, signs contracts, or holds distinct `party_roles`. Otherwise record it as an alias or attribute of its parent.
+- **Intelligence notes:** one note per source document or email. Split only when parts carry different `confidentiality_tier` values or belong to different `own_company_ids`.
+- **Merges:** never hard-delete a duplicate. Mark the duplicate as `superseded`, pointing to the surviving canonical ID, and keep its names as aliases.

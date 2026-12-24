@@ -97,3 +97,10 @@ Format:
 - Files touched: added `templates/lessons-learned.md`; updated `policies/information-science.md`, `policies/intake-workflow.md`, `templates/project-delivery.md`, `registers/projects/README.md`, `README.md`, `AGENTS.md`, `schemas/taxonomy.schema.json`, `registry/taxonomy.yaml`, `scripts/validate.py`, `knowledge/domains/bangladesh-maritime-gov.md`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: optional `related_terms` (RT) was added to the taxonomy schema to support the single-parent hierarchy choice, and CI checks that related terms exist in the same dimension. `replaced_by` on a non-deprecated term is rejected. Scope notes were added to `defense` in all three dimensions, `maritime-security`, and `unclassified` in all three dimensions.
 - Open items: See `state/current.md` → Open questions / next decisions.
+
+## 2026-12-24 14:01 — Grok
+
+- Summary: Added the controlled relation vocabulary for `entity_edges`, granularity (split vs merge) standards, and content lifecycle and discoverability rules. Prepared on branch `policy/relations-granularity-lifecycle`, based on `main` (`80fe561`, PR #9 merged). The local copy already matched `main`.
+- Files touched: added `registry/relations.yaml`, `schemas/relation.schema.json`; updated `schemas/README.md`, `scripts/validate.py`, `policies/information-science.md`, `policies/agent-operations.md`, `policies/master-entity-registry.md`, `AGENTS.md`, `README.md`, `db/README.md`, `templates/opportunity.md`, `templates/intelligence-note.md`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: 15 predicates seeded, all from the task list; `inverse` is null for all of them because no inverse predicates were requested, and symmetric predicates (`partners_with`, `competes_with`, `related_to`) use null inverse. CI also checks that a non-null `inverse` names an existing predicate. `entity_edges.relation` has no database constraint; enforcement is by policy and vocabulary validation. No SQL change.
+- Open items: See `state/current.md` → Open questions / next decisions.

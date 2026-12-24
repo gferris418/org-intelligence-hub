@@ -72,3 +72,9 @@ Before storing an intelligence note, check for existing notes in the same `own_c
 - Near-duplicate (wire syndication, forwarded email, lightly edited repost): link it to the canonical copy with `duplicate_of` instead of storing an unlinked copy.
 - Update, correction, or retraction: store a new note with `supersedes_note_id` and `correction_note`. Never overwrite the earlier note.
 - Record metadata by subtype when available: `language`, `mime_type`, `page_count`, `content_hash`, `attachments`, `publisher`, `author`, `dateline`, `article_type`, `source_role`, `canonical_url`, `rights_status` (see `policies/information-science.md`, sections 14 and 15).
+
+## 9. Relations
+
+- Record relationships as semantic triples (subject -> predicate -> object) using only approved predicates from `registry/relations.yaml` (schema `schemas/relation.schema.json`).
+- Normalize aliases to the canonical predicate and respect `allowed_subject_types` / `allowed_object_types`.
+- Never invent a predicate; propose new predicates through a pull request with owner approval.

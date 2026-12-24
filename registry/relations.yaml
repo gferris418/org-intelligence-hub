@@ -1,0 +1,222 @@
+# Controlled relation vocabulary (semantic triples)
+# Validated by schemas/relation.schema.json. Policy: policies/information-science.md.
+#
+# Canonical predicates for knowledge-graph edges (entity_edges in db/neon-schema.sql),
+# read as semantic triples: subject -> predicate -> object.
+# Domain-neutral: shared by every operating company, country, and domain pack.
+#
+# Rules for agents:
+#   - Use ONLY approved predicates (status active or provisional) from this file.
+#   - If an alias appears, normalize it to its canonical predicate.
+#   - Never invent a predicate. Propose new predicates through a reviewed pull
+#     request with owner approval.
+#
+# Fields:
+#   predicate              snake_case canonical predicate (unique)
+#   label, description     human-readable name and meaning
+#   inverse                canonical predicate that reverses subject and object, or null
+#   symmetric              true when subject and object can be swapped
+#   allowed_subject_types  OWN | ENT-BUY | ENT-SUP | PER | PRD | OPP | PRJ | DEC
+#   allowed_object_types   same list
+#   aliases                non-preferred variants that normalize to this predicate
+#   status                 active | provisional | deprecated
+#   replaced_by            required when status is deprecated
+#   version, steward, source_of_record, verified_at   Business Ontology metadata
+schema_version: 1
+
+relations:
+  - predicate: parent_of
+    label: "Parent of"
+    description: "Subject is the parent organization of the object in an organization hierarchy."
+    inverse: null
+    symmetric: false
+    allowed_subject_types: [OWN, ENT-BUY, ENT-SUP]
+    allowed_object_types: [OWN, ENT-BUY, ENT-SUP]
+    aliases: ["parent_organization_of"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - predicate: supplies
+    label: "Supplies"
+    description: "Subject supplies goods or services to the object."
+    inverse: null
+    symmetric: false
+    allowed_subject_types: [ENT-SUP, OWN]
+    allowed_object_types: [ENT-BUY, OWN, ENT-SUP]
+    aliases: ["vendor_of", "supplier_of", "supplier_to"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - predicate: manufactures
+    label: "Manufactures"
+    description: "Subject manufactures the product (object)."
+    inverse: null
+    symmetric: false
+    allowed_subject_types: [ENT-SUP, OWN]
+    allowed_object_types: [PRD]
+    aliases: ["oem_for", "maker_of", "produces"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - predicate: procured
+    label: "Procured"
+    description: "Subject (buyer) procured the object (product, or supplier it bought from)."
+    inverse: null
+    symmetric: false
+    allowed_subject_types: [ENT-BUY, OWN]
+    allowed_object_types: [PRD, ENT-SUP]
+    aliases: ["purchased", "bought"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - predicate: bid_on
+    label: "Bid on"
+    description: "Subject submitted or prepared a bid for the opportunity (object)."
+    inverse: null
+    symmetric: false
+    allowed_subject_types: [OWN, ENT-SUP]
+    allowed_object_types: [OPP]
+    aliases: ["bid_for", "tendered_for"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - predicate: won
+    label: "Won"
+    description: "Subject won the opportunity or project (object)."
+    inverse: null
+    symmetric: false
+    allowed_subject_types: [OWN, ENT-SUP]
+    allowed_object_types: [OPP, PRJ]
+    aliases: ["awarded", "winner_of"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - predicate: local_agent_for
+    label: "Local agent for"
+    description: "Subject acts as local commercial agent or representative for the supplier or manufacturer (object)."
+    inverse: null
+    symmetric: false
+    allowed_subject_types: [ENT-SUP, PER, OWN]
+    allowed_object_types: [ENT-SUP]
+    aliases: ["agent_for", "represents"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - predicate: pursues
+    label: "Pursues"
+    description: "Subject (own company) is pursuing the opportunity, buyer, or product (object)."
+    inverse: null
+    symmetric: false
+    allowed_subject_types: [OWN]
+    allowed_object_types: [OPP, ENT-BUY, PRD]
+    aliases: ["pursuing", "targeting"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - predicate: distributes
+    label: "Distributes"
+    description: "Subject distributes products of, or for, the object."
+    inverse: null
+    symmetric: false
+    allowed_subject_types: [ENT-SUP, OWN]
+    allowed_object_types: [ENT-SUP, PRD, OWN]
+    aliases: ["distributor_of", "reseller_of"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - predicate: partners_with
+    label: "Partners with"
+    description: "Subject and object are partners (joint venture, consortium, teaming). Symmetric."
+    inverse: null
+    symmetric: true
+    allowed_subject_types: [OWN, ENT-BUY, ENT-SUP, PER]
+    allowed_object_types: [OWN, ENT-BUY, ENT-SUP, PER]
+    aliases: ["partner_of", "jv_with"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - predicate: subcontracts_to
+    label: "Subcontracts to"
+    description: "Subject subcontracts part of the work to the object."
+    inverse: null
+    symmetric: false
+    allowed_subject_types: [OWN, ENT-BUY, ENT-SUP]
+    allowed_object_types: [ENT-SUP, OWN]
+    aliases: ["subcontractor_to"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - predicate: regulates
+    label: "Regulates"
+    description: "Subject (authority or regulator) regulates the object."
+    inverse: null
+    symmetric: false
+    allowed_subject_types: [ENT-BUY, OWN]
+    allowed_object_types: [OWN, ENT-BUY, ENT-SUP, PRD]
+    aliases: ["regulator_of", "oversees"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - predicate: competes_with
+    label: "Competes with"
+    description: "Subject and object compete in the same market. Symmetric."
+    inverse: null
+    symmetric: true
+    allowed_subject_types: [OWN, ENT-BUY, ENT-SUP]
+    allowed_object_types: [OWN, ENT-BUY, ENT-SUP]
+    aliases: ["competitor_of", "rival_of"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - predicate: supersedes
+    label: "Supersedes"
+    description: "Subject replaces the object (newer record, product, or decision)."
+    inverse: null
+    symmetric: false
+    allowed_subject_types: [OWN, ENT-BUY, ENT-SUP, PER, PRD, OPP, PRJ, DEC]
+    allowed_object_types: [OWN, ENT-BUY, ENT-SUP, PER, PRD, OPP, PRJ, DEC]
+    aliases: ["replaces"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - predicate: related_to
+    label: "Related to"
+    description: "Subject is associated with the object without a more specific predicate. Symmetric."
+    inverse: null
+    symmetric: true
+    allowed_subject_types: [OWN, ENT-BUY, ENT-SUP, PER, PRD, OPP, PRJ, DEC]
+    allowed_object_types: [OWN, ENT-BUY, ENT-SUP, PER, PRD, OPP, PRJ, DEC]
+    aliases: ["associated_with"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "db/neon-schema.sql entity_edges relation examples and domain-neutral defaults (seeded 2026-12-24)"
+    verified_at: "2026-12-24"

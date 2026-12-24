@@ -81,3 +81,8 @@ After the schema is applied, `registry/*.yaml` entries can be loaded into `own_c
 - **Language-aware full-text search:** use `intelligence_notes.language`. For `en`, use `to_tsvector('english', ...)` / `websearch_to_tsquery('english', ...)` so words are stemmed. For `bn` (Bangla), other languages, mixed text, or unknown language, use `simple`. Changing a generated column's configuration needs a migration; until then, language-specific matching can use query-time expressions.
 - **Optional document chunking (deferred schema extension):** `intelligence_note_chunks` with `note_id`, `chunk_index`, `text`, `search_vector`, `embedding`, and `page_ref`. Chunks let long tender PDFs match on the relevant passage and cite the page. Add this table only once retrieval evaluations on long tender PDFs show that whole-note indexing falls short.
 - **Currency:** `opportunities.currency` must be an ISO 4217 code (`^[A-Z]{3}$`) or null (schema v8).
+
+## 9. Relation vocabulary
+
+- `entity_edges.relation` holds a predicate from the controlled vocabulary `registry/relations.yaml` (schema `schemas/relation.schema.json`), read as subject (`from_id`) -> predicate (`relation`) -> object (`to_id`).
+- Use only approved predicates; propose new ones through a pull request. The database does not yet enforce the vocabulary with a constraint; CI validates the vocabulary file itself.

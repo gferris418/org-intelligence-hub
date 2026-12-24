@@ -315,3 +315,49 @@ Overloaded terms used in this hub, with the meaning intended here. Domain packs 
 | **defense** | A taxonomy slug that exists separately in each dimension: sector `defense` (buyer or market segment), domain `defense` (subject area), industry `defense` (commercial industry). See the `scope_note` of each. | Treating the three as the same concept; the spelling `defence` is a UF alias |
 | **party** vs **role** | A **party** is a person or organization with one immutable canonical identity (`PER-*`, `OWN-*`, `ENT-*`). A **role** is a time-bounded relationship a party holds (`ROLE-*`). | Giving a person a new identity when their role changes |
 | **entity** vs **company** | An **entity** is any registered object in the Business Ontology; in SQL, `entities` holds buyers, suppliers, and products (`ENT-BUY-*`, `ENT-SUP-*`, `PRD-*`). A **company** usually means one of our own operating companies (`OWN-*`, `registry/companies.yaml`). | Calling a buyer or supplier "our company"; use "own company" for `OWN-*` |
+
+## 20. Controlled relation vocabulary
+
+Relationships between objects are stored as semantic triples: **subject -> predicate -> object** (`entity_edges` in `db/neon-schema.sql`: `from_id`, `relation`, `to_id`).
+
+- `registry/relations.yaml` (schema `schemas/relation.schema.json`) is the canonical controlled vocabulary of predicates, for example `parent_of`, `supplies`, `manufactures`, `procured`, `bid_on`, `won`, `local_agent_for`, `pursues`, `partners_with`.
+- Each predicate records its `inverse`, whether it is `symmetric`, the `allowed_subject_types` and `allowed_object_types` (`OWN`, `ENT-BUY`, `ENT-SUP`, `PER`, `PRD`, `OPP`, `PRJ`, `DEC`), `aliases` (non-preferred variants such as `vendor_of` for `supplies`), `status`, and optional `replaced_by`.
+- **Agents must only use approved predicates** (`status: active` or `provisional`). Normalize aliases to the canonical predicate. Check that subject and object types are allowed.
+- Never invent a predicate. Propose a new one through a reviewed pull request with owner approval.
+- A deprecated predicate must name its replacement in `replaced_by`; move existing edges to the replacement.
+- CI validates the vocabulary (unique snake_case predicates, alias collisions, inverse references, deprecated predicates, symmetric inverses).
+
+## 21. Granularity standards
+
+Rules for when to split one record into several, and when to merge duplicates, are in `policies/master-entity-registry.md`, section 6 (Granularity Standards: split vs merge rules). They cover products, multi-lot tenders, organization units, intelligence notes, and merges.
+
+## 22. Content lifecycle and discoverability
+
+### 22.1 Content state
+
+Intelligence notes and knowledge records may carry `content_state`, which describes the record's editorial life cycle. It is **separate** from opportunity or project workflow `status` (`intake`, `pursuing`, `won`, and so on).
+
+| `content_state` | Meaning |
+|---|---|
+| `draft` | Being written; not yet checked. Default for new notes. |
+| `reviewed` | Checked by a person or a review step, not yet in general use. |
+| `active` | Current, reliable content that agents may rely on and surface in answers. |
+| `superseded` | Replaced by a newer record; kept for history and linked to its replacement. |
+| `archived` | No longer current; kept under its `retention_class`. |
+
+- `steward` is the content owner accountable for the record being correct and current.
+- Typical flow: `draft` -> `reviewed` -> `active` -> `superseded` or `archived`. Do not delete superseded or archived records; deletion always needs owner approval.
+
+### 22.2 Minimum discoverability checklist
+
+Before a note moves to `active`, it must have:
+
+1. `title`
+2. `summary`
+3. canonical `entity_ids` (or an explicit note that no entity applies)
+4. canonical taxonomy slugs for `sector`, `domain`, and `industry` (or `unclassified`)
+5. `provenance_tier` (or `verified_at`)
+6. `source` (type and reference)
+7. `confidentiality_tier`
+
+If any item is missing, keep the note as `draft` or `reviewed` and record what is missing.
