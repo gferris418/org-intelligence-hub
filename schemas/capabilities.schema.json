@@ -260,7 +260,8 @@
               "step",
               "component_id",
               "action",
-              "artifact_produced"
+              "artifact_produced",
+              "step_id"
             ],
             "properties": {
               "step": {
@@ -277,6 +278,10 @@
               },
               "artifact_produced": {
                 "type": "string"
+              },
+              "step_id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
               }
             }
           }

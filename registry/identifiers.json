@@ -6314,6 +6314,356 @@
       "aliases": [],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000689-TSK-GLB-FORECAST-CALIBRATION-AND-LEARNING-DRAFT-CALIBRAT",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/forecast-calibration-and-learning/steps/draft-calibration",
+      "parent_uid": "OIH-0000000296-WFL-GLB-OUTCOME-FORECAST-CALIBRATION-AND-LEARNING",
+      "aliases": [
+        "outcome-step:forecast-calibration-and-learning:draft-calibration"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000690-TSK-GLB-FORECAST-CALIBRATION-AND-LEARNING-RECORD-OUTCOME",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/forecast-calibration-and-learning/steps/record-outcomes",
+      "parent_uid": "OIH-0000000296-WFL-GLB-OUTCOME-FORECAST-CALIBRATION-AND-LEARNING",
+      "aliases": [
+        "outcome-step:forecast-calibration-and-learning:record-outcomes"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000691-TSK-GLB-FORECAST-CALIBRATION-AND-LEARNING-SHADOW-TEST",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/forecast-calibration-and-learning/steps/shadow-test",
+      "parent_uid": "OIH-0000000296-WFL-GLB-OUTCOME-FORECAST-CALIBRATION-AND-LEARNING",
+      "aliases": [
+        "outcome-step:forecast-calibration-and-learning:shadow-test"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000692-TSK-GLB-FORECAST-CALIBRATION-AND-LEARNING-SHIP-APPROVED",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/forecast-calibration-and-learning/steps/ship-approved-change",
+      "parent_uid": "OIH-0000000296-WFL-GLB-OUTCOME-FORECAST-CALIBRATION-AND-LEARNING",
+      "aliases": [
+        "outcome-step:forecast-calibration-and-learning:ship-approved-change"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000693-TSK-GLB-FORECAST-CALIBRATION-AND-LEARNING-SUMMARIZE-FIND",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/forecast-calibration-and-learning/steps/summarize-findings",
+      "parent_uid": "OIH-0000000296-WFL-GLB-OUTCOME-FORECAST-CALIBRATION-AND-LEARNING",
+      "aliases": [
+        "outcome-step:forecast-calibration-and-learning:summarize-findings"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000694-TSK-GLB-FORECAST-CALIBRATION-AND-LEARNING-VALIDATE-CHANG",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/forecast-calibration-and-learning/steps/validate-change",
+      "parent_uid": "OIH-0000000296-WFL-GLB-OUTCOME-FORECAST-CALIBRATION-AND-LEARNING",
+      "aliases": [
+        "outcome-step:forecast-calibration-and-learning:validate-change"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000695-TSK-GLB-KNOWLEDGE-GAP-RESEARCH-GATHER-SOCIAL-SIGNALS",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/knowledge-gap-research/steps/gather-social-signals",
+      "parent_uid": "OIH-0000000297-WFL-GLB-OUTCOME-KNOWLEDGE-GAP-RESEARCH",
+      "aliases": [
+        "outcome-step:knowledge-gap-research:gather-social-signals"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000696-TSK-GLB-KNOWLEDGE-GAP-RESEARCH-QUERY-INTERNAL",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/knowledge-gap-research/steps/query-internal",
+      "parent_uid": "OIH-0000000297-WFL-GLB-OUTCOME-KNOWLEDGE-GAP-RESEARCH",
+      "aliases": [
+        "outcome-step:knowledge-gap-research:query-internal"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000697-TSK-GLB-KNOWLEDGE-GAP-RESEARCH-RESEARCH-PUBLIC",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/knowledge-gap-research/steps/research-public",
+      "parent_uid": "OIH-0000000297-WFL-GLB-OUTCOME-KNOWLEDGE-GAP-RESEARCH",
+      "aliases": [
+        "outcome-step:knowledge-gap-research:research-public"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000698-TSK-GLB-KNOWLEDGE-GAP-RESEARCH-SAVE-NOTE",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/knowledge-gap-research/steps/save-note",
+      "parent_uid": "OIH-0000000297-WFL-GLB-OUTCOME-KNOWLEDGE-GAP-RESEARCH",
+      "aliases": [
+        "outcome-step:knowledge-gap-research:save-note"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000699-TSK-GLB-KNOWLEDGE-GAP-RESEARCH-WRITE-NOTE",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/knowledge-gap-research/steps/write-note",
+      "parent_uid": "OIH-0000000297-WFL-GLB-OUTCOME-KNOWLEDGE-GAP-RESEARCH",
+      "aliases": [
+        "outcome-step:knowledge-gap-research:write-note"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000700-TSK-GLB-MULTI-SCALE-FORECASTING-DRAFT-FORECAST",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/multi-scale-forecasting/steps/draft-forecast",
+      "parent_uid": "OIH-0000000298-WFL-GLB-OUTCOME-MULTI-SCALE-FORECASTING",
+      "aliases": [
+        "outcome-step:multi-scale-forecasting:draft-forecast"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000701-TSK-GLB-MULTI-SCALE-FORECASTING-GATHER-OBSERVATIONS",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/multi-scale-forecasting/steps/gather-observations",
+      "parent_uid": "OIH-0000000298-WFL-GLB-OUTCOME-MULTI-SCALE-FORECASTING",
+      "aliases": [
+        "outcome-step:multi-scale-forecasting:gather-observations"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000702-TSK-GLB-MULTI-SCALE-FORECASTING-MIRROR-OBSERVATIONS",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/multi-scale-forecasting/steps/mirror-observations",
+      "parent_uid": "OIH-0000000298-WFL-GLB-OUTCOME-MULTI-SCALE-FORECASTING",
+      "aliases": [
+        "outcome-step:multi-scale-forecasting:mirror-observations"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000703-TSK-GLB-MULTI-SCALE-FORECASTING-SAVE-FORECAST",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/multi-scale-forecasting/steps/save-forecast",
+      "parent_uid": "OIH-0000000298-WFL-GLB-OUTCOME-MULTI-SCALE-FORECASTING",
+      "aliases": [
+        "outcome-step:multi-scale-forecasting:save-forecast"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000704-TSK-GLB-MULTI-SCALE-FORECASTING-VERIFY-SOURCES",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/multi-scale-forecasting/steps/verify-sources",
+      "parent_uid": "OIH-0000000298-WFL-GLB-OUTCOME-MULTI-SCALE-FORECASTING",
+      "aliases": [
+        "outcome-step:multi-scale-forecasting:verify-sources"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000705-TSK-GLB-OPPORTUNITY-FIT-SCORING-APPLY-RUBRIC",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/opportunity-fit-scoring/steps/apply-rubric",
+      "parent_uid": "OIH-0000000299-WFL-GLB-OUTCOME-OPPORTUNITY-FIT-SCORING",
+      "aliases": [
+        "outcome-step:opportunity-fit-scoring:apply-rubric"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000706-TSK-GLB-OPPORTUNITY-FIT-SCORING-INDEPENDENT-REVIEW",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/opportunity-fit-scoring/steps/independent-review",
+      "parent_uid": "OIH-0000000299-WFL-GLB-OUTCOME-OPPORTUNITY-FIT-SCORING",
+      "aliases": [
+        "outcome-step:opportunity-fit-scoring:independent-review"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000707-TSK-GLB-OPPORTUNITY-FIT-SCORING-LOAD-CONTEXT",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/opportunity-fit-scoring/steps/load-context",
+      "parent_uid": "OIH-0000000299-WFL-GLB-OUTCOME-OPPORTUNITY-FIT-SCORING",
+      "aliases": [
+        "outcome-step:opportunity-fit-scoring:load-context"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000708-TSK-GLB-OPPORTUNITY-FIT-SCORING-RECORD-SCORE",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/opportunity-fit-scoring/steps/record-score",
+      "parent_uid": "OIH-0000000299-WFL-GLB-OUTCOME-OPPORTUNITY-FIT-SCORING",
+      "aliases": [
+        "outcome-step:opportunity-fit-scoring:record-score"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000709-TSK-GLB-OVERNIGHT-EMAIL-SYNC-ARCHIVE-ATTACHMENT",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/overnight-email-sync/steps/archive-attachment",
+      "parent_uid": "OIH-0000000300-WFL-GLB-OUTCOME-OVERNIGHT-EMAIL-SYNC",
+      "aliases": [
+        "outcome-step:overnight-email-sync:archive-attachment"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000710-TSK-GLB-OVERNIGHT-EMAIL-SYNC-CLASSIFY-NOTE",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/overnight-email-sync/steps/classify-note",
+      "parent_uid": "OIH-0000000300-WFL-GLB-OUTCOME-OVERNIGHT-EMAIL-SYNC",
+      "aliases": [
+        "outcome-step:overnight-email-sync:classify-note"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000711-TSK-GLB-OVERNIGHT-EMAIL-SYNC-NORMALIZE-NOTE",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/overnight-email-sync/steps/normalize-note",
+      "parent_uid": "OIH-0000000300-WFL-GLB-OUTCOME-OVERNIGHT-EMAIL-SYNC",
+      "aliases": [
+        "outcome-step:overnight-email-sync:normalize-note"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000712-TSK-GLB-OVERNIGHT-EMAIL-SYNC-RECEIVE-EMAIL",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/overnight-email-sync/steps/receive-email",
+      "parent_uid": "OIH-0000000300-WFL-GLB-OUTCOME-OVERNIGHT-EMAIL-SYNC",
+      "aliases": [
+        "outcome-step:overnight-email-sync:receive-email"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000713-TSK-GLB-OVERNIGHT-EMAIL-SYNC-RETAIN-RAW-FILE",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/overnight-email-sync/steps/retain-raw-file",
+      "parent_uid": "OIH-0000000300-WFL-GLB-OUTCOME-OVERNIGHT-EMAIL-SYNC",
+      "aliases": [
+        "outcome-step:overnight-email-sync:retain-raw-file"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000714-TSK-GLB-TENDER-INTAKE-AND-SHORTLIST-DRAFT-OPPORTUNITY",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/tender-intake-and-shortlist/steps/draft-opportunity",
+      "parent_uid": "OIH-0000000301-WFL-GLB-OUTCOME-TENDER-INTAKE-AND-SHORTLIST",
+      "aliases": [
+        "outcome-step:tender-intake-and-shortlist:draft-opportunity"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000715-TSK-GLB-TENDER-INTAKE-AND-SHORTLIST-RESEARCH-SUPPLIERS",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/tender-intake-and-shortlist/steps/research-suppliers",
+      "parent_uid": "OIH-0000000301-WFL-GLB-OUTCOME-TENDER-INTAKE-AND-SHORTLIST",
+      "aliases": [
+        "outcome-step:tender-intake-and-shortlist:research-suppliers"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000716-TSK-GLB-TENDER-INTAKE-AND-SHORTLIST-RESOLVE-INTAKE",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/tender-intake-and-shortlist/steps/resolve-intake",
+      "parent_uid": "OIH-0000000301-WFL-GLB-OUTCOME-TENDER-INTAKE-AND-SHORTLIST",
+      "aliases": [
+        "outcome-step:tender-intake-and-shortlist:resolve-intake"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000717-TSK-GLB-TENDER-INTAKE-AND-SHORTLIST-REVIEW-SHORTLIST",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/tender-intake-and-shortlist/steps/review-shortlist",
+      "parent_uid": "OIH-0000000301-WFL-GLB-OUTCOME-TENDER-INTAKE-AND-SHORTLIST",
+      "aliases": [
+        "outcome-step:tender-intake-and-shortlist:review-shortlist"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000718-TSK-GLB-TENDER-INTAKE-AND-SHORTLIST-SAVE-OPPORTUNITY",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/tender-intake-and-shortlist/steps/save-opportunity",
+      "parent_uid": "OIH-0000000301-WFL-GLB-OUTCOME-TENDER-INTAKE-AND-SHORTLIST",
+      "aliases": [
+        "outcome-step:tender-intake-and-shortlist:save-opportunity"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000719-TSK-GLB-WIN-TO-DELIVERY-HANDOFF-CAPTURE-LESSONS",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/win-to-delivery-handoff/steps/capture-lessons",
+      "parent_uid": "OIH-0000000302-WFL-GLB-OUTCOME-WIN-TO-DELIVERY-HANDOFF",
+      "aliases": [
+        "outcome-step:win-to-delivery-handoff:capture-lessons"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000720-TSK-GLB-WIN-TO-DELIVERY-HANDOFF-CREATE-PROJECT-WORKSPACE",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/win-to-delivery-handoff/steps/create-project-workspace",
+      "parent_uid": "OIH-0000000302-WFL-GLB-OUTCOME-WIN-TO-DELIVERY-HANDOFF",
+      "aliases": [
+        "outcome-step:win-to-delivery-handoff:create-project-workspace"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000721-TSK-GLB-WIN-TO-DELIVERY-HANDOFF-INDEX-PROJECT",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/win-to-delivery-handoff/steps/index-project",
+      "parent_uid": "OIH-0000000302-WFL-GLB-OUTCOME-WIN-TO-DELIVERY-HANDOFF",
+      "aliases": [
+        "outcome-step:win-to-delivery-handoff:index-project"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000722-TSK-GLB-WIN-TO-DELIVERY-HANDOFF-LINK-PROJECT-MAIL",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/win-to-delivery-handoff/steps/link-project-mail",
+      "parent_uid": "OIH-0000000302-WFL-GLB-OUTCOME-WIN-TO-DELIVERY-HANDOFF",
+      "aliases": [
+        "outcome-step:win-to-delivery-handoff:link-project-mail"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000723-TSK-GLB-WIN-TO-DELIVERY-HANDOFF-MIRROR-MILESTONES",
+      "locator": "record:catalog/capabilities.yaml#outcome_routes/win-to-delivery-handoff/steps/mirror-milestones",
+      "parent_uid": "OIH-0000000302-WFL-GLB-OUTCOME-WIN-TO-DELIVERY-HANDOFF",
+      "aliases": [
+        "outcome-step:win-to-delivery-handoff:mirror-milestones"
+      ],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }

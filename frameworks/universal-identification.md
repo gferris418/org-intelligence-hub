@@ -30,3 +30,7 @@ Stage new intended files before discovery. Proposals emit a candidate ledger wit
 4. PHA-74: design reviewed Neon, SharePoint and Linear adapters and graph retrieval while preserving source-of-truth, native permissions and confidentiality. External writes remain separately gated.
 
 Do not mistake initial declared coverage for all external resources. See policies/identifier-governance.md and Linear PHA-71.
+
+## Nested resource resolution
+
+Resolve an outcome workflow step using `python scripts/validate_ids.py resolve outcome-step:overnight-email-sync:receive-email`. For real register records, use their existing OPP-, DEC-, FCST-, LL- or PRJ- identifier; project plan representations resolve via project-plan:PRJ-ID. Physical artifacts keep their own path-based locators and independent UIDs. Add explicit stable step keys when defining a new workflow; never repurpose a retired key or use execution order as identity. Any additions still require an approved proposal and green CI.
