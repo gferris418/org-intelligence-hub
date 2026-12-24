@@ -351,3 +351,11 @@ Format:
 ## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
 
 - PHA-72 PR #44 merged `8ad5231`; PR and post-merge CI passed. PHA-73 first slice adds stable route-scoped step_id keys for 35 workflow steps (723 proposed lifetime UIDs), discover/validate register frontmatter and match project plans to single master PRJ identity. RED CI 51687513401 reproduced missing discovery and checks. Existing 688 allocations retained verbatim. Updated catalog, capability schema, validator/tests, ledger, policy/framework, project register README and state/handoff. No actual business records or production SQL created. Full nested coverage and external adapters still outstanding; latest CI and owner review required.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- PHA-75: owner approved open-standards-first/open-source-preferred follow-up. PR #45 green and reviewed but not merged; independent semantic pilot touches existing files only, no new serials. Added standards adoption register in `frameworks/universal-identification.md`, internal JSON-LD projection (provisional .invalid IRI namespace, explicit SKOS notation and PROV-O ledger derivation), tests and pinned RDFLib 7.6.0 dev dependency. LinkML 1.12.2 paper evaluation; no runtime installation, DCAT/SHACL gated. RED CI 51688343757 reproduced two expected failures. Files: `scripts/validate_ids.py`, `scripts/test_identifiers.py`, `requirements-dev.txt`, `frameworks/universal-identification.md`, `state/current.md`, `state/handoff-log.md`. Ledger/native IDs unchanged. Latest CI and owner review pending; rebase after PR #45 if necessary. No external or production writes.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- PHA-73 PR #45 merged at `8020ebc`; post-merge CI 51688664568 passed, all 723 serial UIDs and 35 workflow steps retained. Owner deleted merged feature branch; no recovery needed. Resolved PR #46 overlap by retaining main tree and integrating semantic projection, tests, adoption register, RDFLib dev pin and both handoff entries. Added combined graph projection regression over current ledger. No forced ref update, no ledger changes relative to main, no production or external writes. Latest merged-branch CI and review required.

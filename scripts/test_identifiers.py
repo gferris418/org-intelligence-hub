@@ -195,3 +195,76 @@ class NestedDiscoveryTests(unittest.TestCase):
         self.write("registers/projects/PRJ-2026-001/plan.md","---\nid: PRJ-2026-001\n---\n")
         with self.assertRaisesRegex(ValueError,"project"):
             self.inventory()
+
+
+class SemanticExportTests(unittest.TestCase):
+    def test_projection_preserves_ids_and_parent_without_disclosing_raw_metadata(self):
+        import scripts.validate_ids as ids
+        self.assertTrue(hasattr(ids,"semantic_projection"),"semantic export not implemented")
+        expected = {"dir:.":ROOT,"file:a":dict(FILE,aliases=["private-alias"],mnemonic="A")}
+        ledger = propose(EMPTY,expected,SPEC)
+        graph = ids.semantic_projection(ledger)
+        self.assertEqual(ledger,propose(ledger,expected,SPEC))
+        nodes = {n["@id"]:n for n in graph["@graph"]}
+        root = resolve(ledger,"dir:.")
+        child = resolve(ledger,"file:a")
+        iri = "https://oih.invalid/id/" + child["uid"]
+        self.assertEqual(child["uid"],nodes[iri]["dcterms:identifier"])
+        self.assertEqual({"@id":"https://oih.invalid/id/"+root["uid"]},nodes[iri]["dcterms:isPartOf"])
+        import json
+        raw = json.dumps(graph)
+        self.assertNotIn("private-alias",raw)
+        self.assertNotIn("file:a",raw)
+        self.assertIn("prov:wasDerivedFrom",nodes[iri])
+
+    def test_taxonomy_mapping_and_no_semantic_claim_for_other_records(self):
+        import scripts.validate_ids as ids
+        self.assertTrue(hasattr(ids,"semantic_projection"),"semantic export not implemented")
+        spec = {"types":["FLD","FIL","TAX"],"scopes":["GLB"]}
+        tax = dict(FILE,type="TAX",aliases=["taxonomy:domains:maritime"],mnemonic="MARITIME")
+        ledger = propose(EMPTY,{"dir:.":ROOT,"file:a":FILE,"record:tax":tax},spec)
+        graph = ids.semantic_projection(ledger)
+        nodes = {n["@id"]:n for n in graph["@graph"]}
+        node = nodes["https://oih.invalid/id/"+resolve(ledger,"taxonomy:domains:maritime")["uid"]]
+        self.assertIn("skos:Concept",node["@type"])
+        self.assertEqual("maritime",node["skos:notation"])
+        self.assertEqual({"@id":"https://oih.invalid/scheme/domains"},node["skos:inScheme"])
+        self.assertNotIn("skos:Concept",nodes["https://oih.invalid/id/"+resolve(ledger,"file:a")["uid"]]["@type"])
+
+
+    def test_rdflib_parses_projection_and_queries_parent(self):
+        import json
+        from rdflib import Graph, URIRef, Literal
+        from rdflib.namespace import DCTERMS, RDF, SKOS
+        from scripts.validate_ids import semantic_projection
+        ledger = propose(EMPTY,{"dir:.":ROOT,"file:a":FILE},SPEC)
+        projection = semantic_projection(ledger)
+        self.assertEqual(projection,semantic_projection(ledger))
+        graph = Graph().parse(data=json.dumps(projection),format="json-ld")
+        root = URIRef("https://oih.invalid/id/"+resolve(ledger,"dir:.")["uid"])
+        child = URIRef("https://oih.invalid/id/"+resolve(ledger,"file:a")["uid"])
+        self.assertIn((child,DCTERMS.isPartOf,root),graph)
+        self.assertIn((child,DCTERMS.identifier,Literal(resolve(ledger,"file:a")["uid"])),graph)
+        rows = list(graph.query("SELECT ?child WHERE { ?child <http://purl.org/dc/terms/isPartOf> ?parent . }",
+                                initBindings={"parent":root}))
+        self.assertEqual([child],[row.child for row in rows])
+        self.assertNotIn((child,RDF.type,SKOS.Concept),graph)
+
+
+    def test_semantic_projection_of_current_repository_preserves_every_uid(self):
+        import json
+        from rdflib import Graph, URIRef, Literal
+        from rdflib.namespace import DCTERMS, RDF
+        from scripts.validate_ids import ROOT, LEDGER, load, semantic_projection
+        ledger = load(ROOT, LEDGER)
+        graph = Graph().parse(data=json.dumps(semantic_projection(ledger)), format="json-ld")
+        base = "https://oih.invalid/"
+        identity_type = URIRef(base + "vocab/ManagedIdentity")
+        expected = {URIRef(base + "id/" + row["uid"]) for row in ledger["entries"]}
+        self.assertEqual(expected, set(graph.subjects(RDF.type, identity_type)))
+        for row in ledger["entries"]:
+            node = URIRef(base + "id/" + row["uid"])
+            self.assertIn((node, DCTERMS.identifier, Literal(row["uid"])), graph)
+            if row["parent_uid"] is not None:
+                self.assertIn((node, DCTERMS.isPartOf,
+                               URIRef(base + "id/" + row["parent_uid"])), graph)
