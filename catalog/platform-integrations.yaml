@@ -296,11 +296,11 @@ integrations:
   primary_action_owner: The scheduled GitHub Actions batch for bulk ingestion; Workers for small event-driven writes. Each data class has one writer job.
   loop_guard: Use idempotent upserts keyed by canonical ID or content hash, so retries and overlapping schedules do not create duplicate rows. Only one writer job per data class.
   constraints:
-  - Neon provisioning is deferred.
+  - Neon is live (owner-reported schema v13); this integration awaits configuration.
   - Connection strings are secrets referenced by pointer, for example env:DB_PRIMARY_URL.
   - 'Free: 100 CU-hours and 1 GB per project.'
   agent_guidance:
-  - Until Neon is live, use the pre-Neon homes in catalog/storage-routing.yaml.
+  - Until this integration is configured, use the Git homes listed in catalog/storage-routing.yaml.
 - id: infisical-to-github-actions
   name: Infisical to GitHub Actions CI secret sync (optional backup)
   platforms:

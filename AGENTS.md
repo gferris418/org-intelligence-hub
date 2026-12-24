@@ -2,7 +2,7 @@
 
 ## Single-owner operating model
 
-The Managing Director is the sole human user and final approver. Access is granted manually by the owner through native platform accounts, credentials, GitHub permissions, or authorized AI connectors. Each platform enforces its own authentication and permissions; the hub does not build a duplicate identity system, require separate owner provisioning, or independently audit live platform access. Company IDs organize business records and reporting, not human tenants. Agents use only owner-authorized connections and must respect platform permissions, confidentiality, and explicit approval requirements for sensitive actions. Never store raw credentials in the repository. Existing database safeguards remain in place pending a reviewed compatibility change; do not bypass them. Repository-level functional, migration and security regression tests remain required.
+The canonical statement of the single-owner operating model is in [`policies/security-approvals.md`](policies/security-approvals.md#single-owner-operating-model).
 
 This is the single source of truth for any AI agent working in this repository (Grok, Claude, Gemini, Cursor, Codex, Copilot, and others). Tool-specific files such as `CLAUDE.md` and `GEMINI.md` only point here.
 

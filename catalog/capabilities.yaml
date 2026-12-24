@@ -599,7 +599,7 @@ components:
   - Query results
   - Search results
   expected_outcomes:
-  - Queryable structured records and hybrid search once provisioned
+  - Queryable structured records and hybrid search on the live Neon database
   integrates_with:
   - platform-github
   approval_gates:

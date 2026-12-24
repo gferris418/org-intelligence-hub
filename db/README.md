@@ -2,7 +2,7 @@
 
 Neon is the primary structured database. The repository (Markdown/YAML) stays the human-readable source of truth for policies and registry definitions; Neon holds structured, queryable records for search, scoring, relationships, and telemetry.
 
-Neon was chosen by the owner as the primary structured database. It is now **live**: project `org-intelligence-hub` (`dawn-paper-29377443`), region Singapore (`aws-ap-southeast-1`), PostgreSQL 17.12, database `neondb`, running schema v13 including the `ref_classification_codes` reference table. The connection string is a secret and is never stored in this repository. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown, YAML, JSON, and SQL.
+Neon was chosen by the owner as the primary structured database. It is now **live**: project `org-intelligence-hub` (`dawn-paper-29377443`), region Singapore (`aws-ap-southeast-1`), PostgreSQL 17.12, database `neondb`, running schema v13 including the `ref_classification_codes` reference table (owner-reported). The repository schema (`db/neon-schema.sql`) is **v14**, which is not deployed; see section 15. The connection string is a secret and is never stored in this repository. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown, YAML, JSON, and SQL.
 
 ## 1. Create the Neon project (free tier)
 
@@ -148,7 +148,7 @@ COMMIT;
 Each data class has exactly one authority; sync is one way, from the authority to any mirror.
 
 - **Git is the sole source of truth** (one-way sync Git → Neon when Neon is live): `policies/`, `frameworks/`, `skills/`, `schemas/`, `catalog/`, `registry/*.yaml`, `knowledge/`, `registers/decisions/DEC-*.md`, `registers/opportunities/OPP-*.md`, `registers/projects/PRJ-*.md`. Pre-Neon, also `registers/forecasts/FCST-*.md`, `AWD-*` summaries in the Post-award section of the linked `OPP-*.md`, and `LL-*` records beside the linked `OPP-*` or `PRJ-*`.
-- **Neon is the sole source of truth** once provisioned: `intelligence_notes` (large/overnight ingested corpus and vectors), `temporal_events` (`TEV-*`), `indicators` (`OBS-*`), `telemetry_runs`. Before Neon is provisioned these are `neon_only_deferred`.
+- **Neon is the sole source of truth** (live, owner-reported schema v13): `intelligence_notes` (large/overnight ingested corpus and vectors), `temporal_events` (`TEV-*`), `indicators` (`OBS-*`), `telemetry_runs`. In repository metadata these classes keep the label `neon_only_deferred`, meaning they have no Git home.
 
 ## 13. Schema v12: embedding metadata and decision exception logging
 
@@ -166,3 +166,11 @@ All changes are additive and safe to re-run.
 - `ref_classification_codes`: global, non-tenant reference table keyed by `(standard_code, code)`, with `parent_code`, `level_rank`, `level_name`, `title`, `edition`, `is_active`, and `metadata`. Indexed by parent, level, and a `pg_trgm` GIN index on `title` for fuzzy search.
 - `ref_classification_crosswalks`: mappings between codes of different standards, with `mapping_type` (`exact`, `approximate`, `broader`, `narrower`, `split`, `merge`) and foreign keys to `ref_classification_codes`.
 - Seeded standards: full WCO HS 2022 (21 sections, chapters including reserved 77, headings, 6-digit subheadings) and full UN ISIC Rev. 4 (sections, divisions, groups, classes). Git spines: `catalog/classifications/`.
+
+## 15. Schema v14: authenticated tenant scope (in repository, not deployed)
+
+- `db/neon-schema.sql` defines schema v14 for a new database. For an existing v13 database, `db/migrations/014-authenticated-tenant-scope.sql` applies the v13 to v14 upgrade.
+- v14 adds the `oih_security` schema with `oih_security.login_scope`, which maps each database login (`session_user`) to one `company_id`, and rewrites the `tenant_isolation` policies so they use that mapping instead of the client-set `app.own_company_id`. Unmapped logins see no scoped rows (fail closed). Additional `tenant_scope` policies cover `own_companies`, `entity_edges`, `telemetry_runs`, and `party_roles`.
+- CI (`.github/workflows/validate.yml`) loads the fresh v14 schema twice, runs `db/tests/tenant-isolation.sql`, and exercises the migration from the v13 baseline on a disposable PostgreSQL.
+- Status: v14 is in the repository and validated in CI only. Live Neon runs schema v13 (owner-reported). v14 deployment is not authorized or confirmed.
+- **Caveat to resolve before deploying v14:** `login_scope.login_name` is the primary key, so each database login maps to exactly one company. Under the single-owner model (`policies/security-approvals.md`), the owner needs consolidated access across all operating companies. Decide how the owner's login gets that consolidated view (for example an owner/admin path) before deploying v14. Deployment remains owner-controlled.

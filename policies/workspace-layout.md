@@ -8,7 +8,7 @@ On-demand policy. It is **not** loaded at cold-start boot. It fixes where each k
 |---|---|---|---|
 | GitHub `org-intelligence-hub` | Policies, frameworks, registries, lightweight Markdown records (`OPP-*`, `PRJ-*`, `DEC-*`, `LL-*`, `FCST-*`), diagrams | `.md` with YAML frontmatter, `.yaml`, `.json`, `.html` | The local clone is opened directly as an **Obsidian Vault** and/or indexed by **Graphify** for visual graph exploration. No server or always-on runtime. |
 | Microsoft 365 SharePoint (Business Basic) | Heavy working files, raw emails, tenders, PDFs, Office files, CAD/drawings, signed contracts, NDAs, HR/Finance records | `.pdf`, `.docx`, `.xlsx`, `.pptx`, `.msg`/`.eml`, `.dwg`, `.zip` | Synced with the OneDrive desktop client and opened in native desktop apps on demand. |
-| Neon (once provisioned) | Overnight ingested corpus, vector search, bitemporal events and indicators, telemetry | Postgres + pgvector | Serverless, scales to zero. |
+| Neon (live; owner-reported schema v13) | Overnight ingested corpus, vector search, bitemporal events and indicators, telemetry | Postgres + pgvector | Serverless, scales to zero. |
 | Linear | Active staff task tracking and milestones | Tasks and projects | Mirror only, linked by canonical ID; Git registers stay the record. |
 
 ## 2. SharePoint folder blueprint per operating company

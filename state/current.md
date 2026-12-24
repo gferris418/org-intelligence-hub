@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 (Asia/Dhaka)
-Updated by: ChatGPT (operational readiness reconciliation)
+Last updated: 2026-12-25 02:30 (Asia/Dhaka)
+Updated by: Grok (P0 documentation and state cleanup, branch `ops/p0-doc-and-state-cleanup`)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -14,7 +14,7 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 - Startup contract: `AGENTS.md`; universal boot prompt: `prompts/bootstrap.md`.
 - Frameworks: `frameworks/` (ecosystem-only context, intake, retrieval, analysis, output contracts; on-demand platform assessment).
-- Policies: `policies/`. Registry: `registry/`. Registers: `registers/` (including `registers/forecasts/` for pre-Neon `FCST-*`).
+- Policies: `policies/`. Registry: `registry/`. Registers: `registers/` (including `registers/forecasts/`, the Git home for `FCST-*`).
 - Database: `db/neon-schema.sql` (schema v14 in repository; deployment pending), `db/README.md`. Neon Postgres 17.12 and SQL v13 deployment are owner-reported; v14 repository migration validated, deployment not confirmed.
 - Source-of-truth authority: `catalog/storage-routing.yaml` (`source_of_truth`) and `frameworks/context-and-memory.md` section 5.
 
@@ -35,15 +35,20 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Recent changes
 
-- Visual design framework, diagrams, and ontology upgrades merged into `main` (PR #22).
-- Workspace layout and eval upgrades merged into `main` (PR #23).
-- Human-AI orchestration and dashboard merged into `main` (PR #24).
-- Tool portability and adapters merged into `main` (PR #25).
-- International classifications present on main: `catalog/classifications/` spines, product codes, schema v13 reference tables, validator check #17.
+- International classification standards and HS 2022 codes merged into `main` (PR #26).
+- Security hardening: authenticated tenant scope and audit remediation merged into `main` (PR #27).
+- Single-owner multi-company operating model adopted (PR #28).
+- Platform-managed single-owner access made authoritative (PR #29).
+- Missing audit safeguards and migration tests reconciled (PR #30, `b240d9a`).
+- Architecture and operational readiness evidence consolidated (PR #31, `1c003fd`).
+- CI actions pinned and incremental AI runtime roadmap added (PR #32, `b2a4453`).
+- Earlier changes (PRs #1–#25) are recorded in `state/handoff-log.md`.
 
 ## Active work
 
-- PRs #27–30 merged; reconciliation landed at `b240d9a` and post-merge CI passed. Platform-managed single-owner access is authoritative. Live database v14 deployment is not authorized or verified. Initial platform assessment queue complete (8 assessments).
+- P0 documentation and state cleanup prepared on branch `ops/p0-doc-and-state-cleanup` for owner review (schema v13/v14 wording, stale Neon wording, handoff log, README layout, single-owner paragraph deduplication). Not merged.
+- PRs #27–32 merged; `main` is at `b2a4453` (PR #32). Platform-managed single-owner access is authoritative. Live database v14 deployment is not authorized or verified. Initial platform assessment queue complete (8 assessments).
+- Branch check (2026-12-25): `policy/cascade-hierarchy-learning` (`d9000d7`) is already merged into `main` via PR #11. Of the 33 non-`main` branches, 32 tips are in `main` history; `fix/audit-hardening` (`7a577b9`) holds only post-merge commits recovered by PR #30 or superseded by PRs #28–#29.
 
 ## Open questions / next decisions
 

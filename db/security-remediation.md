@@ -2,7 +2,7 @@
 
 ## Single-owner operating model
 
-The Managing Director is the sole human user and final approver. Access is granted manually by the owner through native platform accounts, credentials, GitHub permissions, or authorized AI connectors. Each platform enforces its own authentication and permissions; the hub does not build a duplicate identity system, require separate owner provisioning, or independently audit live platform access. Company IDs organize business records and reporting, not human tenants. Agents use only owner-authorized connections and must respect platform permissions, confidentiality, and explicit approval requirements for sensitive actions. Never store raw credentials in the repository. Existing database safeguards remain in place pending a reviewed compatibility change; do not bypass them. Repository-level functional, migration and security regression tests remain required.
+The canonical statement of the single-owner operating model is in [`policies/security-approvals.md`](../policies/security-approvals.md#single-owner-operating-model).
 
 Frameworks: NIST CSF 2.0, AI RMF, STRIDE, OWASP ASVS and LLM security guidance, least privilege, TDD and SRE. These are design references, not certification claims.
 

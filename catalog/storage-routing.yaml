@@ -141,7 +141,7 @@ live_database:
   branch_id: br-wandering-silence-bik1qqw3
   database: neondb
   postgres_version: "17.12"
-  schema_version: v13 # reported deployed; v14 proposed, not deployed
+  schema_version: v13 # owner-reported live on Neon Postgres 17.12; repository schema is v14 (db/neon-schema.sql), not deployed
   tier: free
   status: live
   credential_pointer: "env:DB_PRIMARY_URL (GitHub Secrets or local .env)"
