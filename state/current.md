@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-25 (Asia/Dhaka)
-Updated by: Grok (flexible M:N topology architecture update)
+Updated by: ChatGPT (PHA-60 topology safety review)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -53,6 +53,7 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 - P0 documentation and state cleanup merged via PR #33; post-merge Validate repository succeeded at `ad3fa47`.
 - PHA-68: initial company registry entries merged in PR #34; operating status unknown, enrichment and seeded buyer/product verification still pending (Linear auto-marked Done on merge; broader onboarding acceptance remains open).
 - PHA-55: owner-wide native-login RLS and database status compatibility merged in PR #35 (`3b40fe8`). Live v15 deployment is not authorized.
+- PHA-60: topology safety review adds fail-closed routing, sensitivity coverage, readiness and attribution rules; validation pending.
 - Flexible M:N topology: `datastore_topology` is on `architecture/flexible-datastore-topology` (`ae4da6a`). This update adds `binding_topology` in `catalog/port-adapters.yaml` and documents the shared-default and singleton rules. The branch is not merged.
 - PRs #27–35 merged. Platform-managed single-owner access is authoritative. Live database v15 deployment is not authorized or verified. Initial platform assessment queue complete (8 assessments).
 - Branch check (2026-12-25): `policy/cascade-hierarchy-learning` (`d9000d7`) is already merged into `main` via PR #11. Of the 33 non-`main` branches, 32 tips are in `main` history; `fix/audit-hardening` (`7a577b9`) holds only post-merge commits recovered by PR #30 or superseded by PRs #28–#29.
