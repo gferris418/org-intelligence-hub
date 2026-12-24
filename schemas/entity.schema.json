@@ -178,13 +178,15 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "Person or role accountable for keeping this record correct."
           },
           "source_of_record": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "System or source from which this record is authoritative."
           },
           "verified_at": {
             "type": [
@@ -366,13 +368,15 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "Person or role accountable for keeping this record correct."
           },
           "source_of_record": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "System or source from which this record is authoritative."
           },
           "verified_at": {
             "type": [
@@ -627,13 +631,15 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "Person or role accountable for keeping this record correct."
           },
           "source_of_record": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "System or source from which this record is authoritative."
           },
           "verified_at": {
             "type": [
@@ -828,13 +834,15 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "Person or role accountable for keeping this record correct."
           },
           "source_of_record": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "System or source from which this record is authoritative."
           },
           "verified_at": {
             "type": [

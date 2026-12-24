@@ -157,3 +157,13 @@ Grok can reach GitHub and Linear directly, and Linear is connected to GitHub thr
 ## Free-tier backups
 
 Verified backup alternatives and platforms not to adopt are recorded in `catalog/platform-capabilities.yaml` under `backup_alternatives` and `do_not_adopt`. Adopting any backup needs owner approval.
+
+## No Direct Line to Production Systems
+
+- AI agents **read context, diagnose, and propose**. They have no direct line to production systems: they do not change production data, deploy, merge to `main`, send external messages, or activate decisions on their own.
+- Agent output reaches production only through the Operations Layer: a reviewed branch and pull request, an approved task, or a decision approved by someone with authority (`policies/security-approvals.md`). The system that owns the data applies the change.
+- **Genealogy logging:** every production change records who did what, when, and with what sign-off. For decisions, that is `owner`, `authority_limit`, `evidence`, `decided_on`, and, for a departure from a rule, `decision_type: exception` with `exception_reason`. Git history and pull-request reviews record repository changes.
+- An exception without a recorded `exception_reason` and approver is incomplete; flag it rather than treating it as approved.
+- Visual: `diagrams/posters/operations-layer.html`.
+
+Edges in `catalog/platform-integrations.yaml` name the `primary_action_owner` that applies changes on each link; agents propose, and the owning actor writes.

@@ -15,9 +15,26 @@ Evaluated analytical and database concepts kept here so the architecture can use
 
 ## Considered and not adopted
 
+See "Unsupervised pattern mapping" below: PCA and K-Means are kept as deferred modules for specific uses, and autoencoders stay explicitly deferred.
+
 - **PCA** — compressing features into hidden factors reduces transparency of opportunity scores; use the explicit weighted rubric instead.
 - **K-Means** — requires a fixed number of clusters and pulls noise into clusters; use canonical registry + LLM tagging.
 - **Autoencoders** — designed for high-volume continuous signal streams and need training; use schema validation and threshold alerts.
+
+## Unsupervised pattern mapping (deferred quantitative modules)
+
+These five unsupervised algorithms are mapped as deferred quantitative modules. They are adopted only once Neon is provisioned and holds enough historical volume to evaluate them against the simple free-tier baseline, and only with owner approval. Until then, the free-tier start in the table above applies. Visual: `diagrams/flows/intelligence-patterns.md`.
+
+| Algorithm | Maps to | Earlier note | Adoption trigger |
+|---|---|---|---|
+| **DBSCAN** | Demand hotspots | Scale-up path of pattern 1 | Corpus above ~500 records and SQL spikes miss clusters |
+| **Hierarchical clustering** | Taxonomy discovery | Scale-up path of pattern 2 | Registry tagging leaves many unclassified items |
+| **Isolation Forest** | Outlier bid, price, and deadline anomalies | Scale-up path of pattern 3 | Threshold rules produce too many misses or false alerts |
+| **K-Means** | Buyer/supplier segmentation | Previously listed as not adopted because it needs a fixed cluster count and pulls noise into clusters; kept deferred, and any use must justify `k` and handle noise | Enough buyer/supplier history to evaluate segments against known groups |
+| **PCA** | Composite multi-factor indices | Previously listed as not adopted for opportunity scoring because it reduces transparency; kept deferred, and never replaces the explicit weighted rubric | A reporting need for composite indices, with loadings documented |
+| **Autoencoders** | High-volume continuous signal streams | Explicitly deferred | Not planned; needs training and high volume |
+
+Clustering on text uses embeddings; record `embedding_model` and `embedding_dim` for every vector (`frameworks/retrieval-protocol.md`).
 
 ## Adding a pattern
 

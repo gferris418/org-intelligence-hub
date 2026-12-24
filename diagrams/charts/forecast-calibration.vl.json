@@ -1,0 +1,153 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Forecast calibration: predicted vs actual win rate (EXAMPLE DATA)",
+    "subtitle": "Placeholder template. Values are synthetic examples, not real telemetry."
+  },
+  "description": "Template for forecast calibration and win-rate telemetry. Replace data.values with resolved FCST-* or calibration metrics when available.",
+  "metadata": {
+    "purpose": "Compare forecast win probability with observed win rate by period, to see calibration drift.",
+    "audience": "Owner, AI assistants, and reviewers",
+    "source_files": [
+      "policies/forecasting-and-calibration.md",
+      "registers/forecasts/README.md",
+      "telemetry/schema.json"
+    ],
+    "last_verified": "2026-12-24",
+    "data_status": "example_placeholder",
+    "record_ids": "FCST-*"
+  },
+  "width": 520,
+  "height": 300,
+  "data": {
+    "values": [
+      {
+        "period": "2027-Q1",
+        "series": "Predicted win probability",
+        "rate": 0.42,
+        "resolved_forecasts": 12,
+        "example": true
+      },
+      {
+        "period": "2027-Q1",
+        "series": "Observed win rate",
+        "rate": 0.33,
+        "resolved_forecasts": 12,
+        "example": true
+      },
+      {
+        "period": "2027-Q2",
+        "series": "Predicted win probability",
+        "rate": 0.38,
+        "resolved_forecasts": 15,
+        "example": true
+      },
+      {
+        "period": "2027-Q2",
+        "series": "Observed win rate",
+        "rate": 0.4,
+        "resolved_forecasts": 15,
+        "example": true
+      },
+      {
+        "period": "2027-Q3",
+        "series": "Predicted win probability",
+        "rate": 0.45,
+        "resolved_forecasts": 11,
+        "example": true
+      },
+      {
+        "period": "2027-Q3",
+        "series": "Observed win rate",
+        "rate": 0.36,
+        "resolved_forecasts": 11,
+        "example": true
+      },
+      {
+        "period": "2027-Q4",
+        "series": "Predicted win probability",
+        "rate": 0.4,
+        "resolved_forecasts": 14,
+        "example": true
+      },
+      {
+        "period": "2027-Q4",
+        "series": "Observed win rate",
+        "rate": 0.43,
+        "resolved_forecasts": 14,
+        "example": true
+      }
+    ]
+  },
+  "mark": {
+    "type": "line",
+    "point": true,
+    "strokeWidth": 2
+  },
+  "encoding": {
+    "x": {
+      "field": "period",
+      "type": "ordinal",
+      "title": "Period"
+    },
+    "y": {
+      "field": "rate",
+      "type": "quantitative",
+      "title": "Rate",
+      "scale": {
+        "domain": [
+          0,
+          1
+        ]
+      },
+      "axis": {
+        "format": ".0%"
+      }
+    },
+    "color": {
+      "field": "series",
+      "type": "nominal",
+      "title": "Series",
+      "scale": {
+        "domain": [
+          "Predicted win probability",
+          "Observed win rate"
+        ],
+        "range": [
+          "#B4532A",
+          "#0F766E"
+        ]
+      }
+    },
+    "tooltip": [
+      {
+        "field": "period",
+        "type": "ordinal"
+      },
+      {
+        "field": "series",
+        "type": "nominal"
+      },
+      {
+        "field": "rate",
+        "type": "quantitative",
+        "format": ".0%"
+      },
+      {
+        "field": "resolved_forecasts",
+        "type": "quantitative",
+        "title": "Resolved forecasts"
+      }
+    ]
+  },
+  "config": {
+    "background": "#F4F2EC",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelColor": "#1A1A1A",
+      "titleColor": "#1A1A1A"
+    }
+  }
+}
