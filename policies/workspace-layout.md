@@ -85,6 +85,7 @@ Datastores, files, email, CRM, tasks, and secrets use a flexible many-to-many to
 
 - Database routing is defined in `catalog/storage-routing.yaml` under `datastore_topology`.
 - File, email, CRM, task, secret, and AI-model routing is defined in `catalog/port-adapters.yaml` under `binding_topology`. `PORT-DB` delegates to `datastore_topology`.
-- AI model routing follows sensitivity: `Public` and `Internal` use the default model path; `Restricted` stays on an owner-approved restricted path.
+- AI model routing follows sensitivity: `Public` and `Internal` use the default model path; `Confidential-NDA` and `Restricted` require an explicitly approved scoped path; otherwise deny.
 - The canonical registry (`registry/*.yaml`) and the policy hub stay `topology_mode: singleton` on `PORT-REPO`, so global IDs (`OWN-*`, `ENT-*`, `PRD-*`, `PER-*`) and policies never fragment.
-- Every company-scoped record keeps `own_company_id`, so a company or slice can move between shared and dedicated instances without rewriting identities.
+- Every company-scoped record keeps canonical `own_company_id` or existing `own_company_ids`, so a company or slice can move between shared and dedicated instances without rewriting identities.
+- Missing or ambiguous bindings, missing context, unverified readiness, or insufficient authorization stop the action. Configuration is not proof of operational readiness. One authoritative writer per partition; multi-company records require a common authorized destination.
