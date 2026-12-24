@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-24 (Asia/Dhaka)
-Updated by: Grok (prompt-engineering upgrades)
+Updated by: Grok (platform assessment framework and GitHub assessment)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -13,7 +13,7 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 ## Where things are
 
 - Startup contract: `AGENTS.md`; universal boot prompt: `prompts/bootstrap.md`.
-- Frameworks: `frameworks/` (ecosystem-only context, intake, retrieval, analysis, output contracts).
+- Frameworks: `frameworks/` (ecosystem-only context, intake, retrieval, analysis, output contracts; on-demand platform assessment).
 - Policies: `policies/`. Registry: `registry/`. Registers: `registers/` (including `registers/forecasts/` for pre-Neon `FCST-*`).
 - Database: `db/neon-schema.sql` (schema v11), `db/README.md`. Neon provisioning is deferred.
 - Source-of-truth authority: `catalog/storage-routing.yaml` (`source_of_truth`) and `frameworks/context-and-memory.md` section 5.
@@ -35,13 +35,13 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Recent changes
 
-- Portable Agent Runtime Kit merged into `main` (PR #15): `frameworks/`, `prompts/bootstrap.md`, deterministic helper scripts.
-- Audit hardening merged into `main` (PR #16): schema v11 with tenant Row-Level Security, source-of-truth authority, confidential-content rule for shared state, untrusted-content checklist, leaner boot, schema/template/script drift fixes, SQL CI job, catalog status alignment.
-- Prompt-engineering upgrades on branch `frameworks/prompt-engineering-upgrades` (not yet merged): skill examples, replay versioning, injection cases, input trust tagging, authoring checklist, interview mode.
+- Earlier merges (PRs #15 and #16) are recorded in `state/handoff-log.md`.
+- Prompt-engineering upgrades merged into `main` (PR #17).
+- Platform assessment framework and GitHub assessment on branch `frameworks/platform-assessment-and-github` (not yet merged).
 
 ## Active work
 
-- Branch `frameworks/prompt-engineering-upgrades` awaiting owner review.
+- Branch `frameworks/platform-assessment-and-github` awaiting owner review. Next platform assessments: Microsoft 365, Neon, Cloudflare, Linear, HubSpot, Vercel / Replit.
 
 ## Open questions / next decisions
 
@@ -56,4 +56,4 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Next steps
 
-- Owner reviews `frameworks/prompt-engineering-upgrades` and the open questions above.
+- Owner reviews `frameworks/platform-assessment-and-github` and the open questions above.

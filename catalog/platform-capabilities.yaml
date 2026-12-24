@@ -46,6 +46,18 @@ platforms:
         limit: "Available in public repositories on Free; in private repositories only with GitHub Pro, Team, or Enterprise. This private repository therefore relies on the policy branch + PR workflow and CI (see CONTRIBUTING.md)"
       - feature: GitHub Secrets
         limit: "Repository secrets for Actions; used for credential pointers such as DB_PRIMARY_URL"
+      - feature: Environments and environment secrets
+        limit: "Users with GitHub Free plans can only configure environments for public repositories; private repositories need GitHub Pro, Team, or Enterprise. Required reviewers and wait timers are public-repository only on Free, Pro, and Team"
+      - feature: Wikis
+        limit: "Public repositories only on GitHub Free; private repositories need Pro or higher"
+      - feature: Code scanning (CodeQL)
+        limit: "Public repositories; private repositories need a GitHub Code Security license"
+      - feature: Push protection
+        limit: "Repository push protection requires GitHub Secret Protection; push protection for users covers pushes to public repositories"
+      - feature: GitHub MCP server
+        limit: "Available to all GitHub users regardless of plan; individual tools inherit the access requirements of the matching feature"
+      - feature: GitHub Models
+        limit: "Retired on 2026-07-30; no longer available to any customer"
     paid_tier_unlocks:
       - tier: GitHub Pro (personal)
         features:
@@ -54,6 +66,7 @@ platforms:
           - "180 Codespaces core hours and 20 GB-month storage per month"
           - "GitHub Pages and wikis for private repositories (published Pages sites stay public unless on Enterprise Cloud)"
           - "1 GB Actions artifact storage; 2 GB Packages storage and 10 GB data transfer per month"
+          - "Environments and environment secrets in private repositories"
       - tier: GitHub Team (organization)
         features:
           - "Same private-repository protections as Pro, plus team reviewers and push rulesets"
@@ -70,6 +83,7 @@ platforms:
       - "Do not assume branch protection, rulesets, or required CODEOWNERS review are enforced on this private repository; follow the branch + PR policy."
       - "Do not rely on GitHub secret scanning for this private repository; the repository secret scan in scripts/validate.py and credential pointers remain required."
       - "Do not propose GitHub Pages for private content on Free."
+      - "Full feature assessment: catalog/assessments/github.md."
     verified_at: "2026-12-24"
     source_url:
       - "https://docs.github.com/en/get-started/learning-about-github/githubs-plans"
@@ -83,6 +97,13 @@ platforms:
       - "https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages"
       - "https://docs.github.com/en/code-security/secret-scanning/enabling-secret-scanning-features/enabling-secret-scanning-for-your-repository"
       - "https://docs.github.com/en/apps/overview"
+      - "https://docs.github.com/en/billing/reference/product-usage-included"
+      - "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
+      - "https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis"
+      - "https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning"
+      - "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
+      - "https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/use-the-github-mcp-server"
+      - "https://blog.github.com/changelog/2026-07-30-github-models-is-now-retired/"
 
   - id: PLAT-M365
     name: Microsoft 365 Business Basic
