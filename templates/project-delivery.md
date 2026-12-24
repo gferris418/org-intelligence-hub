@@ -2,6 +2,11 @@
 id: PRJ-YYYY-NNN
 title: ""
 opportunity_id: OPP-YYYY-NNN
+own_company_id: null   # OWN-<COUNTRY>-<SLUG>
+country_code: null    # ISO 3166-1 alpha-2
+sector: null
+domain: null
+industry: null
 buyer_id: ENT-BUY-...
 product_ids: []
 supplier_ids: []

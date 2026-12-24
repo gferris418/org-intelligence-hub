@@ -1,0 +1,31 @@
+# Own operating companies / legal entities (Business Ontology)
+# These are OUR companies, not buyers or suppliers.
+# ID format: OWN-<COUNTRY>-<SLUG>   (COUNTRY = ISO 3166-1 alpha-2 of incorporation/registration)
+# Example ID shape: OWN-<COUNTRY>-<SLUG>
+#
+# Every record elsewhere can be tagged with own_company_id so the hub works
+# across multiple operating companies. IDs are immutable once assigned.
+#
+# This list is intentionally empty. Add a company only with owner confirmation,
+# and record its source of record.
+schema_version: 1
+id_format: "OWN-<COUNTRY>-<SLUG>"
+entry_schema:
+  id: "OWN-<COUNTRY>-<SLUG> (required, immutable, unique)"
+  name: "Legal or commonly used company name (required)"
+  country_code: "ISO 3166-1 alpha-2 of registration (required)"
+  countries_of_operation: "List of ISO 3166-1 alpha-2 codes where the company operates"
+  type: "holding | operating | subsidiary | joint_venture | branch | other"
+  parent_own_company_id: "OWN-* ID of parent company, or null"
+  sectors: "Sectors the company serves (free list; see knowledge/domains/ packs)"
+  domains: "Domains the company works in"
+  industries: "Industries the company operates in"
+  aliases: "Trade names, abbreviations, local-language names"
+  status: "active | inactive | planned"
+  # Business Ontology object metadata (required on every object)
+  version: "Definition version of this entry, e.g. 1"
+  steward: "Person or role accountable for this entry being correct"
+  source_of_record: "System or document that is authoritative for this entry"
+  verified_at: "YYYY-MM-DD when last verified, or null if not yet verified"
+  notes: "Free text"
+companies: []

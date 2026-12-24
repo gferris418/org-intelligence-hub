@@ -18,7 +18,7 @@
     },
     "worker": {
       "type": "string",
-      "description": "Assistant or automation that ran, e.g. grok, gemini, claude, github_actions, cloudflare_worker, power_automate"
+      "description": "Assistant or automation that ran, e.g. assistant name, github_actions, cloudflare_worker, power_automate"
     },
     "workflow": {
       "type": "string",
@@ -138,14 +138,6 @@
           "maximum": 1,
           "description": "Trust & Adoption: share of items escalated to a human"
         },
-        "qualified_tenders_early": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "minimum": 0,
-          "description": "Business Outcome: qualified tenders surfaced early"
-        },
         "hours_saved_estimate": {
           "type": [
             "number",
@@ -153,12 +145,84 @@
           ],
           "minimum": 0,
           "description": "Business Outcome: estimated hours saved on pursuit and email triage"
+        },
+        "qualified_opportunities_early": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Business Outcome: qualified opportunities (e.g., tenders) surfaced early"
         }
       }
     },
     "details": {
       "type": "object",
       "description": "Optional structured details (no secrets)."
+    },
+    "qualified_opportunities_early": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "dimensions": {
+      "type": "object",
+      "description": "Active dimension slice of the run.",
+      "additionalProperties": false,
+      "properties": {
+        "own_company_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$"
+        },
+        "country_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{2}$"
+        },
+        "sector": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "domain": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "industry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "model_class": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "fast",
+        "strong",
+        "mixed",
+        null
+      ],
+      "description": "Model class used (see policies/agent-operations.md)"
+    },
+    "guardrail_failures": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Output guardrail checks that failed during the run"
     }
   }
 }

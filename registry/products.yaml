@@ -1,7 +1,17 @@
 # Canonical product & capability taxonomy
 # ID format: PRD-<DOMAIN>-<SLUG>
-# Domain codes: MAR = maritime, SEC = security, DEF = defense
-schema_version: 1
+# Domain codes used in IDs: MAR = maritime, SEC = security, DEF = defense
+# (add new codes as new domains are plugged in)
+# Part of the Business Ontology.
+#
+# Dimension tags on every entry:
+#   country_code     ISO 3166-1 alpha-2 if the product entry is country-specific,
+#                    or null when it applies across countries
+#   sector, domain, industry
+#   own_company_ids  OWN-* IDs of our operating companies offering this product
+# Business Ontology object metadata on every entry:
+#   version, steward, source_of_record, verified_at
+schema_version: 2
 id_format: "PRD-<DOMAIN>-<SLUG>"
 domains:
   - code: MAR
@@ -16,7 +26,11 @@ focus_domains:
 products:
   - id: PRD-MAR-COASTAL-RADAR
     name: Coastal Surveillance Radar
-    domain: MAR
+    domain: maritime
+    sector: "maritime security"
+    industry: "defense electronics"
+    country_code: null
+    own_company_ids: []
     focus_domains: [FOCUS-DEF-RADAR-SEC]
     parent: null
     aliases:
@@ -26,10 +40,18 @@ products:
       - Maritime X-band radar
       - Shore-based surveillance radar
     status: seeded
+    version: 1
+    steward: owner
+    source_of_record: "Owner selection (2026-12-24)"
+    verified_at: null
 
   - id: PRD-MAR-VTS
     name: Vessel Traffic Service
-    domain: MAR
+    domain: maritime
+    sector: "maritime traffic management"
+    industry: "defense electronics"
+    country_code: null
+    own_company_ids: []
     focus_domains: [FOCUS-DEF-RADAR-SEC]
     parent: null
     aliases:
@@ -39,10 +61,18 @@ products:
       - Vessel traffic management system
       - VTMS
     status: seeded
+    version: 1
+    steward: owner
+    source_of_record: "Owner selection (2026-12-24)"
+    verified_at: null
 
   - id: PRD-SEC-BORDER-SURV
     name: Border Surveillance
-    domain: SEC
+    domain: security
+    sector: "border security"
+    industry: "security systems"
+    country_code: null
+    own_company_ids: []
     focus_domains: [FOCUS-DEF-RADAR-SEC]
     parent: null
     aliases:
@@ -51,10 +81,18 @@ products:
       - Border security system
       - Integrated border management system
     status: seeded
+    version: 1
+    steward: owner
+    source_of_record: "Owner selection (2026-12-24)"
+    verified_at: null
 
   - id: PRD-DEF-COMMS
     name: Defense Communications
-    domain: DEF
+    domain: defense
+    sector: "defense"
+    industry: "communications"
+    country_code: null
+    own_company_ids: []
     focus_domains: [FOCUS-DEF-RADAR-SEC]
     parent: null
     aliases:
@@ -64,3 +102,7 @@ products:
       - Tactical communications
       - Secure communications
     status: seeded
+    version: 1
+    steward: owner
+    source_of_record: "Owner selection (2026-12-24)"
+    verified_at: null

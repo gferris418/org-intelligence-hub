@@ -4,12 +4,17 @@
 #
 # This list is intentionally empty. Add a supplier only after it has been
 # verified from a source, and record that source.
-schema_version: 1
+# Part of the Business Ontology.
+schema_version: 2
 id_format: "ENT-SUP-<COUNTRY>-<SLUG>"
 entry_schema:
   id: "ENT-SUP-<COUNTRY>-<SLUG> (required, immutable, unique)"
   name: "Legal or commonly used company name (required)"
-  country: "ISO 3166-1 alpha-2 (required)"
+  country_code: "ISO 3166-1 alpha-2 of the supplier's home country (required)"
+  sector: "Sector(s) the supplier serves"
+  domain: "Broad subject area"
+  industry: "Commercial industry"
+  own_company_ids: "OWN-* IDs of our operating companies that work with this supplier"
   type: "manufacturer | distributor | local_agent | integrator | service_provider | other"
   products: "List of PRD-* IDs from registry/products.yaml"
   aliases: "Brand names, abbreviations, regional representative names"
@@ -20,5 +25,9 @@ entry_schema:
     tier: "verified | reported | inferred"
     captured_at: "YYYY-MM-DD"
   status: "candidate | verified | inactive"
+  version: "Definition version of this entry, e.g. 1"
+  steward: "Person or role accountable for this entry being correct"
+  source_of_record: "System or document that is authoritative for this entry"
+  verified_at: "YYYY-MM-DD when last verified, or null"
   notes: "Free text"
 suppliers: []

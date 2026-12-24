@@ -1,0 +1,70 @@
+---
+id: DEC-YYYY-NNN
+decision_type: bid | no_bid | pursue | drop | supplier_select | commitment | approval | exception | policy_change | other
+# ABOUT an object
+target_type: own_company | buyer | supplier | product | opportunity | project | policy | subscription | other
+target_id: null
+# Dimensions
+own_company_id: null   # OWN-<COUNTRY>-<SLUG>
+country_code: null     # ISO 3166-1 alpha-2
+sector: null
+domain: null
+industry: null
+# BINDS an owner
+owner: null
+authority_limit: null
+recommended_by: null   # assistant/persona, if any
+# State and SUPERSEDES
+state: proposed        # proposed | active | superseded
+supersedes_decision_id: null
+superseded_by_decision_id: null
+# Evidence and expiry
+evidence: []           # [{source: "", provenance_tier: verified | reported | inferred}]
+decided_on: null       # YYYY-MM-DD, set when state becomes active
+review_date: null
+expires_at: null
+outcome: pending       # pending | won | lost | not_applicable
+related_ids: []
+---
+
+# <Decision title>
+
+## Decision
+
+_What was decided, in one or two sentences._
+
+## About
+
+- Target: `<target_type>` `<target_id>`
+- Own company: `<own_company_id>`
+
+## Owner and authority
+
+- Owner:
+- Authority limit:
+- Approved by (when moved to active):
+
+## Options considered
+
+## Rationale
+
+## Assumptions (and how each could be checked)
+
+## Evidence
+
+| Source | Provenance tier | Notes |
+|---|---|---|
+| | verified / reported / inferred | |
+
+## Supersedes
+
+_Older decision replaced by this one, if any._
+
+## Review / expiry
+
+- Review date:
+- Expires at:
+
+## Outcome
+
+_Fill in when known._

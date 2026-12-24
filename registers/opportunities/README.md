@@ -5,7 +5,8 @@ One Markdown file per opportunity: `OPP-<YEAR>-<SEQ>.md` (e.g., `OPP-2026-001.md
 ## Rules
 
 - Create an `OPP-*` record only after the intake skill (`skills/intake-opportunity.md`) has checked the registry and existing records for a match, and the owner has confirmed creation.
-- Reference entities only by canonical IDs (`ENT-BUY-*`, `ENT-SUP-*`, `PRD-*`). Add new aliases to `registry/` instead of inventing new names.
+- Tag every record with its dimensions: `own_company_id`, `country_code`, `sector`, `domain`, `industry`.
+- Reference entities only by canonical IDs (`OWN-*`, `ENT-BUY-*`, `ENT-SUP-*`, `PRD-*`). Add new aliases to `registry/` instead of inventing new names.
 - Every factual claim (deadline, value, requirement) carries a source and a provenance tier: `verified`, `reported`, or `inferred`.
 - Scores follow `policies/scoring-rubric.md` and record the rubric version used.
 - Bid/no-bid decisions are logged in `registers/decisions/` and linked from the opportunity.
@@ -18,8 +19,12 @@ One Markdown file per opportunity: `OPP-<YEAR>-<SEQ>.md` (e.g., `OPP-2026-001.md
 id: OPP-2026-001
 title: ""
 status: intake | qualifying | pursuing | submitted | won | lost | no_bid | cancelled
+own_company_id: OWN-...
 buyer_id: ENT-BUY-...
-country: BD
+country_code: <CC>
+sector: null
+domain: null
+industry: null
 product_ids: []
 supplier_candidates: []
 source_refs: []

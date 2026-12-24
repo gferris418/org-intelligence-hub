@@ -1,11 +1,12 @@
 ---
 id: NOTE-YYYYMMDD-NNN
 title: ""
+own_company_ids: []   # OWN-<COUNTRY>-<SLUG> values this note relates to
+country_code: null    # ISO 3166-1 alpha-2
 format: email | tender_notice | tender_document | article | brochure | meeting_note | other
 domain: ""
 industry: ""
 sector: ""
-geography: BD
 entity_ids: []
 opportunity_ids: []
 project_ids: []
@@ -35,7 +36,7 @@ _Neutral summary of what the source says._
 
 ## Relevance
 
-_Why this matters for focus buyers/products or open opportunities._
+_Why this matters for the relevant company, focus buyers/products, or open opportunities._
 
 ## Signals
 

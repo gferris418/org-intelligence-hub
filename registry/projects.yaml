@@ -2,7 +2,7 @@
 # ID format: PRJ-<YEAR>-<SEQ>   (SEQ = 3-digit sequence within the year)
 # A project is created only when an opportunity (OPP-*) is won.
 # Detailed delivery workspace lives in registers/projects/<PRJ-ID>/.
-schema_version: 1
+schema_version: 2
 id_format: "PRJ-<YEAR>-<SEQ>"
 next_sequence:
   "2026": 1
@@ -10,6 +10,11 @@ entry_schema:
   id: "PRJ-<YEAR>-<SEQ> (required, immutable, unique)"
   title: "Internal project title (required)"
   opportunity_id: "Source OPP-* ID (required)"
+  own_company_id: "OWN-* ID of our operating company delivering the project (required)"
+  country_code: "ISO 3166-1 alpha-2 of the buyer/delivery country"
+  sector: "Sector"
+  domain: "Domain"
+  industry: "Industry"
   buyer_id: "ENT-BUY-* ID (required)"
   product_ids: "List of PRD-* IDs"
   supplier_ids: "List of ENT-SUP-* IDs"
@@ -21,4 +26,8 @@ entry_schema:
   start_date: "YYYY-MM-DD"
   end_date: "YYYY-MM-DD or null"
   workspace_path: "registers/projects/<PRJ-ID>/"
+  version: "Record version, e.g. 1"
+  steward: "Person or role accountable for this record"
+  source_of_record: "Contract / PO document reference"
+  verified_at: "YYYY-MM-DD or null"
 projects: []

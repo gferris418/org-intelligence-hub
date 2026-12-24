@@ -49,6 +49,6 @@ status: open | fixed | wont_fix
 
 ## Lean metrics used in evaluation
 
-Citation/provenance accuracy · task success rate on real cases · overnight batch error rate · free-tier quota and rate-limit hits · acceptance rate · human escalation rate · qualified tenders surfaced early · weekly hours saved. Format: `telemetry/schema.json`.
+Citation/provenance accuracy · task success rate on real cases · overnight batch error rate · free-tier quota and rate-limit hits · acceptance rate · human escalation rate · qualified opportunities surfaced early · weekly hours saved. Format: `telemetry/schema.json`.
 
 No replay cases recorded yet.

@@ -2,9 +2,11 @@
 
 Model-agnostic AI intelligence, canonical entity registry, and opportunity management policy hub.
 
-This repository is the **policy and context hub** for the AI Intelligence & Opportunity System (Paper Definition v0.3). It holds guidelines, schemas, canonical IDs, scoring rubrics, personas, skills, and human-readable shared state. AI assistants (Grok, Gemini, Claude, and others) and workflow automations **execute against these rules**; the repo itself is not an execution monolith. Updating one policy here updates every agent without redeploying code.
+This repository is the **policy and context hub** for the AI Intelligence & Opportunity System (Paper Definition v0.3, extended for multi-company and domain-neutral operation). It holds guidelines, schemas, canonical IDs, scoring rubrics, personas, skills, and human-readable shared state. AI assistants (Grok, Gemini, Claude, and others) and workflow automations **execute against these rules**; the repo itself is not an execution monolith. Updating one policy here updates every agent without redeploying code.
 
-Primary structured database: **Neon (Serverless Postgres + pgvector)**. See `db/neon-schema.sql`.
+The core is **multi-company, multi-country, multi-sector, and domain-neutral**. Country-, sector-, and domain-specific knowledge lives in pluggable packs under `knowledge/domains/`.
+
+Primary structured database: **Neon (Serverless Postgres + pgvector)**. See `db/README.md` and `db/neon-schema.sql`.
 
 ---
 
@@ -14,11 +16,12 @@ Any connected AI assistant starts a session by reading, in this order:
 
 1. `state/current.md` — active work, recent decisions, open questions.
 2. `policies/security-approvals.md` — what you may do automatically vs. what needs human approval.
-3. `catalog/storage-routing.yaml` — where each data class lives (GitHub, Neon, M365, local desktop) and the **credential pointer** (never a raw secret).
-4. `catalog/connectors-skills.md` — which tools and skills you may use, and for what.
-5. The persona file for the role you were asked to play (`personas/`).
-6. The skill for the task (`skills/`), plus `registry/` files needed to resolve entities to canonical IDs.
-7. Relevant `knowledge/domains/` packs before doing research; check internal knowledge before going to the web.
+3. `policies/agent-operations.md` — model routing, context trimming, reranking, and output guardrails.
+4. `catalog/storage-routing.yaml` — where each data class lives (GitHub, Neon, M365, local desktop) and the **credential pointer** (never a raw secret).
+5. `catalog/connectors-skills.md` — which tools and skills you may use, and for what.
+6. The persona file for the role you were asked to play (`personas/`).
+7. The skill for the task (`skills/`, see `skills/README.md`), plus `registry/` files needed to resolve entities to canonical IDs.
+8. Only the `knowledge/domains/` packs matching the active `own_company_id`, `country_code`, and `domain` slice; check internal knowledge before going to the web.
 
 If a file you need does not exist or is empty, say so and ask. Do not fill gaps from generic model memory and present them as system facts.
 
@@ -27,24 +30,54 @@ If a file you need does not exist or is empty, say so and ask. Do not fill gaps 
 Before ending a session (or switching to another assistant):
 
 1. Update `state/current.md`: what was done, decisions made, open questions, next steps, and who/what is blocked.
-2. Append one entry to `state/handoff-log.md` (date/time in Asia/Dhaka, assistant name, summary, files touched).
-3. Record bid/no-bid or other business decisions in `registers/decisions/` using the decision log format.
+2. Append one entry to `state/handoff-log.md` (date/time with time zone, assistant name, summary, files touched).
+3. Record bid/no-bid or other business decisions in `registers/decisions/` using `templates/decision.md`.
 4. Leave no raw secrets, tokens, or credentials in any file. Use pointers only (see `catalog/storage-routing.yaml`).
 5. Commit with a clear message. Changes to policies, registry IDs, or approval rules should be reviewable by the owner.
 
 ## Core principles
 
 - **Policy hub, not execution monolith.** Rules live here; agents and automations execute them.
+- **Multi-dimensional and domain-neutral.** Every record carries `own_company_id`, `country_code`, `sector`, `domain`, and `industry` tags, so the same core works for multiple operating companies, countries, sectors, domains, and industries.
+- **Modular.** Knowledge is organized as pluggable domain packs; skills are small and grouped by lifecycle stage.
+- **Hybrid and interoperable.** Cloud, Microsoft 365, and local storage coexist; plain Markdown, YAML, JSON, and SQL keep the hub usable by any assistant or tool.
 - **Self-contained agent enablement.** `knowledge/`, `skills/`, `policies/`, and `registry/` give agents the domain knowledge and procedures they need so they do not drift or rely on model memory.
 - **Model-agnostic continuity.** `state/current.md` lets work resume cleanly across Grok, Gemini, and Claude.
+- **Two ontologies.** The **Business Ontology** (`registry/`, `entities`) says what exists; the **Decision Ontology** (`registers/decisions/`) says what was decided, about which object, by whom, on what evidence, and until when.
 - **Information science discipline.** Every email, tender, product note, and web update is classified by domain, industry, sector, and format, stored as readable Markdown alongside structured records.
-- **From data lake to decision engine.** Collection feeds tender scoring, demand forecasting, and win/loss feedback loops.
+- **From data lake to decision engine.** Collection feeds opportunity scoring, demand forecasting, and win/loss feedback loops.
 - **Lean Data Fabric (no rip-and-replace).** `catalog/storage-routing.yaml` and `registry/` connect data where it already lives (M365 SharePoint/Outlook, Linear, Neon, local desktop) instead of migrating it into one store.
 - **One clean tool per tier.** Microsoft 365 Business Basic plus free tiers on GitHub, Cloudflare, Linear, and Neon; memory and state stay decoupled from any single model.
-- **Start as a skill, promote to an agent.** Skills (`skills/*.md`) stay under 500 lines and use scripts for fixed steps. Promote to an autonomous agent only when a job needs its own tools, loop, or permissions, and always with a hard turn cap and an independent checker.
+- **Start as a skill, promote to an agent.** Skills stay under 500 lines and use scripts for fixed steps. Promote to an autonomous agent only when a job needs its own tools, loop, or permissions, and always with a hard turn cap and an independent checker.
 - **Hybrid Orchestration + Choreography.** Strict step-by-step orchestration with human-in-the-loop on the critical path (intake, validation, approval, outreach, bid decisions). Async workers (GitHub Actions, Cloudflare Workers, Power Automate) handle indexing, tagging, and notifications.
 - **3-tier Trust Stack.** Trust in Information → Trust in Intelligence → Trust in Actions; each tier inherits the one below.
 - **External verification.** Validate outside the LLM: deterministic schema checks, reproducible failure replays, data lineage, and real business outcomes (see `evals/README.md`).
+
+## Dimensions
+
+| Tag | Meaning | Example shape |
+|---|---|---|
+| `own_company_id` | Which of our operating companies the record belongs to (`registry/companies.yaml`) | `OWN-<COUNTRY>-<SLUG>` |
+| `country_code` | ISO 3166-1 alpha-2 country | `<CC>` |
+| `sector` | Buyer or market segment | free text label |
+| `domain` | Broad subject area | free text label |
+| `industry` | Commercial industry | free text label |
+
+These tags appear on registry entries, register records, templates, and SQL tables.
+
+## Two ontologies
+
+**Business Ontology — what exists.** Objects: our companies (`OWN-*`), buyers (`ENT-BUY-*`), suppliers (`ENT-SUP-*`), products (`PRD-*`), opportunities (`OPP-*`), projects (`PRJ-*`). Every object carries:
+- a versioned definition (`version`)
+- a steward who answers for it (`steward`)
+- a source of record (`source_of_record`) and a verified date (`verified_at`)
+
+**Decision Ontology — what was decided.** Decisions, commitments, policies, exceptions, approvals, and outcomes. A decision is **about** an object, **binds** an owner, and **supersedes** an older one. Every decision carries:
+- `state`: `proposed`, `active`, or `superseded`
+- `owner` and `authority_limit`
+- `evidence`, `review_date`, and `expires_at`
+
+Agent test: when asked why something was decided, name the decision, who approved it, on what evidence, and when it expires. See `registers/decisions/README.md`.
 
 ## MCP 3-primitive map
 
@@ -66,51 +99,53 @@ org-intelligence-hub/
 ├── state/
 │   ├── current.md                # Human-readable handoff state
 │   └── handoff-log.md            # Chronological audit trail across assistants
-├── registry/
-│   ├── buyers.yaml               # Canonical buyer/ministry/department IDs + aliases
+├── registry/                     # Business Ontology
+│   ├── companies.yaml            # Our own operating companies (OWN-*)
+│   ├── buyers.yaml               # Canonical buyer/organization IDs + aliases
 │   ├── suppliers.yaml            # Canonical vendor/manufacturer IDs + aliases
 │   ├── products.yaml             # Canonical product & capability taxonomy
 │   └── projects.yaml             # PRJ-* master index
 ├── registers/
 │   ├── opportunities/            # OPP-* pursuit records (Markdown + frontmatter)
 │   ├── projects/                 # PRJ-* delivery workspaces
-│   └── decisions/                # Bid/no-bid decision & assumption logs
+│   └── decisions/                # Decision Ontology: decision & assumption logs
 ├── knowledge/
-│   ├── domains/                  # Grounded domain/sector/ministry reference packs
+│   ├── domains/                  # Pluggable country/sector/domain packs (starter: bangladesh-maritime-gov.md)
 │   └── patterns/                 # Evaluated analytical & database patterns
-├── skills/                       # Reusable step-by-step agent skills
-├── policies/                     # Information science, intake, scoring, security & approvals
+├── skills/                       # Reusable step-by-step agent skills, grouped by lifecycle (see skills/README.md)
+├── policies/                     # Information science, intake, scoring, security & approvals, agent operations
 ├── personas/                     # CEO advisor, researcher, project coordinator
 ├── catalog/                      # Platforms, connectors/skills, storage routing, subscriptions
-├── templates/                    # Opportunity, project delivery, intelligence note
+├── templates/                    # Opportunity, project delivery, intelligence note, decision
 ├── db/
+│   ├── README.md                 # Neon provisioning and usage guidelines
 │   └── neon-schema.sql           # Neon Postgres + pgvector schema
 ├── telemetry/
 │   └── schema.json               # Run log format for the 8 lean telemetry metrics
 ├── evals/
 │   └── README.md                 # External verification & failure replay guide
 └── .github/workflows/
-    └── validate.yml              # Deterministic CI: YAML/JSON syntax + secret scan
+    └── validate.yml              # Deterministic CI: YAML/JSON syntax, canonical IDs, secret scan
 ```
 
 ## Canonical ID conventions
 
-| Entity | Format | Example |
+| Entity | Format | Example shape |
 |---|---|---|
-| Buyer / Ministry / Department | `ENT-BUY-<COUNTRY>-<SLUG>` | `ENT-BUY-BD-NAVY` |
+| Own operating company | `OWN-<COUNTRY>-<SLUG>` | `OWN-<COUNTRY>-<SLUG>` |
+| Buyer / customer organization | `ENT-BUY-<COUNTRY>-<SLUG>` | `ENT-BUY-<COUNTRY>-<SLUG>` |
 | Vendor / Supplier | `ENT-SUP-<COUNTRY>-<SLUG>` | `ENT-SUP-<COUNTRY>-<SLUG>` |
-| Product / Capability | `PRD-<DOMAIN>-<SLUG>` | `PRD-MAR-COASTAL-RADAR` |
-| Opportunity | `OPP-<YEAR>-<SEQ>` | `OPP-2026-001` |
-| Project (Won) | `PRJ-<YEAR>-<SEQ>` | `PRJ-2026-001` |
+| Product / Capability | `PRD-<DOMAIN>-<SLUG>` | `PRD-<DOMAIN>-<SLUG>` |
+| Opportunity | `OPP-<YEAR>-<SEQ>` | `OPP-<YEAR>-001` |
+| Project (Won) | `PRJ-<YEAR>-<SEQ>` | `PRJ-<YEAR>-001` |
+| Decision | `DEC-<YEAR>-<SEQ>` | `DEC-<YEAR>-001` |
 
-IDs are immutable once assigned. Names, spellings, abbreviations, and Bangla names are stored as aliases.
+`<COUNTRY>` is an ISO 3166-1 alpha-2 code. IDs are immutable once assigned. Names, spellings, abbreviations, and local-language names are stored as aliases.
 
-## Initial focus domains
+## Domain packs
 
-1. Bangladesh Navy / Maritime — `ENT-BUY-BD-NAVY`, `ENT-BUY-BD-BCG`, `ENT-BUY-BD-MOS`
-2. Bangladesh Government Ministries & Agencies — `ENT-BUY-BD-MOD`, `ENT-BUY-BD-MHA`, `ENT-BUY-BD-DGDP`
-3. Defense, Radar & Security Equipment — `PRD-MAR-COASTAL-RADAR`, `PRD-MAR-VTS`, `PRD-SEC-BORDER-SURV`, `PRD-DEF-COMMS`
+Country- and domain-specific scope lives in `knowledge/domains/`, indexed in `knowledge/domains/README.md`. The starter pack is `knowledge/domains/bangladesh-maritime-gov.md`; its seeded buyers and products are in `registry/`, tagged by `country_code` and `domain`.
 
 ## Status
 
-Scaffold only (v0.3 on paper → repository initialized Dec 24, 2026). No opportunities, suppliers, projects, or intelligence notes have been recorded yet. See `state/current.md` for open decisions.
+Scaffold (initialized Dec 24, 2026; multi-company, domain-neutral update the same day). No own companies, opportunities, suppliers, projects, or decisions have been recorded yet. See `state/current.md` for open decisions.

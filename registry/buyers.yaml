@@ -1,9 +1,20 @@
 # Canonical buyer / ministry / department registry
 # ID format: ENT-BUY-<COUNTRY>-<SLUG>   (COUNTRY = ISO 3166-1 alpha-2)
-# IDs are immutable once assigned. Add spelling variants, abbreviations, and
-# Bangla names as aliases. Do not record facts about a buyer here without a
-# source; put sourced facts in knowledge/domains/ or intelligence notes.
-schema_version: 1
+# Part of the Business Ontology. IDs are immutable once assigned. Add spelling
+# variants, abbreviations, and local-language names as aliases. Do not record
+# facts about a buyer here without a source; put sourced facts in
+# knowledge/domains/ packs or intelligence notes.
+#
+# Dimension tags on every entry:
+#   country_code     ISO 3166-1 alpha-2 of the buyer
+#   sector           buyer/market segment
+#   domain           broad subject area
+#   industry         commercial industry
+#   own_company_ids  OWN-* IDs of our operating companies that pursue this buyer
+#                    (empty = not yet assigned to a specific company)
+# Business Ontology object metadata on every entry:
+#   version, steward, source_of_record, verified_at
+schema_version: 2
 id_format: "ENT-BUY-<COUNTRY>-<SLUG>"
 focus_domains:
   - id: FOCUS-BD-MARITIME
@@ -13,7 +24,11 @@ focus_domains:
 buyers:
   - id: ENT-BUY-BD-NAVY
     name: Bangladesh Navy
-    country: BD
+    country_code: BD
+    sector: "defense"
+    domain: maritime
+    industry: defense
+    own_company_ids: []
     type: armed_force
     focus_domains: [FOCUS-BD-MARITIME]
     parent: ENT-BUY-BD-MOD
@@ -24,11 +39,19 @@ buyers:
       - NHQ
       - বাংলাদেশ নৌবাহিনী
     status: seeded
+    version: 1
+    steward: owner
+    source_of_record: "Owner selection (2026-12-24); names not yet verified against an official source"
+    verified_at: null
     notes: "Seed entry from owner selection on 2026-12-24. Parent relationship reflects the commonly used English names only; verify organizational placement from an official source before relying on it."
 
   - id: ENT-BUY-BD-BCG
     name: Bangladesh Coast Guard
-    country: BD
+    country_code: BD
+    sector: "maritime security"
+    domain: maritime
+    industry: security
+    own_company_ids: []
     type: maritime_law_enforcement
     focus_domains: [FOCUS-BD-MARITIME]
     parent: null
@@ -38,11 +61,19 @@ buyers:
       - Coast Guard Bangladesh
       - বাংলাদেশ কোস্ট গার্ড
     status: seeded
+    version: 1
+    steward: owner
+    source_of_record: "Owner selection (2026-12-24); names not yet verified against an official source"
+    verified_at: null
     notes: "Seed entry from owner selection on 2026-12-24."
 
   - id: ENT-BUY-BD-MOS
     name: Ministry of Shipping
-    country: BD
+    country_code: BD
+    sector: "transport & shipping"
+    domain: maritime
+    industry: government
+    own_company_ids: []
     type: ministry
     focus_domains: [FOCUS-BD-MARITIME, FOCUS-BD-GOV]
     parent: null
@@ -52,11 +83,19 @@ buyers:
       - MOS Bangladesh
       - নৌপরিবহন মন্ত্রণালয়
     status: seeded
+    version: 1
+    steward: owner
+    source_of_record: "Owner selection (2026-12-24); names not yet verified against an official source"
+    verified_at: null
     notes: "Seed entry from owner selection on 2026-12-24."
 
   - id: ENT-BUY-BD-MOD
     name: Ministry of Defence
-    country: BD
+    country_code: BD
+    sector: "defense"
+    domain: defense
+    industry: government
+    own_company_ids: []
     type: ministry
     focus_domains: [FOCUS-BD-GOV]
     parent: null
@@ -67,11 +106,19 @@ buyers:
       - MOD Bangladesh
       - প্রতিরক্ষা মন্ত্রণালয়
     status: seeded
+    version: 1
+    steward: owner
+    source_of_record: "Owner selection (2026-12-24); names not yet verified against an official source"
+    verified_at: null
     notes: "Seed entry from owner selection on 2026-12-24."
 
   - id: ENT-BUY-BD-MHA
     name: Ministry of Home Affairs
-    country: BD
+    country_code: BD
+    sector: "internal security"
+    domain: security
+    industry: government
+    own_company_ids: []
     type: ministry
     focus_domains: [FOCUS-BD-GOV]
     parent: null
@@ -81,11 +128,19 @@ buyers:
       - MHA Bangladesh
       - স্বরাষ্ট্র মন্ত্রণালয়
     status: seeded
+    version: 1
+    steward: owner
+    source_of_record: "Owner selection (2026-12-24); names not yet verified against an official source"
+    verified_at: null
     notes: "Seed entry from owner selection on 2026-12-24."
 
   - id: ENT-BUY-BD-DGDP
     name: Directorate General of Defence Purchase
-    country: BD
+    country_code: BD
+    sector: "defense procurement"
+    domain: defense
+    industry: government
+    own_company_ids: []
     type: procurement_agency
     focus_domains: [FOCUS-BD-GOV, FOCUS-BD-MARITIME]
     parent: null
@@ -94,4 +149,8 @@ buyers:
       - Directorate General Defence Purchase
       - DGDP
     status: seeded
+    version: 1
+    steward: owner
+    source_of_record: "Owner selection (2026-12-24); names not yet verified against an official source"
+    verified_at: null
     notes: "Seed entry from owner selection on 2026-12-24. Verify organizational placement from an official source before recording it."

@@ -1,12 +1,12 @@
 # Skill: Intake Opportunity
 
-Version: 0.1 · Type: skill (no dedicated tools, loop, or permissions) · Owner approval required at marked gates.
+Version: 0.2 · Type: skill (no dedicated tools, loop, or permissions) · Lifecycle stage: define (see `skills/README.md`) · Owner approval required at marked gates.
 
-Turns a raw prompt, email, or document (for example, a mention of coastal surveillance radar) into a tracked opportunity, a supplier shortlist, and a staff assignment without losing context.
+Turns a raw prompt, email, or document into a tracked opportunity, a supplier shortlist, and a staff assignment without losing context. Domain-neutral: works for any operating company, country, sector, or domain.
 
 ## Before you start
 
-Read, in order: `state/current.md`, `policies/security-approvals.md`, `policies/intake-workflow.md`, `registry/buyers.yaml`, `registry/products.yaml`, `registry/suppliers.yaml`, `catalog/storage-routing.yaml`.
+Read, in order: `state/current.md`, `policies/security-approvals.md`, `policies/intake-workflow.md`, `policies/agent-operations.md`, `registry/companies.yaml`, `registry/buyers.yaml`, `registry/products.yaml`, `registry/suppliers.yaml`, `catalog/storage-routing.yaml`.
 
 ## Operating rule: hybrid clarification
 
@@ -16,6 +16,15 @@ Read, in order: `state/current.md`, `policies/security-approvals.md`, `policies/
 
 ## Steps
 
+### 0. Establish dimensions
+
+Identify, or ask:
+- Our operating company → `own_company_id` (`OWN-*`). If no own companies are registered yet, note that and continue with `own_company_id` unset.
+- Country → `country_code` (ISO 3166-1 alpha-2).
+- Sector, domain, industry.
+
+Load only the registry entries and domain pack(s) for this slice (context trimming).
+
 ### 1. Clarify intent (Router)
 
 Ask whether the input is:
@@ -24,31 +33,30 @@ Ask whether the input is:
 
 If (a): switch to the knowledge loop — search `knowledge/` and Neon first, fill gaps with sourced web research, and offer a recurring subscription (see `catalog/subscriptions.yaml`). Stop this skill.
 
-### 2. Scope country, buyer, and product
+### 2. Scope buyer and product
 
 If (b), identify:
-- Target country (ISO code, e.g., `BD`).
 - Buyer → resolve to `ENT-BUY-*` using `registry/buyers.yaml` and its aliases.
 - Product/capability → resolve to `PRD-*` using `registry/products.yaml`.
-- Any tender reference, deadline, or source document provided.
+- Any tender or request reference, deadline, or source document provided.
 
-If the buyer or product cannot be resolved, ask. If it is genuinely new, propose a new canonical ID and aliases, and ask for confirmation before adding it to the registry.
+If the buyer or product cannot be resolved, ask. If it is genuinely new, propose a new canonical ID, aliases, and dimension tags, and ask for confirmation before adding it to the registry.
 
 Branching example: if the buyer is unknown, ask for the buyer before asking buyer-specific questions (deadline format, procurement channel).
 
-### 3. Check existing records (registry + database)
+### 3. Check existing records (registry + database + decisions)
 
 Before creating anything, look up:
-- Existing `OPP-*` records in `registers/opportunities/` (and Neon `opportunities`, if connected) for the same buyer, product, or tender reference.
-- Past tenders and known suppliers linked to this buyer/product (`entity_edges`, `registers/decisions/`).
-- Prior decisions and assumptions that explain why similar opportunities were bid or skipped.
+- Existing `OPP-*` records in `registers/opportunities/` (and Neon `opportunities`, if connected) for the same company, buyer, product, or reference.
+- Past opportunities and known suppliers linked to this buyer/product (`entity_edges`).
+- Decisions in `registers/decisions/` about this buyer/product: active decisions, superseded ones, and their outcomes.
 
 If a match exists, present it and ask whether to update it instead of creating a new record.
 
 ### 4. Confirm and log the opportunity (approval gate)
 
 If no match exists:
-1. Draft the record using `templates/opportunity.md` with canonical IDs and sources (provenance tier on each fact).
+1. Draft the record using `templates/opportunity.md` with dimension tags, canonical IDs, and sources (provenance tier on each fact).
 2. **Ask the owner to confirm creation.**
 3. On confirmation, assign the next `OPP-<YEAR>-<SEQ>`, save it in `registers/opportunities/`, and mirror it to Linear if Linear is connected and approved.
 4. Emit an event (or note in the record) so async workers can index and tag it later.
@@ -62,7 +70,7 @@ If no match exists:
 
 ### 6. Score fit (optional at intake)
 
-Apply `policies/scoring-rubric.md`, record the score and rubric version on the opportunity. Have the score checked against the rubric by a separate evaluator pass before presenting high-stakes recommendations.
+Apply `policies/scoring-rubric.md` using the focus list of the matching domain pack; record the score, rubric version, and pack. Have the score checked against the rubric by a separate evaluator pass before presenting high-stakes recommendations.
 
 ### 7. Assign staff and prepare outreach (approval gates)
 
@@ -74,14 +82,15 @@ Only after the owner approves:
 
 ## Output
 
-- Resolved canonical IDs (buyer, products, suppliers).
+- Dimension tags and resolved canonical IDs (own company, buyer, products, suppliers).
 - `OPP-*` record created or updated (after confirmation), or a clear statement that creation was declined/deferred.
 - Supplier shortlist with sources.
 - Pending approvals listed explicitly.
+- Output guardrails passed: canonical IDs valid, citations present (see `policies/agent-operations.md`).
 - Update to `state/current.md` if the session ends.
 
 ## Stop conditions
 
-- Stop and ask if intent, buyer, or product is ambiguous after one clarification round.
+- Stop and ask if intent, company, country, buyer, or product is ambiguous after one clarification round.
 - Stop before any write the owner has not confirmed.
 - Stop and escalate if the input appears to contain credentials or restricted material.

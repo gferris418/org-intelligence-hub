@@ -6,7 +6,7 @@ Every connected platform, connector, skill, and role is listed with its purpose 
 
 | Skill | Purpose | Allowed actions | Approval gates |
 |---|---|---|---|
-| `skills/intake-opportunity.md` | Turn an input into a tracked opportunity and supplier shortlist | Read repo/registry/DB; draft records and outreach | Confirm `OPP-*` creation; confirm new registry entries; approve assignment; human approval for any send |
+| `skills/intake-opportunity.md` | Turn an input into a tracked opportunity and supplier shortlist (lifecycle: define; see `skills/README.md`) | Read repo/registry/DB; draft records and outreach | Confirm `OPP-*` creation; confirm new registry entries; approve assignment; human approval for any send |
 
 ## Personas
 
@@ -30,7 +30,7 @@ Every connected platform, connector, skill, and role is listed with its purpose 
 
 ## MCP primitives (target)
 
-- **Resources:** `state/`, `registry/`, `knowledge/`, `policies/`, `catalog/`
+- **Resources:** `state/`, `registry/`, `knowledge/`, `policies/`, `catalog/`, `registers/decisions/`
 - **Prompts:** `skills/`, `personas/`, `templates/`
 - **Tools:** governed writes to registers/Neon, Linear task creation, email draft creation
 

@@ -1,10 +1,22 @@
-# Domain Pack: Bangladesh Maritime & Government Procurement
+# Domain Pack (starter): Bangladesh Maritime & Government Procurement
 
-Status: starting notes (scope only). This file intentionally contains **no facts, figures, or statistics**. Add content only with a source and provenance tier.
+Pack ID: `bd-maritime-gov` · Status: starter pack, starting notes only (scope). This file intentionally contains **no facts, figures, or statistics**. Add content only with a source and provenance tier.
+
+## This is one pluggable domain pack among many
+
+The core of this repository (policies, skills, templates, schema) is **domain-neutral**. Country-, sector-, and domain-specific knowledge lives in modular packs under `knowledge/domains/`. This pack is the first starter pack, chosen by the owner on 2026-12-24. Other countries, sectors, domains, or industries get their own packs without changing core rules.
+
+Pack conventions:
+- One pack per country + domain combination, named `<country_code>-<domain-slug>` (for example `bd-maritime-gov`). This file keeps its original name for continuity; new packs may use a folder such as `knowledge/domains/<country_code>-<domain-slug>/README.md`.
+- A pack lists its focus buyers and products by canonical ID; the entries themselves live in `registry/`, tagged with `country_code`, `sector`, `domain`, `industry`, and `own_company_ids`.
+- A pack may define its own focus list and scoring adjustments for `policies/scoring-rubric.md`, as long as it does not change the core scoring procedure.
+- Packs can be activated per `own_company_id`. See `knowledge/domains/README.md`.
+
+Dimensions of this pack: `country_code: BD` · domains: maritime, defense, security · `own_company_ids`: not yet assigned.
 
 ## Scope
 
-Initial focus domains selected by the owner on 2026-12-24:
+Initial focus domains in this starter pack selected by the owner on 2026-12-24:
 
 1. **Bangladesh Navy / Maritime**
    - `ENT-BUY-BD-NAVY` — Bangladesh Navy

@@ -1,10 +1,22 @@
 -- org-intelligence-hub: Neon (Serverless Postgres + pgvector) schema
--- Paper Definition v0.3. Apply to a fresh Neon database:
+-- Schema version: 2 (multi-company, domain-neutral; Business + Decision Ontology)
+-- Apply to a fresh Neon database (see db/README.md):
 --   psql "$DB_PRIMARY_URL" -f db/neon-schema.sql
 -- The connection string is a secret: keep it in GitHub Secrets / local .env only.
 --
+-- This file defines the schema for a NEW database. If an earlier version was
+-- already applied, write a migration instead of re-running this file.
+--
 -- Conventions
---   * Canonical IDs are text primary keys (ENT-BUY-*, ENT-SUP-*, PRD-*, OPP-*, PRJ-*).
+--   * Canonical IDs are text primary keys:
+--       OWN-*  our operating companies      ENT-BUY-*  buyers
+--       ENT-SUP-*  suppliers                PRD-*  products
+--       OPP-*  opportunities                PRJ-*  projects        DEC-*  decisions
+--   * Dimensions on records: own_company_id(s), country_code, sector, domain, industry.
+--   * Business Ontology metadata: version, steward, source_of_record, verified_at.
+--   * Decision Ontology: a decision is ABOUT an object (target_type, target_id),
+--     BINDS an owner (owner, authority_limit), and SUPERSEDES an older one
+--     (state, supersedes_decision_id); evidence, review_date, expires_at.
 --   * provenance_tier: verified | reported | inferred
 --   * Bi-temporal facts: effective_date (when true) vs captured_at (when learned).
 --   * Embeddings: pgvector column without fixed dimension until the embedding
@@ -17,22 +29,53 @@ CREATE EXTENSION IF NOT EXISTS vector;
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
 
 -- ---------------------------------------------------------------------------
--- Canonical entities (buyers, ministries, suppliers, products)
+-- Own operating companies (OWN-*)  -- Business Ontology
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS own_companies (
+    id                      text PRIMARY KEY CHECK (id ~ '^OWN-[A-Z]{2}-[A-Z0-9-]+$'),
+    name                    text NOT NULL,
+    country_code            text CHECK (country_code ~ '^[A-Z]{2}$'),
+    countries_of_operation  text[] NOT NULL DEFAULT '{}',
+    subtype                 text,              -- holding, operating, subsidiary, joint_venture, branch, other
+    parent_own_company_id   text REFERENCES own_companies (id),
+    sectors                 text[] NOT NULL DEFAULT '{}',
+    domains                 text[] NOT NULL DEFAULT '{}',
+    industries              text[] NOT NULL DEFAULT '{}',
+    status                  text NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'inactive', 'planned')),
+    attributes              jsonb NOT NULL DEFAULT '{}'::jsonb,
+    version                 integer NOT NULL DEFAULT 1,
+    steward                 text,
+    source_of_record        text,
+    verified_at             date,
+    captured_at             timestamptz NOT NULL DEFAULT now(),
+    updated_at              timestamptz NOT NULL DEFAULT now()
+);
+
+-- ---------------------------------------------------------------------------
+-- Canonical entities (buyers, suppliers, products)  -- Business Ontology
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS entities (
     id                text PRIMARY KEY,
     entity_type       text NOT NULL CHECK (entity_type IN ('buyer', 'supplier', 'product')),
     name              text NOT NULL,
-    country           text,
-    subtype           text,                 -- e.g., ministry, armed_force, manufacturer, domain category
+    country_code      text CHECK (country_code ~ '^[A-Z]{2}$'),
+    sector            text,
+    domain            text,
+    industry          text,
+    own_company_ids   text[] NOT NULL DEFAULT '{}',   -- OWN-* IDs (validated by application/CI; arrays cannot use FK)
+    subtype           text,                 -- e.g., organization type, manufacturer, category
     parent_id         text REFERENCES entities (id),
-    focus_domains     text[] NOT NULL DEFAULT '{}',
+    focus_domains     text[] NOT NULL DEFAULT '{}',   -- focus list IDs from domain packs
     status            text NOT NULL DEFAULT 'seeded'
                       CHECK (status IN ('seeded', 'candidate', 'verified', 'inactive', 'superseded')),
     superseded_by     text REFERENCES entities (id),
     attributes        jsonb NOT NULL DEFAULT '{}'::jsonb,
     source            text,
     provenance_tier   text CHECK (provenance_tier IN ('verified', 'reported', 'inferred')),
+    version           integer NOT NULL DEFAULT 1,
+    steward           text,
+    source_of_record  text,
+    verified_at       date,
     effective_date    date,
     captured_at       timestamptz NOT NULL DEFAULT now(),
     updated_at        timestamptz NOT NULL DEFAULT now(),
@@ -46,17 +89,19 @@ CREATE TABLE IF NOT EXISTS entities (
 );
 
 CREATE INDEX IF NOT EXISTS entities_type_idx ON entities (entity_type);
+CREATE INDEX IF NOT EXISTS entities_dims_idx ON entities (country_code, domain, sector);
+CREATE INDEX IF NOT EXISTS entities_own_companies_idx ON entities USING gin (own_company_ids);
 CREATE INDEX IF NOT EXISTS entities_search_idx ON entities USING gin (search_vector);
 CREATE INDEX IF NOT EXISTS entities_name_trgm_idx ON entities USING gin (name gin_trgm_ops);
 
 -- ---------------------------------------------------------------------------
--- Aliases (spellings, abbreviations, Bangla names, brand names)
+-- Aliases (spellings, abbreviations, local-language names, brand names)
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS entity_aliases (
     id             bigserial PRIMARY KEY,
     entity_id      text NOT NULL REFERENCES entities (id) ON DELETE CASCADE,
     alias          text NOT NULL,
-    alias_language text,                    -- e.g., en, bn
+    alias_language text,                    -- ISO 639-1 language code, e.g., en
     source         text,
     captured_at    timestamptz NOT NULL DEFAULT now(),
     UNIQUE (entity_id, alias)
@@ -66,14 +111,17 @@ CREATE INDEX IF NOT EXISTS entity_aliases_alias_trgm_idx ON entity_aliases USING
 CREATE INDEX IF NOT EXISTS entity_aliases_entity_idx ON entity_aliases (entity_id);
 
 -- ---------------------------------------------------------------------------
--- Knowledge graph edges (buyers <-> ministries <-> tenders <-> suppliers <-> products)
--- Endpoints may be entity, opportunity, or project IDs, so they are stored as text.
+-- Knowledge graph edges (own companies <-> buyers <-> organizations <-> tenders <-> suppliers <-> products)
+-- Endpoints may be own company, entity, opportunity, project, or decision IDs, so they are stored as text.
+-- Multi-hop traversal uses recursive CTEs; no separate graph database is needed.
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS entity_edges (
     id               bigserial PRIMARY KEY,
     from_id          text NOT NULL,
-    relation         text NOT NULL,         -- e.g., parent_of, supplies, manufactures, procured, bid_on, won, local_agent_for
+    relation         text NOT NULL,         -- e.g., parent_of, supplies, manufactures, procured, bid_on, won, local_agent_for, pursues
     to_id            text NOT NULL,
+    own_company_id   text REFERENCES own_companies (id),
+    country_code     text CHECK (country_code ~ '^[A-Z]{2}$'),
     attributes       jsonb NOT NULL DEFAULT '{}'::jsonb,
     source           text,
     provenance_tier  text CHECK (provenance_tier IN ('verified', 'reported', 'inferred')),
@@ -94,15 +142,20 @@ CREATE TABLE IF NOT EXISTS opportunities (
     title              text NOT NULL,
     status             text NOT NULL DEFAULT 'intake'
                        CHECK (status IN ('intake', 'qualifying', 'pursuing', 'submitted', 'won', 'lost', 'no_bid', 'cancelled')),
+    own_company_id     text REFERENCES own_companies (id),
     buyer_id           text REFERENCES entities (id),
-    country            text,
+    country_code       text CHECK (country_code ~ '^[A-Z]{2}$'),
+    sector             text,
+    domain             text,
+    industry           text,
     product_ids        text[] NOT NULL DEFAULT '{}',
     supplier_candidates text[] NOT NULL DEFAULT '{}',
     tender_reference   text,
     deadline           date,
     estimated_value    numeric,
     currency           text,
-    focus_status       text CHECK (focus_status IN ('in_focus', 'out_of_focus')),
+    focus_pack         text,
+    focus_status       text CHECK (focus_status IN ('in_focus', 'out_of_focus', 'no_focus_list')),
     fit_score          numeric CHECK (fit_score BETWEEN 0 AND 100),
     rubric_version     text,
     score_breakdown    jsonb,
@@ -111,6 +164,10 @@ CREATE TABLE IF NOT EXISTS opportunities (
     owner              text,
     linear_ref         text,
     record_path        text,                -- registers/opportunities/<id>.md
+    version            integer NOT NULL DEFAULT 1,
+    steward            text,
+    source_of_record   text,
+    verified_at        date,
     created_at         timestamptz NOT NULL DEFAULT now(),
     updated_at         timestamptz NOT NULL DEFAULT now(),
     search_vector      tsvector GENERATED ALWAYS AS (to_tsvector('simple', coalesce(title, '') || ' ' || coalesce(tender_reference, ''))) STORED,
@@ -119,6 +176,7 @@ CREATE TABLE IF NOT EXISTS opportunities (
 
 CREATE INDEX IF NOT EXISTS opportunities_buyer_idx ON opportunities (buyer_id);
 CREATE INDEX IF NOT EXISTS opportunities_status_idx ON opportunities (status);
+CREATE INDEX IF NOT EXISTS opportunities_dims_idx ON opportunities (own_company_id, country_code, domain);
 CREATE INDEX IF NOT EXISTS opportunities_search_idx ON opportunities USING gin (search_vector);
 
 -- ---------------------------------------------------------------------------
@@ -128,7 +186,12 @@ CREATE TABLE IF NOT EXISTS projects (
     id               text PRIMARY KEY CHECK (id ~ '^PRJ-[0-9]{4}-[0-9]{3,}$'),
     title            text NOT NULL,
     opportunity_id   text REFERENCES opportunities (id),
+    own_company_id   text REFERENCES own_companies (id),
     buyer_id         text REFERENCES entities (id),
+    country_code     text CHECK (country_code ~ '^[A-Z]{2}$'),
+    sector           text,
+    domain           text,
+    industry         text,
     product_ids      text[] NOT NULL DEFAULT '{}',
     supplier_ids     text[] NOT NULL DEFAULT '{}',
     contract_ref     text,
@@ -140,12 +203,17 @@ CREATE TABLE IF NOT EXISTS projects (
     start_date       date,
     end_date         date,
     workspace_path   text,                  -- registers/projects/<id>/
+    version          integer NOT NULL DEFAULT 1,
+    steward          text,
+    source_of_record text,
+    verified_at      date,
     created_at       timestamptz NOT NULL DEFAULT now(),
     updated_at       timestamptz NOT NULL DEFAULT now()
 );
 
 CREATE INDEX IF NOT EXISTS projects_buyer_idx ON projects (buyer_id);
 CREATE INDEX IF NOT EXISTS projects_status_idx ON projects (status);
+CREATE INDEX IF NOT EXISTS projects_dims_idx ON projects (own_company_id, country_code, domain);
 
 -- ---------------------------------------------------------------------------
 -- Intelligence notes (normalized emails, articles, tenders)
@@ -153,11 +221,12 @@ CREATE INDEX IF NOT EXISTS projects_status_idx ON projects (status);
 CREATE TABLE IF NOT EXISTS intelligence_notes (
     id                     text PRIMARY KEY,
     title                  text NOT NULL,
-    format                 text CHECK (format IN ('email', 'tender_notice', 'tender_document', 'article', 'brochure', 'meeting_note', 'other')),
+    own_company_ids        text[] NOT NULL DEFAULT '{}',
+    country_code           text CHECK (country_code ~ '^[A-Z]{2}$'),
+    format                 text CHECK (format IN ('email', 'tender_notice', 'tender_document', 'article', 'brochure', 'meeting_note', 'contract', 'other')),
     domain                 text,
     industry               text,
     sector                 text,
-    geography              text,
     entity_ids             text[] NOT NULL DEFAULT '{}',
     opportunity_ids        text[] NOT NULL DEFAULT '{}',
     project_ids            text[] NOT NULL DEFAULT '{}',
@@ -180,31 +249,51 @@ CREATE TABLE IF NOT EXISTS intelligence_notes (
 );
 
 CREATE INDEX IF NOT EXISTS intelligence_notes_entities_idx ON intelligence_notes USING gin (entity_ids);
+CREATE INDEX IF NOT EXISTS intelligence_notes_own_companies_idx ON intelligence_notes USING gin (own_company_ids);
+CREATE INDEX IF NOT EXISTS intelligence_notes_dims_idx ON intelligence_notes (country_code, domain, sector);
 CREATE INDEX IF NOT EXISTS intelligence_notes_search_idx ON intelligence_notes USING gin (search_vector);
 CREATE INDEX IF NOT EXISTS intelligence_notes_captured_idx ON intelligence_notes (captured_at);
 
 -- ---------------------------------------------------------------------------
--- Decisions & assumptions (bid/no-bid, supplier selection, policy changes)
+-- Decisions  -- Decision Ontology
+-- A decision is ABOUT an object, BINDS an owner, and SUPERSEDES an older one.
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS decisions (
-    id               text PRIMARY KEY CHECK (id ~ '^DEC-[0-9]{4}-[0-9]{3,}$'),
-    decided_on       date NOT NULL,
-    decided_by       text,
-    recommended_by   text,
-    decision_type    text NOT NULL CHECK (decision_type IN ('bid', 'no_bid', 'pursue', 'drop', 'supplier_select', 'policy_change', 'other')),
-    related_ids      text[] NOT NULL DEFAULT '{}',
-    decision         text NOT NULL,
-    options          text,
-    rationale        text,
-    assumptions      jsonb NOT NULL DEFAULT '[]'::jsonb,
-    evidence         jsonb NOT NULL DEFAULT '[]'::jsonb,
-    outcome          text NOT NULL DEFAULT 'pending' CHECK (outcome IN ('pending', 'won', 'lost', 'not_applicable')),
-    outcome_recorded_at timestamptz,
-    supersedes_id    text REFERENCES decisions (id),
-    record_path      text,                  -- registers/decisions/<id>.md
-    captured_at      timestamptz NOT NULL DEFAULT now()
+    id                        text PRIMARY KEY CHECK (id ~ '^DEC-[0-9]{4}-[0-9]{3,}$'),
+    decision_type             text NOT NULL CHECK (decision_type IN ('bid', 'no_bid', 'pursue', 'drop', 'supplier_select', 'commitment', 'approval', 'exception', 'policy_change', 'other')),
+    target_type               text NOT NULL CHECK (target_type IN ('own_company', 'buyer', 'supplier', 'product', 'opportunity', 'project', 'policy', 'subscription', 'other')),
+    target_id                 text NOT NULL,
+    own_company_id            text REFERENCES own_companies (id),
+    country_code              text CHECK (country_code ~ '^[A-Z]{2}$'),
+    sector                    text,
+    domain                    text,
+    industry                  text,
+    owner                     text,
+    authority_limit           text,
+    recommended_by            text,
+    state                     text NOT NULL DEFAULT 'proposed' CHECK (state IN ('proposed', 'active', 'superseded')),
+    supersedes_decision_id    text REFERENCES decisions (id),
+    decision                  text NOT NULL,
+    options                   text,
+    rationale                 text,
+    assumptions               jsonb NOT NULL DEFAULT '[]'::jsonb,
+    evidence                  jsonb NOT NULL DEFAULT '[]'::jsonb,
+    decided_on                date,
+    review_date               date,
+    expires_at                date,
+    outcome                   text NOT NULL DEFAULT 'pending' CHECK (outcome IN ('pending', 'won', 'lost', 'not_applicable')),
+    outcome_recorded_at       timestamptz,
+    related_ids               text[] NOT NULL DEFAULT '{}',
+    record_path               text,                  -- registers/decisions/<id>.md
+    captured_at               timestamptz NOT NULL DEFAULT now(),
+    updated_at                timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT decisions_no_self_supersede CHECK (supersedes_decision_id IS NULL OR supersedes_decision_id <> id)
 );
 
+CREATE INDEX IF NOT EXISTS decisions_target_idx ON decisions (target_type, target_id);
+CREATE INDEX IF NOT EXISTS decisions_state_idx ON decisions (state);
+CREATE INDEX IF NOT EXISTS decisions_dims_idx ON decisions (own_company_id, country_code, domain);
+CREATE INDEX IF NOT EXISTS decisions_supersedes_idx ON decisions (supersedes_decision_id);
 CREATE INDEX IF NOT EXISTS decisions_related_idx ON decisions USING gin (related_ids);
 
 -- ---------------------------------------------------------------------------
@@ -212,9 +301,15 @@ CREATE INDEX IF NOT EXISTS decisions_related_idx ON decisions USING gin (related
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS telemetry_runs (
     run_id                      text PRIMARY KEY,
-    worker                      text NOT NULL,   -- e.g., grok, gemini, claude, github_actions, cloudflare_worker, power_automate
+    worker                      text NOT NULL,   -- e.g., assistant name, github_actions, cloudflare_worker, power_automate
     workflow                    text,            -- e.g., intake, knowledge, scoring, delivery, overnight_batch
     trigger                     text CHECK (trigger IN ('manual', 'schedule', 'event', 'webhook')),
+    own_company_id              text REFERENCES own_companies (id),
+    country_code                text CHECK (country_code ~ '^[A-Z]{2}$'),
+    sector                      text,
+    domain                      text,
+    industry                    text,
+    model_class                 text CHECK (model_class IN ('fast', 'strong', 'mixed')),  -- see policies/agent-operations.md
     started_at                  timestamptz NOT NULL,
     finished_at                 timestamptz,
     status                      text NOT NULL CHECK (status IN ('running', 'success', 'partial', 'failed', 'stalled')),
@@ -227,8 +322,9 @@ CREATE TABLE IF NOT EXISTS telemetry_runs (
     drafts_reviewed             integer NOT NULL DEFAULT 0,
     drafts_accepted_min_edits   integer NOT NULL DEFAULT 0,
     human_escalations           integer NOT NULL DEFAULT 0,
-    qualified_tenders_early     integer NOT NULL DEFAULT 0,
+    qualified_opportunities_early integer NOT NULL DEFAULT 0,
     hours_saved_estimate        numeric,
+    guardrail_failures          integer NOT NULL DEFAULT 0,
     related_ids                 text[] NOT NULL DEFAULT '{}',
     error_summary               text,
     replay_ref                  text,            -- pointer to reproducible failure replay in evals/
@@ -237,13 +333,16 @@ CREATE TABLE IF NOT EXISTS telemetry_runs (
 
 CREATE INDEX IF NOT EXISTS telemetry_runs_started_idx ON telemetry_runs (started_at);
 CREATE INDEX IF NOT EXISTS telemetry_runs_status_idx ON telemetry_runs (status);
+CREATE INDEX IF NOT EXISTS telemetry_runs_dims_idx ON telemetry_runs (own_company_id, country_code, domain);
 
 COMMIT;
 
 -- Vector index guidance (do NOT create at scaffold time):
 --   Up to ~20k rows: no vector index; use exact search, e.g.
 --     SELECT id, embedding <=> $1 AS distance FROM intelligence_notes
---     WHERE embedding IS NOT NULL ORDER BY distance LIMIT 10;
+--     WHERE embedding IS NOT NULL
+--       AND (country_code = $2 OR $2 IS NULL)
+--     ORDER BY distance LIMIT 10;
 --   Past ~50k rows: fix the dimension (ALTER COLUMN embedding TYPE vector(N)) and add
 --     CREATE INDEX ... USING hnsw (embedding vector_cosine_ops);
 --   Skip IVF-PQ and DiskANN.

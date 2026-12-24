@@ -2,8 +2,12 @@
 id: OPP-YYYY-NNN
 title: ""
 status: intake
+own_company_id: null   # OWN-<COUNTRY>-<SLUG>
 buyer_id: ENT-BUY-...
-country: ""
+country_code: null    # ISO 3166-1 alpha-2
+sector: null
+domain: null
+industry: null
 product_ids: []
 supplier_candidates: []
 tender_reference: null
@@ -11,7 +15,8 @@ deadline: null
 estimated_value: null
 currency: null
 source_refs: []
-focus_status: in_focus
+focus_pack: null
+focus_status: in_focus | out_of_focus | no_focus_list
 fit_score: null
 rubric_version: null
 confidence: null
@@ -26,7 +31,7 @@ updated: YYYY-MM-DD
 
 ## Summary
 
-_What is being procured, by whom, and by when._
+_What is being requested or procured, by whom, for which of our companies, and by when._
 
 ## Buyer
 

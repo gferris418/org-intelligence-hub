@@ -76,6 +76,7 @@ jobs:
           import yaml
 
           checks = {
+              "registry/companies.yaml": ("companies", re.compile(r"^OWN-[A-Z]{2}-[A-Z0-9-]+$")),
               "registry/buyers.yaml": ("buyers", re.compile(r"^ENT-BUY-[A-Z]{2}-[A-Z0-9-]+$")),
               "registry/suppliers.yaml": ("suppliers", re.compile(r"^ENT-SUP-[A-Z]{2}-[A-Z0-9-]+$")),
               "registry/products.yaml": ("products", re.compile(r"^PRD-[A-Z]+-[A-Z0-9-]+$")),
@@ -98,9 +99,62 @@ jobs:
                   else:
                       seen.add(eid)
               print(f"IDS OK    {path} ({len(seen)} entries)")
+          # Cross-registry check: own_company_id(s) references must be OWN-* IDs that exist
+          own_re = re.compile(r"^OWN-[A-Z]{2}-[A-Z0-9-]+$")
+          companies_path = pathlib.Path("registry/companies.yaml")
+          known_own = set()
+          if companies_path.exists():
+              cdata = yaml.safe_load(companies_path.read_text(encoding="utf-8")) or {}
+              if cdata.get("id_format") != "OWN-<COUNTRY>-<SLUG>":
+                  errors.append(f"companies.yaml id_format unexpected: {cdata.get('id_format')!r}")
+              known_own = {e.get("id") for e in (cdata.get("companies") or []) if isinstance(e, dict)}
+
+          def walk(node, path, where):
+              if isinstance(node, dict):
+                  for k, v in node.items():
+                      if k == "own_company_id" and v is not None:
+                          if not own_re.match(str(v)):
+                              errors.append(f"BAD own_company_id {path} ({where}): {v!r}")
+                          elif v not in known_own:
+                              errors.append(f"UNKNOWN own_company_id {path} ({where}): {v!r}")
+                      elif k == "own_company_ids" and v:
+                          for item in v if isinstance(v, list) else [v]:
+                              if not own_re.match(str(item)):
+                                  errors.append(f"BAD own_company_ids {path} ({where}): {item!r}")
+                              elif item not in known_own:
+                                  errors.append(f"UNKNOWN own_company_ids {path} ({where}): {item!r}")
+                      else:
+                          walk(v, path, where)
+              elif isinstance(node, list):
+                  for item in node:
+                      walk(item, path, where)
+
+          for p in sorted(pathlib.Path("registry").glob("*.yaml")):
+              data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+              if isinstance(data, dict):
+                  data = {k: v for k, v in data.items() if k != "entry_schema"}  # schema docs are descriptive text
+              walk(data, str(p), "registry")
+
+          # Business Ontology metadata required on seeded registry entries
+          required_meta = ("version", "steward", "source_of_record", "verified_at")
+          for path, key in (("registry/buyers.yaml", "buyers"), ("registry/products.yaml", "products"),
+                            ("registry/suppliers.yaml", "suppliers"), ("registry/companies.yaml", "companies")):
+              p = pathlib.Path(path)
+              if not p.exists():
+                  continue
+              data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+              for entry in data.get(key) or []:
+                  missing = [m for m in required_meta if m not in entry]
+                  if missing:
+                      errors.append(f"MISSING METADATA {path} {entry.get('id')}: {missing}")
+                  dims = [d for d in ("country_code", "sector", "domain", "industry") if d not in entry]
+                  if key in ("buyers", "products") and dims:
+                      errors.append(f"MISSING DIMENSIONS {path} {entry.get('id')}: {dims}")
+
           if errors:
               print("\n".join(errors))
               sys.exit(1)
+          print("OWN-* REFERENCES AND METADATA OK")
           PY
 
       - name: Scan for accidental secrets

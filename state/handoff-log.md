@@ -20,3 +20,10 @@ Format:
 - Files touched: Initial scaffold (all files in the repository layout listed in `README.md`).
 - Decisions: Primary database = Neon; repository = `org-intelligence-hub` (private); focus domains = Bangladesh Navy / Maritime, Bangladesh Government Ministries & Agencies, Defense, Radar & Security Equipment.
 - Open items: See `state/current.md` → Open questions / next decisions.
+
+## 2026-12-24 — Grok
+
+- Summary: Made the core multi-company, multi-country, multi-sector, and domain-neutral; added own companies registry (`OWN-*`), Business Ontology metadata, Decision Ontology fields, Neon guidelines, agent operations policy, and modular skills index; updated CI to validate `OWN-*` IDs and `registry/companies.yaml`.
+- Files touched: `README.md`, `registry/*`, `registers/*`, `knowledge/domains/*`, `knowledge/patterns/README.md`, `skills/*`, `policies/*`, `catalog/connectors-skills.md`, `templates/*`, `db/*`, `telemetry/schema.json`, `evals/README.md`, `state/current.md`, `.github/workflows/validate.yml`.
+- Decisions: Owner direction — architecture should be multi-dimensional, modular, hybrid, interoperable, generic/neutral across multiple companies, countries, sectors, domains, and industries. Neon provisioning to happen later.
+- Open items: See `state/current.md` → Open questions / next decisions.

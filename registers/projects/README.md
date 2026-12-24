@@ -6,6 +6,7 @@ One folder per won project: `registers/projects/PRJ-<YEAR>-<SEQ>/`, containing a
 
 - A project is created only from a won opportunity. Record the source `OPP-*` ID.
 - Add the project to the master index `registry/projects.yaml`.
+- Carry over the dimension tags from the opportunity: `own_company_id`, `country_code`, `sector`, `domain`, `industry`.
 - Every project carries its canonical `PRJ-*` ID; email sync, Linear tasks, and telemetry link to it (email subject tag format: `[PRJ-2026-001]`).
 - Delivery milestones may be mirrored in Linear; this workspace holds the plan, deliverables, and compliance checkpoints.
 - Supplier delays, customer requests, and approvals that need a response are surfaced to the owner; routine chatter is not.
