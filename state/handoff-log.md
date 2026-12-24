@@ -290,3 +290,10 @@ Format:
 - Files touched: `README.md`, `AGENTS.md`, `db/README.md`, `db/security-remediation.md`, `catalog/storage-routing.yaml`, `catalog/platform-integrations.yaml`, `catalog/capabilities.yaml`, `catalog/operational-readiness.md`, `policies/workspace-layout.md`, `frameworks/context-and-memory.md`, `registers/forecasts/README.md`, `registers/opportunities/README.md`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: legacy enum values (`deferred_until_neon`, `neon_only_deferred`) were kept unchanged for validator and schema compatibility. No schema, registry, or live database changes.
 - Open items: owner review and merge of the cleanup PR; decide v14 owner consolidated-access handling before any v14 deployment.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- Summary: Owner authorized minimal onboarding for two own-company identities under PHA-68 on branch registry/onboard-own-companies. PR #33 merge and post-merge CI success confirmed.
+- Files touched: `registry/companies.yaml`, `schemas/company.schema.json`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: Added unknown company status to avoid asserting current operations without evidence; source references only, no raw documents or personal details. No live database changes.
+- Open items: PR review and CI; updated company evidence and classification; seeded buyer/product verification; PHA-55 before v14 deployment.
