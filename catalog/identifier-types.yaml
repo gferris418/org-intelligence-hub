@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "types": [
+    "OWN",
+    "BUY",
+    "CUS",
+    "SUP",
+    "MFR",
+    "PTN",
+    "ORG",
+    "PER",
+    "ROLE",
+    "PRD",
+    "SVC",
+    "OPP",
+    "TND",
+    "CTR",
+    "PRJ",
+    "DEC",
+    "TSK",
+    "AGT",
+    "PSN",
+    "SKL",
+    "TOL",
+    "PLT",
+    "CON",
+    "CAP",
+    "WFL",
+    "POL",
+    "FRM",
+    "PMT",
+    "TPL",
+    "KNW",
+    "TAX",
+    "REL",
+    "CLS",
+    "DB",
+    "TBL",
+    "VW",
+    "SCH",
+    "SCR",
+    "TST",
+    "FLD",
+    "FIL",
+    "DOC",
+    "EVD",
+    "RPT",
+    "INT",
+    "ITG",
+    "PORT",
+    "ROUTE",
+    "BND",
+    "SUB",
+    "STD",
+    "FCST",
+    "LL"
+  ],
+  "scopes": [
+    "GLB",
+    "BD",
+    "AE",
+    "MAR",
+    "SEC",
+    "DEF"
+  ],
+  "rules": [
+    {
+      "path": "registry/companies.yaml",
+      "collection": "companies",
+      "key": "id",
+      "type": "OWN",
+      "alias": ""
+    },
+    {
+      "path": "registry/buyers.yaml",
+      "collection": "buyers",
+      "key": "id",
+      "type": "BUY",
+      "alias": ""
+    },
+    {
+      "path": "registry/suppliers.yaml",
+      "collection": "suppliers",
+      "key": "id",
+      "type": "SUP",
+      "alias": ""
+    },
+    {
+      "path": "registry/products.yaml",
+      "collection": "products",
+      "key": "id",
+      "type": "PRD",
+      "alias": ""
+    },
+    {
+      "path": "registry/projects.yaml",
+      "collection": "projects",
+      "key": "id",
+      "type": "PRJ",
+      "alias": ""
+    },
+    {
+      "path": "registry/people.yaml",
+      "collection": "people",
+      "key": "id",
+      "type": "PER",
+      "alias": ""
+    },
+    {
+      "path": "registry/party-roles.yaml",
+      "collection": "party_roles",
+      "key": "id",
+      "type": "ROLE",
+      "alias": ""
+    },
+    {
+      "path": "registry/buyers.yaml",
+      "collection": "focus_domains",
+      "key": "id",
+      "type": "TAX",
+      "alias": ""
+    },
+    {
+      "path": "registry/products.yaml",
+      "collection": "focus_domains",
+      "key": "id",
+      "type": "TAX",
+      "alias": ""
+    },
+    {
+      "path": "registry/products.yaml",
+      "collection": "domains",
+      "key": "code",
+      "type": "TAX",
+      "alias": "domain-code:"
+    },
+    {
+      "path": "registry/taxonomy.yaml",
+      "collection": "sectors",
+      "key": "slug",
+      "type": "TAX",
+      "alias": "taxonomy:sectors:"
+    },
+    {
+      "path": "registry/taxonomy.yaml",
+      "collection": "domains",
+      "key": "slug",
+      "type": "TAX",
+      "alias": "taxonomy:domains:"
+    },
+    {
+      "path": "registry/taxonomy.yaml",
+      "collection": "industries",
+      "key": "slug",
+      "type": "TAX",
+      "alias": "taxonomy:industries:"
+    },
+    {
+      "path": "registry/relations.yaml",
+      "collection": "relations",
+      "key": "predicate",
+      "type": "REL",
+      "alias": "relation:"
+    },
+    {
+      "path": "catalog/platform-capabilities.yaml",
+      "collection": "platforms",
+      "key": "id",
+      "type": "PLT",
+      "alias": ""
+    },
+    {
+      "path": "catalog/platform-capabilities.yaml",
+      "collection": "backup_alternatives",
+      "key": "name",
+      "type": "CAP",
+      "alias": "platform-option:backup_alternatives:"
+    },
+    {
+      "path": "catalog/platform-capabilities.yaml",
+      "collection": "do_not_adopt",
+      "key": "name",
+      "type": "CAP",
+      "alias": "platform-option:do_not_adopt:"
+    },
+    {
+      "path": "catalog/capabilities.yaml",
+      "collection": "components",
+      "key": "id",
+      "type": "COMPONENT",
+      "alias": ""
+    },
+    {
+      "path": "catalog/capabilities.yaml",
+      "collection": "outcome_routes",
+      "key": "route_id",
+      "type": "WFL",
+      "alias": "outcome:"
+    },
+    {
+      "path": "catalog/platform-integrations.yaml",
+      "collection": "integrations",
+      "key": "id",
+      "type": "ITG",
+      "alias": "integration:"
+    },
+    {
+      "path": "catalog/port-adapters.yaml",
+      "collection": "ports",
+      "key": "port_id",
+      "type": "PORT",
+      "alias": ""
+    },
+    {
+      "path": "catalog/storage-routing.yaml",
+      "collection": "routes",
+      "key": "id",
+      "type": "ROUTE",
+      "alias": ""
+    },
+    {
+      "path": "catalog/storage-routing.yaml",
+      "collection": "datastore_topology/datastores",
+      "key": "datastore_id",
+      "type": "DB",
+      "alias": ""
+    },
+    {
+      "path": "catalog/storage-routing.yaml",
+      "collection": "datastore_topology/bindings",
+      "key": "binding_id",
+      "type": "BND",
+      "alias": ""
+    },
+    {
+      "path": "catalog/subscriptions.yaml",
+      "collection": "candidates",
+      "key": "topic",
+      "type": "SUB",
+      "alias": "subscription-candidate:"
+    },
+    {
+      "path": "catalog/subscriptions.yaml",
+      "collection": "subscriptions",
+      "key": "id",
+      "type": "SUB",
+      "alias": ""
+    },
+    {
+      "path": "catalog/classifications/standards-registry.yaml",
+      "collection": "standards",
+      "key": "id",
+      "type": "STD",
+      "alias": "standard:"
+    },
+    {
+      "path": "catalog/classifications/hs-2022-chapters.yaml",
+      "collection": "sections",
+      "key": "code",
+      "type": "CLS",
+      "alias": "classification:hs-2022-chapters:sections:"
+    },
+    {
+      "path": "catalog/classifications/hs-2022-chapters.yaml",
+      "collection": "chapters",
+      "key": "code",
+      "type": "CLS",
+      "alias": "classification:hs-2022-chapters:chapters:"
+    },
+    {
+      "path": "catalog/classifications/isic-rev4-sections.yaml",
+      "collection": "sections",
+      "key": "code",
+      "type": "CLS",
+      "alias": "classification:isic-rev4-sections:sections:"
+    },
+    {
+      "path": "catalog/classifications/isic-rev4-sections.yaml",
+      "collection": "divisions",
+      "key": "code",
+      "type": "CLS",
+      "alias": "classification:isic-rev4-sections:divisions:"
+    }
+  ],
+  "component_equivalences": {
+    "platform-github": "PLAT-GITHUB",
+    "platform-neon": "PLAT-NEON",
+    "app-linear": "PLAT-LINEAR",
+    "app-hubspot": "PLAT-HUBSPOT"
+  },
+  "logical_file_types": {
+    "policies": "POL",
+    "frameworks": "FRM",
+    "prompts": "PMT",
+    "templates": "TPL",
+    "schemas": "SCH",
+    "scripts": "SCR",
+    "personas": "PSN",
+    "knowledge": "KNW",
+    "diagrams": "DOC"
+  }
+}

@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""Discover, propose, validate and resolve universal serial identifiers."""
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path, PurePosixPath
+
+import jsonschema
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+LEDGER = "registry/identifiers.json"
+SPEC = "catalog/identifier-types.yaml"
+SCHEMA = "schemas/identifier.schema.json"
+UID = re.compile(r"^OIH-([0-9]{10})-([A-Z]+)-([A-Z0-9]+)-[A-Z0-9]+(?:-[A-Z0-9]+)*$")
+
+
+def load(root, path):
+    return json.loads((root / path).read_text(encoding="utf-8"))
+
+
+def discover(root, spec, paths=None):
+    if paths is None:
+        paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
+    paths = sorted(set(paths) - {""})
+    found = {}
+
+    def add(loc, kind, parent=None, aliases=(), mnemonic=None, scope="GLB"):
+        if loc in found:
+            raise ValueError(f"duplicate discovered locator: {loc}")
+        found[loc] = dict(type=kind, scope=scope, parent=parent,
+                          aliases=sorted(set(aliases)), mnemonic=mnemonic or loc)
+
+    add("dir:.", "FLD", mnemonic="ROOT")
+    folders = {str(q) for p in paths for q in PurePosixPath(p).parents if str(q) != "."}
+    for d in sorted(folders):
+        add("dir:" + d, "FLD", "dir:" + str(PurePosixPath(d).parent), mnemonic=d)
+    for p in paths:
+        pp = PurePosixPath(p)
+        add("file:" + p, "FIL", "dir:" + str(pp.parent), mnemonic=p)
+        parts, stem = pp.parts, pp.stem
+        if len(parts) == 3 and parts[0] == "skills" and parts[2] == "SKILL.md":
+            add("logical:" + p, "SKL", "file:" + p, ["skill-" + parts[1]], parts[1])
+        elif len(parts) == 2 and parts[0] == "personas" and stem != "README":
+            add("logical:" + p, "PSN", "file:" + p, ["persona-" + stem], stem)
+        elif p.startswith(".github/workflows/"):
+            add("logical:" + p, "WFL", "file:" + p, mnemonic=stem)
+        elif p.startswith("evals/cases/") and p.endswith("/case.md"):
+            add("logical:" + p, "TST", "file:" + p, mnemonic=parts[-2])
+        elif parts[0] in spec["logical_file_types"] and stem != "README":
+            kind = spec["logical_file_types"][parts[0]]
+            if parts[0] == "scripts" and stem.startswith("test_"):
+                kind = "TST"
+            add("logical:" + p, kind, "file:" + p, mnemonic=p)
+    docs = {}
+    for rule in spec["rules"]:
+        p, collection, field = rule["path"], rule["collection"], rule["key"]
+        if p not in paths:
+            raise ValueError(f"untracked identity source: {p}")
+        if p not in docs:
+            docs[p] = yaml.safe_load((root / p).read_text(encoding="utf-8"))
+        rows = docs[p]
+        for part in collection.split("/"):
+            rows = rows[part]
+        if not isinstance(rows, list):
+            raise ValueError(f"identity collection must be list: {p}#{collection}")
+        for row in rows:
+            if not isinstance(row, dict) or row.get(field) is None:
+                raise ValueError(f"missing {field} in {p}#{collection}")
+            key = str(row[field])
+            loc = f"record:{p}#{collection}/{key}"
+            alias, kind = rule["alias"] + key, rule["type"]
+            if kind == "COMPONENT":
+                equivalent = spec["component_equivalences"].get(key)
+                if key.startswith(("skill-", "persona-")):
+                    equivalent = key
+                if equivalent:
+                    matches = [x for x in found.values() if equivalent in x["aliases"]]
+                    if len(matches) != 1:
+                        raise ValueError(f"unresolved component {key}")
+                    matches[0]["aliases"] = sorted(set(matches[0]["aliases"] + [key]))
+                    continue
+                kind = {"ai_agent":"AGT", "platform":"PLT", "application":"TOL",
+                        "tool":"TOL", "connector_plugin":"CON", "skill":"SKL",
+                        "persona":"PSN"}[row["kind"]]
+            match = re.match(r"^(?:OWN|ENT-BUY|ENT-SUP|PER|PRD)-([A-Z0-9]+)-", key)
+            add(loc, kind, "file:" + p, [alias], "PERSON" if kind == "PER" else alias,
+                match.group(1) if match else "GLB")
+    p = "db/neon-schema.sql"
+    if p in paths:
+        add("logical:" + p, "SCH", "file:" + p, mnemonic="NEON-SCHEMA")
+        sql = (root / p).read_text(encoding="utf-8")
+        objects = set((k.upper(), n) for k,n in re.findall(
+            r"(?im)^\s*CREATE\s+(?:OR\s+REPLACE\s+)?(TABLE|VIEW|SCHEMA)\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-z_][a-z0-9_.]*)", sql))
+        for kind, name in sorted(objects):
+            add(f"sql:{kind.lower()}:{name}", {"TABLE":"TBL","VIEW":"VW","SCHEMA":"SCH"}[kind],
+                "file:" + p, mnemonic=name)
+    return found
+
+
+def index(entries):
+    result = {}
+    for row in entries:
+        for key in [row["uid"], *row["aliases"]]:
+            if key in result:
+                raise ValueError(f"duplicate UID or alias: {key}")
+            result[key] = row
+    return result
+
+
+def validate(ledger, expected, spec, previous=None):
+    errors = []
+    serials, uids, active = {}, {}, {}
+    rows = ledger["entries"]
+    for row in rows:
+        uid = row["uid"]
+        match = UID.fullmatch(uid)
+        if not match:
+            errors.append(f"invalid UID {uid}")
+            continue
+        serial, kind, scope = match.groups()
+        n = int(serial)
+        if not n or n in serials:
+            errors.append(f"duplicate or zero serial {serial}")
+        serials[n], uids[uid] = row, row
+        if kind not in spec["types"] or scope not in spec["scopes"]:
+            errors.append(f"unknown type/scope {uid}")
+        if row["status"] == "active":
+            loc = row["locator"]
+            if loc in active:
+                errors.append(f"duplicate active locator {loc}")
+            active[loc] = row
+    try:
+        lookup = index(rows)
+        for loc in active:
+            if loc in lookup:
+                errors.append(f"locator collides with UID/alias {loc}")
+    except ValueError as e:
+        errors.append(str(e))
+    for loc in sorted(set(expected) - set(active)):
+        errors.append(f"missing identity {loc}")
+    for loc in sorted(set(active) - set(expected)):
+        errors.append(f"stale identity {loc}; review move/retirement")
+    prior_uids = {r["uid"] for r in previous["entries"]} if previous else set()
+    for loc in set(active) & set(expected):
+        row, obj = active[loc], expected[loc]
+        match = UID.fullmatch(row["uid"])
+        if match and match.group(2) != obj["type"]:
+            errors.append(f"wrong type {loc}")
+        if match and row["uid"] not in prior_uids and previous is not None and match.group(3) != obj["scope"]:
+            errors.append(f"wrong allocation scope {loc}")
+        if not set(obj["aliases"]).issubset(row["aliases"]):
+            errors.append(f"missing source alias {loc}")
+        parent = active.get(obj["parent"]) if obj["parent"] else None
+        if obj["parent"] and parent is None:
+            errors.append(f"missing parent {loc}")
+        if row["parent_uid"] != (parent["uid"] if parent else None):
+            errors.append(f"wrong parent {loc}")
+    for row in rows:
+        seen, parent = {row["uid"]}, row["parent_uid"]
+        while parent is not None:
+            if parent in seen or parent not in uids:
+                errors.append(f"invalid parent chain {row['uid']}")
+                break
+            seen.add(parent)
+            parent = uids[parent]["parent_uid"]
+    if previous is not None:
+        old = {int(UID.fullmatch(r["uid"]).group(1)):r for r in previous["entries"]}
+        for n, before in old.items():
+            after = serials.get(n)
+            if after is None or after["uid"] != before["uid"]:
+                errors.append(f"allocation removed or changed: {before['uid']}")
+                continue
+            if before["status"] != "active" and after["status"] == "active":
+                errors.append(f"retired allocation reactivated: {after['uid']}")
+            if before["locator"] != after["locator"] and before["locator"] not in after["previous_locators"]:
+                errors.append(f"move missing old locator: {after['uid']}")
+            if not set(before["previous_locators"]).issubset(after["previous_locators"]):
+                errors.append(f"locator history removed: {after['uid']}")
+            if not set(before["aliases"]).issubset(after["aliases"]):
+                errors.append(f"alias history removed: {after['uid']}")
+        for n in set(serials) - set(old):
+            if n <= max(old, default=0):
+                errors.append(f"serial reused below high-water mark: {n}")
+    return sorted(set(errors))
+
+
+def propose(ledger, expected, spec):
+    rows = [dict(x) for x in ledger["entries"]]
+    active = {r["locator"]:r for r in rows if r["status"] == "active"}
+    stale = set(active) - set(expected)
+    if stale:
+        raise ValueError("review move/retirement first: " + ", ".join(sorted(stale)))
+    top = max((int(UID.fullmatch(r["uid"]).group(1)) for r in rows), default=0)
+    new = []
+    for loc in sorted(set(expected) - set(active)):
+        obj = expected[loc]
+        top += 1
+        if top > 9999999999:
+            raise ValueError("serial space exhausted")
+        mnemonic = re.sub("[^A-Z0-9]+", "-", obj["mnemonic"].upper()).strip("-")[:48].rstrip("-") or "ITEM"
+        row = dict(uid=f"OIH-{top:010d}-{obj['type']}-{obj['scope']}-{mnemonic}",
+                   locator=loc, parent_uid=None, aliases=obj["aliases"],
+                   status="active", previous_locators=[])
+        active[loc] = row
+        rows.append(row)
+        new.append(loc)
+    for loc in new:
+        parent = expected[loc]["parent"]
+        active[loc]["parent_uid"] = active[parent]["uid"] if parent else None
+    result = {"schema_version":1,"entries":rows}
+    errors = validate(result, expected, spec, ledger)
+    if errors:
+        raise ValueError("\n".join(errors))
+    return result
+
+
+def resolve(ledger, key):
+    result = index(ledger["entries"]).get(key)
+    matches = [r for r in ledger["entries"] if r["status"] == "active" and r["locator"] == key]
+    if (result and matches) or len(matches) > 1:
+        raise ValueError(f"ambiguous identity: {key}")
+    if result is None and not matches:
+        raise ValueError(f"unknown identity: {key}")
+    return result or matches[0]
+
+
+def baseline(root, ref):
+    if not ref:
+        return None
+    subprocess.check_call(["git", "cat-file", "-e", ref + "^{commit}"], cwd=root)
+    paths = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", ref, "--", LEDGER], cwd=root, text=True)
+    if LEDGER not in paths.splitlines():
+        return None
+    return json.loads(subprocess.check_output(["git","show",f"{ref}:{LEDGER}"], cwd=root, text=True))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=["check","propose","resolve"])
+    parser.add_argument("key", nargs="?")
+    parser.add_argument("--base-ref")
+    args = parser.parse_args()
+    try:
+        ledger, spec, schema = load(ROOT, LEDGER), yaml.safe_load((ROOT / SPEC).read_text()), load(ROOT, SCHEMA)
+        jsonschema.validate(ledger, schema)
+        if args.command == "resolve":
+            print(json.dumps(resolve(ledger, args.key), indent=2))
+            return 0
+        expected = discover(ROOT, spec)
+        if args.command == "propose":
+            result = propose(ledger, expected, spec)
+            jsonschema.validate(result, schema)
+            print(json.dumps(result, indent=2))
+            return 0
+        errors = validate(ledger, expected, spec, baseline(ROOT, args.base_ref))
+        if errors:
+            print("\n".join(errors), file=sys.stderr)
+            return 1
+        print(f"IDENTIFIERS OK: {len(expected)} active locators; {len(ledger['entries'])} lifetime allocations")
+        return 0
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError,
+            jsonschema.ValidationError, yaml.YAMLError) as e:
+        print(f"IDENTIFIER ERROR: {e}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
