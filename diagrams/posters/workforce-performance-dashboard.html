@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workforce Performance Dashboard (Example Data)</title>
+<meta name="purpose" content="Show workforce, AI agent, and swarm performance: executive KPIs, actor type and execution mode comparison, department and project health, and eval and calibration trends.">
+<meta name="audience" content="Owner &amp; Managing Director, AI-CEO, department leads, and reviewers">
+<meta name="source_files" content="frameworks/workforce-evaluation.md; policies/human-ai-orchestration.md; evals/README.md; telemetry/schema.json; frameworks/visual-design.md">
+<meta name="last_verified" content="2026-12-24">
+<style>
+  :root{--ground:#F4F2EC;--card:#FFFFFF;--spine:#1A1A1A;--ai:#B4532A;--struct:#0F766E;--alert:#D97706;--muted:#5b5b57;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--spine);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;line-height:1.4}
+  .poster{max-width:1200px;margin:0 auto;padding:36px 32px 28px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ai);font-weight:700}
+  h1{font-size:36px;margin:6px 0 8px;line-height:1.1}
+  .thesis{font-size:17px;color:var(--muted);margin:0;max-width:920px}
+  .example{display:inline-block;margin-top:12px;border:2px solid var(--alert);color:var(--alert);font-weight:700;letter-spacing:.08em;padding:4px 10px;font-size:13px}
+  .rule{border:0;border-top:2px solid var(--spine);margin:20px 0}
+  h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpi{background:var(--card);border-top:6px solid var(--spine);padding:14px 16px}
+  .kpi:nth-child(3){border-top-color:var(--ai)}
+  .kpi:nth-child(4){border-top-color:var(--alert)}
+  .kpi .n{font-size:34px;font-weight:700}
+  .kpi .t{font-size:14px;font-weight:700}
+  .kpi .s{font-size:12px;color:var(--muted)}
+  .two{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-top:22px}
+  .panel{background:var(--card);border:1.5px solid var(--spine);padding:16px 18px}
+  svg{width:100%;height:auto;display:block}
+  .lbl{font-size:14px;font-weight:700;fill:#1A1A1A}
+  .sub{font-size:11px;fill:#5b5b57}
+  .val{font-size:12px;fill:#1A1A1A}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #ddd8cc}
+  th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;color:#fff}
+  .ok{background:var(--struct)} .watch{background:var(--alert)} .risk{background:var(--ai)}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--muted);margin-top:10px}
+  .sw{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+  .trends{margin-top:22px}
+  .footer{margin-top:22px;background:var(--spine);color:var(--ground);padding:16px 20px;font-size:14px}
+  .meta{margin-top:12px;font-size:11px;color:var(--muted)}
+  @media (max-width:860px){.kpis,.two{grid-template-columns:1fr}}
+  @media print{body{background:#fff}}
+</style>
+</head>
+<body>
+<main class="poster">
+  <div class="kicker">Performance · Tier 1</div>
+  <h1>Workforce, Agent &amp; Swarm Performance</h1>
+  <p class="thesis">One view of how humans, AI agents, AI swarms, and hybrid teams perform across departments and projects, read against evaluation and calibration trends.</p>
+  <div class="example">EXAMPLE / PLACEHOLDER DATA — NOT LIVE TELEMETRY</div>
+  <hr class="rule">
+
+  <section aria-label="Executive KPI strip">
+    <h2>Executive KPI strip</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="n">14</div><div class="t">Active deals / projects</div><div class="s">OPP-* + PRJ-*</div></div>
+      <div class="kpi"><div class="n">82%</div><div class="t">On-time rate</div><div class="s">milestones on due date</div></div>
+      <div class="kpi"><div class="n">0.91</div><div class="t">AI grounding score</div><div class="s">claims with sources</div></div>
+      <div class="kpi"><div class="n">5</div><div class="t">Andon flags</div><div class="s">this period</div></div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="panel" aria-label="Performance by actor type and execution mode">
+      <h2>By actor type &amp; execution mode</h2>
+      <svg viewBox="0 0 600 300" role="img" aria-label="Example on-time rate and quality by actor type">
+        <text x="0" y="54" class="lbl">Human</text><text x="0" y="70" class="sub">Solo Human</text>
+  <rect x="120" y="40" width="304" height="16" fill="#0F766E"/><text x="430" y="53" class="val">76%</text>
+  <rect x="120" y="60" width="352" height="16" fill="#B4532A"/><text x="478" y="73" class="val">88%</text>
+        <text x="0" y="116" class="lbl">AI Agent</text><text x="0" y="132" class="sub">Solo AI Agent</text>
+  <rect x="120" y="102" width="360" height="16" fill="#0F766E"/><text x="486" y="115" class="val">90%</text>
+  <rect x="120" y="122" width="336" height="16" fill="#B4532A"/><text x="462" y="135" class="val">84%</text>
+        <text x="0" y="178" class="lbl">AI Swarm</text><text x="0" y="194" class="sub">AI Swarm</text>
+  <rect x="120" y="164" width="344" height="16" fill="#0F766E"/><text x="470" y="177" class="val">86%</text>
+  <rect x="120" y="184" width="356" height="16" fill="#B4532A"/><text x="482" y="197" class="val">89%</text>
+        <text x="0" y="240" class="lbl">Hybrid</text><text x="0" y="256" class="sub">Hybrid Team</text>
+  <rect x="120" y="226" width="336" height="16" fill="#0F766E"/><text x="462" y="239" class="val">84%</text>
+  <rect x="120" y="246" width="368" height="16" fill="#B4532A"/><text x="494" y="259" class="val">92%</text>
+      </svg>
+      <div class="legend"><span><i class="sw" style="background:var(--struct)"></i>On-time rate</span><span><i class="sw" style="background:var(--ai)"></i>Quality (no rework)</span><span>Human + AI Pair is reported inside Hybrid Team in this example.</span></div>
+    </section>
+
+    <section class="panel" aria-label="Department and project health matrix">
+      <h2>Department &amp; project health</h2>
+      <table>
+        <tr><th>Department / project</th><th>Open items</th><th>Late</th><th>Health</th></tr>
+        <tr><td>Marketing</td><td>3</td><td>1</td><td><span class="pill ok">On track</span></td></tr>
+        <tr><td>Operations</td><td>6</td><td>2</td><td><span class="pill watch">Watch</span></td></tr>
+        <tr><td>Finance</td><td>4</td><td>0</td><td><span class="pill ok">On track</span></td></tr>
+        <tr><td>HR</td><td>2</td><td>0</td><td><span class="pill ok">On track</span></td></tr>
+        <tr><td>Legal-Compliance</td><td>2</td><td>1</td><td><span class="pill watch">Watch</span></td></tr>
+        <tr><td>PRJ-EXAMPLE-001</td><td>5</td><td>0</td><td><span class="pill ok">On track</span></td></tr>
+        <tr><td>PRJ-EXAMPLE-002</td><td>4</td><td>3</td><td><span class="pill risk">At risk</span></td></tr>
+      </table>
+    </section>
+  </div>
+
+  <section class="panel trends" aria-label="Eval and calibration trends">
+    <h2>Eval &amp; calibration trends</h2>
+    <svg viewBox="0 0 760 210" role="img" aria-label="Example slice pass rate, override rate, and cost and latency trend">
+      <line x1="50" y1="170" x2="620" y2="170" stroke="#1A1A1A"/>
+      <polyline fill="none" stroke="#0F766E" stroke-width="3" points="60,55.2 170,51.0 280,52.4 390,46.8 500,44.0 610,42.6"/>
+      <polyline fill="none" stroke="#D97706" stroke-width="3" stroke-dasharray="6 4" points="60,139.2 170,142.0 280,140.6 390,146.2 500,149.0 610,150.4"/>
+      <text x="60" y="190" class="sub" text-anchor="middle">W1</text><text x="170" y="190" class="sub" text-anchor="middle">W2</text><text x="280" y="190" class="sub" text-anchor="middle">W3</text><text x="390" y="190" class="sub" text-anchor="middle">W4</text><text x="500" y="190" class="sub" text-anchor="middle">W5</text><text x="610" y="190" class="sub" text-anchor="middle">W6</text>
+      <text x="640" y="40" class="lbl">Cost / task</text><text x="640" y="60" class="sub">1.00 → 0.78 (index)</text>
+      <text x="640" y="90" class="lbl">Latency / task</text><text x="640" y="110" class="sub">1.00 → 0.85 (index)</text>
+      <text x="640" y="140" class="lbl">Weakest slice</text><text x="640" y="160" class="sub">pass rate 78%</text>
+    </svg>
+    <div class="legend"><span><i class="sw" style="background:var(--struct)"></i>Slice pass rate</span><span><i class="sw" style="background:var(--alert)"></i>Override rate (dashed)</span></div>
+  </section>
+
+  <footer class="footer"><strong>How to read:</strong> compare actor types within the same execution mode and slice; investigate late items and Andon flags before changing assignments. All figures are examples until live Neon telemetry is connected.</footer>
+  <p class="meta">Sources: frameworks/workforce-evaluation.md · policies/human-ai-orchestration.md · evals/README.md · telemetry/schema.json · Last verified 2026-12-24 · Design rules: frameworks/visual-design.md</p>
+</main>
+</body>
+</html>

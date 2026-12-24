@@ -41,7 +41,7 @@ Each skill records its lifecycle stage in `metadata.lifecycle_stage`. Stages are
 
 | Stage | Purpose | Skills |
 |---|---|---|
-| `define` | Intake, clarification, scoping dimensions, creating/updating records | `skills/intake-opportunity/SKILL.md` |
+| `define` | Intake, clarification, scoping dimensions, creating/updating records | `skills/intake-opportunity/SKILL.md`, `skills/onboard-employee/SKILL.md` |
 | `research` | Knowledge loop, sourced research, subscriptions, entity resolution | `skills/research-gap/SKILL.md` |
 | `score` | Opportunity scoring against the rubric and pack focus lists | `skills/score-opportunity/SKILL.md` |
 | `deliver` | Win-to-delivery handoff, project tracking, email triage | `skills/deliver-project/SKILL.md` |

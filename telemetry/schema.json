@@ -471,6 +471,49 @@
           "x-metric-level": "granular"
         }
       }
+    },
+    "actor_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "human",
+        "ai_agent",
+        "ai_swarm",
+        "hybrid_team",
+        null
+      ],
+      "description": "Optional actor type that performed the run (frameworks/workforce-evaluation.md)."
+    },
+    "actor_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional actor identifier, e.g. PER-*, AGT-*, or SWM-* (policies/human-ai-orchestration.md)."
+    },
+    "execution_mode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "solo_human",
+        "solo_ai_agent",
+        "human_ai_pair",
+        "ai_swarm",
+        "hybrid_team",
+        null
+      ],
+      "description": "Optional task execution mode."
+    },
+    "department": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional department, e.g. Marketing, Operations, Finance, HR, Legal-Compliance."
     }
   }
 }

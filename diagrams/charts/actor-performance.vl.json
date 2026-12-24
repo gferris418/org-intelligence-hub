@@ -1,0 +1,154 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Actor performance by actor type and execution mode (EXAMPLE / PLACEHOLDER DATA)",
+    "subtitle": "Synthetic example values, not live telemetry."
+  },
+  "description": "Example / Placeholder Data. Grouped bars of on-time rate and quality by actor type and execution mode.",
+  "metadata": {
+    "purpose": "Compare performance across actor types and execution modes.",
+    "audience": "Owner & Managing Director, AI-CEO, department leads, and reviewers",
+    "source_files": [
+      "frameworks/workforce-evaluation.md",
+      "policies/human-ai-orchestration.md",
+      "telemetry/schema.json"
+    ],
+    "last_verified": "2026-12-24",
+    "data_status": "example_placeholder"
+  },
+  "usermeta": {
+    "purpose": "Compare performance across actor types and execution modes.",
+    "audience": "Owner & Managing Director, AI-CEO, department leads, and reviewers",
+    "source_files": [
+      "frameworks/workforce-evaluation.md",
+      "policies/human-ai-orchestration.md",
+      "telemetry/schema.json"
+    ],
+    "last_verified": "2026-12-24",
+    "data_status": "example_placeholder"
+  },
+  "data": {
+    "values": [
+      {
+        "actor_type": "Human",
+        "execution_mode": "Solo Human",
+        "metric": "On-time rate",
+        "value": 0.76,
+        "example": true
+      },
+      {
+        "actor_type": "Human",
+        "execution_mode": "Solo Human",
+        "metric": "Quality (no rework)",
+        "value": 0.88,
+        "example": true
+      },
+      {
+        "actor_type": "AI Agent",
+        "execution_mode": "Solo AI Agent",
+        "metric": "On-time rate",
+        "value": 0.9,
+        "example": true
+      },
+      {
+        "actor_type": "AI Agent",
+        "execution_mode": "Solo AI Agent",
+        "metric": "Quality (no rework)",
+        "value": 0.84,
+        "example": true
+      },
+      {
+        "actor_type": "AI Swarm",
+        "execution_mode": "AI Swarm",
+        "metric": "On-time rate",
+        "value": 0.86,
+        "example": true
+      },
+      {
+        "actor_type": "AI Swarm",
+        "execution_mode": "AI Swarm",
+        "metric": "Quality (no rework)",
+        "value": 0.89,
+        "example": true
+      },
+      {
+        "actor_type": "Hybrid",
+        "execution_mode": "Hybrid Team",
+        "metric": "On-time rate",
+        "value": 0.84,
+        "example": true
+      },
+      {
+        "actor_type": "Hybrid",
+        "execution_mode": "Hybrid Team",
+        "metric": "Quality (no rework)",
+        "value": 0.92,
+        "example": true
+      }
+    ]
+  },
+  "mark": {
+    "type": "bar"
+  },
+  "encoding": {
+    "x": {
+      "field": "actor_type",
+      "type": "nominal",
+      "title": "Actor type"
+    },
+    "xOffset": {
+      "field": "metric"
+    },
+    "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Rate",
+      "scale": {
+        "domain": [
+          0,
+          1
+        ]
+      },
+      "axis": {
+        "format": ".0%"
+      }
+    },
+    "color": {
+      "field": "metric",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "On-time rate",
+          "Quality (no rework)"
+        ],
+        "range": [
+          "#0F766E",
+          "#B4532A"
+        ]
+      }
+    },
+    "tooltip": [
+      {
+        "field": "actor_type"
+      },
+      {
+        "field": "execution_mode"
+      },
+      {
+        "field": "metric"
+      },
+      {
+        "field": "value",
+        "format": ".0%"
+      }
+    ]
+  },
+  "width": 480,
+  "height": 300,
+  "config": {
+    "background": "#F4F2EC",
+    "view": {
+      "stroke": null
+    }
+  }
+}

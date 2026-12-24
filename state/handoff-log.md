@@ -207,3 +207,10 @@ Format:
 - Files touched: added `policies/workspace-layout.md` and `frameworks/adversarial-review.md`; updated `catalog/storage-routing.yaml`, `templates/opportunity.md`, `templates/project-delivery.md`, `templates/decision.md`, `templates/lessons-learned.md`, `frameworks/README.md`, framework and bootstrap version lines, `skills/verify-and-calibrate/SKILL.md`, `policies/learning-loop.md`, `policies/security-approvals.md`, `evals/README.md`, `telemetry/schema.json`, `README.md`, `scripts/validate.py`, and state files.
 - Decisions: The project template is templates/project-delivery.md (there is no templates/project.md). No opportunity or project JSON Schemas exist, so the new hub-card fields are optional template fields only. `verify-and-calibrate` bumped to 0.2.
 - Open items: Owner review. See `state/current.md`.
+
+## 2026-12-24 18:23 (Asia/Dhaka, UTC+6) — Grok
+
+- Summary: PR #23 merged into `main`. Prepared PR #24 on branch `ops/human-ai-orchestration-and-dashboard`: on-demand human-AI orchestration policy, personas library with index, guided employee onboarding skill, on-demand workforce evaluation framework, optional telemetry actor fields, and an example-data performance dashboard with an actor-performance chart.
+- Files touched: added `policies/human-ai-orchestration.md`, `personas/README.md`, `personas/ai-ceo.md`, six department personas, `skills/onboard-employee/SKILL.md`, `frameworks/workforce-evaluation.md`, `diagrams/posters/workforce-performance-dashboard.html`, `diagrams/charts/actor-performance.vl.json`; updated `personas/ceo-advisor.md`, `frameworks/README.md`, `skills/README.md`, `diagrams/README.md`, `README.md`, `telemetry/schema.json`, `scripts/validate.py`, and state files.
+- Decisions: The dashboard uses the semantic tokens in `frameworks/visual-design.md` so visuals stay consistent. `AGT-*` and `SWM-*` are recorded as proposed actor ID formats; no registry was created. `personas/ceo-advisor.md` is kept and cross-references `personas/ai-ceo.md`.
+- Open items: Owner review. See `state/current.md`.

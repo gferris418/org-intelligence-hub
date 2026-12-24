@@ -12,13 +12,14 @@ Model-agnostic specifications that let any AI assistant (Grok, Claude, Gemini, a
 | [`frameworks/analytical-methods.md`](analytical-methods.md) | Opportunity hypothesis tree, competitor/incumbent matrix, partnerability scorecard, stakeholder influence map, forecast factor-drift attribution | Analysis, scoring, forecasting, and review |
 | [`frameworks/output-contracts.md`](output-contracts.md) | Output envelope for every response and artifact: answer first, provenance, confidence and scales, approval status, write-back links | Before returning any answer or saving any artifact |
 
-## The three on-demand frameworks
+## The four on-demand frameworks
 
 | Framework | Purpose | Use it when |
 |---|---|---|
 | [`frameworks/platform-assessment.md`](platform-assessment.md) | On-demand. Reusable 4-stage Platform & Stack Integration Assessment: capability-based planning, system-of-record dispositions, integration contracts, and weighted fit/gap scoring. Completed assessments live in `catalog/assessments/<platform-slug>.md` | Assessing, adding, upgrading, or retiring a platform or integration (not loaded at cold-start boot) |
 | [`frameworks/visual-design.md`](visual-design.md) | On-demand. Information-design rules (Tufte, Gestalt, C4 with `In:`/`Out:` contracts, 4-tier progressive disclosure), the three-tier text-as-code toolchain (Mermaid flows, HTML/SVG posters, Vega-Lite charts), and required traceability metadata. Diagram index: [`diagrams/README.md`](../diagrams/README.md) | Creating, reviewing, or updating a diagram, poster, or chart (not loaded at cold-start boot) |
 | [`frameworks/adversarial-review.md`](adversarial-review.md) | On-demand. Devil's Advocate audit method: read-only stance, file-and-line citations, severity levels, audit axes, a "Checked and found sound" section, and a prioritized top-5 fix list | Auditing the repository, a change, a proposal, or an output (not loaded at cold-start boot) |
+| [`frameworks/workforce-evaluation.md`](workforce-evaluation.md) | On-demand. Unified evaluation of human employees, AI agents, AI swarms, and hybrid teams: Evaluation-Driven Engineering + Kaizen, OKR + Balanced Scorecard, and Lean Flow, with optional telemetry actor fields | Evaluating actors, execution modes, departments, or combined units (not loaded at cold-start boot) |
 
 ## How they compose
 
