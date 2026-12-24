@@ -1,113 +1,362 @@
-# Cross-platform integrations map
-# Machine-readable companion to catalog/platforms.md.
-# Documents high-value integrations between platforms that work on the
+# Cross-platform integrations map (typed integration graph)
+# Machine-readable companion to catalog/platforms.md and catalog/integration-blueprint.md.
+# Documents high-value integrations between agents and platforms that work on the
 # free/current tier (or are deferred until a platform is provisioned).
 #
 # Rules:
 # - Every ID in "platforms" must exist in catalog/platform-capabilities.yaml.
+# - Every entry declares edge_type (agent_to_platform | platform_to_platform),
+#   a non-empty primary_action_owner, and a non-empty loop_guard.
 # - Tier limits are documented in catalog/platform-capabilities.yaml; re-check
 #   them before relying on a quota.
 # - Adding a new connector, platform, or automation needs owner approval
 #   (policies/security-approvals.md). Nothing listed here is deployed yet unless
-#   setup_status says otherwise.
-schema_version: 1
-verified_at: "2026-12-24"
-
+#   setup_status says active or ready_on_free.
+schema_version: 2
+verified_at: '2026-12-24'
 integrations:
-  - id: m365-to-hub
-    name: "M365 Outlook to SharePoint to hub normalization"
-    platforms: [PLAT-M365, PLAT-GITHUB, PLAT-CLOUDFLARE]
-    tier_cost: free_or_current
-    direction: "one-way: M365 -> hub"
-    flow:
-      - "M365 Outlook: new email or attachment arrives in an owner-approved mailbox"
-      - "Power Automate (standard M365 connectors, no paid add-on): save the email/attachment to the SharePoint archive"
-      - "SharePoint: raw files stay in place (catalog/storage-routing.yaml)"
-      - "GitHub Actions or Cloudflare Workers: read the archived item, normalize it to a Markdown intelligence note (templates/intelligence-note.md), and link canonical IDs"
-    use_case: "Turn project and opportunity emails into classified, searchable intelligence notes without moving raw files."
-    setup_status: optional
-    constraints:
-      - "Only standard Power Automate connectors; HTTP, SQL Server, and custom connectors need Power Automate Premium."
-      - "Mailbox scope for automated sync is not yet decided by the owner."
-      - "Notes carry own_company_id and confidentiality_tier; agents keep different own companies isolated (policies/security-approvals.md)."
-      - "No outbound email is sent by this flow."
-    agent_guidance:
-      - "Propose this flow before any paid automation; it uses capabilities already included in the current subscriptions."
-      - "Do not enable mailbox sync or create flows without owner approval."
-
-  - id: github-to-cloudflare-dashboard
-    name: "GitHub main to Cloudflare Pages/Workers telemetry dashboard"
-    platforms: [PLAT-GITHUB, PLAT-CLOUDFLARE]
-    tier_cost: free_or_current
-    direction: "one-way: GitHub -> Cloudflare (deploy on push to main)"
-    flow:
-      - "GitHub main: dashboard source and exported telemetry summaries live in the repository or are produced by GitHub Actions"
-      - "Cloudflare Pages: builds and deploys the static dashboard on push (Free: 500 builds per month)"
-      - "Cloudflare Workers (optional): serve small JSON endpoints for telemetry within Free limits (100,000 requests/day, 10 ms CPU)"
-    use_case: "Internal telemetry dashboard at no cost, replacing Replit, which is deprecated for this hub, because Replit closed its free Starter plan to new builders."
-    setup_status: optional
-    constraints:
-      - "A Cloudflare Pages site is reachable by URL; internal telemetry must not be published without access control and owner approval."
-      - "Keep dashboards within Free limits; static assets are free, dynamic Worker requests count toward the daily limit."
-      - "Never include secrets or confidential records in dashboard data."
-    agent_guidance:
-      - "Prefer Cloudflare Pages over Replit for dashboards."
-      - "Treat publishing a dashboard as publishing: it needs explicit human approval (policies/security-approvals.md)."
-
-  - id: github-pr-to-neon-branch
-    name: "GitHub pull requests to Neon database branches"
-    platforms: [PLAT-GITHUB, PLAT-NEON]
-    tier_cost: free_or_current
-    direction: "two-way: PR opened -> Neon branch created; test result -> PR check"
-    flow:
-      - "A pull request changes db/neon-schema.sql or other database files"
-      - "GitHub Actions creates an isolated Neon branch for that PR (Free: 10 branches per project included)"
-      - "Apply db/neon-schema.sql on the branch and run checks"
-      - "Report the result on the PR; delete the Neon branch when the PR closes"
-    use_case: "Test schema changes on a throwaway Postgres branch before merge, without touching production data."
-    setup_status: deferred_until_neon
-    constraints:
-      - "Neon provisioning is deferred until the owner is ready (db/README.md)."
-      - "Free plan allows 10 branches per project; delete PR branches after use."
-      - "The Neon API key and connection strings are secrets: store them only as GitHub Secrets (for example a DB_PRIMARY_URL-style pointer), never in the repository."
-      - "Pull requests from forks cannot read repository secrets; run schema checks on local PostgreSQL for those."
-    agent_guidance:
-      - "Until Neon is provisioned, test db/neon-schema.sql on a local PostgreSQL with pgvector instead."
-      - "Use branches for schema tests only; production writes follow policies/security-approvals.md."
-
-  - id: github-to-linear-sync
-    name: "GitHub Actions and GitHub Apps to Linear sync"
-    platforms: [PLAT-GITHUB, PLAT-LINEAR]
-    tier_cost: free_or_current
-    direction: "two-way: hub records -> Linear tasks; Linear/PR status -> hub references"
-    flow:
-      - "GitHub Actions or a GitHub App reads approved OPP-* / PRJ-* records"
-      - "Linear API or webhooks (included on Linear Free) create or update staff tasks and mirror PR status"
-      - "linear_ref / linear_project fields in the registers store the link back"
-    use_case: "Keep staff tasks, pursuit checklists, and delivery milestones in Linear while the registers remain the record source of truth."
-    setup_status: optional
-    constraints:
-      - "Linear Free allows 250 issues and 2 teams; close or archive finished issues to stay under the cap."
-      - "Creating or assigning Linear tasks to staff needs owner approval."
-      - "Linear API keys are secrets; use GitHub Secrets."
-    agent_guidance:
-      - "Mirror only active work; do not copy confidential bid content into Linear tasks."
-      - "Draft task proposals instead of creating tasks directly."
-
-  - id: github-codespaces-dev
-    name: "GitHub Codespaces dev environment running scripts/validate.py"
-    platforms: [PLAT-GITHUB]
-    tier_cost: free_or_current
-    direction: "two-way: repository <-> Codespaces working copy"
-    flow:
-      - "Open the repository in a Codespace from GitHub"
-      - "Install validators: pip install pyyaml jsonschema"
-      - "Run python scripts/validate.py before opening a pull request"
-    use_case: "Zero-setup browser development and validation environment for humans and contributors."
-    setup_status: ready_on_free
-    constraints:
-      - "Personal GitHub Free accounts include 120 core hours and 15 GB-month of Codespaces storage per month; stop idle codespaces."
-      - "Changes still go through a branch and pull request; never push directly to main."
-    agent_guidance:
-      - "Suggest Codespaces when a contributor has no local Python setup."
-      - "Run the same validation checks locally or in Codespaces before pushing."
+- id: m365-to-hub
+  name: M365 Outlook to SharePoint to hub normalization
+  platforms:
+  - PLAT-M365
+  - PLAT-GITHUB
+  - PLAT-CLOUDFLARE
+  tier_cost: free_or_current
+  direction: 'one-way: M365 -> hub'
+  flow:
+  - 'M365 Outlook: new email or attachment arrives in an owner-approved mailbox'
+  - 'Power Automate (standard M365 connectors, no paid add-on): save the email/attachment to the SharePoint archive'
+  - 'SharePoint: raw files stay in place (catalog/storage-routing.yaml)'
+  - 'GitHub Actions or Cloudflare Workers: read the archived item, normalize it to a Markdown intelligence note (templates/intelligence-note.md), and link canonical IDs'
+  use_case: Turn project and opportunity emails into classified, searchable intelligence notes without moving raw files.
+  setup_status: optional
+  constraints:
+  - Only standard Power Automate connectors; HTTP, SQL Server, and custom connectors need Power Automate Premium.
+  - Mailbox scope for automated sync is not yet decided by the owner.
+  - Notes carry own_company_id and confidentiality_tier; agents keep different own companies isolated (policies/security-approvals.md).
+  - No outbound email is sent by this flow.
+  agent_guidance:
+  - Propose this flow before any paid automation; it uses capabilities already included in the current subscriptions.
+  - Do not enable mailbox sync or create flows without owner approval.
+  edge_type: platform_to_platform
+  primary_action_owner: Power Automate standard-connector flow (Outlook to SharePoint archive); GitHub Actions or Cloudflare Workers own only the derived intelligence note
+  loop_guard: Archive each email once, keyed by its immutable message ID; the normalization step writes a note only if no note with that source message ID exists, and never writes back to Outlook.
+  actors:
+  - Microsoft 365 Outlook
+  - Power Automate
+  - SharePoint
+  - GitHub Actions / Cloudflare Workers
+- id: github-to-cloudflare-dashboard
+  name: GitHub main to Cloudflare Pages/Workers telemetry dashboard
+  platforms:
+  - PLAT-GITHUB
+  - PLAT-CLOUDFLARE
+  tier_cost: free_or_current
+  direction: 'one-way: GitHub -> Cloudflare (deploy on push to main)'
+  flow:
+  - 'GitHub main: dashboard source and exported telemetry summaries live in the repository or are produced by GitHub Actions'
+  - 'Cloudflare Pages: builds and deploys the static dashboard on push (Free: 500 builds per month)'
+  - 'Cloudflare Workers (optional): serve small JSON endpoints for telemetry within Free limits (100,000 requests/day, 10 ms CPU)'
+  use_case: Internal telemetry dashboard at no cost, replacing Replit, which is deprecated for this hub, because Replit closed its free Starter plan to new builders.
+  setup_status: optional
+  constraints:
+  - A Cloudflare Pages site is reachable by URL; internal telemetry must not be published without access control and owner approval.
+  - Keep dashboards within Free limits; static assets are free, dynamic Worker requests count toward the daily limit.
+  - Never include secrets or confidential records in dashboard data.
+  agent_guidance:
+  - Prefer Cloudflare Pages over Replit for dashboards.
+  - 'Treat publishing a dashboard as publishing: it needs explicit human approval (policies/security-approvals.md).'
+  edge_type: platform_to_platform
+  primary_action_owner: Cloudflare Pages deployment triggered by push to main
+  loop_guard: Deploy only on push to main; the deployment never commits back to the repository, so no deploy loop can start.
+  actors:
+  - GitHub
+  - Cloudflare Pages / Workers
+- id: github-pr-to-neon-branch
+  name: GitHub pull requests to Neon database branches
+  platforms:
+  - PLAT-GITHUB
+  - PLAT-NEON
+  tier_cost: free_or_current
+  direction: 'two-way: PR opened -> Neon branch created; test result -> PR check'
+  flow:
+  - A pull request changes db/neon-schema.sql or other database files
+  - 'GitHub Actions creates an isolated Neon branch for that PR (Free: 10 branches per project included)'
+  - Apply db/neon-schema.sql on the branch and run checks
+  - Report the result on the PR; delete the Neon branch when the PR closes
+  use_case: Test schema changes on a throwaway Postgres branch before merge, without touching production data.
+  setup_status: deferred_until_neon
+  constraints:
+  - Neon provisioning is deferred until the owner is ready (db/README.md).
+  - Free plan allows 10 branches per project; delete PR branches after use.
+  - 'The Neon API key and connection strings are secrets: store them only as GitHub Secrets (for example a DB_PRIMARY_URL-style pointer), never in the repository.'
+  - Pull requests from forks cannot read repository secrets; run schema checks on local PostgreSQL for those.
+  agent_guidance:
+  - Until Neon is provisioned, test db/neon-schema.sql on a local PostgreSQL with pgvector instead.
+  - Use branches for schema tests only; production writes follow policies/security-approvals.md.
+  edge_type: platform_to_platform
+  primary_action_owner: GitHub Actions workflow that creates and deletes the Neon branch for a pull request
+  loop_guard: One Neon branch per pull request number; reuse it on later pushes and delete it when the pull request closes. Test results are posted as a check, never as a commit.
+  actors:
+  - GitHub pull requests
+  - GitHub Actions
+  - Neon
+- id: github-to-linear-sync
+  name: GitHub Actions and GitHub Apps to Linear sync
+  platforms:
+  - PLAT-GITHUB
+  - PLAT-LINEAR
+  tier_cost: free_or_current
+  direction: 'two-way: hub records -> Linear tasks; Linear/PR status -> hub references'
+  flow:
+  - GitHub Actions or a GitHub App reads approved OPP-* / PRJ-* records
+  - Linear API or webhooks (included on Linear Free) create or update staff tasks and mirror PR status
+  - linear_ref / linear_project fields in the registers store the link back
+  use_case: Keep staff tasks, pursuit checklists, and delivery milestones in Linear while the registers remain the record source of truth.
+  setup_status: optional
+  constraints:
+  - Linear Free allows 250 issues and 2 teams; close or archive finished issues to stay under the cap.
+  - Creating or assigning Linear tasks to staff needs owner approval.
+  - Linear API keys are secrets; use GitHub Secrets.
+  agent_guidance:
+  - Mirror only active work; do not copy confidential bid content into Linear tasks.
+  - Draft task proposals instead of creating tasks directly.
+  edge_type: platform_to_platform
+  primary_action_owner: Linear native GitHub integration (Linear GitHub App) for pull-request/branch linking and automatic status transitions on merge
+  loop_guard: Linear owns status transitions for issues linked to a pull request. AI agents do not manually close, reopen, or re-transition a PR-linked Linear issue, and do not create a second issue for the same OPP-*/PRJ-* record. Registers link back through linear_ref.
+  actors:
+  - GitHub
+  - Linear GitHub App
+  - Linear
+- id: github-codespaces-dev
+  name: GitHub Codespaces dev environment running scripts/validate.py
+  platforms:
+  - PLAT-GITHUB
+  tier_cost: free_or_current
+  direction: 'two-way: repository <-> Codespaces working copy'
+  flow:
+  - Open the repository in a Codespace from GitHub
+  - 'Install validators: pip install pyyaml jsonschema'
+  - Run python scripts/validate.py before opening a pull request
+  use_case: Zero-setup browser development and validation environment for humans and contributors.
+  setup_status: ready_on_free
+  constraints:
+  - Personal GitHub Free accounts include 120 core hours and 15 GB-month of Codespaces storage per month; stop idle codespaces.
+  - Changes still go through a branch and pull request; never push directly to main.
+  agent_guidance:
+  - Suggest Codespaces when a contributor has no local Python setup.
+  - Run the same validation checks locally or in Codespaces before pushing.
+  edge_type: agent_to_platform
+  primary_action_owner: The contributor or assistant working in the Codespace; changes land only through a branch and pull request
+  loop_guard: Codespaces never pushes to main; every change goes through the same branch and pull-request review as any other change.
+  actors:
+  - Contributor / AI assistant
+  - GitHub Codespaces
+  - GitHub
+- id: grok-to-github
+  name: Grok to GitHub via MCP connector
+  platforms:
+  - PLAT-GITHUB
+  tier_cost: free_or_current
+  edge_type: agent_to_platform
+  actors:
+  - Grok (user-GitHub-xai MCP)
+  - GitHub
+  direction: 'two-way: Grok reads repository state; Grok writes branches, commits, and pull requests'
+  flow:
+  - Grok reads files, branches, pull requests, and CI results through the GitHub MCP connector
+  - Grok creates a branch from main and pushes commits to that branch
+  - Grok waits for CI (validate, validate-sql); the owner approves and merges the pull request
+  use_case: Let the assistant maintain the hub through the governed branch and pull-request workflow.
+  setup_status: active
+  primary_action_owner: Owner for merges to main; Grok writes only to branches
+  loop_guard: Never push directly to main. Before writing, check for an existing branch or open pull request for the same change and continue it instead of creating a duplicate.
+  constraints:
+  - No direct pushes to main.
+  - Pull request creation is left to the owner's review step when requested.
+  - Credentials stay in the connector; never in the repository.
+  agent_guidance:
+  - Use one branch per change.
+  - Report the commit SHA and CI result instead of opening a pull request unless asked.
+- id: grok-to-linear
+  name: Grok to Linear via MCP connector
+  platforms:
+  - PLAT-LINEAR
+  tier_cost: free_or_current
+  edge_type: agent_to_platform
+  actors:
+  - Grok (user-Linear-xai MCP)
+  - Linear
+  direction: 'two-way: Grok reads issues and projects; Grok proposes or updates tasks only with approval'
+  flow:
+  - Grok reads Linear issues, projects, and statuses through the Linear MCP connector
+  - Grok drafts task proposals linked to OPP-* or PRJ-* records
+  - Approved tasks are created or updated in Linear
+  use_case: Track operational tasks and milestones in Linear while registers stay the record source of truth.
+  setup_status: active
+  primary_action_owner: Linear native GitHub integration for PR-linked status; owner approval for task creation or assignment
+  loop_guard: Search Linear by OPP-*/PRJ-* ID or linked pull request before creating an issue. Do not change the status of an issue linked to a pull request; the Linear GitHub integration owns that transition.
+  constraints:
+  - Linear Free allows 250 issues and 2 teams.
+  - Creating or assigning tasks to staff needs owner approval.
+  agent_guidance:
+  - Reference records by ID in issue text.
+  - Do not copy confidential content into Linear.
+- id: grok-to-hubspot
+  name: Grok to HubSpot via MCP connector (read-first bridge)
+  platforms:
+  - PLAT-HUBSPOT
+  tier_cost: free_or_current
+  edge_type: agent_to_platform
+  actors:
+  - Grok (user-HubSpot-xai MCP)
+  - HubSpot
+  direction: 'mostly inbound: Grok reads CRM activity; writes only with owner approval'
+  flow:
+  - Grok reads HubSpot contacts, companies, and deals through the HubSpot MCP connector
+  - Grok matches CRM records to canonical registry IDs
+  - Any CRM write is proposed to the owner first
+  use_case: Use HubSpot as a CRM activity bridge without making it a system of record.
+  setup_status: active
+  primary_action_owner: Git registry and registers for entities and opportunities; HubSpot holds only mirrored CRM activity keyed by canonical ID
+  loop_guard: HubSpot never creates canonical IDs. Match by canonical ID before proposing any mirrored record, and never write back registry data from a HubSpot copy.
+  constraints:
+  - HubSpot subscription tier is not recorded; treat writes as needing owner approval.
+  - See catalog/assessments/hubspot.md.
+  agent_guidance:
+  - Read first.
+  - Resolve conflicts in favour of registry/ and registers/.
+- id: assistants-to-github
+  name: Portable AI assistants (Claude, Gemini, Cursor) to GitHub
+  platforms:
+  - PLAT-GITHUB
+  tier_cost: free_or_current
+  edge_type: agent_to_platform
+  actors:
+  - Claude / Gemini / Cursor / other assistants
+  - GitHub
+  direction: 'two-way: assistant boots from the repository and writes back through branches'
+  flow:
+  - Assistant starts from prompts/bootstrap.md and AGENTS.md
+  - Assistant reads state, frameworks, and catalogs from the repository through Git or an MCP connector
+  - Assistant writes results to a branch and opens or updates a pull request for owner review
+  use_case: Keep every assistant interchangeable and dependent only on the ecosystem, not vendor memory.
+  setup_status: active
+  primary_action_owner: Owner for merges to main; each assistant writes only to its own branch
+  loop_guard: One branch per change; check state/handoff-log.md and open pull requests before starting, so two assistants do not duplicate the same work.
+  constraints:
+  - No reliance on assistant memory or chat history.
+  - No direct pushes to main.
+  agent_guidance:
+  - Follow frameworks/context-and-memory.md.
+  - Append a handoff entry at session end.
+- id: github-to-cloudflare-workers-events
+  name: GitHub events to Cloudflare Workers
+  platforms:
+  - PLAT-GITHUB
+  - PLAT-CLOUDFLARE
+  tier_cost: free_or_current
+  edge_type: platform_to_platform
+  actors:
+  - GitHub webhooks / repository_dispatch
+  - Cloudflare Workers
+  direction: 'two-way: GitHub webhook to Worker; Worker or external system may send repository_dispatch back'
+  flow:
+  - A GitHub webhook delivers a repository event to a Cloudflare Worker
+  - The Worker validates the signature and processes the event within Free CPU limits
+  - Optionally an external system triggers a workflow with repository_dispatch
+  use_case: React to repository events at the edge without polling.
+  setup_status: optional
+  primary_action_owner: Cloudflare Worker for event handling; GitHub remains the source of the event
+  loop_guard: Ignore events produced by the automation itself (sender or actor check) and deduplicate by delivery ID. A Worker must not trigger repository_dispatch for an event that repository_dispatch caused.
+  constraints:
+  - 'Workers Free: 100,000 requests per day and 10 ms CPU per invocation.'
+  - Webhook secrets stay in Worker secrets.
+  agent_guidance:
+  - Do not deploy Workers without owner approval.
+- id: compute-to-neon
+  name: Cloudflare Workers and GitHub Actions to Neon
+  platforms:
+  - PLAT-CLOUDFLARE
+  - PLAT-GITHUB
+  - PLAT-NEON
+  tier_cost: free_or_current
+  edge_type: platform_to_platform
+  actors:
+  - Cloudflare Workers
+  - GitHub Actions
+  - Neon
+  direction: 'two-way: compute reads and writes Neon; results return to the caller'
+  flow:
+  - A Worker or Actions job connects through the pooled Neon connection string
+  - It sets app.own_company_id for the tenant before querying
+  - Row-Level Security limits rows to that own company
+  use_case: Write and read intelligence notes, events, indicators, and telemetry with tenant isolation.
+  setup_status: deferred_until_neon
+  primary_action_owner: The scheduled GitHub Actions batch for bulk ingestion; Workers for small event-driven writes. Each data class has one writer job.
+  loop_guard: Use idempotent upserts keyed by canonical ID or content hash, so retries and overlapping schedules do not create duplicate rows. Only one writer job per data class.
+  constraints:
+  - Neon provisioning is deferred.
+  - Connection strings are secrets referenced by pointer, for example env:DB_PRIMARY_URL.
+  - 'Free: 100 CU-hours and 1 GB per project.'
+  agent_guidance:
+  - Until Neon is live, use the pre-Neon homes in catalog/storage-routing.yaml.
+- id: infisical-to-github-actions
+  name: Infisical to GitHub Actions CI secret sync (optional backup)
+  platforms:
+  - PLAT-INFISICAL
+  - PLAT-GITHUB
+  tier_cost: free_or_current
+  edge_type: platform_to_platform
+  actors:
+  - Infisical
+  - GitHub Actions secrets
+  direction: 'one-way: Infisical -> GitHub Actions secrets'
+  flow:
+  - Infisical stores CI-only secrets
+  - A secret sync copies selected secrets into GitHub Actions repository secrets
+  - Workflows read them at runtime
+  use_case: Optional free backup for managing CI secrets centrally; the vault remains the master credential store.
+  setup_status: optional
+  primary_action_owner: Infisical sync for synced secret values; manual edits in GitHub would be overwritten
+  loop_guard: Sync one way only. Do not edit synced secrets directly in GitHub, and do not sync GitHub secrets back into Infisical.
+  constraints:
+  - Optional; not configured.
+  - 'Infisical Free: 5 identities, unlimited projects, 10 secret syncs (https://infisical.com/pricing, verified 2026-12-24).'
+  - Never commit secret values.
+  agent_guidance:
+  - Propose only if central secret management is needed; owner approval required.
+- id: cloudflare-to-alerts
+  name: Cloudflare Workers alerts to Microsoft Teams or Telegram
+  platforms:
+  - PLAT-CLOUDFLARE
+  - PLAT-M365
+  - PLAT-TELEGRAM
+  tier_cost: free_or_current
+  edge_type: platform_to_platform
+  actors:
+  - Cloudflare Workers
+  - Microsoft Teams
+  - Telegram bot
+  direction: 'one-way: Worker -> Teams or Telegram'
+  flow:
+  - A Worker detects a failure, quota threshold, or new high-priority item
+  - It posts a short alert to Teams or a Telegram bot chat
+  - The alert links to the record by ID
+  use_case: Notify the owner quickly without polling dashboards.
+  setup_status: optional
+  primary_action_owner: The detecting Worker sends the alert; Teams and Telegram are delivery channels only
+  loop_guard: Send one alert per event ID and suppress repeats within a cooldown window. Alerts never trigger further writes.
+  constraints:
+  - Optional; not configured.
+  - Alerts carry IDs and Internal summaries only; no confidential bodies or secrets.
+  - Telegram bot tokens and webhook URLs are secrets.
+  agent_guidance:
+  - Do not enable alert channels without owner approval.
+graph_governance:
+  edge_types:
+    agent_to_platform: An AI assistant or human contributor acts on a platform (dashed edges in catalog/integration-blueprint.md).
+    platform_to_platform: A native integration, app, webhook, or scheduled job moves data between platforms (solid edges).
+  primary_action_owner: The single actor or integration allowed to mutate the overlapping state.
+  loop_guard: The rule that prevents duplicate writes or circular triggers.
+  blueprint: catalog/integration-blueprint.md

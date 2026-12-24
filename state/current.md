@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-24 (Asia/Dhaka)
-Updated by: Grok (Vercel and Replit assessments)
+Updated by: Grok (unified stack integration blueprint)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -35,15 +35,15 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Recent changes
 
-- Earlier merges (PRs #15 and #16) are recorded in `state/handoff-log.md`.
 - Prompt-engineering upgrades merged into `main` (PR #17).
 - Platform assessment framework and GitHub assessment merged into `main` (PR #18).
 - Core stack assessments (Microsoft 365, Neon, Cloudflare, Linear, HubSpot) merged into `main` (PR #19).
-- Vercel and Replit assessments on branch `catalog/vercel-replit-assessments` (not yet merged).
+- Vercel and Replit assessments merged into `main` (PR #20).
+- Unified integration blueprint on branch `catalog/unified-integration-blueprint` (not yet merged): typed edges in `catalog/platform-integrations.yaml`, on-demand `catalog/integration-blueprint.md`, verified free-tier backups.
 
 ## Active work
 
-- Branch `catalog/vercel-replit-assessments` awaiting owner review. Initial platform assessment queue complete (8 assessments). Final integration design follows the owner's review.
+- Branch `catalog/unified-integration-blueprint` awaiting owner review. Initial platform assessment queue complete (8 assessments).
 
 ## Open questions / next decisions
 
@@ -58,4 +58,4 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Next steps
 
-- Owner reviews `catalog/vercel-replit-assessments` and the open questions above.
+- Owner reviews `catalog/unified-integration-blueprint` and the open questions above.

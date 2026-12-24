@@ -186,3 +186,10 @@ Format:
 - Files touched: added `catalog/assessments/vercel.md`, `catalog/assessments/replit.md`; updated `catalog/platforms.md`, `catalog/platform-capabilities.yaml`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: Vercel Hobby is rejected for commercial hub workloads because its Terms of Service limit it to personal or non-commercial use; Vercel Pro is deferred. Replit stays deprecated and rejected. Cloudflare Pages/Workers remains the dashboard and edge tier. Scorecards are proposals; no `DEC-*` record created.
 - Open items: Final integration design after the owner's review. See `state/current.md`.
+
+## 2026-12-24 16:50 (Asia/Dhaka, UTC+6) — Grok
+
+- Summary: Built the unified stack integration blueprint. `catalog/platform-integrations.yaml` is now a typed integration graph: every edge declares `edge_type`, `primary_action_owner`, and `loop_guard`. Added the on-demand `catalog/integration-blueprint.md` and recorded verified free-tier backups and a do-not-adopt list. Prepared on branch `catalog/unified-integration-blueprint`, based on `main` (`a388992`, PR #20 merged).
+- Files touched: added `catalog/integration-blueprint.md`; updated `catalog/platform-integrations.yaml`, `catalog/platform-capabilities.yaml`, `catalog/platforms.md`, `README.md`, `scripts/validate.py`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: Linear's native GitHub integration owns status changes for PR-linked issues; agents do not re-close them. Added `PLAT-HUBSPOT`, `PLAT-INFISICAL`, and `PLAT-TELEGRAM` so every edge references a known platform ID, and allowed `setup_status: active`. Infisical Free is recorded with 10 secret syncs, as its pricing page states.
+- Open items: Owner review of the blueprint. See `state/current.md`.
