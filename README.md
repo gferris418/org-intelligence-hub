@@ -14,7 +14,9 @@ New here? Agents start with [`AGENTS.md`](AGENTS.md); humans and agents contribu
 
 ## Agent startup read order
 
-Any connected AI assistant starts a session by reading, in this order:
+Any connected AI assistant starts a session by reading, in this order (or by following the universal boot prompt in `prompts/bootstrap.md`):
+
+0. `AGENTS.md`, then `frameworks/context-and-memory.md` — ecosystem-only context; never rely on private assistant memory or chat history.
 
 1. `state/current.md` — active work, recent decisions, open questions.
 2. `policies/security-approvals.md` — what you may do automatically vs. what needs human approval.
@@ -129,6 +131,9 @@ org-intelligence-hub/
 ├── knowledge/
 │   ├── domains/                  # Pluggable country/sector/domain packs (starter: bangladesh-maritime-gov.md)
 │   └── patterns/                 # Evaluated analytical & database patterns
+├── frameworks/                   # Portable Agent Runtime Kit: context & memory, prompt intake, retrieval, analytical methods, output contracts
+├── prompts/
+│   └── bootstrap.md              # Universal boot prompt for any AI assistant
 ├── skills/                       # Agent Skills: skills/<slug>/SKILL.md (see skills/README.md)
 ├── policies/                     # Information science, intake, scoring, security & approvals, agent operations, master entity registry, learning loop, forecasting & calibration
 ├── personas/                     # CEO advisor, researcher, project coordinator
@@ -148,7 +153,11 @@ org-intelligence-hub/
 │   └── workflows/
 │       └── validate.yml          # Deterministic CI: syntax, schemas, IDs, governance, skills, links, secrets
 └── scripts/
-    └── validate.py               # Runs the same validation checks locally
+    ├── validate.py               # Runs the same validation checks locally
+    ├── normalize_source.py       # Canonical URL and content_hash (stdlib)
+    ├── score_rubric.py           # Weighted opportunity fit score (stdlib)
+    ├── score_forecast.py         # Forecast errors and Reciprocal Rank Fusion (stdlib)
+    └── test_helpers.py           # unittest suite for the helper scripts (run in CI)
 ```
 
 ## Canonical ID conventions
@@ -194,3 +203,5 @@ Until then, governance rests on two free layers:
 **Capability & Outcome Registry:** `catalog/capabilities.yaml` (schema `schemas/capabilities.schema.json`) is the machine-readable source of truth for what each AI agent, skill, persona, platform, application, connector/plugin, and tool can do, its limits, integrations, approval gates, and fallbacks, and for the end-to-end `outcome_routes`. Human-readable companion: `catalog/connectors-skills.md`.
 
 **360° commercial intelligence:** across public, private, and institutional markets, the hub tracks the full commercial cycle for every operating company and country: upstream pre-solicitation signals and hypotheses (`signal`, `hypothesis`, `pre_solicitation`), formal opportunities, competitors and partnerability, post-award outcomes for won, lost, and no-bid opportunities (`AWD-*`, `opportunity_awards`, `v_upcoming_renewals`), and commercial-performance metrics feeding the learning loop.
+
+**Portable Agent Runtime Kit:** `frameworks/` holds five model-agnostic specs, and `prompts/bootstrap.md` boots any assistant from the repository alone. The rule is zero reliance on vendor assistant memory: durable facts live in the repository, Neon, SharePoint/Microsoft 365, or the secret vault.

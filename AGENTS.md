@@ -6,12 +6,14 @@ This is the single source of truth for any AI agent working in this repository (
 
 ## 1. Start every session
 
-1. Read `state/current.md` — active work, recent decisions, open questions.
-2. Read `state/handoff-log.md` (latest entries) for recent handoffs.
-3. Read `policies/security-approvals.md` and `policies/agent-operations.md`.
-4. Check `catalog/storage-routing.yaml` for where data lives and credential **pointers** (never raw secrets).
-5. Check `catalog/platform-capabilities.yaml` (and `catalog/platforms.md`) before proposing new tools or using platform features, and `catalog/platform-integrations.yaml` for cross-platform flows that work on the free/current tier.
-6. Check `catalog/capabilities.yaml` (Capability & Outcome Registry) to see what each agent, skill, persona, platform, application, connector, and tool can do, its limits and fallbacks, and which `outcome_routes` apply.
+1. Follow the zero-vendor-memory rule: do not rely on private assistant memory, chat history, or hidden context as authoritative. Every durable fact lives in the ecosystem (`frameworks/context-and-memory.md`). Universal boot prompt: `prompts/bootstrap.md`.
+2. Read `state/current.md` — active work, recent decisions, open questions.
+3. Read `frameworks/context-and-memory.md` (canonical location map), then use `frameworks/prompt-intake.md`, `frameworks/retrieval-protocol.md`, `frameworks/analytical-methods.md`, and `frameworks/output-contracts.md` as the task requires.
+4. Read `state/handoff-log.md` (latest entries) for recent handoffs.
+5. Read `policies/security-approvals.md` and `policies/agent-operations.md`.
+6. Check `catalog/storage-routing.yaml` for where data lives and credential **pointers** (never raw secrets).
+7. Check `catalog/platform-capabilities.yaml` (and `catalog/platforms.md`) before proposing new tools or using platform features, and `catalog/platform-integrations.yaml` for cross-platform flows that work on the free/current tier.
+8. Check `catalog/capabilities.yaml` (Capability & Outcome Registry) to see what each agent, skill, persona, platform, application, connector, and tool can do, its limits and fallbacks, and which `outcome_routes` apply.
 
 ## 2. Scope the work
 
@@ -75,9 +77,14 @@ Before ending or handing off:
 | Records (opportunities, projects, decisions) | `registers/` |
 | Domain knowledge packs | `knowledge/domains/` |
 | Skills | `skills/` |
+| Portable frameworks (runtime kit) | `frameworks/` (index: `frameworks/README.md`) |
+| Universal bootstrap prompt | `prompts/bootstrap.md` |
+| Deterministic helper scripts | `scripts/normalize_source.py`, `scripts/score_rubric.py`, `scripts/score_forecast.py` (tests: `scripts/test_helpers.py`) |
 | Templates | `templates/` (incl. `templates/lessons-learned.md`, `templates/forecast.md`) |
 | Database | `db/` |
 | Platform tiers, capabilities, and integrations | `catalog/platforms.md`, `catalog/platform-capabilities.yaml`, `catalog/platform-integrations.yaml` |
 | JSON Schemas | `schemas/` (incl. `schemas/person.schema.json`, `schemas/party-role.schema.json`, `schemas/taxonomy.schema.json`) |
 
 **360° commercial intelligence:** track opportunities across public, private, and institutional markets from upstream signals (`signal`, `hypothesis`, `pre_solicitation`) through award and post-award outcomes (`AWD-*`), recording competitors and partnerability by canonical organization IDs (see `templates/opportunity.md` and `policies/master-entity-registry.md`, section 7).
+
+**Portable Agent Runtime Kit:** `frameworks/` and `prompts/bootstrap.md` make every session model-agnostic and ecosystem-only: any fresh assistant with no prior chat context boots from the repository and writes durable results back to their canonical locations.
