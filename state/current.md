@@ -1,14 +1,14 @@
 # Current State
 
-Last updated: 2026-12-25 02:30 (Asia/Dhaka)
-Updated by: Grok (P0 documentation and state cleanup, branch `ops/p0-doc-and-state-cleanup`)
+Last updated: 2026-12-25 (Asia/Dhaka)
+Updated by: ChatGPT (PHA-68 initial company onboarding)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
 
 ## Summary
 
-`org-intelligence-hub` (private) is the model-agnostic policy and context hub for the AI Intelligence & Opportunity System (Paper Definition v0.3): multi-company, multi-country, multi-sector, domain-neutral. No business records (own companies, opportunities, suppliers, projects, decisions, forecasts) exist yet.
+`org-intelligence-hub` (private) is the model-agnostic policy and context hub for the AI Intelligence & Opportunity System (Paper Definition v0.3): multi-company, multi-country, multi-sector, domain-neutral. Two own-company identities are recorded in this branch; no opportunities, suppliers, projects, decisions or forecasts exist yet.
 
 ## Where things are
 
@@ -31,7 +31,7 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 - Buyers: `ENT-BUY-BD-NAVY`, `ENT-BUY-BD-BCG`, `ENT-BUY-BD-MOS`, `ENT-BUY-BD-MOD`, `ENT-BUY-BD-MHA`, `ENT-BUY-BD-DGDP`
 - Products: `PRD-MAR-COASTAL-RADAR`, `PRD-MAR-VTS`, `PRD-SEC-BORDER-SURV`, `PRD-DEF-COMMS`
-- Own companies, suppliers, projects: none
+- Own companies: `OWN-BD-ACCESS-ASIA`, `OWN-AE-ACCESS-ASIA-MENA` (owner-confirmed onboarding; current standing unverified). Suppliers and projects: none.
 
 ## Recent changes
 
@@ -46,13 +46,14 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Active work
 
-- P0 documentation and state cleanup prepared on branch `ops/p0-doc-and-state-cleanup` for owner review (schema v13/v14 wording, stale Neon wording, handoff log, README layout, single-owner paragraph deduplication). Not merged.
-- PRs #27–32 merged; `main` is at `b2a4453` (PR #32). Platform-managed single-owner access is authoritative. Live database v14 deployment is not authorized or verified. Initial platform assessment queue complete (8 assessments).
+- P0 documentation and state cleanup merged via PR #33; post-merge Validate repository succeeded at `ad3fa47`.
+- PHA-68: initial company registry entries prepared for owner PR review; operating status unknown, enrichment deferred until owner supplies updates.
+- PRs #27–33 merged. Platform-managed single-owner access is authoritative. Live database v14 deployment is not authorized or verified. Initial platform assessment queue complete (8 assessments).
 - Branch check (2026-12-25): `policy/cascade-hierarchy-learning` (`d9000d7`) is already merged into `main` via PR #11. Of the 33 non-`main` branches, 32 tips are in `main` history; `fix/audit-hardening` (`7a577b9`) holds only post-merge commits recovered by PR #30 or superseded by PRs #28–#29.
 
 ## Open questions / next decisions
 
-1. List our operating companies for `registry/companies.yaml` (`OWN-*`) and their domain packs.
+1. Enrich the two own-company entries when updated evidence arrives; verify current standing, activities, ownership and operating territories before activating domain packs. Verify seeded buyers and products next.
 2. Owner manages Neon credentials natively; never store credentials in Git. Decide when to sync registers and deploy v14.
 3. Define which Microsoft 365 mailboxes participate in automated email sync.
 4. Confirm the AI CEO advisor's top 3 priorities and risk boundaries (`personas/ceo-advisor.md`).
