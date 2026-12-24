@@ -236,3 +236,8 @@ Format:
 - Files touched: added `catalog/classifications/standards-registry.yaml`, `catalog/classifications/isic-rev4-sections.yaml`, `catalog/classifications/hs-2022-chapters.yaml`; updated `schemas/entity.schema.json`, `schemas/taxonomy.schema.json`, `registry/products.yaml`, `policies/information-science.md`, `db/neon-schema.sql`, `db/README.md`, `README.md`, `scripts/validate.py`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: HS codes stored as 6-digit strings without dots. No UNSPSC or CPV codes assigned because none were verified. VTS, border surveillance, and defense communications mappings are marked approximate in `mapping_note`. HS chapter 99 in the source is a statistical code and is kept only in Neon, flagged in metadata.
 - Open items: Owner review. See `state/current.md`.
+
+## 2026-12-24 — ChatGPT audit remediation
+
+- Proposed v14 authenticated login mapping and fail-closed tenant policies; added CI regression check and deployment gates in `db/security-remediation.md`.
+- Reconciled state and storage metadata. No live deployment, no main merge. CI and owner review pending; remaining audit findings tracked in the remediation document.
