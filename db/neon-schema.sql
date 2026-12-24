@@ -1,5 +1,5 @@
 -- org-intelligence-hub: Neon (Serverless Postgres + pgvector) schema
--- Schema version: 13 (v12 plus entities.product_codes and global classification reference tables ref_classification_codes and ref_classification_crosswalks)
+-- Schema version: 14 (authenticated tenant login mapping; fail-closed policies)
 -- Apply to a fresh Neon database (see db/README.md):
 --   psql "$DB_PRIMARY_URL" -f db/neon-schema.sql
 -- The connection string is a secret: keep it in GitHub Secrets / local .env only.
@@ -941,110 +941,110 @@ ALTER TABLE forecasts          FORCE  ROW LEVEL SECURITY;
 ALTER TABLE opportunity_awards ENABLE ROW LEVEL SECURITY;
 ALTER TABLE opportunity_awards FORCE  ROW LEVEL SECURITY;
 
+-- v14: authenticated login mapping; never trust a client-set GUC.
+CREATE SCHEMA IF NOT EXISTS oih_security;
+REVOKE ALL ON SCHEMA oih_security FROM PUBLIC;
+GRANT USAGE ON SCHEMA oih_security TO PUBLIC;
+CREATE TABLE IF NOT EXISTS oih_security.login_scope (
+    login_name name PRIMARY KEY,
+    company_id text NOT NULL REFERENCES public.own_companies(id)
+);
+REVOKE ALL ON oih_security.login_scope FROM PUBLIC;
+CREATE OR REPLACE FUNCTION oih_security.company_id()
+RETURNS text LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path = pg_catalog
+AS $$ SELECT company_id FROM oih_security.login_scope WHERE login_name = session_user $$;
+REVOKE ALL ON FUNCTION oih_security.company_id() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION oih_security.company_id() TO PUBLIC;
+
 DROP POLICY IF EXISTS tenant_isolation ON opportunities;
 CREATE POLICY tenant_isolation ON opportunities
     USING (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR own_company_id = current_setting('app.own_company_id', true)
-        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_id = oih_security.company_id()
     )
     WITH CHECK (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR own_company_id = current_setting('app.own_company_id', true)
-        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_id = oih_security.company_id()
     );
 
 DROP POLICY IF EXISTS tenant_isolation ON decisions;
 CREATE POLICY tenant_isolation ON decisions
     USING (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR own_company_id = current_setting('app.own_company_id', true)
-        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_id = oih_security.company_id()
     )
     WITH CHECK (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR own_company_id = current_setting('app.own_company_id', true)
-        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_id = oih_security.company_id()
     );
 
 DROP POLICY IF EXISTS tenant_isolation ON projects;
 CREATE POLICY tenant_isolation ON projects
     USING (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR own_company_id = current_setting('app.own_company_id', true)
-        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_id = oih_security.company_id()
     )
     WITH CHECK (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR own_company_id = current_setting('app.own_company_id', true)
-        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_id = oih_security.company_id()
     );
 
 -- intelligence_notes scopes companies with the array own_company_ids.
 DROP POLICY IF EXISTS tenant_isolation ON intelligence_notes;
 CREATE POLICY tenant_isolation ON intelligence_notes
     USING (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR current_setting('app.own_company_id', true) = ANY (own_company_ids)
-        OR (cardinality(own_company_ids) = 0 AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_ids = ARRAY[oih_security.company_id()]
     )
     WITH CHECK (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR current_setting('app.own_company_id', true) = ANY (own_company_ids)
-        OR (cardinality(own_company_ids) = 0 AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_ids = ARRAY[oih_security.company_id()]
     );
 
 DROP POLICY IF EXISTS tenant_isolation ON temporal_events;
 CREATE POLICY tenant_isolation ON temporal_events
     USING (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR own_company_id = current_setting('app.own_company_id', true)
-        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_id = oih_security.company_id()
     )
     WITH CHECK (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR own_company_id = current_setting('app.own_company_id', true)
-        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_id = oih_security.company_id()
     );
 
 -- indicators is tenant-scoped too and feeds v_latest_indicators.
 DROP POLICY IF EXISTS tenant_isolation ON indicators;
 CREATE POLICY tenant_isolation ON indicators
     USING (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR own_company_id = current_setting('app.own_company_id', true)
-        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_id = oih_security.company_id()
     )
     WITH CHECK (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR own_company_id = current_setting('app.own_company_id', true)
-        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_id = oih_security.company_id()
     );
 
 DROP POLICY IF EXISTS tenant_isolation ON forecasts;
 CREATE POLICY tenant_isolation ON forecasts
     USING (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR own_company_id = current_setting('app.own_company_id', true)
-        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_id = oih_security.company_id()
     )
     WITH CHECK (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR own_company_id = current_setting('app.own_company_id', true)
-        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_id = oih_security.company_id()
     );
 
 DROP POLICY IF EXISTS tenant_isolation ON opportunity_awards;
 CREATE POLICY tenant_isolation ON opportunity_awards
     USING (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR own_company_id = current_setting('app.own_company_id', true)
-        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_id = oih_security.company_id()
     )
     WITH CHECK (
-        current_setting('app.own_company_id', true) = '__ADMIN__'
-        OR own_company_id = current_setting('app.own_company_id', true)
-        OR (own_company_id IS NULL AND confidentiality_tier IN ('Public', 'Internal'))
+        oih_security.company_id() IS NOT NULL
+        AND own_company_id = oih_security.company_id()
     );
 
 -- Views are recreated with explicit column lists (so re-runs stay idempotent after columns
