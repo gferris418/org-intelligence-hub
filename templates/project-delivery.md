@@ -13,6 +13,7 @@ supplier_ids: []
 contract_ref: null
 email_tag: "[PRJ-YYYY-NNN]"
 linear_project: null
+deliverables: []      # [{deliverable_id: stable-key, title: "", status: planned}]; authoritative identity list; table below is a view
 department_owners: []     # optional: departments accountable, e.g. [Operations, Finance]
 stage: null               # optional lifecycle stage when it differs from status
 security_classification: null   # optional: Public | Internal | Confidential-NDA | Restricted (defaults to confidentiality_tier)

@@ -359,3 +359,7 @@ Format:
 ## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
 
 - PHA-73 PR #45 merged at `8020ebc`; post-merge CI 51688664568 passed, all 723 serial UIDs and 35 workflow steps retained. Owner deleted merged feature branch; no recovery needed. Resolved PR #46 overlap by retaining main tree and integrating semantic projection, tests, adoption register, RDFLib dev pin and both handoff entries. Added combined graph projection regression over current ledger. No forced ref update, no ledger changes relative to main, no production or external writes. Latest merged-branch CI and review required.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- PHA-75 PR #46 merged `1452344`; PR/post-merge CI green. PHA-76 adds 7 connector instances and 7 bindings (737 proposed UIDs), preserves 723 existing UIDs and adds one native domain pack alias. Future lots, decision evidence and delivery records use stable scoped keys in frontmatter; no real business records created. RED CI 51690059533 reproduced missing discovery. Files: `scripts/validate_ids.py`, `scripts/test_identifiers.py`, `catalog/identifier-types.yaml`, `registry/identifiers.json`, three business templates, domain README, universal identification framework and state/handoff. LinkML/pySHACL candidates assessed on paper; execution deferred. Latest CI/owner review pending. No production or external writes.

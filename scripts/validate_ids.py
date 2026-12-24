@@ -88,6 +88,59 @@ def discover(root, spec, paths=None):
             match = re.match(r"^(?:OWN|ENT-BUY|ENT-SUP|PER|PRD)-([A-Z0-9]+)-", key)
             add(loc, kind, "file:" + p, [alias], "PERSON" if kind == "PER" else alias,
                 match.group(1) if match else "GLB")
+    # Instance identities and binding identities are distinct from the port
+    # definition and from the referenced adapter/provider.
+    topology = docs.get("catalog/port-adapters.yaml", {}).get("binding_topology", {})
+    port_file = "file:catalog/port-adapters.yaml"
+    port_prefix = "record:catalog/port-adapters.yaml#ports/"
+    instance_prefix = "record:catalog/port-adapters.yaml#binding_topology/instances/"
+    instances = {}
+    for row in topology.get("instances", []):
+        key = row.get("instance_id")
+        if not isinstance(key, str) or not re.fullmatch(r"INST-[A-Z0-9]+(?:-[A-Z0-9]+)*", key):
+            raise ValueError("invalid or missing instance_id")
+        port = row.get("port_id")
+        parent = port_prefix + port if port else port_file
+        if parent not in found:
+            raise ValueError(f"unknown instance port: {key}")
+        add(instance_prefix + key, "INS", parent, [key], key)
+        instances[key] = row
+    for row in topology.get("bindings", []):
+        key = row.get("binding_id")
+        if not isinstance(key, str) or not re.fullmatch(r"BIND-[A-Z0-9]+(?:-[A-Z0-9]+)*", key):
+            raise ValueError("invalid or missing binding_id")
+        instance = row.get("instance_id")
+        if instance not in instances:
+            raise ValueError(f"unknown binding instance: {key}")
+        if any(row.get(field) != instances[instance].get(field)
+               for field in ("port_id", "capability")):
+            raise ValueError(f"binding scope differs from instance: {key}")
+        add("record:catalog/port-adapters.yaml#binding_topology/bindings/" + key,
+            "BND", instance_prefix + instance, [key], key)
+
+    # A pack's explicit native key aliases its existing logical identity.
+    # Folder README packs have a logical UID as well as the physical file UID.
+    pack_keys = set()
+    for path in paths:
+        parts = PurePosixPath(path).parts
+        if parts[:2] != ("knowledge", "domains"):
+            continue
+        if not ((len(parts) == 3 and parts[2].endswith(".md") and parts[2] != "README.md")
+                or (len(parts) == 4 and parts[3] == "README.md")):
+            continue
+        content = (root / path).read_text(encoding="utf-8")
+        keys = re.findall(r"(?m)^Pack ID: \x60([a-z0-9]+(?:-[a-z0-9]+)*)\x60", content)
+        if len(keys) != 1:
+            raise ValueError(f"missing or ambiguous Pack ID: {path}")
+        key = keys[0]
+        if key in pack_keys:
+            raise ValueError(f"duplicate Pack ID: {key}")
+        pack_keys.add(key)
+        loc = "logical:" + path
+        if loc not in found:
+            add(loc, "KNW", "file:" + path, mnemonic=key)
+        found[loc]["aliases"] = sorted(set(found[loc]["aliases"] + ["domain-pack:" + key]))
+
     # Workflow steps have explicit stable keys independent of their display order.
     capabilities = docs.get("catalog/capabilities.yaml", {})
     for route in capabilities.get("outcome_routes", []):
@@ -126,6 +179,17 @@ def discover(root, spec, paths=None):
                 lines.append(line)
         raise ValueError(f"invalid register identifier frontmatter: {path}")
 
+    def children(data, collection, field, kind, prefix, native_id, parent):
+        rows = data.get(collection, [])
+        if not isinstance(rows, list):
+            raise ValueError(f"{collection} must be a list: {native_id}")
+        for row in rows:
+            key = row.get(field) if isinstance(row, dict) else None
+            if not isinstance(key, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
+                raise ValueError(f"invalid or missing {field}: {native_id}")
+            alias = f"{prefix}:{native_id}:{key}"
+            add(f"nested:{native_id}/{collection}/{key}", kind, parent, [alias], f"{native_id}-{key}")
+
     project_plans = set()
     for p in paths:
         pp = PurePosixPath(p)
@@ -141,6 +205,7 @@ def discover(root, spec, paths=None):
                 raise ValueError(f"project plan missing master project identity: {p}")
             found[loc]["aliases"] = sorted(set(found[loc]["aliases"] + [f"project-plan:{key}"]))
             project_plans.add(loc)
+            children(frontmatter(p), "deliverables", "deliverable_id", "DLV", "deliverable", key, loc)
             continue
         if pp.stem.startswith("LL-"):
             kind, field, pattern = "LL", "id", r"LL-[0-9]{4}-[0-9]{3,}"
@@ -151,7 +216,12 @@ def discover(root, spec, paths=None):
         key = frontmatter(p).get(field)
         if not isinstance(key, str) or not re.fullmatch(pattern, key) or key != pp.stem:
             raise ValueError(f"register identifier does not match filename: {p}")
-        add(f"record:{p}#{field}/{key}", kind, "file:" + p, [key], key)
+        loc = f"record:{p}#{field}/{key}"
+        add(loc, kind, "file:" + p, [key], key)
+        if kind == "OPP":
+            children(frontmatter(p), "lots", "lot_id", "LOT", "lot", key, loc)
+        elif kind == "DEC":
+            children(frontmatter(p), "evidence", "evidence_id", "EVD", "evidence", key, loc)
     for loc, obj in found.items():
         if loc.startswith("record:registry/projects.yaml#projects/") and loc not in project_plans:
             raise ValueError(f"master project missing indexed plan: {loc}")

@@ -268,3 +268,58 @@ class SemanticExportTests(unittest.TestCase):
             if row["parent_uid"] is not None:
                 self.assertIn((node, DCTERMS.isPartOf,
                                URIRef(base + "id/" + row["parent_uid"])), graph)
+
+
+class ManagedSubresourceTests(NestedDiscoveryTests):
+    def test_tender_lots_keep_uid_when_reordered(self):
+        self.setup_catalog([])
+        self.spec["types"] += ["LOT"]
+        path = "registers/opportunities/OPP-2026-001.md"
+        self.write(path, "---\nid: OPP-2026-001\nlots:\n- lot_id: radar\n  lot_no: 1\n- lot_id: service\n  lot_no: 2\n---\n")
+        ledger = propose(EMPTY,self.inventory(),self.spec)
+        lot = resolve(ledger,"lot:OPP-2026-001:radar")
+        self.assertEqual(resolve(ledger,"OPP-2026-001")["uid"],lot["parent_uid"])
+        self.write(path, "---\nid: OPP-2026-001\nlots:\n- lot_id: service\n  lot_no: 1\n- lot_id: radar\n  lot_no: 2\n---\n")
+        self.assertEqual(ledger,propose(ledger,self.inventory(),self.spec))
+
+    def test_lot_without_stable_key_rejected(self):
+        self.setup_catalog([])
+        self.write("registers/opportunities/OPP-2026-001.md","---\nid: OPP-2026-001\nlots:\n- lot_no: 1\n---\n")
+        with self.assertRaisesRegex(ValueError,"lot_id"):
+            self.inventory()
+
+    def test_duplicate_evidence_key_rejected(self):
+        self.setup_catalog([])
+        self.write("registers/decisions/DEC-2026-001.md","---\nid: DEC-2026-001\nevidence:\n- evidence_id: source-a\n- evidence_id: source-a\n---\n")
+        with self.assertRaisesRegex(ValueError,"duplicate"):
+            self.inventory()
+
+    def test_project_deliverable_parent_and_safe_evidence_metadata(self):
+        self.setup_catalog([])
+        self.spec["types"] += ["DLV","EVD"]
+        self.write("registry/projects.yaml","projects:\n- id: PRJ-2026-001\n")
+        self.write("registers/projects/PRJ-2026-001/plan.md","---\nid: PRJ-2026-001\ndeliverables:\n- deliverable_id: acceptance\n  title: example\n---\n")
+        self.write("registers/decisions/DEC-2026-001.md","---\nid: DEC-2026-001\nevidence:\n- evidence_id: source-a\n  source: private-example-pointer\n---\n")
+        ledger = propose(EMPTY,self.inventory(),self.spec)
+        self.assertEqual(resolve(ledger,"PRJ-2026-001")["uid"],resolve(ledger,"deliverable:PRJ-2026-001:acceptance")["parent_uid"])
+        self.assertEqual(resolve(ledger,"DEC-2026-001")["uid"],resolve(ledger,"evidence:DEC-2026-001:source-a")["parent_uid"])
+        import json
+        self.assertNotIn("private-example-pointer",json.dumps(ledger))
+
+    def test_domain_pack_uses_existing_logical_identity(self):
+        self.setup_catalog([])
+        self.spec["types"] += ["KNW"]
+        self.spec["logical_file_types"]["knowledge"] = "KNW"
+        self.write("knowledge/domains/starter.md","# Pack\n\nPack ID: \x60example-pack\x60\n")
+        ledger = propose(EMPTY,self.inventory(),self.spec)
+        self.assertEqual(resolve(ledger,"domain-pack:example-pack"),resolve(ledger,"logical:knowledge/domains/starter.md"))
+
+    def test_topology_records_have_stable_ids(self):
+        self.setup_catalog([])
+        self.spec["types"] += ["PORT","INS","BND"]
+        self.spec["rules"] += [{"path":"catalog/port-adapters.yaml","collection":"ports","key":"port_id","type":"PORT","alias":""}]
+        self.write("catalog/port-adapters.yaml","ports:\n- port_id: PORT-FILES\nbinding_topology:\n  instances:\n  - instance_id: INST-FILES-SHARED\n    port_id: PORT-FILES\n  bindings:\n  - binding_id: BIND-FILES-DEFAULT\n    instance_id: INST-FILES-SHARED\n    port_id: PORT-FILES\n")
+        ledger = propose(EMPTY,self.inventory(),self.spec)
+        instance = resolve(ledger,"INST-FILES-SHARED")
+        self.assertEqual(resolve(ledger,"PORT-FILES")["uid"],instance["parent_uid"])
+        self.assertEqual(instance["uid"],resolve(ledger,"BIND-FILES-DEFAULT")["parent_uid"])

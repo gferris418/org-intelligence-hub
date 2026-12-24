@@ -1757,7 +1757,9 @@
       "uid": "OIH-0000000220-KNW-GLB-KNOWLEDGE-DOMAINS-BANGLADESH-MARITIME-GOV-MD",
       "locator": "logical:knowledge/domains/bangladesh-maritime-gov.md",
       "parent_uid": "OIH-0000000113-FIL-GLB-KNOWLEDGE-DOMAINS-BANGLADESH-MARITIME-GOV-MD",
-      "aliases": [],
+      "aliases": [
+        "domain-pack:bd-maritime-gov"
+      ],
       "status": "active",
       "previous_locators": []
     },
@@ -6661,6 +6663,146 @@
       "parent_uid": "OIH-0000000302-WFL-GLB-OUTCOME-WIN-TO-DELIVERY-HANDOFF",
       "aliases": [
         "outcome-step:win-to-delivery-handoff:mirror-milestones"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000724-BND-GLB-BIND-AI-PUBLIC-INTERNAL",
+      "locator": "record:catalog/port-adapters.yaml#binding_topology/bindings/BIND-AI-PUBLIC-INTERNAL",
+      "parent_uid": "OIH-0000000731-INS-GLB-INST-AI-DEFAULT",
+      "aliases": [
+        "BIND-AI-PUBLIC-INTERNAL"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000725-BND-GLB-BIND-AI-RESTRICTED",
+      "locator": "record:catalog/port-adapters.yaml#binding_topology/bindings/BIND-AI-RESTRICTED",
+      "parent_uid": "OIH-0000000732-INS-GLB-INST-AI-RESTRICTED",
+      "aliases": [
+        "BIND-AI-RESTRICTED"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000726-BND-GLB-BIND-CRM-DEFAULT",
+      "locator": "record:catalog/port-adapters.yaml#binding_topology/bindings/BIND-CRM-DEFAULT",
+      "parent_uid": "OIH-0000000733-INS-GLB-INST-CRM-SHARED",
+      "aliases": [
+        "BIND-CRM-DEFAULT"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000727-BND-GLB-BIND-EMAIL-DEFAULT",
+      "locator": "record:catalog/port-adapters.yaml#binding_topology/bindings/BIND-EMAIL-DEFAULT",
+      "parent_uid": "OIH-0000000734-INS-GLB-INST-EMAIL-SHARED",
+      "aliases": [
+        "BIND-EMAIL-DEFAULT"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000728-BND-GLB-BIND-FILES-DEFAULT",
+      "locator": "record:catalog/port-adapters.yaml#binding_topology/bindings/BIND-FILES-DEFAULT",
+      "parent_uid": "OIH-0000000735-INS-GLB-INST-FILES-SHARED",
+      "aliases": [
+        "BIND-FILES-DEFAULT"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000729-BND-GLB-BIND-SECRETS-DEFAULT",
+      "locator": "record:catalog/port-adapters.yaml#binding_topology/bindings/BIND-SECRETS-DEFAULT",
+      "parent_uid": "OIH-0000000736-INS-GLB-INST-SECRETS-SHARED",
+      "aliases": [
+        "BIND-SECRETS-DEFAULT"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000730-BND-GLB-BIND-TASKS-DEFAULT",
+      "locator": "record:catalog/port-adapters.yaml#binding_topology/bindings/BIND-TASKS-DEFAULT",
+      "parent_uid": "OIH-0000000737-INS-GLB-INST-TASKS-SHARED",
+      "aliases": [
+        "BIND-TASKS-DEFAULT"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000731-INS-GLB-INST-AI-DEFAULT",
+      "locator": "record:catalog/port-adapters.yaml#binding_topology/instances/INST-AI-DEFAULT",
+      "parent_uid": "OIH-0000000081-FIL-GLB-CATALOG-PORT-ADAPTERS-YAML",
+      "aliases": [
+        "INST-AI-DEFAULT"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000732-INS-GLB-INST-AI-RESTRICTED",
+      "locator": "record:catalog/port-adapters.yaml#binding_topology/instances/INST-AI-RESTRICTED",
+      "parent_uid": "OIH-0000000081-FIL-GLB-CATALOG-PORT-ADAPTERS-YAML",
+      "aliases": [
+        "INST-AI-RESTRICTED"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000733-INS-GLB-INST-CRM-SHARED",
+      "locator": "record:catalog/port-adapters.yaml#binding_topology/instances/INST-CRM-SHARED",
+      "parent_uid": "OIH-0000000594-PORT-GLB-PORT-CRM",
+      "aliases": [
+        "INST-CRM-SHARED"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000734-INS-GLB-INST-EMAIL-SHARED",
+      "locator": "record:catalog/port-adapters.yaml#binding_topology/instances/INST-EMAIL-SHARED",
+      "parent_uid": "OIH-0000000596-PORT-GLB-PORT-EMAIL",
+      "aliases": [
+        "INST-EMAIL-SHARED"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000735-INS-GLB-INST-FILES-SHARED",
+      "locator": "record:catalog/port-adapters.yaml#binding_topology/instances/INST-FILES-SHARED",
+      "parent_uid": "OIH-0000000597-PORT-GLB-PORT-FILES",
+      "aliases": [
+        "INST-FILES-SHARED"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000736-INS-GLB-INST-SECRETS-SHARED",
+      "locator": "record:catalog/port-adapters.yaml#binding_topology/instances/INST-SECRETS-SHARED",
+      "parent_uid": "OIH-0000000599-PORT-GLB-PORT-SECRETS",
+      "aliases": [
+        "INST-SECRETS-SHARED"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000737-INS-GLB-INST-TASKS-SHARED",
+      "locator": "record:catalog/port-adapters.yaml#binding_topology/instances/INST-TASKS-SHARED",
+      "parent_uid": "OIH-0000000600-PORT-GLB-PORT-TASKS",
+      "aliases": [
+        "INST-TASKS-SHARED"
       ],
       "status": "active",
       "previous_locators": []

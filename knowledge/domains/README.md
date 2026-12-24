@@ -20,3 +20,5 @@ Domain packs hold grounded, sourced knowledge for a specific country, sector, do
 ## Using packs
 
 Agents load only the packs matching the active `own_company_id`, `country_code`, and `domain` slice (see `policies/agent-operations.md`, context trimming).
+
+Each pack document must declare its immutable native key on a line `Pack ID: ` followed by the key in backticks (see existing starter). Resolve through `domain-pack:<key>`; a folder README has its own logical UID, separate from its file UID. Never change or reuse the key merely because the display name changes.
