@@ -21,6 +21,8 @@ provenance_tier: verified | reported | inferred
 captured_by: ""
 subscription_id: null
 classification_status: classified | unclassified
+retention_class: null      # permanent | project_plus_5y | tender_plus_2y | ephemeral_90d
+confidentiality_tier: Internal   # Public | Internal | Confidential-NDA | Restricted
 ---
 
 # <Note title>

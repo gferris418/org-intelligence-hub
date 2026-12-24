@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-24 (Asia/Dhaka)
-Updated by: Grok (platform tier capabilities)
+Updated by: Grok (integrations map, freshness check, information science upgrades)
 Paper definition version: v0.3
 
 ## Summary
@@ -16,8 +16,11 @@ The private repository `org-intelligence-hub` holds the policy and context hub f
 - **Agent entrypoints:** `AGENTS.md` is the single source of truth; `CLAUDE.md` and `GEMINI.md` point to it. Skills use the layout `skills/<slug>/SKILL.md`.
 - **Governance:** `CONTRIBUTING.md`, `.github/CODEOWNERS`, `.github/pull_request_template.md`. After the initial bootstrap, every change goes through a branch and a pull request; nobody pushes directly to `main`.
 - **GitHub Free limits:** this is a private repository on GitHub Free, so GitHub does not enforce branch protection or blocking CODEOWNERS reviews (that needs GitHub Pro or a paid organization). Governance relies on the policy branch + PR workflow and the `Validate repository` CI check. See `CONTRIBUTING.md`.
-- **Validation:** `scripts/validate.py` runs all checks (YAML/JSON syntax, canonical IDs, governance files and skills layout, JSON Schemas, internal Markdown links and repository paths, secret scan, platform capabilities catalog). CI runs the same script on every pull request and push.
+- **Validation:** `scripts/validate.py` runs all checks (YAML/JSON syntax, canonical IDs, governance files and skills layout, JSON Schemas, internal Markdown links and repository paths, secret scan, platform capabilities catalog and freshness, platform integrations map). CI runs the same script on every pull request and push.
 - **Platform tiers:** `catalog/platform-capabilities.yaml` records, for GitHub, Microsoft 365 Business Basic, Neon, Cloudflare, Linear, and Replit, the free/current-tier capabilities, paid-tier unlocks, upgrade triggers, and agent guidance, each with `verified_at: "2026-12-24"` and official `source_url`s. `catalog/platforms.md` has the human-readable comparison. `AGENTS.md` and `policies/agent-operations.md` require agents to check the file and use Free/Current-tier capabilities first. CI validates the file.
+- **Integrations map:** `catalog/platform-integrations.yaml` maps five free/current-tier cross-platform integrations (`m365-to-hub`, `github-to-cloudflare-dashboard`, `github-pr-to-neon-branch`, `github-to-linear-sync`, `github-codespaces-dev`). Referenced from `catalog/platforms.md`, `AGENTS.md`, and `README.md`.
+- **Freshness check:** `catalog/platform-capabilities.yaml` sets `review_interval_days: 90`; `scripts/validate.py` warns (without failing CI) when a platform's `verified_at` is older. A monthly freshness routine is noted in `catalog/platforms.md` but not scheduled yet.
+- **Information science upgrades:** faceted classification, controlled vocabulary (`broader_term`, `narrower_terms`, `related_terms`; provisional relationships on the 4 seeded products), retention classes, four confidentiality tiers with cross-company isolation rules, retrieval precision/recall targets and a zero-hit query loop (`zero_hit_queries` in `telemetry/schema.json`), and source-signal metrics for subscriptions.
 - **Audit fixes:** aligned field names and enums across templates, registers, schemas, telemetry, and SQL; fixed the README repository tree; removed leftover database-choice wording; scoped subscription candidates to the starter domain pack. History is in `state/handoff-log.md`.
 
 ## Confirmed decisions

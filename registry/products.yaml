@@ -9,6 +9,9 @@
 #                    or null when it applies across countries
 #   sector, domain, industry
 #   own_company_ids  OWN-* IDs of our operating companies offering this product
+# Controlled vocabulary (optional, policies/information-science.md section 9):
+#   broader_term, narrower_terms, related_terms (BT/NT/RT, PRD-* IDs),
+#   vocabulary_status: provisional | confirmed
 # Business Ontology object metadata on every entry:
 #   version, steward, source_of_record, verified_at
 schema_version: 2
@@ -32,6 +35,10 @@ products:
     country_code: null
     own_company_ids: []
     focus_domains: [FOCUS-DEF-RADAR-SEC]
+    broader_term: null
+    narrower_terms: []
+    related_terms: [PRD-MAR-VTS, PRD-SEC-BORDER-SURV]
+    vocabulary_status: provisional
     parent: null
     aliases:
       - Coastal surveillance radar
@@ -53,6 +60,10 @@ products:
     country_code: null
     own_company_ids: []
     focus_domains: [FOCUS-DEF-RADAR-SEC]
+    broader_term: null
+    narrower_terms: []
+    related_terms: [PRD-MAR-COASTAL-RADAR]
+    vocabulary_status: provisional
     parent: null
     aliases:
       - Vessel Traffic Service
@@ -74,6 +85,10 @@ products:
     country_code: null
     own_company_ids: []
     focus_domains: [FOCUS-DEF-RADAR-SEC]
+    broader_term: null
+    narrower_terms: []
+    related_terms: [PRD-MAR-COASTAL-RADAR, PRD-DEF-COMMS]
+    vocabulary_status: provisional
     parent: null
     aliases:
       - Border surveillance
@@ -94,6 +109,10 @@ products:
     country_code: null
     own_company_ids: []
     focus_domains: [FOCUS-DEF-RADAR-SEC]
+    broader_term: null
+    narrower_terms: []
+    related_terms: [PRD-SEC-BORDER-SURV]
+    vocabulary_status: provisional
     parent: null
     aliases:
       - Defense communications

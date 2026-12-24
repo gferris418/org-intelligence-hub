@@ -488,6 +488,44 @@
             ],
             "format": "date",
             "description": "YYYY-MM-DD or null"
+          },
+          "broader_term": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^PRD-[A-Z]+-[A-Z0-9-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "BT: broader PRD-* concept, or null"
+          },
+          "narrower_terms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^PRD-[A-Z]+-[A-Z0-9-]+$"
+            },
+            "uniqueItems": true,
+            "description": "NT: narrower PRD-* concepts"
+          },
+          "related_terms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^PRD-[A-Z]+-[A-Z0-9-]+$"
+            },
+            "uniqueItems": true,
+            "description": "RT: associated PRD-* concepts"
+          },
+          "vocabulary_status": {
+            "enum": [
+              "provisional",
+              "confirmed",
+              null
+            ],
+            "description": "Whether the vocabulary relationships are confirmed by the owner"
           }
         }
       }

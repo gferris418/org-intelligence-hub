@@ -62,3 +62,81 @@ Rules:
 
 - Do not overwrite historical facts (leadership, budgets, prices). Add a new version with its dates.
 - Git history is the audit trail for Markdown; Neon tables keep `captured_at` for records.
+
+## 8. Faceted classification
+
+Items are classified along **orthogonal facets**: each facet is independent, and an item can carry a value on every facet. This keeps classification multi-dimensional across companies, countries, sectors, and domains.
+
+| Facet | Meaning | Values / format | Field |
+|---|---|---|---|
+| Own company | Which of our operating companies the item relates to | `OWN-<COUNTRY>-<SLUG>` (list when several) | `own_company_id` / `own_company_ids` |
+| Country | Country the item concerns | ISO 3166-1 alpha-2 | `country_code` |
+| Sector | Buyer or market segment | Short label | `sector` |
+| Domain | Broad subject area | Short label from the relevant domain pack | `domain` |
+| Industry | Commercial industry | Short label | `industry` |
+| Entity type | Kind of object | own company, buyer, supplier, product, opportunity, project, decision, intelligence note | `entity_type` (SQL `entities.entity_type` for buyers, suppliers, products) |
+| Lifecycle stage | Where the item is in its lifecycle | Record status (e.g., opportunity `intake` … `won`/`lost`; decision `proposed`/`active`/`superseded`) | `status` / `state` |
+| Provenance tier | How well a fact is supported | `verified`, `reported`, `inferred` | `provenance_tier` |
+| Confidentiality tier | Who may see the item | `Public`, `Internal`, `Confidential-NDA`, `Restricted` (section 11) | `confidentiality_tier` |
+
+Rules:
+- Filter and search by combining facets (for example `own_company_id` + `country_code` + `domain`), rather than relying on one hierarchy.
+- Unknown facet values are recorded as `unknown`, never guessed.
+
+## 9. Controlled vocabulary (broader, narrower, related terms)
+
+Product and capability entries in `registry/products.yaml` may use thesaurus-style relationships (optional):
+
+| Field | Thesaurus relation | Meaning |
+|---|---|---|
+| `broader_term` | BT | The more general `PRD-*` concept this entry falls under, or null |
+| `narrower_terms` | NT | More specific `PRD-*` concepts under this entry |
+| `related_terms` | RT | `PRD-*` concepts that are associated but not broader or narrower |
+
+Rules:
+- Use canonical `PRD-*` IDs, and keep relationships reciprocal where possible (if A lists B as narrower, B names A as broader).
+- Mark new or unconfirmed relationships as provisional (`vocabulary_status: provisional`) until the owner confirms them.
+- Adding or changing taxonomy relationships needs owner approval (`policies/security-approvals.md`).
+- Use these relationships to widen or narrow retrieval (for example include narrower products when searching for a broader capability).
+
+## 10. Retention and disposition
+
+Every record carries a `retention_class` that says how long it is kept and what happens afterwards. Retention periods are internal defaults; the owner approves any change, and deletion always needs explicit human approval.
+
+| `retention_class` | Keep for | Typical records | Disposition at end |
+|---|---|---|---|
+| `permanent` | Indefinitely | Canonical registry entries, active policies, decisions that set lasting rules, won-project records needed for reference | Review periodically; never delete automatically |
+| `project_plus_5y` | Project end date + 5 years | Delivery plans, project correspondence summaries, contracts summaries | Propose archive or deletion to the owner |
+| `tender_plus_2y` | Tender deadline or outcome + 2 years | Opportunity records, tender notices and documents, bid/no-bid material | Propose archive or deletion to the owner |
+| `ephemeral_90d` | 90 days | Short-lived monitoring hits, drafts, transient batch outputs | Propose deletion to the owner |
+
+Rules:
+- Set `retention_class` when a record is created; if unsure, use the longer class and flag it for review.
+- Records under legal hold, dispute, or audit are kept regardless of class until the owner releases them.
+- Agents never delete or archive on their own; they list records due for disposition and ask the owner.
+- `retention_class` appears in `templates/*.md`, `schemas/decision.schema.json`, and `db/neon-schema.sql`.
+
+## 11. Confidentiality tiers
+
+| `confidentiality_tier` | Meaning | Handling |
+|---|---|---|
+| `Public` | Already public information (official publications, public tender notices, public websites) | May be quoted with source |
+| `Internal` | Internal business information not meant for outsiders | Keep inside the hub and approved internal tools |
+| `Confidential-NDA` | Information covered by an NDA or commercial confidentiality (supplier pricing, bid details, partner terms) | Share only with people authorized for that own company; never send externally without approval |
+| `Restricted` | Highly sensitive information (credentials pointers' targets, personal data, legally restricted material) | Access only by the owner or explicitly authorized staff; never copy to cloud or public locations if stored locally |
+
+Rules:
+- Classify every record and note; if unknown, treat it as `Internal` until classified, and as `Confidential-NDA` if it contains bid, pricing, or partner terms.
+- A combined output takes the highest tier of its inputs.
+- Cross-company isolation: see `policies/security-approvals.md`.
+
+## 12. Source-signal tracking (bibliometric view)
+
+Treat sources like cited works: a source that is often cited in useful outcomes is a stronger signal.
+
+- For each subscription in `catalog/subscriptions.yaml`, optional `signal_metrics` record:
+  - `cited_in_opportunities`: number of opportunities that cite this source.
+  - `cited_in_wins`: number of won opportunities or projects that cite this source.
+  - `last_useful_hit`: date the source last produced an item that was used.
+- Review signal metrics periodically. Propose pausing or retiring low-signal feeds (no useful hits for a long period, never cited) to the owner; changes to subscriptions need owner approval.
+- Zero-hit queries in telemetry (`zero_hit_queries` in `telemetry/schema.json`) show gaps and can feed new subscription candidates (see `evals/README.md`).

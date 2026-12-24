@@ -23,6 +23,12 @@ entry_schema:
   status: "proposed | active | paused | retired"
   approved_by: "Owner, when activated"
   approved_on: "YYYY-MM-DD"
+  # Optional source-signal tracking (policies/information-science.md section 12):
+  # used to spot low-signal feeds that could be paused or retired (owner approval required).
+  signal_metrics:
+    cited_in_opportunities: "Optional integer: opportunities that cite this source"
+    cited_in_wins: "Optional integer: won opportunities or projects that cite this source"
+    last_useful_hit: "Optional YYYY-MM-DD: last time this source produced an item that was used"
 
 # Candidate topics (not active; sources not yet chosen).
 # These candidates come from the starter domain pack bd-maritime-gov

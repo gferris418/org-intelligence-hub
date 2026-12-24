@@ -4,6 +4,8 @@ Purpose and limits of each platform in the stack. Principle: one clean tool per 
 
 Machine-readable details (free/current capabilities, paid unlocks, upgrade triggers, sources) are in `catalog/platform-capabilities.yaml`. Agents must check that file before proposing new tools or using platform features (see `AGENTS.md` and `policies/agent-operations.md`).
 
+Cross-platform integrations that work on the free/current tier are mapped in `catalog/platform-integrations.yaml`.
+
 | Platform | Tier | Primary role | Status |
 |---|---|---|---|
 | GitHub | Free | Policy hub, Markdown knowledge mirror, version history, GitHub Actions for scheduled batches and validation, GitHub Secrets for credentials | In use (this repository, private) |
@@ -45,6 +47,24 @@ Limits change. Each figure was checked on 2026-12-24 against the official pages 
 2. Exhaust Free/Current-tier capabilities first.
 3. Never assume a paid-only feature is available on a free account (for example enforced branch protection on this private repository, GitHub Pages from a private repository, Power Automate premium connectors, or a free Replit plan).
 4. If a paid feature is genuinely needed, name the exact `upgrade_triggers` entry and ask the owner. Purchases and plan changes always need owner approval.
+
+## Cross-platform integrations
+
+See `catalog/platform-integrations.yaml` for flows, constraints, and setup status.
+
+| Integration | Platforms | Tier cost | Setup status | Use |
+|---|---|---|---|---|
+| `m365-to-hub` | M365 Outlook → Power Automate (standard connectors) → SharePoint → GitHub Actions / Cloudflare Workers | Free/current | Optional | Normalize emails to Markdown intelligence notes linked to canonical IDs; raw files stay in SharePoint |
+| `github-to-cloudflare-dashboard` | GitHub (`main`) → Cloudflare Pages & Workers | Free/current | Optional | Auto-deployed telemetry dashboard; replaces the earlier Replit idea because Replit closed its free Starter plan to new builders |
+| `github-pr-to-neon-branch` | GitHub PRs ↔ Neon branches | Free/current | Deferred until Neon is provisioned | Isolated Postgres branch per schema PR to test `db/neon-schema.sql` before merge |
+| `github-to-linear-sync` | GitHub Actions & GitHub Apps ↔ Linear | Free/current | Optional | Webhook/API sync for `OPP-*`/`PRJ-*` records, PR status, and staff tasks |
+| `github-codespaces-dev` | GitHub Codespaces ↔ `scripts/validate.py` | Free/current | Ready on Free | Zero-setup browser dev environment for humans and contributors |
+
+## Freshness review
+
+- `catalog/platform-capabilities.yaml` sets `review_interval_days: 90`.
+- `scripts/validate.py` prints a warning when any platform's `verified_at` is older than `review_interval_days`. The warning does not fail CI, so stale data is visible in the logs without blocking work.
+- Planned monthly freshness routine: once a month, an automated check (for example a scheduled GitHub Actions workflow) re-reads the official `source_url` pages, reports changed limits or stale `verified_at` dates to the owner, and proposes updates through a branch and pull request. The routine is not scheduled yet.
 
 ## Notes
 

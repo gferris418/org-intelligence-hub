@@ -4,7 +4,7 @@ Validation comes from **outside the LLM**. An agent never grades its own high-st
 
 ## 4 Pillars of External Verification
 
-1. **Deterministic schema checks** — `.github/workflows/validate.yml` (same checks as `scripts/validate.py`) parses every YAML and JSON file; checks that `telemetry/schema.json` and every schema in `schemas/` are valid JSON Schemas; validates `registry/*.yaml` against `schemas/`; validates decision records against `schemas/decision.schema.json`; checks canonical ID formats and `OWN-*` references in `registry/`; checks governance files and the `skills/<slug>/SKILL.md` layout; checks internal Markdown links and referenced repository paths; and scans for accidental secrets. Runs on every push and pull request.
+1. **Deterministic schema checks** — `.github/workflows/validate.yml` (same checks as `scripts/validate.py`) parses every YAML and JSON file; checks that `telemetry/schema.json` and every schema in `schemas/` are valid JSON Schemas; validates `registry/*.yaml` against `schemas/`; validates decision records against `schemas/decision.schema.json`; checks canonical ID formats and `OWN-*` references in `registry/`; checks governance files and the `skills/<slug>/SKILL.md` layout; checks internal Markdown links and referenced repository paths; validates `catalog/platform-capabilities.yaml` and `catalog/platform-integrations.yaml`; warns when platform `verified_at` dates are older than `review_interval_days`; and scans for accidental secrets. Runs on every push and pull request.
 2. **Reproducible failure replays** — every failure is saved as a replay case (below) so a fix can be re-run against the same inputs.
 3. **Data lineage** — every stored fact keeps its source, `captured_at`, `effective_date`, and provenance tier; records link to canonical IDs and raw sources.
 4. **Real business outcomes** — bid/no-bid decisions and win/loss results in `registers/decisions/` are compared with original scores to recalibrate `policies/scoring-rubric.md`.
@@ -16,6 +16,28 @@ Validation comes from **outside the LLM**. An agent never grades its own high-st
 | Trust in Information | Schema checks, ID format checks, provenance tiers, lineage |
 | Trust in Intelligence | Rubric checks by an independent evaluator pass, failure replays, outcome comparison |
 | Trust in Actions | Approval gates in `policies/security-approvals.md`, readiness gate (limit, undo path, human on call, business owner) |
+
+## Information retrieval: precision, recall, and zero-hit queries
+
+Retrieval quality is measured on a small labelled set of real questions with known relevant records (canonical IDs).
+
+| Measure | Definition | Initial target (provisional, owner may adjust) |
+|---|---|---|
+| Precision@k | Share of the top *k* retrieved items that are relevant | ≥ 0.80 at k = 5 |
+| Recall@k | Share of all known relevant items that appear in the top *k* | ≥ 0.70 at k = 10 |
+| Zero-hit rate | Share of queries that return no useful result | Track over time; investigate increases |
+
+Procedure:
+1. Build the labelled set from real questions and the records that correctly answer them; record the dimension slice (`own_company_id`, `country_code`, `domain`).
+2. Run retrieval as agents do (dimension filters, hybrid search, reranker; `policies/agent-operations.md`) and compute precision and recall.
+3. Record results with the commit SHA so changes to retrieval can be compared.
+4. Retrieval changes that lower precision or recall below target are reviewed before adoption.
+
+**Zero-hit query loop:**
+1. When a query returns no useful result, record it in telemetry under `zero_hit_queries` (`telemetry/schema.json`), with the sources checked and the dimension slice.
+2. Review zero-hit queries periodically and group repeated gaps.
+3. Propose new subscription candidates or knowledge updates for repeated gaps in `catalog/subscriptions.yaml` (owner approval required).
+4. Re-run the query after the gap is filled and record whether it now returns useful results.
 
 ## Replay case format
 

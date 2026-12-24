@@ -46,6 +46,8 @@ source_of_record: null
 verified_at: null
 created_at: YYYY-MM-DD
 updated_at: YYYY-MM-DD
+retention_class: null      # permanent | project_plus_5y | tender_plus_2y | ephemeral_90d
+confidentiality_tier: Internal   # Public | Internal | Confidential-NDA | Restricted
 ```
 ```
 

@@ -10,7 +10,7 @@ This is the single source of truth for any AI agent working in this repository (
 2. Read `state/handoff-log.md` (latest entries) for recent handoffs.
 3. Read `policies/security-approvals.md` and `policies/agent-operations.md`.
 4. Check `catalog/storage-routing.yaml` for where data lives and credential **pointers** (never raw secrets).
-5. Check `catalog/platform-capabilities.yaml` (and `catalog/platforms.md`) before proposing new tools or using platform features.
+5. Check `catalog/platform-capabilities.yaml` (and `catalog/platforms.md`) before proposing new tools or using platform features, and `catalog/platform-integrations.yaml` for cross-platform flows that work on the free/current tier.
 
 ## 2. Scope the work
 
@@ -70,5 +70,5 @@ Before ending or handing off:
 | Skills | `skills/` |
 | Templates | `templates/` |
 | Database | `db/` |
-| Platform tiers and capabilities | `catalog/platforms.md`, `catalog/platform-capabilities.yaml` |
+| Platform tiers, capabilities, and integrations | `catalog/platforms.md`, `catalog/platform-capabilities.yaml`, `catalog/platform-integrations.yaml` |
 | JSON Schemas | `schemas/` |
