@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 02:30 (Asia/Dhaka)
-Updated by: Grok (P0 documentation and state cleanup, branch `ops/p0-doc-and-state-cleanup`)
+Last updated: 2026-12-25 02:36 (Asia/Dhaka)
+Updated by: Grok (P0 documentation/state cleanup + assistant workflow handoff, branch `ops/p0-doc-and-state-cleanup`)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -26,6 +26,7 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 | Source of truth | Git for policies, registries, and registers; Neon for intelligence notes corpus, temporal events, indicators, telemetry | 2026-12-24 |
 | Change workflow | Branch + pull request for every change; no direct pushes to `main` | 2026-12-24 |
 | Context | Ecosystem-only; no reliance on assistant memory or chat history | 2026-12-24 |
+| Assistant division of labor | ChatGPT and other AI assistants execute development work; Grok performs post-merge review after every PR merge (to conserve Grok usage) | 2026-12-25 |
 
 ## Seeded registry entries
 
@@ -46,14 +47,15 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Active work
 
-- P0 documentation and state cleanup prepared on branch `ops/p0-doc-and-state-cleanup` for owner review (schema v13/v14 wording, stale Neon wording, handoff log, README layout, single-owner paragraph deduplication). Not merged.
+- P0 documentation and state cleanup prepared on branch `ops/p0-doc-and-state-cleanup` for owner review (schema v13/v14 wording, stale Neon wording, handoff log, README layout, single-owner paragraph deduplication, and assistant division of labor). Not merged.
+- Linear project `P-PHA-3` labeled (`audit`, `runtime`, `onboarding`, `needs-owner-decision`) and `PHA-51`, `PHA-52`, `PHA-54`, `PHA-55`, `PHA-56` moved to `In Review` pending acceptance evidence.
 - PRs #27–32 merged; `main` is at `b2a4453` (PR #32). Platform-managed single-owner access is authoritative. Live database v14 deployment is not authorized or verified. Initial platform assessment queue complete (8 assessments).
-- Branch check (2026-12-25): `policy/cascade-hierarchy-learning` (`d9000d7`) is already merged into `main` via PR #11. Of the 33 non-`main` branches, 32 tips are in `main` history; `fix/audit-hardening` (`7a577b9`) holds only post-merge commits recovered by PR #30 or superseded by PRs #28–#29.
+- Branch check (2026-12-25): `policy/cascade-hierarchy-learning` (`d9000d7`) is already merged into `main` via PR #11. All 33 non-`main` branches are merged or superseded; owner will delete them later.
 
 ## Open questions / next decisions
 
 1. List our operating companies for `registry/companies.yaml` (`OWN-*`) and their domain packs.
-2. Owner manages Neon credentials natively; never store credentials in Git. Decide when to sync registers and deploy v14.
+2. Owner manages Neon credentials natively; never store credentials in Git. Resolve the v14 single-company-per-login RLS caveat (`db/migrations/014-authenticated-tenant-scope.sql`) before deciding when to deploy v14 and sync registers.
 3. Define which Microsoft 365 mailboxes participate in automated email sync.
 4. Confirm the AI CEO advisor's top 3 priorities and risk boundaries (`personas/ceo-advisor.md`).
 5. Confirm or adjust the provisional scoring weights (`policies/scoring-rubric.md`).
@@ -63,4 +65,6 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Next steps
 
-- Track integration execution, onboarding and supply-chain work in Linear. See `catalog/operational-readiness.md`.
+- Freeze new policy, framework, persona, and assessment docs until real business work exposes a concrete gap.
+- Onboard operating companies into `registry/companies.yaml` (`OWN-*`), verify the 6 seeded buyers and 4 products, and run 3–5 real opportunities (`OPP-*`) end-to-end before building `runtime/*` (`PHA-63`–`PHA-67`), the custom sync engine (`PHA-57`), or the approval gateway (`PHA-58`).
+- Every PR must update `state/current.md`, append to `state/handoff-log.md`, and update matching Linear issues (`P-PHA-3`); Grok reviews after each merge to `main`. See `catalog/operational-readiness.md`.
