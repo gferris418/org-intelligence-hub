@@ -347,3 +347,7 @@ Format:
 ## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
 
 - PHA-71 initial PR #43 merged `a168595`; CI 51686394790 and 51686510251 passed, 688 unique serial UIDs retained. Owner approved PHA-72 rationale and forward-only business mnemonic improvement. Red CI 51686930081 reproduced two expected assertion failures; SQL validation passed. Follow-up corrects only newly proposed OWN/BUY/SUP/PRD legacy prefixes and records accepted architecture decision in existing policy. PHA-73 tracks nested and register object coverage; PHA-74 external-system adapters and graph retrieval. Files: `scripts/validate_ids.py`, `scripts/test_identifiers.py`, `policies/identifier-governance.md`, `frameworks/universal-identification.md`, `state/current.md`, `state/handoff-log.md`. Existing ledger and production unchanged. Latest CI and owner review required.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- PHA-72 PR #44 merged `8ad5231`; PR and post-merge CI passed. PHA-73 first slice adds stable route-scoped step_id keys for 35 workflow steps (723 proposed lifetime UIDs), discover/validate register frontmatter and match project plans to single master PRJ identity. RED CI 51687513401 reproduced missing discovery and checks. Existing 688 allocations retained verbatim. Updated catalog, capability schema, validator/tests, ledger, policy/framework, project register README and state/handoff. No actual business records or production SQL created. Full nested coverage and external adapters still outstanding; latest CI and owner review required.

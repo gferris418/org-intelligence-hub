@@ -1026,22 +1026,27 @@ outcome_routes:
   trigger: New email or attachment in an owner-approved mailbox, or a scheduled overnight batch.
   steps:
   - step: 1
+    step_id: receive-email
     component_id: app-m365-outlook
     action: Receive email or attachment in a scoped mailbox
     artifact_produced: Email / attachment
   - step: 2
+    step_id: archive-attachment
     component_id: tool-power-automate
     action: Save the email or attachment to the SharePoint archive
     artifact_produced: Archived raw item
   - step: 3
+    step_id: retain-raw-file
     component_id: app-m365-sharepoint
     action: Keep the raw file in place
     artifact_produced: Archived raw file
   - step: 4
+    step_id: normalize-note
     component_id: platform-github
     action: GitHub Actions (or Cloudflare Workers) reads the archived item and normalizes it to a Markdown intelligence note
     artifact_produced: Intelligence note draft (templates/intelligence-note.md)
   - step: 5
+    step_id: classify-note
     component_id: agent-grok
     action: Classify, link canonical IDs, and deduplicate per policies
     artifact_produced: Classified intelligence note
@@ -1058,22 +1063,27 @@ outcome_routes:
   trigger: A user shares a possible opportunity, tender, or request.
   steps:
   - step: 1
+    step_id: resolve-intake
     component_id: agent-grok
     action: 'Run skills/intake-opportunity/SKILL.md: dimensions, intent, scope'
     artifact_produced: Dimension tags and resolved IDs
   - step: 2
+    step_id: draft-opportunity
     component_id: skill-intake-opportunity
     action: Check existing records and decisions; draft the OPP-* record
     artifact_produced: OPP-* draft
   - step: 3
+    step_id: research-suppliers
     component_id: tool-web-search
     action: Research manufacturers and suppliers
     artifact_produced: Sourced supplier candidates
   - step: 4
+    step_id: review-shortlist
     component_id: skill-intake-opportunity
     action: Present ranked supplier shortlist and pending approvals
     artifact_produced: Supplier shortlist
   - step: 5
+    step_id: save-opportunity
     component_id: platform-github
     action: Save the confirmed OPP-* record through a branch and pull request
     artifact_produced: OPP-* record in registers/opportunities/
@@ -1089,22 +1099,27 @@ outcome_routes:
   trigger: A research request, or a gap found during intake or scoring.
   steps:
   - step: 1
+    step_id: query-internal
     component_id: persona-researcher
     action: Query internal knowledge first (knowledge/, registry/, Neon if connected)
     artifact_produced: Internal findings
   - step: 2
+    step_id: research-public
     component_id: tool-web-search
     action: Fill gaps from public sources, preferring official sources
     artifact_produced: Sourced external findings
   - step: 3
+    step_id: gather-social-signals
     component_id: plugin-x-public
     action: Optionally gather public X signals
     artifact_produced: Public signal notes
   - step: 4
+    step_id: write-note
     component_id: persona-researcher
     action: Write an intelligence note with classification and provenance
     artifact_produced: Intelligence note
   - step: 5
+    step_id: save-note
     component_id: platform-github
     action: Save the note through a branch and pull request
     artifact_produced: Committed intelligence note
@@ -1118,18 +1133,22 @@ outcome_routes:
   trigger: An OPP-* record is ready for scoring, or the owner asks for a fit assessment.
   steps:
   - step: 1
+    step_id: load-context
     component_id: agent-grok
     action: Load the OPP-* record, policies/scoring-rubric.md, and the domain pack focus list
     artifact_produced: Scoring inputs
   - step: 2
+    step_id: apply-rubric
     component_id: skill-score-opportunity
     action: Apply the rubric
     artifact_produced: Draft score
   - step: 3
+    step_id: independent-review
     component_id: persona-ceo-advisor
     action: Review high-stakes scores with an independent rubric check and recommend
     artifact_produced: Recommendation
   - step: 4
+    step_id: record-score
     component_id: platform-github
     action: Record the score with rubric version and pack
     artifact_produced: Scored OPP-* record
@@ -1144,22 +1163,27 @@ outcome_routes:
   trigger: A forecast is requested for an opportunity, demand, price, lead time, budget, or macro indicator.
   steps:
   - step: 1
+    step_id: gather-observations
     component_id: agent-grok
     action: Gather indicator observations across scale levels, respecting bitemporal recorded_at
     artifact_produced: Factor snapshot inputs
   - step: 2
+    step_id: verify-sources
     component_id: persona-researcher
     action: Check sources and provenance of indicators
     artifact_produced: Sourced indicators
   - step: 3
+    step_id: draft-forecast
     component_id: agent-grok
     action: Draft the forecast with templates/forecast.md and its factor_snapshot
     artifact_produced: FCST-* draft
   - step: 4
+    step_id: save-forecast
     component_id: platform-github
     action: Save the forecast record through a branch and pull request
     artifact_produced: FCST-* record
   - step: 5
+    step_id: mirror-observations
     component_id: platform-neon
     action: Store forecasts and indicators once Neon is provisioned
     artifact_produced: forecasts / indicators rows
@@ -1173,22 +1197,27 @@ outcome_routes:
   trigger: An opportunity is won.
   steps:
   - step: 1
+    step_id: create-project-workspace
     component_id: persona-project-coordinator
     action: Convert OPP-* into a PRJ-* workspace with templates/project-delivery.md
     artifact_produced: PRJ-* workspace draft
   - step: 2
+    step_id: index-project
     component_id: platform-github
     action: Add the project to registry/projects.yaml through a pull request
     artifact_produced: PRJ-* registry entry
   - step: 3
+    step_id: mirror-milestones
     component_id: app-linear
     action: Mirror milestones to Linear
     artifact_produced: Linear milestones
   - step: 4
+    step_id: link-project-mail
     component_id: persona-project-coordinator
     action: Link project emails via [PRJ-...] tags and surface actionable updates
     artifact_produced: Actionable-item summary
   - step: 5
+    step_id: capture-lessons
     component_id: persona-project-coordinator
     action: At project close, capture lessons learned
     artifact_produced: LL-* lessons-learned review
@@ -1203,26 +1232,32 @@ outcome_routes:
   trigger: A forecast outcome becomes known, or the quarterly (or ad-hoc) learning review.
   steps:
   - step: 1
+    step_id: record-outcomes
     component_id: agent-grok
     action: Record actual outcomes and compute error and factor attribution
     artifact_produced: Resolved FCST-* record
   - step: 2
+    step_id: draft-calibration
     component_id: skill-verify-and-calibrate
     action: Review calibration and draft recalibration proposals
     artifact_produced: Recalibration proposal
   - step: 3
+    step_id: shadow-test
     component_id: agent-grok
     action: Shadow-test proposals on bitemporal snapshots and check the >= 0.95 tender-recall guard
     artifact_produced: Backtest results
   - step: 4
+    step_id: summarize-findings
     component_id: persona-ceo-advisor
     action: Summarize findings for the learning review
     artifact_produced: Review summary
   - step: 5
+    step_id: ship-approved-change
     component_id: platform-github
     action: Ship approved changes through an owner-approved pull request and log a DEC-* (policy_change)
     artifact_produced: Merged change and DEC-* record
   - step: 6
+    step_id: validate-change
     component_id: tool-repo-validator
     action: Validate the change in CI
     artifact_produced: CI result
