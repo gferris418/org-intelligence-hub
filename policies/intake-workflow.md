@@ -49,3 +49,13 @@ When an opportunity is won:
 3. Link project emails via the `[PRJ-...]` subject tag.
 4. Surface only actionable updates (supplier delay, customer request, approval needed).
 5. Record the win decision (or link the existing bid decision outcome) in `registers/decisions/`.
+6. At project close, capture a lessons-learned review (`templates/lessons-learned.md`, linked to the `PRJ-*`).
+
+## Tender close-out (lost, no-bid, or cancelled)
+
+When an opportunity ends as lost, no-bid, or cancelled:
+1. Update the `OPP-*` status and record the outcome in `registers/decisions/` if a decision was made.
+2. Capture a lessons-learned review from `templates/lessons-learned.md` (`LL-<YEAR>-<SEQ>`, `linked_record_id` = the `OPP-*`, `outcome_type` = `lost`, `no_bid`, or `cancelled`), including why the outcome happened and what to repeat or avoid.
+3. Put proposed policy, rubric, or taxonomy changes in the review's "Actionable Policy / Rubric Updates" section; apply them only through a pull request with owner approval.
+
+See `policies/information-science.md`, section 17 (Knowledge Management).

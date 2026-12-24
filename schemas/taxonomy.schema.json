@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/gferris418/org-intelligence-hub/schemas/taxonomy.schema.json",
   "title": "registry/taxonomy.yaml - controlled vocabularies for sectors, domains, and industries",
-  "description": "Canonical taxonomy terms used to classify records. Each dimension must include the 'unclassified' sentinel term. Cross-term rules (unique slugs, alias collisions, broader_term references) are checked by scripts/validate.py.",
+  "description": "Canonical taxonomy terms (ISO 25964-style thesaurus relationships: UF aliases, BT broader_term, RT related_terms, SN scope_note) used to classify records. Each dimension must include the 'unclassified' sentinel term. Cross-term rules (unique slugs, alias collisions, broader_term and related_terms references, deprecated terms and replaced_by) are checked by scripts/validate.py.",
   "type": "object",
   "required": [
     "schema_version",
@@ -81,7 +81,8 @@
             "type": "string",
             "minLength": 1
           },
-          "uniqueItems": true
+          "uniqueItems": true,
+          "description": "UF (Used For): non-preferred variants and spellings that normalize to this preferred canonical slug"
         },
         "broader_term": {
           "anyOf": [
@@ -92,7 +93,8 @@
             {
               "type": "null"
             }
-          ]
+          ],
+          "description": "BT: single parent slug in the same dimension (single-parent hierarchy; no polyhierarchy)"
         },
         "status": {
           "enum": [
@@ -129,6 +131,39 @@
               "type": "null"
             }
           ]
+        },
+        "scope_note": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "SN: clarifies when to apply, or not apply, this term"
+        },
+        "related_terms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "uniqueItems": true,
+          "description": "RT: related slugs in the same dimension that are neither broader nor narrower"
+        },
+        "replaced_by": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Replacement canonical slug in the same dimension; required when status is deprecated, not allowed otherwise"
         }
       }
     }

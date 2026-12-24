@@ -90,3 +90,10 @@ Format:
 - Files touched: updated `policies/scoring-rubric.md`, `policies/information-science.md`, `policies/agent-operations.md`, `db/neon-schema.sql`, `db/README.md`, `templates/opportunity.md`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: `opportunities` is the only table with a `currency` column. No JSON Schema has a `currency` field, so no schema changed. The inline CHECK is named `opportunities_currency_iso4217` so fresh installs and upgrades end with the same single constraint. `opportunities.deadline` stays a `date`; the policy requires the submission time and time zone to be recorded in the opportunity record. Chunking is documented only, not created.
 - Open items: See `state/current.md` → Open questions / next decisions.
+
+## 2026-12-24 13:45 — Grok
+
+- Summary: Added Knowledge Management (lessons-learned template, KM policy, close-out steps), ISO 25964 thesaurus fields and checks, and domain-of-discourse glossaries. Prepared on branch `policy/km-thesaurus-and-glossaries`, based on `main` (`4d1ec01`, PR #8 merged). The local copy already matched `main`.
+- Files touched: added `templates/lessons-learned.md`; updated `policies/information-science.md`, `policies/intake-workflow.md`, `templates/project-delivery.md`, `registers/projects/README.md`, `README.md`, `AGENTS.md`, `schemas/taxonomy.schema.json`, `registry/taxonomy.yaml`, `scripts/validate.py`, `knowledge/domains/bangladesh-maritime-gov.md`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: optional `related_terms` (RT) was added to the taxonomy schema to support the single-parent hierarchy choice, and CI checks that related terms exist in the same dimension. `replaced_by` on a non-deprecated term is rejected. Scope notes were added to `defense` in all three dimensions, `maritime-security`, and `unclassified` in all three dimensions.
+- Open items: See `state/current.md` → Open questions / next decisions.

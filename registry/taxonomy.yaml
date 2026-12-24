@@ -18,8 +18,14 @@
 #   slug              kebab-case canonical value used in tags (unique per dimension)
 #   label             human-readable name
 #   description       short meaning
-#   aliases           common variants/spellings that normalize to this slug
-#   broader_term      optional slug of the broader term in the same dimension
+#   aliases           UF (Used For): non-preferred variants/spellings that
+#                     normalize to this preferred canonical slug
+#   broader_term      BT: optional slug of the single broader term in the same
+#                     dimension (single-parent hierarchy; no polyhierarchy)
+#   related_terms     RT: optional slugs of related terms in the same dimension
+#   scope_note        SN: optional note on when to apply, or not apply, the term
+#   replaced_by       required when status is deprecated: canonical slug of the
+#                     active or provisional replacement term in the same dimension
 #   status            active | provisional | deprecated
 #   version, steward, source_of_record, verified_at   Business Ontology metadata
 schema_version: 1
@@ -28,6 +34,7 @@ sectors:
   - slug: defense
     label: "Defense"
     description: "Defense and armed-forces market segment."
+    scope_note: "Use for the defense and armed-forces buyer or market segment. For the subject area use domain defense; for the industry use industries defense. Do not use for internal or border security."
     aliases: ["defence", "defence sector", "defense sector"]
     status: active
     version: 1
@@ -56,6 +63,7 @@ sectors:
   - slug: maritime-security
     label: "Maritime security"
     description: "Security of maritime areas, ports, and sea lanes."
+    scope_note: "Use for security of maritime areas, ports, coasts, and sea lanes. Use maritime-traffic-management for vessel traffic services, and border-security for land borders."
     aliases: ["maritime security"]
     status: active
     version: 1
@@ -92,6 +100,7 @@ sectors:
   - slug: unclassified
     label: "Unclassified"
     description: "Sentinel: classification not yet determined. Use during intake when no approved term fits, and record the free-text idea in proposed_tags."
+    scope_note: "Sentinel only: the sector is not yet determined or no approved term fits. Record the free-text idea in proposed_tags. Never use it as a real sector."
     aliases: []
     status: provisional
     version: 1
@@ -111,6 +120,7 @@ domains:
   - slug: defense
     label: "Defense"
     description: "Defense subject area."
+    scope_note: "Use for the defense subject area (armed forces, defense equipment, defense procurement topics). Sector and industry uses of \"defense\" are separate dimensions."
     aliases: ["defence"]
     status: active
     version: 1
@@ -129,6 +139,7 @@ domains:
   - slug: unclassified
     label: "Unclassified"
     description: "Sentinel: classification not yet determined. Use during intake when no approved term fits, and record the free-text idea in proposed_tags."
+    scope_note: "Sentinel only: the domain is not yet determined or no approved term fits. Record the free-text idea in proposed_tags. Never use it as a real domain."
     aliases: []
     status: provisional
     version: 1
@@ -139,6 +150,7 @@ industries:
   - slug: defense
     label: "Defense"
     description: "Defense industry."
+    scope_note: "Use for the defense industry as a commercial industry. For the buyer segment use sectors defense; for the subject area use domains defense. Use defense-electronics for electronics-specific suppliers."
     aliases: ["defence"]
     status: active
     version: 1
@@ -195,6 +207,7 @@ industries:
   - slug: unclassified
     label: "Unclassified"
     description: "Sentinel: classification not yet determined. Use during intake when no approved term fits, and record the free-text idea in proposed_tags."
+    scope_note: "Sentinel only: the industry is not yet determined or no approved term fits. Record the free-text idea in proposed_tags. Never use it as a real industry."
     aliases: []
     status: provisional
     version: 1

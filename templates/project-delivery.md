@@ -67,3 +67,10 @@ _What must be delivered, per the contract/PO._
 ## Decisions
 
 _Links to registers/decisions/._
+
+## Close-out: lessons learned (required)
+
+_When the project is completed or closed, capture a lessons-learned review from `templates/lessons-learned.md` (`LL-<YEAR>-<SEQ>`, `linked_record_id` = this `PRJ-*`), covering what worked, what failed or surprised, reusable know-how, and proposed policy or rubric updates. See `policies/information-science.md`, section 17._
+
+| Lessons-learned ID | Captured at | Author (PER-*) | Status |
+|---|---|---|---|

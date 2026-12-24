@@ -36,8 +36,9 @@ Before ending a session (or switching to another assistant):
 1. Update `state/current.md`: what was done, decisions made, open questions, next steps, and who/what is blocked.
 2. Append one entry to `state/handoff-log.md` (date/time with time zone, assistant name, summary, files touched).
 3. Record bid/no-bid or other business decisions in `registers/decisions/` using `templates/decision.md`.
-4. Leave no raw secrets, tokens, or credentials in any file. Use pointers only (see `catalog/storage-routing.yaml`).
-5. Put changes on a branch and open a pull request into `main` with a clear message (see `CONTRIBUTING.md`); do not push directly to `main`. Changes to policies, registry IDs, or approval rules must be reviewable by the owner.
+4. At tender or project close, capture lessons learned using `templates/lessons-learned.md` (see `policies/information-science.md`, section 17).
+5. Leave no raw secrets, tokens, or credentials in any file. Use pointers only (see `catalog/storage-routing.yaml`).
+6. Put changes on a branch and open a pull request into `main` with a clear message (see `CONTRIBUTING.md`); do not push directly to `main`. Changes to policies, registry IDs, or approval rules must be reviewable by the owner.
 
 ## Core principles
 
@@ -129,7 +130,7 @@ org-intelligence-hub/
 ├── policies/                     # Information science, intake, scoring, security & approvals, agent operations, master entity registry
 ├── personas/                     # CEO advisor, researcher, project coordinator
 ├── catalog/                      # Platforms (platform-capabilities.yaml: free/current vs paid tiers; platform-integrations.yaml: cross-platform integrations), connectors/skills, storage routing, subscriptions
-├── templates/                    # Opportunity, project delivery, intelligence note, decision
+├── templates/                    # Opportunity, project delivery, intelligence note, decision, lessons learned
 ├── schemas/                      # JSON Schemas for registry files (incl. person, party-role, taxonomy) and decision records
 ├── db/
 │   ├── README.md                 # Neon provisioning and usage guidelines

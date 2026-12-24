@@ -250,3 +250,68 @@ Rules:
 - `opportunities.currency` is checked in the database (`CHECK (currency IS NULL OR currency ~ '^[A-Z]{3}$')`, schema v8).
 - `opportunities.deadline` is stored as a `date` in SQL; keep the exact submission time and time zone in the opportunity record (`templates/opportunity.md`) or the source note.
 - Report times to people in the relevant local time zone and name the zone.
+
+## 17. Knowledge Management
+
+How the hub captures, keeps, hands over, and protects organizational knowledge. Domain-neutral.
+
+### 17.1 Tacit and explicit knowledge
+
+- **Explicit knowledge** is written down and structured: registry entries, records, intelligence notes, decisions, policies, and domain packs.
+- **Tacit knowledge** is know-how held by people: how a buyer or process really works, judgement from experience, relationships. It is easily lost when people change roles.
+- Turn tacit knowledge into explicit knowledge through lessons-learned reviews (`templates/lessons-learned.md`, `LL-<YEAR>-<SEQ>`) and handover notes, without recording personal data that is not needed.
+
+### 17.2 Mandatory capture at close
+
+- **Tender close:** when an opportunity ends as `won`, `lost`, `no_bid`, or `cancelled`, capture a lessons-learned review linked to the `OPP-*` (and the bid/no-bid `DEC-*` if any).
+- **Project close:** when a project is completed or closed, capture a lessons-learned review linked to the `PRJ-*`.
+- Record the outcome type, dimension tags (canonical taxonomy slugs), author, and capture date. Proposals for policy or rubric changes go into "Actionable Policy / Rubric Updates" and are applied only through a pull request with owner approval.
+
+### 17.3 Pre-departure knowledge handover
+
+When a person's active role ends or changes (`party_roles`: `status` becomes `ended` or `valid_to` is set), complete a handover checklist before access is removed:
+1. List open opportunities, projects, decisions, and tasks the person owns, and name the new owner for each.
+2. Capture undocumented know-how: key buyer, supplier, and stakeholder relationships (by canonical ID and role), recurring processes, and pending commitments.
+3. Confirm where their records and files are stored and that links still resolve.
+4. Update `party_roles` (close the role, keep history) and review access rights tied to the ended role.
+5. Store the handover as a lessons-learned or handover note with the right `confidentiality_tier`.
+
+### 17.4 Knowledge protection
+
+- Every lessons-learned review and handover note carries a `confidentiality_tier`. Default to `Internal`; use `Confidential-NDA` for bid, pricing, or partner terms, and `Restricted` for personal or legally restricted content.
+- Share knowledge only within the own company scope it belongs to, following the cross-company isolation rules (`policies/security-approvals.md`).
+- Do not copy restricted knowledge to cloud or public locations if it is stored locally.
+
+## 18. Thesaurus standards (ISO 25964)
+
+`registry/taxonomy.yaml` follows ISO 25964 thesaurus conventions for its relationships. Domain-neutral.
+
+| ISO 25964 relation | Field | Meaning |
+|---|---|---|
+| Preferred term | `slug` (+ `label`) | The canonical value used in tags |
+| **UF** (Used For) | `aliases` | Non-preferred terms, variants, and spellings that point to the preferred canonical slug (for example `defence` UF of `defense`) |
+| **BT** (Broader Term) | `broader_term` | The single broader term in the same dimension |
+| NT (Narrower Term) | derived | Terms whose `broader_term` is this term |
+| **RT** (Related Term) | `related_terms` | Related terms in the same dimension that are neither broader nor narrower |
+| **SN** (Scope Note) | `scope_note` | When to apply, or not apply, the term |
+| Replacement | `replaced_by` | For a deprecated term, the canonical slug to use instead |
+
+Rules:
+- **Single-parent hierarchy:** each term has at most one `broader_term`, which keeps clean trees and avoids polyhierarchy ambiguity. Cross-cutting concepts are expressed with `related_terms` (RT) and with multi-label tagging across facets (for example a record tagged with several sectors, domains, or industries), not with multiple parents.
+- **Deprecated terms:** a term with `status: deprecated` must have `replaced_by` pointing to an `active` or `provisional` canonical slug in the same dimension, and not to itself. `replaced_by` is not allowed on non-deprecated terms. CI enforces both rules.
+- Normalize UF terms to the preferred slug before storing.
+- Add a `scope_note` when a term could be confused with another term or with the same word in another dimension.
+
+## 19. Core Hub Glossary (Domain of Discourse)
+
+Overloaded terms used in this hub, with the meaning intended here. Domain packs may add their own glossaries for domain-specific terms.
+
+| Term | Meaning in this hub | Do not confuse with |
+|---|---|---|
+| **platform** | A software or cloud service the hub uses or integrates with (`catalog/platforms.md`, `catalog/platform-capabilities.yaml`), such as GitHub or Neon | A naval or defense hardware platform, such as a ship, vehicle, or aircraft type, which is described in domain packs and product records |
+| **agent** | An AI assistant or automated worker acting in this repository under `AGENTS.md` | A local commercial sales agent or representative of a supplier, which is a party role (`role_type: local_agent`) |
+| **lot** | A tender package or lot: a separately priced or awarded part of a tender | A physical production batch of goods |
+| **vessel** | A ship or boat, such as a naval or coast guard vessel, described in maritime domain packs | A container or recipient in other contexts |
+| **defense** | A taxonomy slug that exists separately in each dimension: sector `defense` (buyer or market segment), domain `defense` (subject area), industry `defense` (commercial industry). See the `scope_note` of each. | Treating the three as the same concept; the spelling `defence` is a UF alias |
+| **party** vs **role** | A **party** is a person or organization with one immutable canonical identity (`PER-*`, `OWN-*`, `ENT-*`). A **role** is a time-bounded relationship a party holds (`ROLE-*`). | Giving a person a new identity when their role changes |
+| **entity** vs **company** | An **entity** is any registered object in the Business Ontology; in SQL, `entities` holds buyers, suppliers, and products (`ENT-BUY-*`, `ENT-SUP-*`, `PRD-*`). A **company** usually means one of our own operating companies (`OWN-*`, `registry/companies.yaml`). | Calling a buyer or supplier "our company"; use "own company" for `OWN-*` |
