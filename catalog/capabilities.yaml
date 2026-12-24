@@ -365,140 +365,173 @@ components:
 - id: skill-research-gap
   name: Research Gap
   kind: skill
-  status: planned
-  summary: 'Planned skill for the knowledge loop: find and fill gaps in internal knowledge with sourced research. Planned
-    for lifecycle stage ''research'' (skills/README.md); skills/research-gap/SKILL.md does not exist yet.'
+  status: active
+  summary: 'Knowledge Gap Loop: checks internal knowledge first, searches public web and X only for missing or stale facts,
+    and drafts a sourced intelligence note with provenance, rights, deduplication, and hierarchical taxonomy tags.'
   capabilities:
-  - Identify gaps in internal knowledge
-  - Fill gaps with sourced research
-  - Draft intelligence notes
+  - Check registry/, knowledge/, and Neon before external search
+  - Search public web and X only for missing or stale facts
+  - Apply provenance tiers, rights_status, and deduplication (canonical_url/content_hash, duplicate_of/supersedes_note_id)
+  - Tag sector, domain, and industry hierarchically
+  - Draft intelligence notes (templates/intelligence-note.md)
   limitations:
-  - Not yet written; until it exists, agents follow the referenced policies directly
+  - Never fills gaps from model memory
+  - Subscriptions and new canonical registry entities need owner approval
   processing_model:
     execution_mode: interactive
     determinism: probabilistic
     cost_tier: included_subscription
-    how_it_works: Planned Agent Skills procedure (skills/<slug>/SKILL.md) run by an assistant.
+    how_it_works: An assistant follows the steps in skills/research-gap/SKILL.md.
   inputs:
   - Research question
-  - knowledge/, registry/
+  - registry/, knowledge/, intelligence notes, Neon (if provisioned)
+  - Public web and X sources
   outputs:
-  - Intelligence notes
-  - Subscription proposals
+  - Intelligence note draft or duplicate/supersedes link
+  - Proposed registry entities
+  - Subscription proposal
   expected_outcomes:
-  - Knowledge gaps closed with sourced notes
+  - Knowledge gaps closed with sourced, classified notes
   integrates_with:
   - persona-researcher
   - tool-web-search
+  - plugin-x-public
+  - platform-neon
   approval_gates:
-  - Owner approval for changes to skills that perform writes or external actions
+  - Owner approval before adding subscriptions
+  - Owner confirmation before creating new ENT-*, PER-*, or PRD-* entries
   fallbacks:
-  - when: The skill does not exist yet
+  - when: Nothing reliable is found
     use_component_id: human_owner
-    note: Agents follow the relevant policy documents and ask the owner when unclear
-  ref_path: null
+    note: Say so; do not fill gaps from model memory
+  ref_path: skills/research-gap/SKILL.md
 - id: skill-score-opportunity
   name: Score Opportunity
   kind: skill
-  status: planned
-  summary: Planned skill for scoring opportunities against the rubric and domain pack focus lists. Planned for lifecycle stage
-    'score' (skills/README.md); skills/score-opportunity/SKILL.md does not exist yet.
+  status: active
+  summary: Scores an OPP-* against policies/scoring-rubric.md and the active domain pack focus list, with measurement-scale
+    discipline, cascading and hierarchical classification, and an optional FCST-* forecast.
   capabilities:
-  - Apply policies/scoring-rubric.md
-  - Record score, rubric version, and pack
+  - Apply eligibility screen and weighted criteria with scale discipline
+  - Check classification with the cascading classifier and top-down hierarchy
+  - Draft optional FCST-* forecasts with factor_snapshot
+  - 'Draft DEC-* (state: proposed) when owner go/no-go is needed'
   limitations:
-  - Not yet written; until it exists, agents follow the referenced policies directly
+  - Never changes scoring weights, criteria, or thresholds
+  - Scoring weights are provisional until confirmed by the owner
   processing_model:
     execution_mode: interactive
     determinism: probabilistic
     cost_tier: included_subscription
-    how_it_works: Planned Agent Skills procedure (skills/<slug>/SKILL.md) run by an assistant.
+    how_it_works: An assistant follows the steps in skills/score-opportunity/SKILL.md.
   inputs:
   - OPP-* record
   - policies/scoring-rubric.md
   - Domain pack focus list
   outputs:
-  - Scored opportunity
+  - Scored recommendation
+  - Optional FCST-* draft
+  - DEC-* draft (proposed)
   expected_outcomes:
-  - Comparable, rubric-checked opportunity scores
+  - Comparable, rubric-checked opportunity scores for owner decisions
   integrates_with:
   - skill-intake-opportunity
   - persona-ceo-advisor
   approval_gates:
-  - Owner approval for changes to skills that perform writes or external actions
+  - Bid/no-bid decisions are the owner's
+  - Weight or rubric changes need an owner-approved pull request
   fallbacks:
-  - when: The skill does not exist yet
-    use_component_id: human_owner
-    note: Agents follow the relevant policy documents and ask the owner when unclear
-  ref_path: null
+  - when: Evidence is missing
+    use_component_id: skill-research-gap
+    note: Close the gap before scoring, or lower confidence
+  ref_path: skills/score-opportunity/SKILL.md
 - id: skill-deliver-project
   name: Deliver Project
   kind: skill
-  status: planned
-  summary: Planned skill for win-to-delivery handoff, project tracking, and email triage. Planned for lifecycle stage 'deliver'
-    (skills/README.md); skills/deliver-project/SKILL.md does not exist yet.
+  status: active
+  summary: 'Win-to-delivery handoff: creates the PRJ-* delivery plan, maps Linear milestones for approval, monitors scoped
+    emails, surfaces items needing a human reply, drafts responses, and enforces close-out with LL-* lessons learned and resolution
+    of linked FCST-* forecasts.'
   capabilities:
-  - Convert won OPP-* into PRJ-* workspace
-  - Track milestones
-  - Triage project email
+  - Convert a won OPP-* into a PRJ-* plan (templates/project-delivery.md)
+  - Propose Linear milestones and tasks
+  - Monitor scoped project email and surface actionable items
+  - Draft responses
+  - Resolve linked FCST-* and capture LL-* at close-out
   limitations:
-  - Not yet written; until it exists, agents follow the referenced policies directly
+  - Never sends external emails or messages without explicit owner approval
+  - Mailbox scope for sync not yet decided; Power Automate is planned
   processing_model:
     execution_mode: interactive
     determinism: probabilistic
     cost_tier: included_subscription
-    how_it_works: Planned Agent Skills procedure (skills/<slug>/SKILL.md) run by an assistant.
+    how_it_works: An assistant follows the steps in skills/deliver-project/SKILL.md.
   inputs:
   - Won OPP-* record
+  - Project emails (once scope approved)
   outputs:
-  - PRJ-* workspace
-  - Delivery plan
+  - PRJ-* delivery plan
+  - Proposed Linear tasks
+  - Response drafts
+  - LL-* lessons-learned record
+  - Resolved FCST-* forecasts
   expected_outcomes:
-  - Won opportunity handed to delivery without loss of context
+  - Won opportunity delivered with tracked milestones and captured lessons
   integrates_with:
   - persona-project-coordinator
   - app-linear
+  - app-m365-outlook
+  - tool-power-automate
   approval_gates:
-  - Owner approval for changes to skills that perform writes or external actions
+  - Owner confirms PRJ-* creation
+  - Owner approves creating or assigning Linear tasks
+  - Explicit owner approval for any external send
   fallbacks:
-  - when: The skill does not exist yet
-    use_component_id: human_owner
-    note: Agents follow the relevant policy documents and ask the owner when unclear
-  ref_path: null
+  - when: Linear is unavailable
+    use_component_id: platform-github
+    note: Track milestones in the PRJ-* workspace
+  ref_path: skills/deliver-project/SKILL.md
 - id: skill-verify-and-calibrate
   name: Verify and Calibrate
   kind: skill
-  status: planned
-  summary: Planned skill for output guardrails, rubric checks, failure replay, and forecast calibration review. Planned for
-    lifecycle stage 'verify' (skills/README.md); skills/verify-and-calibrate/SKILL.md does not exist yet.
+  status: active
+  summary: 'Pre-merge and periodic quality and calibration checks: runs scripts/validate.py, checks output guardrails, scores
+    resolved FCST-* forecasts, computes classification, cascade, and calibration metrics, and prepares shadow-tested recalibration
+    proposals.'
   capabilities:
-  - Check outputs against guardrails and rubrics
-  - Replay failures
-  - Review forecast calibration
+  - Run scripts/validate.py
+  - Check canonical IDs, taxonomy tags, relation predicates, provenance, rights, and secrets
+  - Score resolved forecasts (brier_score, mae, factor_attribution)
+  - Compute classification_metrics, cascade_metrics, calibration_metrics
+  - Prepare shadow-tested recalibration proposals preserving the >= 0.95 tender-recall guard
   limitations:
-  - Not yet written; until it exists, agents follow the referenced policies directly
+  - Never changes live weights, thresholds, or policies directly
   processing_model:
     execution_mode: interactive
     determinism: probabilistic
     cost_tier: included_subscription
-    how_it_works: Planned Agent Skills procedure (skills/<slug>/SKILL.md) run by an assistant.
+    how_it_works: An assistant follows the steps in skills/verify-and-calibrate/SKILL.md.
   inputs:
-  - Outputs, eval cases, resolved forecasts
+  - Repository files and outputs
+  - Resolved FCST-* forecasts
+  - Telemetry and eval cases
   outputs:
   - Verification results
+  - Metrics
   - Recalibration proposals
+  - DEC-* draft (policy_change)
   expected_outcomes:
-  - Errors caught and calibration proposals prepared for owner review
+  - Errors caught before merge; calibration proposals prepared for owner review
   integrates_with:
   - tool-repo-validator
   - persona-ceo-advisor
   approval_gates:
-  - Owner approval for changes to skills that perform writes or external actions
+  - Every policy or weight change ships as an owner-approved pull request logged as DEC-* (policy_change)
   fallbacks:
-  - when: The skill does not exist yet
+  - when: Validation fails
     use_component_id: human_owner
-    note: Agents follow the relevant policy documents and ask the owner when unclear
-  ref_path: null
+    note: Report failures; fix before merge
+  ref_path: skills/verify-and-calibrate/SKILL.md
 - id: platform-github
   name: GitHub
   kind: platform
@@ -1001,7 +1034,7 @@ outcome_routes:
     artifact_produced: Scoring inputs
   - step: 2
     component_id: skill-score-opportunity
-    action: Apply the rubric (planned skill; until then follow the rubric directly)
+    action: Apply the rubric
     artifact_produced: Draft score
   - step: 3
     component_id: persona-ceo-advisor
@@ -1016,7 +1049,7 @@ outcome_routes:
   approval_required: true
   approval_summary: 'Bid/no-bid decisions are the owner''s; agents only propose decisions (state: proposed). Scoring weights
     are provisional.'
-  fallback_note: skill-score-opportunity is planned; agents apply policies/scoring-rubric.md directly until it exists.
+  fallback_note: If scoring cannot proceed, report missing evidence.
 - route_id: multi-scale-forecasting
   goal: Record first-class forecasts (FCST-*) using macro, meso, and micro indicators as known at prediction time.
   trigger: A forecast is requested for an opportunity, demand, price, lead time, budget, or macro indicator.
@@ -1075,7 +1108,7 @@ outcome_routes:
   outcome_metric: Task success rate on real delivery cases (evals/README.md)
   approval_required: true
   approval_summary: Creating PRJ-* records and creating or assigning Linear tasks need owner approval; sends need human approval.
-  fallback_note: If Linear is unavailable, track milestones in the PRJ-* workspace. skill-deliver-project is planned.
+  fallback_note: If Linear is unavailable, track milestones in the PRJ-* workspace.
 - route_id: forecast-calibration-and-learning
   goal: Resolve forecasts, measure error and drift, and propose shadow-tested recalibration through the learning loop.
   trigger: A forecast outcome becomes known, or the quarterly (or ad-hoc) learning review.
@@ -1086,7 +1119,7 @@ outcome_routes:
     artifact_produced: Resolved FCST-* record
   - step: 2
     component_id: skill-verify-and-calibrate
-    action: Review calibration and draft recalibration proposals (planned skill)
+    action: Review calibration and draft recalibration proposals
     artifact_produced: Recalibration proposal
   - step: 3
     component_id: agent-grok
@@ -1109,5 +1142,4 @@ outcome_routes:
   outcome_metric: Mean Brier score, mean absolute error, and drift alerts (telemetry calibration_metrics)
   approval_required: true
   approval_summary: 'Every promoted change needs an owner-approved pull request and a DEC-* with decision_type: policy_change.'
-  fallback_note: skill-verify-and-calibrate is planned; agents follow policies/forecasting-and-calibration.md and policies/learning-loop.md
-    directly.
+  fallback_note: Agents follow policies/forecasting-and-calibration.md and policies/learning-loop.md directly.

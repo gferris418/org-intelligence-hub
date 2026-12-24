@@ -170,6 +170,7 @@ Rules for assigning `sector`, `domain`, and `industry` tags and other labels. Do
 - Each term has a kebab-case `slug` (the value used in tags), `label`, `description`, `aliases` (variants and spellings to normalize, for example `defence` -> `defense`), optional `broader_term`, `status` (`active`, `provisional`, `deprecated`), and Business Ontology metadata.
 - Each dimension includes the sentinel term `unclassified`.
 - CI checks that the taxonomy is valid and that every `sector`, `domain`, and `industry` tag in the registries and `catalog/subscriptions.yaml` is a canonical slug. An alias used as a tag is reported with the canonical slug to use instead.
+- **Crosswalk metadata:** internal kebab-case slugs remain the primary tags agents use. The optional `standard_codes` (with **UN ISIC Rev. 4** as the primary international crosswalk, because GICS and ICB exclude government and defense buyers and SIC is legacy) and `economic_tier` are optional crosswalk metadata only. They are never used as raw tags in records, and a term with no sound mapping simply omits them.
 
 ### 13.2 Routine classification vs taxonomy creation/discovery
 
