@@ -1,0 +1,13 @@
+# Project Delivery Workspaces
+
+One folder per won project: `registers/projects/PRJ-<YEAR>-<SEQ>/`, containing at least `plan.md` created from `templates/project-delivery.md`.
+
+## Rules
+
+- A project is created only from a won opportunity. Record the source `OPP-*` ID.
+- Add the project to the master index `registry/projects.yaml`.
+- Every project carries its canonical `PRJ-*` ID; email sync, Linear tasks, and telemetry link to it (email subject tag format: `[PRJ-2026-001]`).
+- Delivery milestones may be mirrored in Linear; this workspace holds the plan, deliverables, and compliance checkpoints.
+- Supplier delays, customer requests, and approvals that need a response are surfaced to the owner; routine chatter is not.
+
+No projects recorded yet.

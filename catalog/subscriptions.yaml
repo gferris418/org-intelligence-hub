@@ -1,0 +1,33 @@
+# Overnight monitoring subscriptions
+# Each subscription is a topic the owner approved for recurring collection.
+# Sources must be verified before activation. Add entries only with owner approval.
+schema_version: 1
+entry_schema:
+  id: "SUB-<YEAR>-<SEQ>"
+  topic: "Sector, ministry, buyer, or subject to monitor"
+  entity_ids: "Canonical IDs the topic relates to (ENT-BUY-*, PRD-*)"
+  sources:
+    - name: "Source name"
+      url: "Source URL"
+      type: "web | rss | email | api"
+      verified: "true | false"
+  schedule: "e.g., daily overnight (Asia/Dhaka)"
+  worker: "github_actions | cloudflare_worker | power_automate"
+  output: "Normalized intelligence notes (templates/intelligence-note.md) and/or Neon intelligence_notes"
+  status: "proposed | active | paused | retired"
+  approved_by: "Owner, when activated"
+  approved_on: "YYYY-MM-DD"
+
+# Candidate topics (not active; sources not yet chosen):
+candidates:
+  - topic: "Bangladesh maritime procurement (Navy, Coast Guard, Ministry of Shipping)"
+    entity_ids: [ENT-BUY-BD-NAVY, ENT-BUY-BD-BCG, ENT-BUY-BD-MOS]
+    status: proposed
+  - topic: "Bangladesh defence and home affairs procurement (MoD, MHA, DGDP)"
+    entity_ids: [ENT-BUY-BD-MOD, ENT-BUY-BD-MHA, ENT-BUY-BD-DGDP]
+    status: proposed
+  - topic: "Defense, radar & security equipment market signals"
+    entity_ids: [PRD-MAR-COASTAL-RADAR, PRD-MAR-VTS, PRD-SEC-BORDER-SURV, PRD-DEF-COMMS]
+    status: proposed
+
+subscriptions: []

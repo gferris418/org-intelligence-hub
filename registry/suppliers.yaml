@@ -1,0 +1,24 @@
+# Canonical supplier / vendor / manufacturer registry
+# ID format: ENT-SUP-<COUNTRY>-<SLUG>   (COUNTRY = ISO 3166-1 alpha-2 of the supplier's home country)
+# Example ID shape: ENT-SUP-<COUNTRY>-<SLUG>
+#
+# This list is intentionally empty. Add a supplier only after it has been
+# verified from a source, and record that source.
+schema_version: 1
+id_format: "ENT-SUP-<COUNTRY>-<SLUG>"
+entry_schema:
+  id: "ENT-SUP-<COUNTRY>-<SLUG> (required, immutable, unique)"
+  name: "Legal or commonly used company name (required)"
+  country: "ISO 3166-1 alpha-2 (required)"
+  type: "manufacturer | distributor | local_agent | integrator | service_provider | other"
+  products: "List of PRD-* IDs from registry/products.yaml"
+  aliases: "Brand names, abbreviations, regional representative names"
+  represents: "Optional list of ENT-SUP-* IDs this entry is a local agent/representative for"
+  website: "Official website URL if verified"
+  provenance:
+    source: "URL, email message ID, or document reference"
+    tier: "verified | reported | inferred"
+    captured_at: "YYYY-MM-DD"
+  status: "candidate | verified | inactive"
+  notes: "Free text"
+suppliers: []

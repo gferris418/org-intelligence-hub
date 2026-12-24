@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gferris418/org-intelligence-hub/telemetry/schema.json",
+  "title": "Agent run telemetry",
+  "description": "Standard event format for one agent or automation run, covering the 8 lean telemetry metrics and run logs (items processed, failures, stalls). Mirrors table telemetry_runs in db/neon-schema.sql. Never include secrets or raw credentials.",
+  "type": "object",
+  "required": [
+    "run_id",
+    "worker",
+    "started_at",
+    "status"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "worker": {
+      "type": "string",
+      "description": "Assistant or automation that ran, e.g. grok, gemini, claude, github_actions, cloudflare_worker, power_automate"
+    },
+    "workflow": {
+      "type": "string",
+      "description": "e.g. intake, knowledge, scoring, delivery, overnight_batch, validation"
+    },
+    "trigger": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "schedule",
+        "event",
+        "webhook"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "success",
+        "partial",
+        "failed",
+        "stalled"
+      ]
+    },
+    "items_processed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "items_failed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "related_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Canonical IDs touched (ENT-*, PRD-*, OPP-*, PRJ-*)"
+    },
+    "error_summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "replay_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pointer to a reproducible failure replay case under evals/"
+    },
+    "metrics": {
+      "type": "object",
+      "description": "The 8 lean telemetry metrics. Omit a metric when it was not measured in this run.",
+      "additionalProperties": false,
+      "properties": {
+        "citation_accuracy": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Quality & Grounding: share of checked claims whose citation/provenance is correct"
+        },
+        "task_success": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Quality & Grounding: whether the task succeeded on the real case"
+        },
+        "batch_error_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Operations: overnight batch error rate"
+        },
+        "quota_or_rate_limit_hits": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Operations: free-tier quota and rate-limit hits"
+        },
+        "acceptance_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Trust & Adoption: share of drafts/scores approved with minimal edits"
+        },
+        "human_escalation_rate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Trust & Adoption: share of items escalated to a human"
+        },
+        "qualified_tenders_early": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Business Outcome: qualified tenders surfaced early"
+        },
+        "hours_saved_estimate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Business Outcome: estimated hours saved on pursuit and email triage"
+        }
+      }
+    },
+    "details": {
+      "type": "object",
+      "description": "Optional structured details (no secrets)."
+    }
+  }
+}

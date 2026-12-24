@@ -1,0 +1,72 @@
+# Hybrid storage & credential routing map
+# Tells every AI assistant where each data class lives (cloud, M365, Neon, local desktop)
+# and which vault/environment key authorizes access.
+#
+# CREDENTIAL POINTERS ONLY. Never put raw secrets, tokens, passwords, or
+# connection strings in this file or anywhere in this repository.
+schema_version: 1
+primary_database: neon
+
+credential_stores:
+  github_secrets:
+    description: "GitHub Actions repository secrets"
+  local_env:
+    description: "Git-ignored local .env file on the owner's machine"
+  password_vault:
+    description: "Owner's password manager"
+  connector_vault:
+    description: "OAuth tokens held by the connector / Power Automate connection"
+
+routes:
+  - id: ROUTE-POLICY-HUB
+    data_class: "Policies, rubrics, skills, canonical IDs, handoff state"
+    location: cloud
+    destination: "GitHub repository org-intelligence-hub (private)"
+    credential_pointer: "github:actions_token | vault:github_pat_or_ssh_key"
+    handling: "Version-controlled Markdown & YAML; source of truth for all agents."
+    availability_check: "Repository reachable with authorized credentials."
+
+  - id: ROUTE-STRUCTURED-DB
+    data_class: "Structured entities, aliases, edges, opportunities, projects, scores, intelligence notes, decisions, subscriptions, telemetry"
+    location: cloud
+    destination: "Neon (Serverless Postgres + pgvector)"
+    credential_pointer: "env:DB_PRIMARY_URL (GitHub Secrets or local .env)"
+    handling: "Relational tables + pgvector; queried and updated by authorized workers and approved agents."
+    availability_check: "Connection succeeds and required tables exist (see db/neon-schema.sql)."
+
+  - id: ROUTE-M365-DOCS
+    data_class: "Emails, tender PDFs, supplier brochures, contracts"
+    location: cloud
+    destination: "Microsoft 365 SharePoint & Outlook"
+    credential_pointer: "oauth:m365_graph (Power Automate / connector vault)"
+    handling: "Raw files stay in SharePoint/Outlook; normalized Markdown summaries link back to them."
+    availability_check: "M365 connector authorized and mailbox/site scope approved."
+
+  - id: ROUTE-TASKS
+    data_class: "Staff tasks, pursuit checklists, delivery milestones"
+    location: cloud
+    destination: "Linear"
+    credential_pointer: "oauth:linear (connector vault)"
+    handling: "Mirror of register items; registers in this repo remain the record source of truth."
+    availability_check: "Linear connector authorized."
+
+  - id: ROUTE-LOCAL
+    data_class: "Sensitive local drafts, offline archives, desktop tools"
+    location: local
+    destination: "Local / desktop — hybrid path"
+    credential_pointer: "local:vault_key"
+    path_alias: "local:owner_desktop (actual path configured on the owner's machine, not stored here)"
+    handling: "Agents check availability first; never copy restricted local files to cloud or public locations."
+    availability_check: "Owner's desktop/machine reachable and path alias resolves; otherwise report unavailable."
+
+task_routing_hints:
+  - task: "Read policies, state, registry, skills"
+    route: ROUTE-POLICY-HUB
+  - task: "Look up or store structured records, scores, telemetry"
+    route: ROUTE-STRUCTURED-DB
+  - task: "Find original emails or tender documents"
+    route: ROUTE-M365-DOCS
+  - task: "Assign staff work or track milestones"
+    route: ROUTE-TASKS
+  - task: "Access sensitive local drafts or offline archives"
+    route: ROUTE-LOCAL

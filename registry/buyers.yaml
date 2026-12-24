@@ -1,0 +1,97 @@
+# Canonical buyer / ministry / department registry
+# ID format: ENT-BUY-<COUNTRY>-<SLUG>   (COUNTRY = ISO 3166-1 alpha-2)
+# IDs are immutable once assigned. Add spelling variants, abbreviations, and
+# Bangla names as aliases. Do not record facts about a buyer here without a
+# source; put sourced facts in knowledge/domains/ or intelligence notes.
+schema_version: 1
+id_format: "ENT-BUY-<COUNTRY>-<SLUG>"
+focus_domains:
+  - id: FOCUS-BD-MARITIME
+    name: Bangladesh Navy / Maritime
+  - id: FOCUS-BD-GOV
+    name: Bangladesh Government Ministries & Agencies
+buyers:
+  - id: ENT-BUY-BD-NAVY
+    name: Bangladesh Navy
+    country: BD
+    type: armed_force
+    focus_domains: [FOCUS-BD-MARITIME]
+    parent: ENT-BUY-BD-MOD
+    aliases:
+      - Bangladesh Navy
+      - BN
+      - Naval Headquarters
+      - NHQ
+      - বাংলাদেশ নৌবাহিনী
+    status: seeded
+    notes: "Seed entry from owner selection on 2026-12-24. Parent relationship reflects the commonly used English names only; verify organizational placement from an official source before relying on it."
+
+  - id: ENT-BUY-BD-BCG
+    name: Bangladesh Coast Guard
+    country: BD
+    type: maritime_law_enforcement
+    focus_domains: [FOCUS-BD-MARITIME]
+    parent: null
+    aliases:
+      - Bangladesh Coast Guard
+      - BCG
+      - Coast Guard Bangladesh
+      - বাংলাদেশ কোস্ট গার্ড
+    status: seeded
+    notes: "Seed entry from owner selection on 2026-12-24."
+
+  - id: ENT-BUY-BD-MOS
+    name: Ministry of Shipping
+    country: BD
+    type: ministry
+    focus_domains: [FOCUS-BD-MARITIME, FOCUS-BD-GOV]
+    parent: null
+    aliases:
+      - Ministry of Shipping
+      - MoS
+      - MOS Bangladesh
+      - নৌপরিবহন মন্ত্রণালয়
+    status: seeded
+    notes: "Seed entry from owner selection on 2026-12-24."
+
+  - id: ENT-BUY-BD-MOD
+    name: Ministry of Defence
+    country: BD
+    type: ministry
+    focus_domains: [FOCUS-BD-GOV]
+    parent: null
+    aliases:
+      - Ministry of Defence
+      - Ministry of Defense
+      - MoD
+      - MOD Bangladesh
+      - প্রতিরক্ষা মন্ত্রণালয়
+    status: seeded
+    notes: "Seed entry from owner selection on 2026-12-24."
+
+  - id: ENT-BUY-BD-MHA
+    name: Ministry of Home Affairs
+    country: BD
+    type: ministry
+    focus_domains: [FOCUS-BD-GOV]
+    parent: null
+    aliases:
+      - Ministry of Home Affairs
+      - MoHA
+      - MHA Bangladesh
+      - স্বরাষ্ট্র মন্ত্রণালয়
+    status: seeded
+    notes: "Seed entry from owner selection on 2026-12-24."
+
+  - id: ENT-BUY-BD-DGDP
+    name: Directorate General of Defence Purchase
+    country: BD
+    type: procurement_agency
+    focus_domains: [FOCUS-BD-GOV, FOCUS-BD-MARITIME]
+    parent: null
+    aliases:
+      - Directorate General of Defence Purchase
+      - Directorate General Defence Purchase
+      - DGDP
+    status: seeded
+    notes: "Seed entry from owner selection on 2026-12-24. Verify organizational placement from an official source before recording it."

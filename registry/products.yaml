@@ -1,0 +1,66 @@
+# Canonical product & capability taxonomy
+# ID format: PRD-<DOMAIN>-<SLUG>
+# Domain codes: MAR = maritime, SEC = security, DEF = defense
+schema_version: 1
+id_format: "PRD-<DOMAIN>-<SLUG>"
+domains:
+  - code: MAR
+    name: Maritime
+  - code: SEC
+    name: Security
+  - code: DEF
+    name: Defense
+focus_domains:
+  - id: FOCUS-DEF-RADAR-SEC
+    name: Defense, Radar & Security Equipment
+products:
+  - id: PRD-MAR-COASTAL-RADAR
+    name: Coastal Surveillance Radar
+    domain: MAR
+    focus_domains: [FOCUS-DEF-RADAR-SEC]
+    parent: null
+    aliases:
+      - Coastal surveillance radar
+      - CSR
+      - Coastal radar
+      - Maritime X-band radar
+      - Shore-based surveillance radar
+    status: seeded
+
+  - id: PRD-MAR-VTS
+    name: Vessel Traffic Service
+    domain: MAR
+    focus_domains: [FOCUS-DEF-RADAR-SEC]
+    parent: null
+    aliases:
+      - Vessel Traffic Service
+      - Vessel Traffic Services
+      - VTS
+      - Vessel traffic management system
+      - VTMS
+    status: seeded
+
+  - id: PRD-SEC-BORDER-SURV
+    name: Border Surveillance
+    domain: SEC
+    focus_domains: [FOCUS-DEF-RADAR-SEC]
+    parent: null
+    aliases:
+      - Border surveillance
+      - Border surveillance system
+      - Border security system
+      - Integrated border management system
+    status: seeded
+
+  - id: PRD-DEF-COMMS
+    name: Defense Communications
+    domain: DEF
+    focus_domains: [FOCUS-DEF-RADAR-SEC]
+    parent: null
+    aliases:
+      - Defense communications
+      - Defence communications
+      - Military communications
+      - Tactical communications
+      - Secure communications
+    status: seeded

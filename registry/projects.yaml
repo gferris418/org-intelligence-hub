@@ -1,0 +1,24 @@
+# Master index of won projects (active and archived)
+# ID format: PRJ-<YEAR>-<SEQ>   (SEQ = 3-digit sequence within the year)
+# A project is created only when an opportunity (OPP-*) is won.
+# Detailed delivery workspace lives in registers/projects/<PRJ-ID>/.
+schema_version: 1
+id_format: "PRJ-<YEAR>-<SEQ>"
+next_sequence:
+  "2026": 1
+entry_schema:
+  id: "PRJ-<YEAR>-<SEQ> (required, immutable, unique)"
+  title: "Internal project title (required)"
+  opportunity_id: "Source OPP-* ID (required)"
+  buyer_id: "ENT-BUY-* ID (required)"
+  product_ids: "List of PRD-* IDs"
+  supplier_ids: "List of ENT-SUP-* IDs"
+  contract_ref: "Contract ID or PO number, if any"
+  email_tag: "Subject tag used to link emails, e.g. [PRJ-2026-001]"
+  linear_project: "Linear project/issue reference, if mirrored"
+  owner: "Internal person responsible"
+  status: "mobilizing | in_delivery | on_hold | completed | closed | cancelled"
+  start_date: "YYYY-MM-DD"
+  end_date: "YYYY-MM-DD or null"
+  workspace_path: "registers/projects/<PRJ-ID>/"
+projects: []

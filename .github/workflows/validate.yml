@@ -1,0 +1,140 @@
+name: Validate repository
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validators
+        run: pip install pyyaml jsonschema
+
+      - name: Validate YAML and JSON syntax
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          import yaml
+
+          errors = []
+          root = pathlib.Path(".")
+          skip = {".git"}
+
+          def files(suffixes):
+              for p in root.rglob("*"):
+                  if p.is_file() and p.suffix in suffixes and not any(part in skip for part in p.parts):
+                      yield p
+
+          for p in files({".yaml", ".yml"}):
+              try:
+                  list(yaml.safe_load_all(p.read_text(encoding="utf-8")))
+                  print(f"YAML OK   {p}")
+              except Exception as e:
+                  errors.append(f"YAML FAIL {p}: {e}")
+
+          for p in files({".json"}):
+              try:
+                  json.loads(p.read_text(encoding="utf-8"))
+                  print(f"JSON OK   {p}")
+              except Exception as e:
+                  errors.append(f"JSON FAIL {p}: {e}")
+
+          # Telemetry schema must itself be a valid JSON Schema
+          import jsonschema
+          ts = pathlib.Path("telemetry/schema.json")
+          if ts.exists():
+              try:
+                  schema = json.loads(ts.read_text(encoding="utf-8"))
+                  validator = jsonschema.validators.validator_for(schema)
+                  validator.check_schema(schema)
+                  print("SCHEMA OK telemetry/schema.json")
+              except Exception as e:
+                  errors.append(f"SCHEMA FAIL telemetry/schema.json: {e}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          PY
+
+      - name: Check canonical ID formats in registry
+        run: |
+          python - <<'PY'
+          import pathlib, re, sys
+          import yaml
+
+          checks = {
+              "registry/buyers.yaml": ("buyers", re.compile(r"^ENT-BUY-[A-Z]{2}-[A-Z0-9-]+$")),
+              "registry/suppliers.yaml": ("suppliers", re.compile(r"^ENT-SUP-[A-Z]{2}-[A-Z0-9-]+$")),
+              "registry/products.yaml": ("products", re.compile(r"^PRD-[A-Z]+-[A-Z0-9-]+$")),
+              "registry/projects.yaml": ("projects", re.compile(r"^PRJ-[0-9]{4}-[0-9]{3,}$")),
+          }
+          errors = []
+          for path, (key, pattern) in checks.items():
+              p = pathlib.Path(path)
+              if not p.exists():
+                  errors.append(f"MISSING {path}")
+                  continue
+              data = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+              seen = set()
+              for entry in data.get(key) or []:
+                  eid = entry.get("id") if isinstance(entry, dict) else None
+                  if not eid or not pattern.match(str(eid)):
+                      errors.append(f"BAD ID {path}: {eid!r}")
+                  elif eid in seen:
+                      errors.append(f"DUPLICATE ID {path}: {eid}")
+                  else:
+                      seen.add(eid)
+              print(f"IDS OK    {path} ({len(seen)} entries)")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          PY
+
+      - name: Scan for accidental secrets
+        run: |
+          python - <<'PY'
+          import pathlib, re, sys
+
+          patterns = {
+              "private key block": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
+              "GitHub token": re.compile(r"\b(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b"),
+              "AWS access key": re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+              "Slack token": re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}\b"),
+              "Google API key": re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b"),
+              "OpenAI-style key": re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b"),
+              "Postgres URL with password": re.compile(r"postgres(ql)?://[^\s:/@]+:[^\s@]+@"),
+              "assigned secret value": re.compile(r"(?i)\b(password|passwd|secret|api[_-]?key|access[_-]?token)\b\s*[:=]\s*['\"]?[A-Za-z0-9+/_-]{16,}"),
+          }
+          text_suffixes = {".md", ".yaml", ".yml", ".json", ".sql", ".txt", ".env"}
+          findings = []
+          for p in pathlib.Path(".").rglob("*"):
+              if not p.is_file() or ".git" in p.parts:
+                  continue
+              if p.name == ".env" or (p.name.startswith(".env.") and p.name != ".env.example"):
+                  findings.append(f"ENV FILE committed: {p}")
+                  continue
+              if p.suffix not in text_suffixes:
+                  continue
+              for n, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                  for label, rx in patterns.items():
+                      if rx.search(line):
+                          findings.append(f"{label}: {p}:{n}")
+          if findings:
+              print("Potential secrets found (values not printed):")
+              print("\n".join(findings))
+              sys.exit(1)
+          print("SECRET SCAN OK")
+          PY
