@@ -50,6 +50,10 @@ Limits change. Each figure was checked on 2026-12-24 against the official pages 
 3. Never assume a paid-only feature is available on a free account (for example enforced branch protection on this private repository, GitHub Pages from a private repository, Power Automate premium connectors, or a free Replit plan).
 4. If a paid feature is genuinely needed, name the exact `upgrade_triggers` entry and ask the owner. Purchases and plan changes always need owner approval.
 
+## Integration blueprint
+
+The on-demand `catalog/integration-blueprint.md` maps agent-to-platform and platform-to-platform edges, the multi-hop de-duplication rules, five end-to-end flows, and the system-of-record matrix. Every entry in `catalog/platform-integrations.yaml` declares `edge_type`, `primary_action_owner`, and `loop_guard`. Verified free-tier backups are listed under `backup_alternatives` and `do_not_adopt` in `catalog/platform-capabilities.yaml`.
+
 ## Cross-platform integrations
 
 See `catalog/platform-integrations.yaml` for flows, constraints, and setup status.
@@ -61,6 +65,14 @@ See `catalog/platform-integrations.yaml` for flows, constraints, and setup statu
 | `github-pr-to-neon-branch` | GitHub PRs ↔ Neon branches | Free/current | Deferred until Neon is provisioned | Isolated Postgres branch per schema PR to test `db/neon-schema.sql` before merge |
 | `github-to-linear-sync` | GitHub Actions & GitHub Apps ↔ Linear | Free/current | Optional | Webhook/API sync for `OPP-*`/`PRJ-*` records, PR status, and staff tasks |
 | `github-codespaces-dev` | GitHub Codespaces ↔ `scripts/validate.py` | Free/current | Ready on Free | Zero-setup browser dev environment for humans and contributors |
+| `grok-to-github` | Grok → GitHub (MCP) | Free/current | Active | Agent writes branches and PRs; owner merges |
+| `grok-to-linear` | Grok → Linear (MCP) | Free/current | Active | Agent reads and proposes tasks; PR-linked status belongs to the Linear GitHub integration |
+| `grok-to-hubspot` | Grok → HubSpot (MCP) | Free/current | Active | Read-first CRM bridge |
+| `assistants-to-github` | Claude / Gemini / Cursor → GitHub | Free/current | Active | Portable assistants boot from and write back to the repository |
+| `github-to-cloudflare-workers-events` | GitHub → Cloudflare Workers | Free/current | Optional | Webhook or repository_dispatch event handling |
+| `compute-to-neon` | Cloudflare Workers & GitHub Actions → Neon | Free/current | Deferred until Neon is provisioned | Pooled Postgres with RLS tenant isolation |
+| `infisical-to-github-actions` | Infisical → GitHub Actions | Free/current | Optional | One-way CI secret sync backup |
+| `cloudflare-to-alerts` | Cloudflare Workers → Teams / Telegram | Free/current | Optional | Alert delivery |
 
 ## Freshness review
 

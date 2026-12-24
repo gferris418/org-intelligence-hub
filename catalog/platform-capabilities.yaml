@@ -365,4 +365,237 @@ platforms:
       - "https://vercel.com/docs/vercel-blob/usage-and-pricing"
       - "https://vercel.com/docs/global-config/global-config-limits"
       - "https://vercel.com/docs/mcp/vercel-mcp"
+  - id: PLAT-HUBSPOT
+    name: "HubSpot CRM (connected bridge)"
+    current_tier: "Connected CRM connector; subscription tier not recorded"
+    status: optional
+    free_or_current_capabilities:
+      - feature: Role
+        limit: "Read-first CRM bridge; registry/ and registers/ remain the entity and opportunity masters"
+    paid_tier_unlocks:
+      - tier: "Not assessed"
+        features:
+          - "Paid tiers were not assessed; this entry records the node for the integration graph"
+    upgrade_triggers:
+      - "Owner decides to adopt or configure this node"
+    agent_guidance:
+      - "Full assessment: catalog/assessments/hubspot.md."
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://www.hubspot.com/pricing/crm"
 
+  - id: PLAT-INFISICAL
+    name: "Infisical (optional CI secret sync backup)"
+    current_tier: "Free plan; not configured"
+    status: optional
+    free_or_current_capabilities:
+      - feature: Secrets Management Free
+        limit: "5 identities, unlimited projects, 3 environments, 10 secret syncs"
+    paid_tier_unlocks:
+      - tier: "Not assessed"
+        features:
+          - "Paid tiers were not assessed; this entry records the node for the integration graph"
+    upgrade_triggers:
+      - "Owner decides to adopt or configure this node"
+    agent_guidance:
+      - "Optional backup only; the vault remains the master credential store."
+      - "Full list: backup_alternatives in this file."
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://infisical.com/pricing"
+
+  - id: PLAT-TELEGRAM
+    name: "Telegram bots (optional alert channel)"
+    current_tier: "Free; not configured"
+    status: optional
+    free_or_current_capabilities:
+      - feature: Bot Platform
+        limit: "Free for both users and developers"
+    paid_tier_unlocks:
+      - tier: "Not assessed"
+        features:
+          - "Paid tiers were not assessed; this entry records the node for the integration graph"
+    upgrade_triggers:
+      - "Owner decides to adopt or configure this node"
+    agent_guidance:
+      - "Optional alert delivery only; alerts carry IDs and Internal summaries."
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://core.telegram.org/bots"
+
+# Verified free-tier backup alternatives (recorded 2026-12-24). Backups are not adopted;
+# adopting any of them needs owner approval. Re-check sources before relying on a limit.
+backup_alternatives:
+  - category: git_ci
+    name: "GitLab Free"
+    role: "Backup for Git hosting and CI"
+    verified_limits: "5 users per top-level private namespace; 10 GiB storage per project; 400 compute minutes per month; protected branches available on Free"
+    gotchas: "Projects become read-only when storage exceeds 10 GiB; private namespaces over 5 users become read-only"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://docs.gitlab.com/user/free_user_limit/"
+      - "https://docs.gitlab.com/user/storage_usage_quotas/"
+      - "https://docs.gitlab.com/ci/pipelines/compute_minutes/"
+      - "https://docs.gitlab.com/user/project/repository/branches/protected/"
+  - category: database
+    name: "Prisma Postgres Free"
+    role: "Backup Postgres with pgvector and RLS (standard Postgres features)"
+    verified_limits: "2 GB storage per workspace; 200,000 operations per month; free forever for production apps within its limits; point-in-time recovery 12 hours"
+    gotchas: "pgvector and RLS availability on Prisma Postgres was not separately checked: unverified"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://www.prisma.io/pricing"
+  - category: database
+    name: "Aiven Free PostgreSQL"
+    role: "Backup Postgres"
+    verified_limits: "1 GB disk; 1 CPU; 1 GB RAM; max_connections 20; no connection pooling"
+    gotchas: "No pooling and a 20-connection cap; one free service per type"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://aiven.io/docs/products/postgresql/concepts/pg-free-tier"
+  - category: database
+    name: "Supabase Free"
+    role: "Backup Postgres"
+    verified_limits: "500 MB database per project; 2 active projects"
+    gotchas: "Free projects pause after 1 week of inactivity; automatic backups not included"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://supabase.com/pricing"
+  - category: edge_dashboards
+    name: "Netlify Free"
+    role: "Backup static hosting and dashboards"
+    verified_limits: "300 credits per month with a hard limit and no auto recharge"
+    gotchas: "Commercial-use terms were not checked: unverified"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/credit-based-pricing-plans/"
+  - category: workflows
+    name: "Activepieces Free"
+    role: "Backup workflow automation"
+    verified_limits: "1,000 credits per month; unlimited flows; up to 5 users"
+    gotchas: "When credits run out, flows pause until the next month"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://www.activepieces.com/pricing"
+  - category: workflows
+    name: "n8n Community (self-hosted)"
+    role: "Backup self-hosted workflow automation"
+    verified_limits: "Free self-hosted edition under the Sustainable Use License: own internal business purposes or non-commercial use"
+    gotchas: "Requires hosting and maintenance; not for offering n8n to customers"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://docs.n8n.io/n8n-community-license"
+  - category: tasks
+    name: "Jira Free"
+    role: "Backup task tracker"
+    verified_limits: "Up to 10 users; unlimited work items; 2 GB storage"
+    gotchas: "Would address Linear's 250-issue cap, but adds a second task tool"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://www.atlassian.com/software/jira/pricing"
+  - category: tasks
+    name: "Plane Free"
+    role: "Backup task tracker"
+    verified_limits: "12 users seat limit"
+    gotchas: "Feature limits beyond seats not assessed"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://plane.so/pricing"
+  - category: archive
+    name: "Cloudflare R2 Free"
+    role: "Machine archives only"
+    verified_limits: "10 GB-month storage; free egress"
+    gotchas: "Not for human document archives; SharePoint remains the document archive"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://developers.cloudflare.com/r2/pricing/"
+  - category: crm_bridge
+    name: "Attio Free"
+    role: "Backup CRM bridge"
+    verified_limits: "Up to 3 seats; 50,000 records; 3 objects"
+    gotchas: "Same boundary as HubSpot: registry/ stays the entity master"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://attio.com/pricing"
+  - category: crm_bridge
+    name: "Zoho CRM Free"
+    role: "Backup CRM bridge"
+    verified_limits: "Up to 3 users; Free Edition API credit limit 5,000 per 24 hours"
+    gotchas: "Record limits not re-checked: unverified"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://www.zoho.com/crm/zohocrm-pricing.html"
+      - "https://www.zoho.com/crm/developer/docs/api/v4/api-limits.html"
+  - category: crm_bridge
+    name: "Twenty CRM (self-hosted)"
+    role: "Backup CRM bridge"
+    verified_limits: "Self-hosting Pro is free; cloud is paid after trial"
+    gotchas: "Requires hosting, updates, and backups"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://twenty.com/pricing"
+  - category: ci_secrets
+    name: "Infisical Free"
+    role: "Backup CI secret management"
+    verified_limits: "5 identities; unlimited projects; 3 environments; 10 secret syncs"
+    gotchas: "Free plan is described as for individuals and personal projects"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://infisical.com/pricing"
+  - category: ci_secrets
+    name: "Doppler Developer"
+    role: "Backup CI secret management"
+    verified_limits: "Free for 3 users; 5 config syncs"
+    gotchas: "3 days of activity logs"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://www.doppler.com/pricing"
+  - category: alerts
+    name: "Telegram bots"
+    role: "Backup alert channel"
+    verified_limits: "Bot Platform is free for both users and developers"
+    gotchas: "Bot tokens are secrets; alerts carry IDs only"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://core.telegram.org/bots"
+
+# Platforms assessed and recorded as not to adopt.
+do_not_adopt:
+  - name: "Pipedream Workflows"
+    reason: "Deprecated effective December 17, 2026"
+    verification: "verified"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://pipedream.com/docs/workflows"
+  - name: "Deno Deploy"
+    reason: "Announced sunset in April 2027 after Deno joined Cloudflare; scraper restriction not checked"
+    verification: "sunset verified from secondary reports only; official page did not show the notice when fetched: partially unverified"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://deno.com/deploy"
+      - "https://deno.com/blog"
+  - name: "Codeberg"
+    reason: "Terms of Use: private repositories are only allowed for things required for FLOSS projects or really small and personal stuff, so not for private commercial repositories"
+    verification: "verified"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://codeberg.org/Codeberg/org/src/branch/main/TermsOfUse.md"
+  - name: "CockroachDB"
+    reason: "No ongoing free tier: new Cloud organizations get a 30-day free trial with $400 credit. CockroachDB does offer pgvector-compatible vector search, so 'no pgvector' is not a reason"
+    verification: "verified (free tier); pgvector claim contradicted by CockroachDB docs"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://www.cockroachlabs.com/pricing/"
+      - "https://www.cockroachlabs.com/docs/v26.2/vector"
+  - name: "Vercel Hobby"
+    reason: "Terms of Service limit Hobby to personal or non-commercial use"
+    verification: "verified"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://vercel.com/legal/terms"
+  - name: "Replit Starter"
+    reason: "Closed to new builders as of November 2026"
+    verification: "verified"
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://docs.replit.com/billing/plans/starter-plan"

@@ -25,6 +25,7 @@ Any connected AI assistant starts a session by reading, in this order (or by fol
 5. `catalog/connectors-skills.md` — which tools and skills you may use, and for what.
    - Also check `catalog/platform-capabilities.yaml` before proposing new tools or using platform features: use Free/Current-tier capabilities first.
    - See `catalog/platform-integrations.yaml` for cross-platform integrations available on the free/current tier.
+   - See `catalog/integration-blueprint.md` (on-demand) for the typed integration graph: agent-to-platform and platform-to-platform edges, action owners, and loop guards.
 6. The persona file for the role you were asked to play (`personas/`).
 7. The skill for the task (`skills/`, see `skills/README.md`), plus `registry/` files needed to resolve entities and people to canonical IDs (`PER-*` in `registry/people.yaml`, roles in `registry/party-roles.yaml`).
 8. Only the `knowledge/domains/` packs matching the active `own_company_id`, `country_code`, and `domain` slice; check internal knowledge before going to the web.
