@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-24 (Asia/Dhaka)
-Updated by: Grok (workspace layout and eval upgrades)
+Updated by: Grok (human-AI orchestration and dashboard)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -35,15 +35,15 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Recent changes
 
-- Core stack assessments (Microsoft 365, Neon, Cloudflare, Linear, HubSpot) merged into `main` (PR #19).
 - Vercel and Replit assessments merged into `main` (PR #20).
 - Unified integration blueprint merged into `main` (PR #21).
 - Visual design framework, diagrams, and ontology upgrades merged into `main` (PR #22).
-- Workspace layout and eval upgrades prepared on branch `ops/workspace-layout-and-eval-upgrades` (not yet merged): on-demand `policies/workspace-layout.md`, `frameworks/adversarial-review.md`, weekly Gemba Walk, broader eval coverage, Andon flagged-output loop, approval packets.
+- Workspace layout and eval upgrades merged into `main` (PR #23).
+- Human-AI orchestration and dashboard prepared on branch `ops/human-ai-orchestration-and-dashboard` (not yet merged): on-demand `policies/human-ai-orchestration.md`, personas library, `skills/onboard-employee/`, `frameworks/workforce-evaluation.md`, performance dashboard, unified scoreboard system.
 
 ## Active work
 
-- Branch `ops/workspace-layout-and-eval-upgrades` awaiting owner review. Initial platform assessment queue complete (8 assessments).
+- Branch `ops/human-ai-orchestration-and-dashboard` awaiting owner review. Initial platform assessment queue complete (8 assessments).
 
 ## Open questions / next decisions
 
@@ -58,4 +58,4 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Next steps
 
-- Owner reviews `ops/workspace-layout-and-eval-upgrades` and the open questions above.
+- Owner reviews `ops/human-ai-orchestration-and-dashboard` and the open questions above.

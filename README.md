@@ -21,6 +21,8 @@ Any connected AI assistant starts a session by reading, in this order (or by fol
 1. `state/current.md` — active work, recent decisions, open questions.
 2. `policies/security-approvals.md` — what you may do automatically vs. what needs human approval.
    - Workspace layout (on-demand): `policies/workspace-layout.md` — where Git/Obsidian/Graphify, SharePoint, Neon, and Linear files live, and the SharePoint folder blueprint.
+   - Human-AI orchestration (on-demand): `policies/human-ai-orchestration.md` — actor types, execution modes, and the Managing Director → AI-CEO → actor loop.
+   - Personas index (on-demand): `personas/README.md`. Onboarding skill: `skills/onboard-employee/SKILL.md`. Workforce evaluation (on-demand): `frameworks/workforce-evaluation.md`.
 3. `policies/agent-operations.md` — model routing, context trimming, reranking, and output guardrails.
 4. `catalog/storage-routing.yaml` — where each data class lives (GitHub, Neon, M365, local desktop) and the **credential pointer** (never a raw secret).
 5. `catalog/connectors-skills.md` — which tools and skills you may use, and for what.
