@@ -10,9 +10,13 @@
 # - Where a limit could not be confirmed from an official page, the entry says so
 #   instead of guessing.
 # - Purchases, plan changes, and enabling paid features always need owner approval
+# - Cross-platform integrations are mapped in catalog/platform-integrations.yaml.
 #   (policies/security-approvals.md).
 schema_version: 1
 verified_at: "2026-12-24"
+# Freshness: re-verify each platform when its verified_at is older than this.
+# scripts/validate.py warns (without failing CI) when a platform is stale.
+review_interval_days: 90
 
 platforms:
   - id: PLAT-GITHUB

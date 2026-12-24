@@ -1,0 +1,113 @@
+# Cross-platform integrations map
+# Machine-readable companion to catalog/platforms.md.
+# Documents high-value integrations between platforms that work on the
+# free/current tier (or are deferred until a platform is provisioned).
+#
+# Rules:
+# - Every ID in "platforms" must exist in catalog/platform-capabilities.yaml.
+# - Tier limits are documented in catalog/platform-capabilities.yaml; re-check
+#   them before relying on a quota.
+# - Adding a new connector, platform, or automation needs owner approval
+#   (policies/security-approvals.md). Nothing listed here is deployed yet unless
+#   setup_status says otherwise.
+schema_version: 1
+verified_at: "2026-12-24"
+
+integrations:
+  - id: m365-to-hub
+    name: "M365 Outlook to SharePoint to hub normalization"
+    platforms: [PLAT-M365, PLAT-GITHUB, PLAT-CLOUDFLARE]
+    tier_cost: free_or_current
+    direction: "one-way: M365 -> hub"
+    flow:
+      - "M365 Outlook: new email or attachment arrives in an owner-approved mailbox"
+      - "Power Automate (standard M365 connectors, no paid add-on): save the email/attachment to the SharePoint archive"
+      - "SharePoint: raw files stay in place (catalog/storage-routing.yaml)"
+      - "GitHub Actions or Cloudflare Workers: read the archived item, normalize it to a Markdown intelligence note (templates/intelligence-note.md), and link canonical IDs"
+    use_case: "Turn project and opportunity emails into classified, searchable intelligence notes without moving raw files."
+    setup_status: optional
+    constraints:
+      - "Only standard Power Automate connectors; HTTP, SQL Server, and custom connectors need Power Automate Premium."
+      - "Mailbox scope for automated sync is not yet decided by the owner."
+      - "Notes carry own_company_id and confidentiality_tier; agents keep different own companies isolated (policies/security-approvals.md)."
+      - "No outbound email is sent by this flow."
+    agent_guidance:
+      - "Propose this flow before any paid automation; it uses capabilities already included in the current subscriptions."
+      - "Do not enable mailbox sync or create flows without owner approval."
+
+  - id: github-to-cloudflare-dashboard
+    name: "GitHub main to Cloudflare Pages/Workers telemetry dashboard"
+    platforms: [PLAT-GITHUB, PLAT-CLOUDFLARE]
+    tier_cost: free_or_current
+    direction: "one-way: GitHub -> Cloudflare (deploy on push to main)"
+    flow:
+      - "GitHub main: dashboard source and exported telemetry summaries live in the repository or are produced by GitHub Actions"
+      - "Cloudflare Pages: builds and deploys the static dashboard on push (Free: 500 builds per month)"
+      - "Cloudflare Workers (optional): serve small JSON endpoints for telemetry within Free limits (100,000 requests/day, 10 ms CPU)"
+    use_case: "Internal telemetry dashboard at no cost, replacing the earlier Replit idea because Replit closed its free Starter plan to new builders."
+    setup_status: optional
+    constraints:
+      - "A Cloudflare Pages site is reachable by URL; internal telemetry must not be published without access control and owner approval."
+      - "Keep dashboards within Free limits; static assets are free, dynamic Worker requests count toward the daily limit."
+      - "Never include secrets or confidential records in dashboard data."
+    agent_guidance:
+      - "Prefer Cloudflare Pages over Replit for dashboards."
+      - "Treat publishing a dashboard as publishing: it needs explicit human approval (policies/security-approvals.md)."
+
+  - id: github-pr-to-neon-branch
+    name: "GitHub pull requests to Neon database branches"
+    platforms: [PLAT-GITHUB, PLAT-NEON]
+    tier_cost: free_or_current
+    direction: "two-way: PR opened -> Neon branch created; test result -> PR check"
+    flow:
+      - "A pull request changes db/neon-schema.sql or other database files"
+      - "GitHub Actions creates an isolated Neon branch for that PR (Free: 10 branches per project included)"
+      - "Apply db/neon-schema.sql on the branch and run checks"
+      - "Report the result on the PR; delete the Neon branch when the PR closes"
+    use_case: "Test schema changes on a throwaway Postgres branch before merge, without touching production data."
+    setup_status: deferred_until_neon
+    constraints:
+      - "Neon provisioning is deferred until the owner is ready (db/README.md)."
+      - "Free plan allows 10 branches per project; delete PR branches after use."
+      - "The Neon API key and connection strings are secrets: store them only as GitHub Secrets (for example a DB_PRIMARY_URL-style pointer), never in the repository."
+      - "Pull requests from forks cannot read repository secrets; run schema checks on local PostgreSQL for those."
+    agent_guidance:
+      - "Until Neon is provisioned, test db/neon-schema.sql on a local PostgreSQL with pgvector instead."
+      - "Use branches for schema tests only; production writes follow policies/security-approvals.md."
+
+  - id: github-to-linear-sync
+    name: "GitHub Actions and GitHub Apps to Linear sync"
+    platforms: [PLAT-GITHUB, PLAT-LINEAR]
+    tier_cost: free_or_current
+    direction: "two-way: hub records -> Linear tasks; Linear/PR status -> hub references"
+    flow:
+      - "GitHub Actions or a GitHub App reads approved OPP-* / PRJ-* records"
+      - "Linear API or webhooks (included on Linear Free) create or update staff tasks and mirror PR status"
+      - "linear_ref / linear_project fields in the registers store the link back"
+    use_case: "Keep staff tasks, pursuit checklists, and delivery milestones in Linear while the registers remain the record source of truth."
+    setup_status: optional
+    constraints:
+      - "Linear Free allows 250 issues and 2 teams; close or archive finished issues to stay under the cap."
+      - "Creating or assigning Linear tasks to staff needs owner approval."
+      - "Linear API keys are secrets; use GitHub Secrets."
+    agent_guidance:
+      - "Mirror only active work; do not copy confidential bid content into Linear tasks."
+      - "Draft task proposals instead of creating tasks directly."
+
+  - id: github-codespaces-dev
+    name: "GitHub Codespaces dev environment running scripts/validate.py"
+    platforms: [PLAT-GITHUB]
+    tier_cost: free_or_current
+    direction: "two-way: repository <-> Codespaces working copy"
+    flow:
+      - "Open the repository in a Codespace from GitHub"
+      - "Install validators: pip install pyyaml jsonschema"
+      - "Run python scripts/validate.py before opening a pull request"
+    use_case: "Zero-setup browser development and validation environment for humans and contributors."
+    setup_status: ready_on_free
+    constraints:
+      - "Personal GitHub Free accounts include 120 core hours and 15 GB-month of Codespaces storage per month; stop idle codespaces."
+      - "Changes still go through a branch and pull request; never push directly to main."
+    agent_guidance:
+      - "Suggest Codespaces when a contributor has no local Python setup."
+      - "Run the same validation checks locally or in Codespaces before pushing."

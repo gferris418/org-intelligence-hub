@@ -182,6 +182,26 @@
       "items": {
         "type": "string"
       }
+    },
+    "retention_class": {
+      "enum": [
+        "permanent",
+        "project_plus_5y",
+        "tender_plus_2y",
+        "ephemeral_90d",
+        null
+      ],
+      "description": "Retention & disposition class (policies/information-science.md, section 10)"
+    },
+    "confidentiality_tier": {
+      "enum": [
+        "Public",
+        "Internal",
+        "Confidential-NDA",
+        "Restricted",
+        null
+      ],
+      "description": "Confidentiality tier (policies/information-science.md, section 11)"
     }
   },
   "allOf": [

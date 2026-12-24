@@ -216,6 +216,71 @@
       "type": "integer",
       "minimum": 0,
       "description": "Output guardrail checks that failed during the run"
+    },
+    "zero_hit_queries": {
+      "type": "array",
+      "description": "Optional list of queries that returned no useful results. Reviewed to find knowledge gaps and to propose subscription candidates in catalog/subscriptions.yaml (see evals/README.md).",
+      "items": {
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1
+          },
+          "searched_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "own_company_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "country_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sources_checked": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "proposed_subscription": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Candidate topic proposed for catalog/subscriptions.yaml, if any"
+          }
+        }
+      }
     }
   }
 }

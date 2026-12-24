@@ -24,6 +24,8 @@ review_date: null
 expires_at: null
 outcome: pending       # pending | won | lost | not_applicable
 related_ids: []
+retention_class: null      # permanent | project_plus_5y | tender_plus_2y | ephemeral_90d
+confidentiality_tier: Internal   # Public | Internal | Confidential-NDA | Restricted
 ---
 
 # <Decision title>

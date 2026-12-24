@@ -44,6 +44,9 @@ Actions inherit trust from intelligence, which inherits trust from information. 
 
 - Do not mix records of different `own_company_id` values in one output unless the owner asks for a cross-company view.
 - Respect any company-specific restrictions recorded for an `OWN-*` entry.
+- **Cross-company isolation:** never use, quote, summarize, or reveal one own company's `Confidential-NDA` or `Restricted` data (for example NDA terms, bid pricing, supplier quotes, bid strategy) in work for another own company, even if it would help. If a task seems to need it, stop and ask the owner.
+- When the active `own_company_id` changes, do not carry confidential context from the previous company into the new one.
+- Apply the same isolation to drafts, Linear tasks, dashboards, telemetry, and handoff notes.
 
 ## Secrets
 
@@ -70,3 +73,13 @@ Our moat is canonical data, feedback loops, and team judgment — not the model.
 
 - Check availability of local/desktop stores before use.
 - Never copy restricted local files to cloud or public locations.
+
+## Confidentiality tiers
+
+Records carry `confidentiality_tier`: `Public`, `Internal`, `Confidential-NDA`, or `Restricted` (definitions in `policies/information-science.md`, section 11).
+
+- `Public`: may be shared with a source citation.
+- `Internal`: stays within internal tools and the hub.
+- `Confidential-NDA`: only for people authorized for that `own_company_id`; external sharing needs explicit approval.
+- `Restricted`: owner or explicitly authorized staff only; never move restricted local files to cloud or public locations.
+- Any external send, publication, or sharing still follows the approval rules above, regardless of tier.

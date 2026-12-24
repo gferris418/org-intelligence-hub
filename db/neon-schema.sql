@@ -1,5 +1,5 @@
 -- org-intelligence-hub: Neon (Serverless Postgres + pgvector) schema
--- Schema version: 3 (multi-company, domain-neutral; Business + Decision Ontology; audit alignment)
+-- Schema version: 4 (adds retention_class and confidentiality_tier; integrations and information science upgrades)
 -- Apply to a fresh Neon database (see db/README.md):
 --   psql "$DB_PRIMARY_URL" -f db/neon-schema.sql
 -- The connection string is a secret: keep it in GitHub Secrets / local .env only.
@@ -172,6 +172,8 @@ CREATE TABLE IF NOT EXISTS opportunities (
     owner              text,
     linear_ref         text,
     record_path        text,                -- registers/opportunities/<id>.md
+    retention_class    text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d')),
+    confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted')),
     version            integer NOT NULL DEFAULT 1,
     steward            text,
     source_of_record   text,
@@ -211,6 +213,8 @@ CREATE TABLE IF NOT EXISTS projects (
     start_date       date,
     end_date         date,
     workspace_path   text,                  -- registers/projects/<id>/
+    retention_class  text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d')),
+    confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted')),
     version          integer NOT NULL DEFAULT 1,
     steward          text,
     source_of_record text,
@@ -250,6 +254,8 @@ CREATE TABLE IF NOT EXISTS intelligence_notes (
     captured_by            text,
     subscription_id        text,
     classification_status  text NOT NULL DEFAULT 'classified' CHECK (classification_status IN ('classified', 'unclassified')),
+    retention_class        text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d')),
+    confidentiality_tier   text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted')),
     search_vector          tsvector GENERATED ALWAYS AS (
                                to_tsvector('simple', coalesce(title, '') || ' ' || coalesce(summary, '') || ' ' || coalesce(body_markdown, ''))
                            ) STORED,
@@ -293,6 +299,8 @@ CREATE TABLE IF NOT EXISTS decisions (
     outcome_recorded_at       timestamptz,
     related_ids               text[] NOT NULL DEFAULT '{}',
     record_path               text,                  -- registers/decisions/<id>.md
+    retention_class           text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d')),
+    confidentiality_tier      text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted')),
     captured_at               timestamptz NOT NULL DEFAULT now(),
     updated_at                timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT decisions_no_self_supersede CHECK (supersedes_decision_id IS NULL OR supersedes_decision_id <> id)
@@ -342,6 +350,20 @@ CREATE TABLE IF NOT EXISTS telemetry_runs (
 CREATE INDEX IF NOT EXISTS telemetry_runs_started_idx ON telemetry_runs (started_at);
 CREATE INDEX IF NOT EXISTS telemetry_runs_status_idx ON telemetry_runs (status);
 CREATE INDEX IF NOT EXISTS telemetry_runs_dims_idx ON telemetry_runs (own_company_id, country_code, domain);
+
+
+-- ---------------------------------------------------------------------------
+-- Additive upgrades for databases created by an earlier version of this file.
+-- Safe to re-run: ADD COLUMN IF NOT EXISTS. Fresh databases already have these columns.
+-- ---------------------------------------------------------------------------
+ALTER TABLE opportunities      ADD COLUMN IF NOT EXISTS retention_class text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d'));
+ALTER TABLE opportunities      ADD COLUMN IF NOT EXISTS confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted'));
+ALTER TABLE projects           ADD COLUMN IF NOT EXISTS retention_class text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d'));
+ALTER TABLE projects           ADD COLUMN IF NOT EXISTS confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted'));
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS retention_class text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d'));
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted'));
+ALTER TABLE decisions          ADD COLUMN IF NOT EXISTS retention_class text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d'));
+ALTER TABLE decisions          ADD COLUMN IF NOT EXISTS confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted'));
 
 COMMIT;
 

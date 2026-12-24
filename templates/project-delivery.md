@@ -21,6 +21,8 @@ version: 1
 steward: null
 source_of_record: null
 verified_at: null
+retention_class: null      # permanent | project_plus_5y | tender_plus_2y | ephemeral_90d
+confidentiality_tier: Internal   # Public | Internal | Confidential-NDA | Restricted
 ---
 
 # <Project title> — Delivery Plan
