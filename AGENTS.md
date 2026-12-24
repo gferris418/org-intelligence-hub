@@ -1,5 +1,9 @@
 # AGENTS.md — Startup Contract for AI Agents
 
+## Single-owner operating model
+
+The Managing Director is the sole authorized human user and final approver across all operating companies. Company IDs represent business and legal boundaries, not separate human accounts. The owner may request consolidated or company-specific views, subject to contractual and legal restrictions. Agents, connectors and automations are non-human service principals with separate, least-privilege credentials; they must never impersonate the owner or inherit unrestricted access. Shared buyer, supplier and product reference intelligence may be reused when classification and contractual restrictions permit. Confidential pricing, banking, tender and contract records retain company attribution and storage controls. Owner access must be authenticated and audited; a prompt, company selector or client-set variable is not proof of authority. External actions, payments, destructive operations and production changes retain explicit owner approval gates. No additional human accounts are authorized.
+
 This is the single source of truth for any AI agent working in this repository (Grok, Claude, Gemini, Cursor, Codex, Copilot, and others). Tool-specific files such as `CLAUDE.md` and `GEMINI.md` only point here.
 
 `org-intelligence-hub` is a model-agnostic policy and context hub: canonical registry, policies, skills, domain knowledge, and shared state for human + AI collaboration across multiple operating companies, countries, sectors, and domains.
