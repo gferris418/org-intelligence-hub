@@ -111,3 +111,11 @@ Format:
 - Files touched: added `policies/learning-loop.md`; updated `policies/agent-operations.md`, `policies/information-science.md`, `telemetry/schema.json`, `evals/README.md`, `README.md`, `AGENTS.md`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: `decision_type: policy_change` already exists in `schemas/decision.schema.json` and `templates/decision.md`, so no schema change was needed. Partial credit uses either a fixed `0.5` or the LCA depth ratio; the owner can choose. No SQL change.
 - Open items: See `state/current.md` → Open questions / next decisions.
+
+## 2026-12-24 14:18 — Grok
+
+- Summary: Added the multi-scale bitemporal, forecasting, and closed-loop auto-calibration layer. Prepared on branch `schema/bitemporal-forecasting-calibration`, based on `policy/cascade-hierarchy-learning` (`d9000d7`), because PR #11 was not yet merged into `main` (`92163ed`).
+- Files touched: added `policies/forecasting-and-calibration.md`, `schemas/temporal-event.schema.json`, `schemas/indicator.schema.json`, `schemas/forecast.schema.json`, `templates/forecast.md`; updated `policies/learning-loop.md`, `db/neon-schema.sql` (v9), `db/README.md`, `schemas/README.md`, `telemetry/schema.json`, `scripts/validate.py`, `README.md`, `AGENTS.md`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: used `own_company_id` (the repository's existing company dimension) rather than a new `company_id`. New ID prefixes `TEV-*` (temporal events) and `OBS-*` (indicator observations). Append-only history is enforced with triggers that reject UPDATE/DELETE on `temporal_events` and `indicators`. Forecasts allow resolution updates, but the prediction and `factor_snapshot` stay as written.
+- Verification: `scripts/validate.py` all 12 checks passed; `db/neon-schema.sql` v9 loaded cleanly in local PostgreSQL 17 with pgvector, both fresh and as an upgrade from v8, and re-ran cleanly.
+- Open items: See `state/current.md` → Open questions / next decisions.

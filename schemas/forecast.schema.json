@@ -1,0 +1,486 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gferris418/org-intelligence-hub/schemas/forecast.schema.json",
+  "title": "Forecast record (FCST-*)",
+  "description": "First-class forecast with factor snapshot, resolution, error score, and factor attribution. See policies/forecasting-and-calibration.md and templates/forecast.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "forecast_id",
+    "subject_type",
+    "subject_id",
+    "scale_level",
+    "prediction_type",
+    "confidence_level",
+    "factor_snapshot",
+    "model_version",
+    "status"
+  ],
+  "properties": {
+    "forecast_id": {
+      "type": "string",
+      "pattern": "^FCST-[0-9]{4}-[0-9]{4,}$"
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "subject_type": {
+      "enum": [
+        "opportunity",
+        "demand",
+        "price",
+        "lead_time",
+        "budget",
+        "macro_indicator",
+        "custom"
+      ]
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scale_level": {
+      "enum": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "description": "macro: global/regional; meso: country/sector/market; micro: organization and below"
+    },
+    "prediction_type": {
+      "enum": [
+        "probability",
+        "point_and_interval",
+        "categorical",
+        "date_window"
+      ]
+    },
+    "made_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "horizon_days": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "target_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "predicted_probability": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "predicted_value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "lower_bound": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "upper_bound": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "predicted_label": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "predicted_date_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "predicted_date_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 currency code"
+    },
+    "confidence_level": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "factor_snapshot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "indicator_obs_id",
+          "value",
+          "weight"
+        ],
+        "properties": {
+          "indicator_obs_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Exact indicator observation (OBS-*) used at prediction time"
+          },
+          "indicator_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scale_level": {
+            "enum": [
+              "macro",
+              "meso",
+              "micro",
+              null
+            ]
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "weight": {
+            "type": "number"
+          },
+          "recorded_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "open",
+        "resolved",
+        "voided"
+      ]
+    },
+    "actual_numeric": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "actual_label": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "resolved_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "error_metric_name": {
+      "enum": [
+        "brier_score",
+        "mae",
+        "mape",
+        "log_loss",
+        "days_error",
+        "exact_match",
+        null
+      ]
+    },
+    "error_value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "factor_attribution": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "external_factor_shock": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ],
+          "description": "Share or description of error caused by inputs moving unexpectedly"
+        },
+        "weight_model_error": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ],
+          "description": "Share or description of error caused by weights/model"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "own_company_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$",
+      "description": "Our operating company (OWN-*); null when the record is shared across companies"
+    },
+    "country_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2"
+    },
+    "sector": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "domain": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "industry": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidentiality_tier": {
+      "enum": [
+        "Public",
+        "Internal",
+        "Confidential-NDA",
+        "Restricted"
+      ]
+    },
+    "retention_class": {
+      "enum": [
+        "permanent",
+        "project_plus_5y",
+        "tender_plus_2y",
+        "ephemeral_90d",
+        null
+      ]
+    },
+    "source_of_record": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "steward": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    }
+  },
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "required": [
+            "horizon_days"
+          ],
+          "properties": {
+            "horizon_days": {
+              "type": "integer"
+            }
+          }
+        },
+        {
+          "required": [
+            "target_date"
+          ],
+          "properties": {
+            "target_date": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "if": {
+        "properties": {
+          "prediction_type": {
+            "const": "probability"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "predicted_probability"
+        ],
+        "properties": {
+          "predicted_probability": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "prediction_type": {
+            "const": "point_and_interval"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "predicted_value"
+        ],
+        "properties": {
+          "predicted_value": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "prediction_type": {
+            "const": "categorical"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "predicted_label"
+        ],
+        "properties": {
+          "predicted_label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "prediction_type": {
+            "const": "date_window"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "predicted_date_from",
+          "predicted_date_to"
+        ],
+        "properties": {
+          "predicted_date_from": {
+            "type": "string"
+          },
+          "predicted_date_to": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "resolved"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "resolved_at",
+          "error_metric_name",
+          "error_value"
+        ],
+        "properties": {
+          "resolved_at": {
+            "type": "string"
+          },
+          "error_metric_name": {
+            "type": "string"
+          },
+          "error_value": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  ]
+}

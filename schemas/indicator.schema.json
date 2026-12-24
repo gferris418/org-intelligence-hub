@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gferris418/org-intelligence-hub/schemas/indicator.schema.json",
+  "title": "Bitemporal indicator observation",
+  "description": "Append-only observation of a macro, meso, or micro indicator. Revisions append a new observation with supersedes_obs_id. See policies/forecasting-and-calibration.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "obs_id",
+    "indicator_id",
+    "scale_level",
+    "recorded_at"
+  ],
+  "properties": {
+    "obs_id": {
+      "type": "string",
+      "pattern": "^OBS-[0-9]{4}-[0-9]{4,}$"
+    },
+    "indicator_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable key of the indicator, e.g. fx.usd_bdt, commodity.steel"
+    },
+    "indicator_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scale_level": {
+      "enum": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "description": "macro: global/regional; meso: country/sector/market; micro: organization and below"
+    },
+    "subject_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Canonical ID or stable key the observation is about, if any"
+    },
+    "value_numeric": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "value_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 currency code"
+    },
+    "valid_from": {
+      "anyOf": [
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Valid time: start of the period the value describes"
+    },
+    "valid_to": {
+      "anyOf": [
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Valid time: end of the period; null if open-ended"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Recorded time: when the system learned the value"
+    },
+    "supersedes_obs_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^OBS-[0-9]{4}-[0-9]{4,}$",
+      "description": "Earlier observation this revision replaces"
+    },
+    "provenance_tier": {
+      "enum": [
+        "verified",
+        "reported",
+        "inferred"
+      ]
+    },
+    "own_company_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$",
+      "description": "Our operating company (OWN-*); null when the record is shared across companies"
+    },
+    "country_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2"
+    },
+    "sector": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "domain": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "industry": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidentiality_tier": {
+      "enum": [
+        "Public",
+        "Internal",
+        "Confidential-NDA",
+        "Restricted"
+      ]
+    },
+    "retention_class": {
+      "enum": [
+        "permanent",
+        "project_plus_5y",
+        "tender_plus_2y",
+        "ephemeral_90d",
+        null
+      ]
+    },
+    "source_of_record": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "value_numeric"
+      ]
+    },
+    {
+      "required": [
+        "value_text"
+      ]
+    }
+  ]
+}

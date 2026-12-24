@@ -45,6 +45,9 @@ Tables:
 | `telemetry_runs` | Agent/automation run logs and lean metrics |
 | `people` | Canonical person identities (`PER-*`), Party-Role pattern |
 | `party_roles` | Time-bounded, many-to-many role assignments (`ROLE-*`) linking people or organizations to target organizations |
+| `temporal_events` | Append-only bitemporal events (`TEV-*`): valid time (`valid_from`, `valid_to`) vs recorded time (`recorded_at`), `scale_level`, corrections via `supersedes_event_id` (schema v9) |
+| `indicators` | Append-only bitemporal indicator observations (`OBS-*`) across macro/meso/micro scales, revisions via `supersedes_obs_id` (schema v9) |
+| `forecasts` | First-class forecasts (`FCST-*`) with `factor_snapshot`, resolution, error score, and `factor_attribution` (schema v9) |
 
 Dimension columns across tables: `own_company_id` (or `own_company_ids`), `country_code`, `sector`, `domain`, `industry`.
 
@@ -80,9 +83,23 @@ After the schema is applied, `registry/*.yaml` entries can be loaded into `own_c
 - **Reciprocal Rank Fusion (RRF):** run full-text and vector searches separately, take the top candidates from each, and merge them by rank: `score(d) = sum over lists of 1 / (k + rank_in_list(d))`, default `k = 60`. RRF avoids comparing `ts_rank` scores with cosine distances, which are on different scales. Then apply the reranker (`policies/agent-operations.md`, section 2).
 - **Language-aware full-text search:** use `intelligence_notes.language`. For `en`, use `to_tsvector('english', ...)` / `websearch_to_tsquery('english', ...)` so words are stemmed. For `bn` (Bangla), other languages, mixed text, or unknown language, use `simple`. Changing a generated column's configuration needs a migration; until then, language-specific matching can use query-time expressions.
 - **Optional document chunking (deferred schema extension):** `intelligence_note_chunks` with `note_id`, `chunk_index`, `text`, `search_vector`, `embedding`, and `page_ref`. Chunks let long tender PDFs match on the relevant passage and cite the page. Add this table only once retrieval evaluations on long tender PDFs show that whole-note indexing falls short.
-- **Currency:** `opportunities.currency` must be an ISO 4217 code (`^[A-Z]{3}$`) or null (schema v8).
+- **Currency:** `opportunities.currency` must be an ISO 4217 code (`^[A-Z]{3}$`) or null (schema v8). The same rule applies to `indicators.currency` and `forecasts.currency` (schema v9).
 
 ## 9. Relation vocabulary
 
 - `entity_edges.relation` holds a predicate from the controlled vocabulary `registry/relations.yaml` (schema `schemas/relation.schema.json`), read as subject (`from_id`) -> predicate (`relation`) -> object (`to_id`).
 - Use only approved predicates; propose new ones through a pull request. The database does not yet enforce the vocabulary with a constraint; CI validates the vocabulary file itself.
+
+## 10. Bitemporal history, forecasts, and live-state views (schema v9)
+
+See `policies/forecasting-and-calibration.md`.
+
+- **Bitemporal:** `temporal_events` and `indicators` keep valid time (`valid_from`, `valid_to`: when the fact held in the real world) separate from recorded time (`recorded_at`: when the system learned it).
+- **Append-only:** triggers reject `UPDATE` and `DELETE` on `temporal_events` and `indicators`. A correction or revision is a new row with `supersedes_event_id` or `supersedes_obs_id`. To reconstruct "what we knew on date X", use only rows with `recorded_at <= X` that were not superseded by a row recorded on or before X.
+- **Forecasts:** `forecasts.forecast_id` matches `^FCST-[0-9]{4}-[0-9]{4,}$`; `status` is `open`, `resolved`, or `voided`; a resolved forecast must have `resolved_at`, `error_metric_name`, and `error_value`. The prediction and `factor_snapshot` stay as written.
+- **Indexes:** on time (`valid_from`/`valid_to`, `recorded_at`, `made_at`, `target_date`), `scale_level`, and subject.
+- **Live-state views:**
+  - `v_current_temporal_events`: events not superseded, valid now, not retractions.
+  - `v_latest_indicators`: latest non-superseded observation per indicator, subject, and own company.
+  - `v_open_forecasts`: forecasts with `status = 'open'`.
+- **Upgrades:** the v9 section uses `IF NOT EXISTS` / `CREATE OR REPLACE`, so applying this file to a database created by an earlier version adds the new tables, triggers, and views without touching existing data.

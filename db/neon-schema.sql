@@ -1,5 +1,5 @@
 -- org-intelligence-hub: Neon (Serverless Postgres + pgvector) schema
--- Schema version: 8 (adds ISO 4217 currency check on opportunities.currency)
+-- Schema version: 9 (adds bitemporal temporal_events and indicators, forecasts, and live-state views)
 -- Apply to a fresh Neon database (see db/README.md):
 --   psql "$DB_PRIMARY_URL" -f db/neon-schema.sql
 -- The connection string is a secret: keep it in GitHub Secrets / local .env only.
@@ -13,6 +13,7 @@
 --       ENT-SUP-*  suppliers                PRD-*  products
 --       OPP-*  opportunities                PRJ-*  projects        DEC-*  decisions
 --       PER-*  people (canonical identity)  ROLE-*  party-role assignments
+--       TEV-*  temporal events              OBS-*   indicator observations   FCST-*  forecasts
 --   * Dimensions on records: own_company_id(s), country_code, sector, domain, industry.
 --   * Business Ontology metadata: version, steward, source_of_record, verified_at.
 --   * Decision Ontology: a decision is ABOUT an object (target_type, target_id),
@@ -582,6 +583,184 @@ BEGIN
     END IF;
 END
 $$;
+
+
+-- ---------------------------------------------------------------------------
+-- v9: multi-scale bitemporal history, indicator observations, forecasts, live-state views.
+-- See policies/forecasting-and-calibration.md.
+--   * Valid time (valid_from, valid_to) = when a fact held in the real world.
+--   * Recorded time (recorded_at)       = when the system learned it.
+--   * Append-only: UPDATE and DELETE on temporal_events and indicators are rejected.
+--     Corrections and revisions are new rows with supersedes_event_id / supersedes_obs_id.
+-- Safe to re-run.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS temporal_events (
+    event_id             text PRIMARY KEY CHECK (event_id ~ '^TEV-[0-9]{4}-[0-9]{4,}$'),
+    scale_level          text NOT NULL CHECK (scale_level IN ('macro', 'meso', 'micro')),
+    event_type           text NOT NULL,
+    subject_type         text,
+    subject_id           text,
+    related_ids          text[] NOT NULL DEFAULT '{}',
+    title                text,
+    summary              text,
+    valid_from           timestamptz NOT NULL,
+    valid_to             timestamptz,
+    recorded_at          timestamptz NOT NULL DEFAULT now(),
+    supersedes_event_id  text REFERENCES temporal_events (event_id),
+    is_retraction        boolean NOT NULL DEFAULT false,
+    provenance_tier      text NOT NULL DEFAULT 'reported' CHECK (provenance_tier IN ('verified', 'reported', 'inferred')),
+    own_company_id       text REFERENCES own_companies (id),
+    country_code         text CHECK (country_code IS NULL OR country_code ~ '^[A-Z]{2}$'),
+    sector               text,
+    domain               text,
+    industry             text,
+    confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted')),
+    retention_class      text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d')),
+    source_of_record     text,
+    CONSTRAINT temporal_events_valid_range CHECK (valid_to IS NULL OR valid_to >= valid_from),
+    CONSTRAINT temporal_events_supersedes_not_self CHECK (supersedes_event_id IS NULL OR supersedes_event_id <> event_id),
+    CONSTRAINT temporal_events_retraction_supersedes CHECK (NOT is_retraction OR supersedes_event_id IS NOT NULL)
+);
+
+CREATE INDEX IF NOT EXISTS temporal_events_valid_idx ON temporal_events (valid_from, valid_to);
+CREATE INDEX IF NOT EXISTS temporal_events_recorded_idx ON temporal_events (recorded_at);
+CREATE INDEX IF NOT EXISTS temporal_events_scale_idx ON temporal_events (scale_level);
+CREATE INDEX IF NOT EXISTS temporal_events_subject_idx ON temporal_events (subject_type, subject_id);
+CREATE INDEX IF NOT EXISTS temporal_events_supersedes_idx ON temporal_events (supersedes_event_id) WHERE supersedes_event_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS temporal_events_own_company_idx ON temporal_events (own_company_id);
+
+CREATE TABLE IF NOT EXISTS indicators (
+    obs_id               text PRIMARY KEY CHECK (obs_id ~ '^OBS-[0-9]{4}-[0-9]{4,}$'),
+    indicator_id         text NOT NULL,
+    indicator_name       text,
+    scale_level          text NOT NULL CHECK (scale_level IN ('macro', 'meso', 'micro')),
+    subject_id           text,
+    value_numeric        numeric,
+    value_text           text,
+    unit                 text,
+    currency             text CHECK (currency IS NULL OR currency ~ '^[A-Z]{3}$'),
+    valid_from           timestamptz,
+    valid_to             timestamptz,
+    recorded_at          timestamptz NOT NULL DEFAULT now(),
+    supersedes_obs_id    text REFERENCES indicators (obs_id),
+    provenance_tier      text NOT NULL DEFAULT 'reported' CHECK (provenance_tier IN ('verified', 'reported', 'inferred')),
+    own_company_id       text REFERENCES own_companies (id),
+    country_code         text CHECK (country_code IS NULL OR country_code ~ '^[A-Z]{2}$'),
+    sector               text,
+    domain               text,
+    industry             text,
+    confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted')),
+    retention_class      text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d')),
+    source_of_record     text,
+    CONSTRAINT indicators_has_value CHECK (value_numeric IS NOT NULL OR value_text IS NOT NULL),
+    CONSTRAINT indicators_valid_range CHECK (valid_to IS NULL OR valid_from IS NULL OR valid_to >= valid_from),
+    CONSTRAINT indicators_supersedes_not_self CHECK (supersedes_obs_id IS NULL OR supersedes_obs_id <> obs_id)
+);
+
+CREATE INDEX IF NOT EXISTS indicators_indicator_idx ON indicators (indicator_id, subject_id, recorded_at);
+CREATE INDEX IF NOT EXISTS indicators_valid_idx ON indicators (valid_from, valid_to);
+CREATE INDEX IF NOT EXISTS indicators_recorded_idx ON indicators (recorded_at);
+CREATE INDEX IF NOT EXISTS indicators_scale_idx ON indicators (scale_level);
+CREATE INDEX IF NOT EXISTS indicators_supersedes_idx ON indicators (supersedes_obs_id) WHERE supersedes_obs_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS indicators_own_company_idx ON indicators (own_company_id);
+
+-- Append-only guard for bitemporal history.
+CREATE OR REPLACE FUNCTION reject_history_mutation() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    RAISE EXCEPTION '% on % is not allowed: bitemporal history is append-only; append a new row with supersedes_event_id / supersedes_obs_id', TG_OP, TG_TABLE_NAME;
+END
+$$;
+
+CREATE OR REPLACE TRIGGER temporal_events_append_only
+    BEFORE UPDATE OR DELETE ON temporal_events
+    FOR EACH ROW EXECUTE FUNCTION reject_history_mutation();
+
+CREATE OR REPLACE TRIGGER indicators_append_only
+    BEFORE UPDATE OR DELETE ON indicators
+    FOR EACH ROW EXECUTE FUNCTION reject_history_mutation();
+
+-- Forecasts (FCST-*): the prediction and factor_snapshot are written once; resolution
+-- fills the outcome, error, and attribution columns and moves status to resolved/voided.
+CREATE TABLE IF NOT EXISTS forecasts (
+    forecast_id          text PRIMARY KEY CHECK (forecast_id ~ '^FCST-[0-9]{4}-[0-9]{4,}$'),
+    title                text,
+    subject_type         text NOT NULL CHECK (subject_type IN ('opportunity', 'demand', 'price', 'lead_time', 'budget', 'macro_indicator', 'custom')),
+    subject_id           text NOT NULL,
+    scale_level          text NOT NULL CHECK (scale_level IN ('macro', 'meso', 'micro')),
+    prediction_type      text NOT NULL CHECK (prediction_type IN ('probability', 'point_and_interval', 'categorical', 'date_window')),
+    made_at              timestamptz NOT NULL DEFAULT now(),
+    horizon_days         integer CHECK (horizon_days IS NULL OR horizon_days >= 0),
+    target_date          date,
+    predicted_probability numeric CHECK (predicted_probability IS NULL OR predicted_probability BETWEEN 0 AND 1),
+    predicted_value      numeric,
+    lower_bound          numeric,
+    upper_bound          numeric,
+    predicted_label      text,
+    predicted_date_from  date,
+    predicted_date_to    date,
+    unit                 text,
+    currency             text CHECK (currency IS NULL OR currency ~ '^[A-Z]{3}$'),
+    confidence_level     numeric NOT NULL CHECK (confidence_level BETWEEN 0 AND 1),
+    factor_snapshot      jsonb NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(factor_snapshot) = 'array'),
+    model_version        text NOT NULL,
+    status               text NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'resolved', 'voided')),
+    actual_numeric       numeric,
+    actual_label         text,
+    resolved_at          timestamptz,
+    error_metric_name    text CHECK (error_metric_name IS NULL OR error_metric_name IN ('brier_score', 'mae', 'mape', 'log_loss', 'days_error', 'exact_match')),
+    error_value          numeric,
+    factor_attribution   jsonb CHECK (factor_attribution IS NULL OR jsonb_typeof(factor_attribution) = 'object'),
+    own_company_id       text REFERENCES own_companies (id),
+    country_code         text CHECK (country_code IS NULL OR country_code ~ '^[A-Z]{2}$'),
+    sector               text,
+    domain               text,
+    industry             text,
+    confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted')),
+    retention_class      text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d')),
+    version              integer NOT NULL DEFAULT 1,
+    steward              text,
+    source_of_record     text,
+    verified_at          date,
+    CONSTRAINT forecasts_horizon_or_target CHECK (horizon_days IS NOT NULL OR target_date IS NOT NULL),
+    CONSTRAINT forecasts_bounds_order CHECK (lower_bound IS NULL OR upper_bound IS NULL OR lower_bound <= upper_bound),
+    CONSTRAINT forecasts_date_window_order CHECK (predicted_date_from IS NULL OR predicted_date_to IS NULL OR predicted_date_from <= predicted_date_to),
+    CONSTRAINT forecasts_probability_present CHECK (prediction_type <> 'probability' OR predicted_probability IS NOT NULL),
+    CONSTRAINT forecasts_point_present CHECK (prediction_type <> 'point_and_interval' OR predicted_value IS NOT NULL),
+    CONSTRAINT forecasts_label_present CHECK (prediction_type <> 'categorical' OR predicted_label IS NOT NULL),
+    CONSTRAINT forecasts_window_present CHECK (prediction_type <> 'date_window' OR (predicted_date_from IS NOT NULL AND predicted_date_to IS NOT NULL)),
+    CONSTRAINT forecasts_resolved_scored CHECK (status <> 'resolved' OR (resolved_at IS NOT NULL AND error_metric_name IS NOT NULL AND error_value IS NOT NULL))
+);
+
+CREATE INDEX IF NOT EXISTS forecasts_status_idx ON forecasts (status);
+CREATE INDEX IF NOT EXISTS forecasts_subject_idx ON forecasts (subject_type, subject_id);
+CREATE INDEX IF NOT EXISTS forecasts_scale_idx ON forecasts (scale_level);
+CREATE INDEX IF NOT EXISTS forecasts_made_idx ON forecasts (made_at);
+CREATE INDEX IF NOT EXISTS forecasts_target_idx ON forecasts (target_date);
+CREATE INDEX IF NOT EXISTS forecasts_resolved_idx ON forecasts (resolved_at) WHERE resolved_at IS NOT NULL;
+CREATE INDEX IF NOT EXISTS forecasts_own_company_idx ON forecasts (own_company_id);
+
+-- Live-present views.
+-- Current temporal events: not superseded by any later record, valid now, not a retraction.
+CREATE OR REPLACE VIEW v_current_temporal_events AS
+SELECT e.*
+FROM temporal_events e
+WHERE NOT EXISTS (SELECT 1 FROM temporal_events s WHERE s.supersedes_event_id = e.event_id)
+  AND NOT e.is_retraction
+  AND e.valid_from <= now()
+  AND (e.valid_to IS NULL OR e.valid_to > now());
+
+-- Latest non-superseded observation per indicator and subject.
+CREATE OR REPLACE VIEW v_latest_indicators AS
+SELECT DISTINCT ON (i.indicator_id, coalesce(i.subject_id, ''), coalesce(i.own_company_id, '')) i.*
+FROM indicators i
+WHERE NOT EXISTS (SELECT 1 FROM indicators s WHERE s.supersedes_obs_id = i.obs_id)
+ORDER BY i.indicator_id, coalesce(i.subject_id, ''), coalesce(i.own_company_id, ''),
+         coalesce(i.valid_from, i.recorded_at) DESC, i.recorded_at DESC, i.obs_id DESC;
+
+CREATE OR REPLACE VIEW v_open_forecasts AS
+SELECT f.*
+FROM forecasts f
+WHERE f.status = 'open';
 
 COMMIT;
 

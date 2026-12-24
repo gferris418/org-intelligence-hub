@@ -11,6 +11,9 @@ Formal schemas used by `.github/workflows/validate.yml` through `scripts/validat
 | `party-role.schema.json` | `registry/party-roles.yaml` (time-bounded party-role assignments, `ROLE-*`) |
 | `taxonomy.schema.json` | `registry/taxonomy.yaml` (controlled vocabularies for sectors, domains, and industries) |
 | `relation.schema.json` | `registry/relations.yaml` (controlled relation vocabulary: predicates for `entity_edges`) |
+| `temporal-event.schema.json` | Bitemporal temporal events (`TEV-*`): valid time vs recorded time, append-only corrections via `supersedes_event_id` |
+| `indicator.schema.json` | Bitemporal indicator observations (`OBS-*`), revisions via `supersedes_obs_id` |
+| `forecast.schema.json` | Forecast records (`FCST-*`) with factor snapshot, resolution, error score, and factor attribution |
 
 All schemas use JSON Schema draft 2020-12. YAML dates are normalized to `YYYY-MM-DD` strings before validation.
 
