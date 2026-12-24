@@ -57,6 +57,7 @@ Before ending or handing off:
 1. Update `state/current.md` (done, decisions, open questions, next steps, blockers).
 2. **Append** one entry to `state/handoff-log.md` (date/time with time zone, agent name, summary, files touched). Never edit or delete earlier entries.
 3. Record business decisions in `registers/decisions/` using `templates/decision.md`.
+4. At tender close (won, lost, no-bid) or project close, capture a lessons-learned review using `templates/lessons-learned.md` (Knowledge Management, `policies/information-science.md` section 17).
 
 ## Map
 
@@ -71,7 +72,7 @@ Before ending or handing off:
 | Records (opportunities, projects, decisions) | `registers/` |
 | Domain knowledge packs | `knowledge/domains/` |
 | Skills | `skills/` |
-| Templates | `templates/` |
+| Templates | `templates/` (incl. `templates/lessons-learned.md`) |
 | Database | `db/` |
 | Platform tiers, capabilities, and integrations | `catalog/platforms.md`, `catalog/platform-capabilities.yaml`, `catalog/platform-integrations.yaml` |
 | JSON Schemas | `schemas/` (incl. `schemas/person.schema.json`, `schemas/party-role.schema.json`, `schemas/taxonomy.schema.json`) |

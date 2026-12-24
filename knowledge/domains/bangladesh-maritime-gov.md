@@ -77,3 +77,21 @@ _No sourced notes yet._
 ## Open questions
 
 - Which official sources should be added as overnight subscriptions in `catalog/subscriptions.yaml`?
+
+## Glossary / domain of discourse
+
+Terms and acronyms as used in this domain pack. Meanings are descriptive labels for the pack; sourced facts belong in the sections above.
+
+| Term | Meaning in this pack |
+|---|---|
+| **MOD** | Ministry of Defence (`ENT-BUY-BD-MOD`) |
+| **MOS** | Ministry of Shipping (`ENT-BUY-BD-MOS`) |
+| **MHA** | Ministry of Home Affairs (`ENT-BUY-BD-MHA`) |
+| **DGDP** | Directorate General of Defence Purchase (`ENT-BUY-BD-DGDP`), the defense procurement directorate |
+| **Bangladesh Navy** | Naval buyer (`ENT-BUY-BD-NAVY`), under MOD |
+| **Bangladesh Coast Guard** | Maritime law-enforcement buyer (`ENT-BUY-BD-BCG`) |
+| **Tender evaluation committee** | A committee formed by a buyer or ministry to evaluate bids for a tender. It can be recorded as an organization with `org_type: committee` and `parent_org_id` pointing to the body that formed it. |
+| **Tender / lot** | A published procurement request; a lot is a separately awarded part of a tender |
+| **Local agent** | A local commercial representative of a foreign supplier or manufacturer in the buyer's country. Not an AI agent. |
+| **OEM** | Original equipment manufacturer: the company that makes the equipment, as distinct from its local agent, distributor, or integrator |
+| **Platform (hardware)** | In this pack, a ship, vehicle, or equipment platform. In the hub as a whole, "platform" usually means a software platform (see `policies/information-science.md`, section 19). |

@@ -10,5 +10,6 @@ One folder per won project: `registers/projects/PRJ-<YEAR>-<SEQ>/`, containing a
 - Every project carries its canonical `PRJ-*` ID; email sync, Linear tasks, and telemetry link to it (email subject tag format: `[PRJ-2026-001]`).
 - Delivery milestones may be mirrored in Linear; this workspace holds the plan, deliverables, and compliance checkpoints.
 - Supplier delays, customer requests, and approvals that need a response are surfaced to the owner; routine chatter is not.
+- **Close-out (required):** when a project is completed or closed, capture a lessons-learned review from `templates/lessons-learned.md` (`LL-<YEAR>-<SEQ>`, linked to the `PRJ-*`). See `policies/information-science.md`, section 17.
 
 No projects recorded yet.
