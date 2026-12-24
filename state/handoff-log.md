@@ -317,3 +317,7 @@ Format:
 - Summary: PHA-60 topology review corrections on existing architecture branch: fail-closed selection, Confidential-NDA handling, readiness distinction, canonical scalar/array attribution and single-writer rule; v15 documentation cleanup.
 - Files touched: catalog/port-adapters.yaml, catalog/storage-routing.yaml, policies/workspace-layout.md, db/README.md, README.md, catalog/operational-readiness.md, state/current.md, state/handoff-log.md.
 - Open items: executable topology validation and CI evidence; owner review and merge. No production changes.
+
+## 2026-12-25 (Asia/Dhaka) — ChatGPT
+
+- PHA-60 / PR #36: added offline topology validator to scripts/validate.py and three selection regression tests in scripts/test_helpers.py; scripts/validate_topology.py is not a live authorization gateway. CI pending; no production changes.
