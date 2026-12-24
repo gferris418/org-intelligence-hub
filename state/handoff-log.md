@@ -321,3 +321,9 @@ Format:
 ## 2026-12-25 03:38 (Asia/Dhaka) — ChatGPT
 
 - PR #36 merged at 84a644c before validator commits were included. Recovered offline topology validator, validation integration and selection tests on fix/topology-validation-followup; added unknown sensitivity rejection. Updated README and current state. CI and owner review pending; no live changes.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- PHA-69: owner-approved isolated Neon v13-to-v15 rehearsal passed on `br-square-math-bi682yt7`; 48 migration statements, 12 forced-RLS tables, 4 invoker views, 7,727 unchanged classification records. Four actual non-bypass role tests passed; spoof/cross-company insert blocked. Production unchanged, v13-like, zero own-company rows. Native integration and credential setup owner-confirmed; Actions verification pending.
+- Files touched: `.github/workflows/neon-connectivity.yml`, `db/README.md`, `state/current.md`, `state/handoff-log.md`.
+- PHA-70: production remains separately approval-gated; backup/restore, grants, mapping and reconciliation plan require completion. No privileged production credential workflow on private GitHub Free. Retain isolated rehearsal branch for evidence, not promotion; owner review and CI pending.
