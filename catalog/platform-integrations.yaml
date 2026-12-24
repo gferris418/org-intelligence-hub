@@ -87,12 +87,12 @@ integrations:
   use_case: Test schema changes on a throwaway Postgres branch before merge, without touching production data.
   setup_status: deferred_until_neon
   constraints:
-  - Neon provisioning is deferred until the owner is ready (db/README.md).
+  - Neon is owner-reported provisioned; this integration awaits configuration (db/README.md).
   - Free plan allows 10 branches per project; delete PR branches after use.
   - 'The Neon API key and connection strings are secrets: store them only as GitHub Secrets (for example a DB_PRIMARY_URL-style pointer), never in the repository.'
   - Pull requests from forks cannot read repository secrets; run schema checks on local PostgreSQL for those.
   agent_guidance:
-  - Until Neon is provisioned, test db/neon-schema.sql on a local PostgreSQL with pgvector instead.
+  - Until this integration is configured, test db/neon-schema.sql on a local PostgreSQL with pgvector instead.
   - Use branches for schema tests only; production writes follow policies/security-approvals.md.
   edge_type: platform_to_platform
   primary_action_owner: GitHub Actions workflow that creates and deletes the Neon branch for a pull request
