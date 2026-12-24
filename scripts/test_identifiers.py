@@ -108,6 +108,95 @@ class IdentifierTests(unittest.TestCase):
         self.assertEqual([],validate(legacy,expected,spec,legacy))
 
 
+class NestedDiscoveryTests(unittest.TestCase):
+    def setUp(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        self.tmp = TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.spec = {"types":["FLD","FIL","WFL","TSK","AGT","OPP","DEC","PRJ","FCST","LL"],
+                     "scopes":["GLB"],"logical_file_types":{},"component_equivalences":{},
+                     "rules":[{"path":"catalog/capabilities.yaml","collection":"outcome_routes",
+                               "key":"route_id","type":"WFL","alias":"outcome:"},
+                              {"path":"catalog/capabilities.yaml","collection":"components",
+                               "key":"id","type":"COMPONENT","alias":""},
+                              {"path":"registry/projects.yaml","collection":"projects",
+                               "key":"id","type":"PRJ","alias":""}]}
+
+    def write(self, path, content):
+        file = self.root / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(content, encoding="utf-8")
+
+    def inventory(self):
+        from scripts.validate_ids import discover
+        return discover(self.root, self.spec,
+                        [p.relative_to(self.root).as_posix() for p in self.root.rglob("*") if p.is_file()])
+
+    def setup_catalog(self, steps):
+        import yaml
+        self.write("catalog/capabilities.yaml",yaml.safe_dump({
+            "components":[{"id":"agent-example","kind":"ai_agent"}],
+            "outcome_routes":[{"route_id":"sample","steps":steps}]}))
+        self.write("registry/projects.yaml","projects: []\n")
+
+    def test_step_uid_survives_reordering_and_action_edit(self):
+        first = {"step":1,"step_id":"inspect","component_id":"agent-example","action":"Inspect"}
+        second = {"step":2,"step_id":"summarize","component_id":"agent-example","action":"Summarize"}
+        self.setup_catalog([first, second])
+        found = self.inventory()
+        ledger = propose(EMPTY,found,self.spec)
+        row = resolve(ledger,"outcome-step:sample:inspect")
+        self.assertEqual("TSK",row["uid"].split("-")[2])
+        self.assertEqual(resolve(ledger,"outcome:sample")["uid"],row["parent_uid"])
+        self.setup_catalog([dict(second,step=1),dict(first,step=2,action="Review evidence")])
+        self.assertEqual(ledger,propose(ledger,self.inventory(),self.spec))
+
+    def test_step_requires_explicit_stable_key(self):
+        self.setup_catalog([{"step":1,"component_id":"agent-example"}])
+        with self.assertRaisesRegex(ValueError,"step_id"):
+            self.inventory()
+
+    def test_duplicate_step_key_rejected(self):
+        first = {"step":1,"step_id":"inspect","component_id":"agent-example"}
+        self.setup_catalog([first,dict(first,step=2)])
+        with self.assertRaisesRegex(ValueError,"duplicate"):
+            self.inventory()
+
+    def test_unknown_step_component_rejected(self):
+        self.setup_catalog([{"step":1,"step_id":"inspect","component_id":"agent-missing"}])
+        with self.assertRaisesRegex(ValueError,"component"):
+            self.inventory()
+
+    def test_register_records_and_project_plan_share_identity(self):
+        self.setup_catalog([])
+        self.write("registry/projects.yaml","projects:\n- id: PRJ-2026-001\n")
+        self.write("registers/projects/PRJ-2026-001/plan.md","---\nid: PRJ-2026-001\n---\n# Plan\n")
+        for folder, key, identifier in [("opportunities","id","OPP-2026-001"),
+                                         ("decisions","id","DEC-2026-001"),
+                                         ("forecasts","forecast_id","FCST-2026-0001")]:
+            self.write(f"registers/{folder}/{identifier}.md",f"---\n{key}: {identifier}\n---\n# Record\n")
+        ledger = propose(EMPTY,self.inventory(),self.spec)
+        for identifier,kind in [("OPP-2026-001","OPP"),("DEC-2026-001","DEC"),
+                                ("FCST-2026-0001","FCST"),("PRJ-2026-001","PRJ")]:
+            self.assertEqual(kind,resolve(ledger,identifier)["uid"].split("-")[2])
+        self.assertEqual(resolve(ledger,"PRJ-2026-001"),resolve(ledger,"project-plan:PRJ-2026-001"))
+        self.assertEqual(1,sum(row["uid"].split("-")[2]=="PRJ" for row in ledger["entries"]))
+
+    def test_register_filename_and_frontmatter_must_match(self):
+        self.setup_catalog([])
+        self.write("registers/opportunities/OPP-2026-001.md","---\nid: OPP-2026-002\n---\n")
+        with self.assertRaisesRegex(ValueError,"identifier"):
+            self.inventory()
+
+    def test_project_plan_requires_master_identity(self):
+        self.setup_catalog([])
+        self.write("registers/projects/PRJ-2026-001/plan.md","---\nid: PRJ-2026-001\n---\n")
+        with self.assertRaisesRegex(ValueError,"project"):
+            self.inventory()
+
+
 class SemanticExportTests(unittest.TestCase):
     def test_projection_preserves_ids_and_parent_without_disclosing_raw_metadata(self):
         import scripts.validate_ids as ids
@@ -160,3 +249,22 @@ class SemanticExportTests(unittest.TestCase):
                                 initBindings={"parent":root}))
         self.assertEqual([child],[row.child for row in rows])
         self.assertNotIn((child,RDF.type,SKOS.Concept),graph)
+
+
+    def test_semantic_projection_of_current_repository_preserves_every_uid(self):
+        import json
+        from rdflib import Graph, URIRef, Literal
+        from rdflib.namespace import DCTERMS, RDF
+        from scripts.validate_ids import ROOT, LEDGER, load, semantic_projection
+        ledger = load(ROOT, LEDGER)
+        graph = Graph().parse(data=json.dumps(semantic_projection(ledger)), format="json-ld")
+        base = "https://oih.invalid/"
+        identity_type = URIRef(base + "vocab/ManagedIdentity")
+        expected = {URIRef(base + "id/" + row["uid"]) for row in ledger["entries"]}
+        self.assertEqual(expected, set(graph.subjects(RDF.type, identity_type)))
+        for row in ledger["entries"]:
+            node = URIRef(base + "id/" + row["uid"])
+            self.assertIn((node, DCTERMS.identifier, Literal(row["uid"])), graph)
+            if row["parent_uid"] is not None:
+                self.assertIn((node, DCTERMS.isPartOf,
+                               URIRef(base + "id/" + row["parent_uid"])), graph)

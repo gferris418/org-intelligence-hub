@@ -35,3 +35,11 @@ The Git ledger `registry/identifiers.json` is authoritative for universal alloca
 - Initial enforcement covers Git paths and the explicitly declared registry/catalog collections, skills, personas, selected logical artifacts and SQL definitions. Unkeyed nested records and externally held objects are not claimed covered until independently inventoried.
 
 PHA-70 production deployment remains separately gated. No production SQL, file moves, connector permission changes or data migration are authorized here.
+
+## Stable nested and business-register identity (PHA-73)
+
+Outcome workflow steps carry an explicit immutable `step_id` scoped to their route; `step` is order only. Change order or action wording without changing identity; a materially different step is a new allocation after retiring the old one. Resolve using `outcome-step:<route_id>:<step_id>`. The route UID is the structural parent; `component_id` refers to an existing managed component and does not mint another component.
+
+Opportunity, decision and forecast Markdown records and canonically named LL reviews under registers/ resolve by validated frontmatter ID and filename. A project master row and its required plan.md represent one project identity; the plan has its own physical file UID and the project can be resolved with `project-plan:<PRJ-ID>`. Missing, mismatched or orphaned project plans fail validation. No new business records are authorized by discovery or allocation.
+
+This slice covers explicit outcome steps and the existing register conventions. Nested lots, evidence items, external resources and other independently managed subobjects need reviewed stable keys and coverage before claiming full inventory. Do not turn arbitrary attributes, references, list positions or secret pointers into separate identities.

@@ -31,6 +31,10 @@ Stage new intended files before discovery. Proposals emit a candidate ledger wit
 
 Do not mistake initial declared coverage for all external resources. See policies/identifier-governance.md and Linear PHA-71.
 
+## Nested resource resolution
+
+Resolve an outcome workflow step using `python scripts/validate_ids.py resolve outcome-step:overnight-email-sync:receive-email`. For real register records, use their existing OPP-, DEC-, FCST-, LL- or PRJ- identifier; project plan representations resolve via project-plan:PRJ-ID. Physical artifacts keep their own path-based locators and independent UIDs. Add explicit stable step keys when defining a new workflow; never repurpose a retired key or use execution order as identity. Any additions still require an approved proposal and green CI.
+
 
 ## Open standards and open-source adoption register (PHA-75)
 

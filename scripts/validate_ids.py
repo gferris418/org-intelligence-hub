@@ -88,6 +88,74 @@ def discover(root, spec, paths=None):
             match = re.match(r"^(?:OWN|ENT-BUY|ENT-SUP|PER|PRD)-([A-Z0-9]+)-", key)
             add(loc, kind, "file:" + p, [alias], "PERSON" if kind == "PER" else alias,
                 match.group(1) if match else "GLB")
+    # Workflow steps have explicit stable keys independent of their display order.
+    capabilities = docs.get("catalog/capabilities.yaml", {})
+    for route in capabilities.get("outcome_routes", []):
+        route_id = route["route_id"]
+        parent = f"record:catalog/capabilities.yaml#outcome_routes/{route_id}"
+        for step in route["steps"]:
+            key = step.get("step_id")
+            if not isinstance(key, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
+                raise ValueError(f"invalid or missing step_id in outcome {route_id}")
+            component = step.get("component_id")
+            if not any(component in obj["aliases"] for obj in found.values()):
+                raise ValueError(f"unknown step component in outcome {route_id}: {component}")
+            add(f"{parent}/steps/{key}", "TSK", parent,
+                [f"outcome-step:{route_id}:{key}"], f"{route_id}-{key}")
+
+    # Read only frontmatter to discover independently managed register records.
+    # File identities remain separate. A project plan is a representation of its
+    # indexed PRJ record, never a second project.
+    register_types = {
+        "opportunities": ("OPP", "id", r"OPP-[0-9]{4}-[0-9]{3,}"),
+        "decisions": ("DEC", "id", r"DEC-[0-9]{4}-[0-9]{3,}"),
+        "forecasts": ("FCST", "forecast_id", r"FCST-[0-9]{4}-[0-9]{4,}"),
+    }
+
+    def frontmatter(path):
+        with (root / path).open(encoding="utf-8") as stream:
+            if stream.readline().strip() != "---":
+                raise ValueError(f"missing register identifier frontmatter: {path}")
+            lines = []
+            for line in stream:
+                if line.strip() == "---":
+                    data = yaml.safe_load("".join(lines))
+                    if isinstance(data, dict):
+                        return data
+                    break
+                lines.append(line)
+        raise ValueError(f"invalid register identifier frontmatter: {path}")
+
+    project_plans = set()
+    for p in paths:
+        pp = PurePosixPath(p)
+        parts = pp.parts
+        if parts[0] != "registers" or pp.suffix != ".md" or pp.name == "README.md":
+            continue
+        if len(parts) == 4 and parts[1] == "projects" and pp.name == "plan.md":
+            key = parts[2]
+            if not re.fullmatch(r"PRJ-[0-9]{4}-[0-9]{3,}", key) or frontmatter(p).get("id") != key:
+                raise ValueError(f"project identifier does not match plan path: {p}")
+            loc = f"record:registry/projects.yaml#projects/{key}"
+            if loc not in found:
+                raise ValueError(f"project plan missing master project identity: {p}")
+            found[loc]["aliases"] = sorted(set(found[loc]["aliases"] + [f"project-plan:{key}"]))
+            project_plans.add(loc)
+            continue
+        if pp.stem.startswith("LL-"):
+            kind, field, pattern = "LL", "id", r"LL-[0-9]{4}-[0-9]{3,}"
+        elif len(parts) == 3 and parts[1] in register_types:
+            kind, field, pattern = register_types[parts[1]]
+        else:
+            continue
+        key = frontmatter(p).get(field)
+        if not isinstance(key, str) or not re.fullmatch(pattern, key) or key != pp.stem:
+            raise ValueError(f"register identifier does not match filename: {p}")
+        add(f"record:{p}#{field}/{key}", kind, "file:" + p, [key], key)
+    for loc, obj in found.items():
+        if loc.startswith("record:registry/projects.yaml#projects/") and loc not in project_plans:
+            raise ValueError(f"master project missing indexed plan: {loc}")
+
     p = "db/neon-schema.sql"
     if p in paths:
         add("logical:" + p, "SCH", "file:" + p, mnemonic="NEON-SCHEMA")
