@@ -13,6 +13,12 @@ Model-agnostic specifications that let any AI assistant (Grok, Claude, Gemini, a
 | [`frameworks/output-contracts.md`](output-contracts.md) | Output envelope for every response and artifact: answer first, provenance, confidence and scales, approval status, write-back links | Before returning any answer or saving any artifact |
 | [`frameworks/platform-assessment.md`](platform-assessment.md) | On-demand. Reusable 4-stage Platform & Stack Integration Assessment: capability-based planning, system-of-record dispositions, integration contracts, and weighted fit/gap scoring. Completed assessments live in `catalog/assessments/<platform-slug>.md` | Assessing, adding, upgrading, or retiring a platform or integration (not loaded at cold-start boot) |
 
+## On-demand visual framework
+
+| Framework | Purpose | Use it when |
+|---|---|---|
+| [`frameworks/visual-design.md`](visual-design.md) | On-demand. Information-design rules (Tufte, Gestalt, C4 with `In:`/`Out:` contracts, 4-tier progressive disclosure), the three-tier text-as-code toolchain (Mermaid flows, HTML/SVG posters, Vega-Lite charts), and required traceability metadata. Diagram index: [`diagrams/README.md`](../diagrams/README.md) | Creating, reviewing, or updating a diagram, poster, or chart (not loaded at cold-start boot) |
+
 ## How they compose
 
 ```

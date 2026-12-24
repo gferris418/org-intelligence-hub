@@ -16,6 +16,16 @@ Rules for canonical identities in `registry/` and for the roles those parties ho
 
 - IDs are immutable, never reused, and never renamed. Name variants are aliases.
 - Every registry object carries Business Ontology metadata: `version`, `steward`, `source_of_record`, `verified_at`.
+
+### Stewardship fields
+
+| Field | Meaning |
+|---|---|
+| `steward` | Person or role accountable for keeping the record correct. May be null until a steward is assigned. |
+| `source_of_record` | System or source from which the record is authoritative (for example the registry file, an official notice, or a contract). May be null until known. |
+| `verified_at` | Date (`YYYY-MM-DD`) the record was last checked against its source of record, or null if not yet verified. |
+
+These fields are declared for buyers, suppliers, products, and projects in `schemas/entity.schema.json`. A null value means "not yet recorded"; do not guess a steward or verification date.
 - Creating or changing canonical IDs, or merging aliases, needs owner approval (`policies/security-approvals.md`).
 
 ## 2. Party-Role Separation

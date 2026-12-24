@@ -149,3 +149,11 @@ Each data class has exactly one authority; sync is one way, from the authority t
 
 - **Git is the sole source of truth** (one-way sync Git → Neon when Neon is live): `policies/`, `frameworks/`, `skills/`, `schemas/`, `catalog/`, `registry/*.yaml`, `knowledge/`, `registers/decisions/DEC-*.md`, `registers/opportunities/OPP-*.md`, `registers/projects/PRJ-*.md`. Pre-Neon, also `registers/forecasts/FCST-*.md`, `AWD-*` summaries in the Post-award section of the linked `OPP-*.md`, and `LL-*` records beside the linked `OPP-*` or `PRJ-*`.
 - **Neon is the sole source of truth** once provisioned: `intelligence_notes` (large/overnight ingested corpus and vectors), `temporal_events` (`TEV-*`), `indicators` (`OBS-*`), `telemetry_runs`. Before Neon is provisioned these are `neon_only_deferred`.
+
+## 13. Schema v12: embedding metadata and decision exception logging
+
+All changes are safe to re-run and work both on a fresh database and on a database created by v11.
+
+- `entities`, `opportunities`, and `intelligence_notes` gain `embedding_model text` and `embedding_dim integer` (`ADD COLUMN IF NOT EXISTS`). Record both whenever a row's `embedding` is written, and compare vectors only when both match the query embedding (`frameworks/retrieval-protocol.md`).
+- `decisions` gains `exception_reason text`, used when `decision_type = 'exception'`.
+- The `decisions.decision_type` check also allows `standard` and `policy`. On an existing database the old check is dropped and recreated only if it does not yet allow `standard`.

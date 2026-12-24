@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Ontologies: Business Ontology and Decision Ontology</title>
+<meta name="purpose" content="Explain the difference between the Business Ontology (what exists) and the Decision Ontology (what was decided), with canonical IDs and the test for any agent.">
+<meta name="audience" content="Owner, AI assistants, and reviewers">
+<meta name="source_files" content="policies/master-entity-registry.md; registers/decisions/README.md; schemas/entity.schema.json; schemas/decision.schema.json; templates/decision.md">
+<meta name="last_verified" content="2026-12-24">
+<style>
+  :root{--ground:#F4F2EC;--spine:#1A1A1A;--ai:#B4532A;--struct:#0F766E;--alert:#D97706;--muted:#5b5b57;--card:#FBFAF7;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--spine);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;line-height:1.45}
+  .poster{max-width:1180px;margin:0 auto;padding:40px 36px 32px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ai);font-weight:700}
+  h1{font-size:38px;line-height:1.1;margin:8px 0 10px;letter-spacing:-.01em}
+  .thesis{font-size:18px;color:var(--muted);max-width:900px;margin:0}
+  .rule{border:0;border-top:2px solid var(--spine);margin:26px 0}
+  code,.id{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:.92em}
+  .footer{margin-top:26px;background:var(--spine);color:var(--ground);padding:18px 22px}
+  .footer h2{margin:0 0 8px;font-size:14px;letter-spacing:.16em}
+  .meta{margin-top:14px;font-size:11px;color:var(--muted)}
+  @media print{body{background:#fff}.poster{padding:20px}}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .panel{background:var(--card);border:2px solid var(--spine);padding:22px 22px 18px}
+  .panel.biz{border-top:8px solid var(--struct)}
+  .panel.dec{border-top:8px solid var(--ai)}
+  .panel h2{margin:0 0 4px;font-size:24px}
+  .panel .where{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .panel h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:16px 0 8px}
+  ul{margin:0;padding-left:18px}
+  li{margin:4px 0}
+  .ids{display:flex;flex-wrap:wrap;gap:6px}
+  .ids span{border:1px solid var(--spine);padding:2px 8px;background:var(--ground)}
+  .link{display:flex;justify-content:center;gap:28px;margin:14px 0 0;font-size:14px;color:var(--muted)}
+  .strip{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+  .strip div{border-left:4px solid var(--struct);padding:6px 0 6px 14px}
+  .strip div.d{border-left-color:var(--ai)}
+  .strip h3{margin:0 0 6px;font-size:16px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  td{padding:3px 6px 3px 0;vertical-align:top}
+  td:first-child{white-space:nowrap;font-weight:700}
+  .legend{display:flex;gap:20px;font-size:13px;color:var(--muted);margin-top:18px}
+  .sw{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+  @media (max-width:760px){.grid,.strip{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="poster">
+  <!-- Tier 1: kicker, headline, thesis -->
+  <div class="kicker">Ontology · Tier 1</div>
+  <h1>Two ontologies, one memory</h1>
+  <p class="thesis">The Business Ontology records <strong>what exists</strong>; the Decision Ontology records <strong>what was decided, by whom, on what evidence, and until when</strong>.</p>
+  <hr class="rule">
+
+  <!-- Tier 2: core diagram -->
+  <section class="grid" aria-label="Tier 2: core diagram">
+    <article class="panel biz">
+      <h2>Business Ontology</h2>
+      <p class="where">What exists · <code>registry/</code></p>
+      <h3>Objects</h3>
+      <div class="ids"><span class="id">OWN-*</span><span class="id">ENT-BUY-*</span><span class="id">ENT-SUP-*</span><span class="id">PRD-*</span><span class="id">PRJ-*</span><span class="id">PER-*</span><span class="id">ROLE-*</span></div>
+      <h3>Each object carries</h3>
+      <ul>
+        <li>Immutable canonical <code>id</code> and <code>name</code> (variants are aliases)</li>
+        <li><code>version</code></li>
+        <li><code>steward</code></li>
+        <li><code>source_of_record</code></li>
+        <li><code>verified_at</code></li>
+        <li>Dimensions: company, country, sector, domain, industry</li>
+      </ul>
+    </article>
+    <article class="panel dec">
+      <h2>Decision Ontology</h2>
+      <p class="where">What was decided · <code>registers/decisions/</code></p>
+      <h3>Records</h3>
+      <div class="ids"><span class="id">DEC-&lt;YEAR&gt;-&lt;SEQ&gt;</span></div>
+      <h3>A decision is</h3>
+      <ul>
+        <li><strong>ABOUT</strong> an object (<code>target_type</code>, <code>target_id</code>)</li>
+        <li><strong>BINDS</strong> an owner (<code>owner</code>, <code>authority_limit</code>)</li>
+        <li><strong>SUPERSEDES</strong> an older one (<code>state</code>, <code>supersedes_decision_id</code>)</li>
+      </ul>
+      <h3>Each decision carries</h3>
+      <ul>
+        <li><code>evidence</code> with provenance tier</li>
+        <li><code>review_date</code> and <code>expires_at</code></li>
+        <li><code>outcome</code> when known</li>
+        <li><code>exception_reason</code> when it is an exception</li>
+      </ul>
+    </article>
+  </section>
+  <p class="link"><span>A decision points to an object by canonical ID →</span><span>← An object's history is the decisions about it</span></p>
+
+  <!-- Tier 3: comparison strip -->
+  <section class="strip" aria-label="Tier 3: comparison strip">
+    <div>
+      <h3>Each Object Carries</h3>
+      <table>
+        <tr><td><code>version</code></td><td>Definition or record version</td></tr>
+        <tr><td><code>steward</code></td><td>Person or role accountable for keeping the record correct</td></tr>
+        <tr><td><code>source_of_record</code></td><td>System or source the record is authoritative from</td></tr>
+        <tr><td><code>verified_at</code></td><td>Date the record was last verified (YYYY-MM-DD)</td></tr>
+      </table>
+    </div>
+    <div class="d">
+      <h3>Each Decision Carries</h3>
+      <table>
+        <tr><td>About</td><td><code>target_type</code> + <code>target_id</code></td></tr>
+        <tr><td>Binds</td><td><code>owner</code> + <code>authority_limit</code></td></tr>
+        <tr><td>Supersedes</td><td><code>state</code> + <code>supersedes_decision_id</code></td></tr>
+        <tr><td>Evidence</td><td><code>evidence</code>, <code>review_date</code>, <code>expires_at</code></td></tr>
+      </table>
+    </div>
+  </section>
+  <div class="legend"><span><i class="sw" style="background:var(--struct)"></i>Business Ontology</span><span><i class="sw" style="background:var(--ai)"></i>Decision Ontology</span><span><i class="sw" style="background:var(--spine)"></i>Structure</span></div>
+
+  <!-- Tier 4: litmus test -->
+  <footer class="footer">
+    <h2>THE TEST FOR ANY AGENT</h2>
+    <p style="margin:0">When asked why something was decided (for example, why a bid or contract was approved or renewed on specific terms), name <strong>1)</strong> the exact <code>DEC-*</code>, <strong>2)</strong> who approved it (<code>owner</code>) and within what <code>authority_limit</code>, <strong>3)</strong> on what <code>evidence</code>, and <strong>4)</strong> when it expires (<code>expires_at</code>) or is due for review (<code>review_date</code>). If any part is missing, say so rather than inferring it.</p>
+  </footer>
+  <p class="meta">Sources: policies/master-entity-registry.md · registers/decisions/README.md · schemas/entity.schema.json · schemas/decision.schema.json · Last verified 2026-12-24 · Design rules: frameworks/visual-design.md</p>
+</main>
+</body>
+</html>

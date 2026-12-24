@@ -1,5 +1,5 @@
 -- org-intelligence-hub: Neon (Serverless Postgres + pgvector) schema
--- Schema version: 11 (adds missing lifecycle/confidentiality columns, tenant Row-Level Security, and security_invoker views)
+-- Schema version: 12 (v11 plus embedding metadata columns, decision exception_reason, and extended decision_type values)
 -- Apply to a fresh Neon database (see db/README.md):
 --   psql "$DB_PRIMARY_URL" -f db/neon-schema.sql
 -- The connection string is a secret: keep it in GitHub Secrets / local .env only.
@@ -97,6 +97,8 @@ CREATE TABLE IF NOT EXISTS entities (
     updated_at        timestamptz NOT NULL DEFAULT now(),
     search_vector     tsvector GENERATED ALWAYS AS (to_tsvector('simple', coalesce(name, ''))) STORED,
     embedding         vector,
+    embedding_model   text,                 -- v12: model that produced embedding
+    embedding_dim     integer,              -- v12: dimension of embedding
     CONSTRAINT entities_id_format CHECK (
         (entity_type = 'buyer'    AND id ~ '^ENT-BUY-[A-Z]{2}-[A-Z0-9-]+$') OR
         (entity_type = 'supplier' AND id ~ '^ENT-SUP-[A-Z]{2}-[A-Z0-9-]+$') OR
@@ -192,7 +194,9 @@ CREATE TABLE IF NOT EXISTS opportunities (
     created_at         timestamptz NOT NULL DEFAULT now(),
     updated_at         timestamptz NOT NULL DEFAULT now(),
     search_vector      tsvector GENERATED ALWAYS AS (to_tsvector('simple', coalesce(title, '') || ' ' || coalesce(tender_reference, ''))) STORED,
-    embedding          vector
+    embedding          vector,
+    embedding_model    text,                -- v12: model that produced embedding
+    embedding_dim      integer              -- v12: dimension of embedding
 );
 
 CREATE INDEX IF NOT EXISTS opportunities_buyer_idx ON opportunities (buyer_id);
@@ -290,7 +294,9 @@ CREATE TABLE IF NOT EXISTS intelligence_notes (
     search_vector          tsvector GENERATED ALWAYS AS (
                                to_tsvector('simple', coalesce(title, '') || ' ' || coalesce(summary, '') || ' ' || coalesce(body_markdown, ''))
                            ) STORED,
-    embedding              vector
+    embedding              vector,
+    embedding_model        text,            -- v12: model that produced embedding
+    embedding_dim          integer          -- v12: dimension of embedding
 );
 
 CREATE INDEX IF NOT EXISTS intelligence_notes_entities_idx ON intelligence_notes USING gin (entity_ids);
@@ -305,7 +311,7 @@ CREATE INDEX IF NOT EXISTS intelligence_notes_captured_idx ON intelligence_notes
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS decisions (
     id                        text PRIMARY KEY CHECK (id ~ '^DEC-[0-9]{4}-[0-9]{3,}$'),
-    decision_type             text NOT NULL CHECK (decision_type IN ('bid', 'no_bid', 'pursue', 'drop', 'supplier_select', 'commitment', 'approval', 'exception', 'policy_change', 'other')),
+    decision_type             text NOT NULL CHECK (decision_type IN ('bid', 'no_bid', 'pursue', 'drop', 'supplier_select', 'commitment', 'approval', 'exception', 'policy_change', 'other', 'standard', 'policy')),
     target_type               text NOT NULL CHECK (target_type IN ('own_company', 'buyer', 'supplier', 'product', 'opportunity', 'project', 'policy', 'subscription', 'other')),
     target_id                 text NOT NULL,
     own_company_id            text REFERENCES own_companies (id),
@@ -1093,6 +1099,47 @@ SELECT a.award_id, a.opportunity_id, a.own_company_id, a.our_outcome, a.winner_e
 FROM opportunity_awards a
 WHERE a.post_award_status <> 'terminated'
   AND (a.renewal_window_date >= current_date OR a.contract_end_date >= current_date);
+-- ---------------------------------------------------------------------------
+-- v12: embedding metadata and decision exception logging.
+-- Safe to re-run: ADD COLUMN IF NOT EXISTS; the decision_type check is replaced
+-- only when it does not yet allow the new values.
+--   * embedding_model / embedding_dim: which model produced a row's embedding and
+--     its dimension. Compare vectors only when both match (frameworks/retrieval-protocol.md).
+--   * decisions.exception_reason: why a rule was departed from when decision_type = 'exception'.
+--   * decisions.decision_type also allows 'standard' and 'policy'.
+-- ---------------------------------------------------------------------------
+ALTER TABLE entities            ADD COLUMN IF NOT EXISTS embedding_model text;
+ALTER TABLE entities            ADD COLUMN IF NOT EXISTS embedding_dim integer;
+ALTER TABLE opportunities       ADD COLUMN IF NOT EXISTS embedding_model text;
+ALTER TABLE opportunities       ADD COLUMN IF NOT EXISTS embedding_dim integer;
+ALTER TABLE intelligence_notes  ADD COLUMN IF NOT EXISTS embedding_model text;
+ALTER TABLE intelligence_notes  ADD COLUMN IF NOT EXISTS embedding_dim integer;
+ALTER TABLE decisions           ADD COLUMN IF NOT EXISTS exception_reason text;
+
+DO $$
+DECLARE
+    c record;
+BEGIN
+    FOR c IN
+        SELECT conname, pg_get_constraintdef(oid) AS def
+        FROM pg_constraint
+        WHERE conrelid = 'decisions'::regclass AND contype = 'c'
+          AND pg_get_constraintdef(oid) LIKE '%decision_type%'
+    LOOP
+        IF c.def NOT LIKE '%''standard''%' THEN
+            EXECUTE format('ALTER TABLE decisions DROP CONSTRAINT %I', c.conname);
+        END IF;
+    END LOOP;
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conrelid = 'decisions'::regclass AND contype = 'c'
+          AND pg_get_constraintdef(oid) LIKE '%decision_type%'
+    ) THEN
+        ALTER TABLE decisions ADD CONSTRAINT decisions_decision_type_check
+            CHECK (decision_type IN ('bid', 'no_bid', 'pursue', 'drop', 'supplier_select', 'commitment', 'approval', 'exception', 'policy_change', 'other', 'standard', 'policy'));
+    END IF;
+END $$;
+
 COMMIT;
 
 -- Vector index guidance (do NOT create at scaffold time):

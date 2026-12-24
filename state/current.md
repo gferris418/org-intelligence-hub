@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-24 (Asia/Dhaka)
-Updated by: Grok (unified stack integration blueprint)
+Updated by: Grok (visual design and ontology upgrades)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -15,7 +15,7 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 - Startup contract: `AGENTS.md`; universal boot prompt: `prompts/bootstrap.md`.
 - Frameworks: `frameworks/` (ecosystem-only context, intake, retrieval, analysis, output contracts; on-demand platform assessment).
 - Policies: `policies/`. Registry: `registry/`. Registers: `registers/` (including `registers/forecasts/` for pre-Neon `FCST-*`).
-- Database: `db/neon-schema.sql` (schema v11), `db/README.md`. Neon provisioning is deferred.
+- Database: `db/neon-schema.sql` (schema v12), `db/README.md`. Neon provisioning is deferred.
 - Source-of-truth authority: `catalog/storage-routing.yaml` (`source_of_truth`) and `frameworks/context-and-memory.md` section 5.
 
 ## Confirmed decisions
@@ -35,15 +35,15 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Recent changes
 
-- Prompt-engineering upgrades merged into `main` (PR #17).
 - Platform assessment framework and GitHub assessment merged into `main` (PR #18).
 - Core stack assessments (Microsoft 365, Neon, Cloudflare, Linear, HubSpot) merged into `main` (PR #19).
 - Vercel and Replit assessments merged into `main` (PR #20).
-- Unified integration blueprint on branch `catalog/unified-integration-blueprint` (not yet merged): typed edges in `catalog/platform-integrations.yaml`, on-demand `catalog/integration-blueprint.md`, verified free-tier backups.
+- Unified integration blueprint merged into `main` (PR #21).
+- Visual design framework, diagrams, and ontology upgrades on branch `frameworks/visual-design-and-ontology-upgrades` (not yet merged): on-demand `frameworks/visual-design.md` and `diagrams/`, decision-audit replay case, "No Direct Line to Production" rule, unsupervised pattern mapping, schema v12 embedding metadata.
 
 ## Active work
 
-- Branch `catalog/unified-integration-blueprint` awaiting owner review. Initial platform assessment queue complete (8 assessments).
+- Branch `frameworks/visual-design-and-ontology-upgrades` awaiting owner review. Initial platform assessment queue complete (8 assessments).
 
 ## Open questions / next decisions
 
@@ -58,4 +58,4 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Next steps
 
-- Owner reviews `catalog/unified-integration-blueprint` and the open questions above.
+- Owner reviews `frameworks/visual-design-and-ontology-upgrades` and the open questions above.

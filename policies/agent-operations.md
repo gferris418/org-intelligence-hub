@@ -109,3 +109,11 @@ Classify incoming items in stages, cheapest first, without losing relevant items
 - If assistant memory conflicts with the ecosystem, the ecosystem wins. If a useful fact exists only in memory or chat, propose writing it to its canonical location.
 - Any fresh model with no prior chat context must be able to boot from the repository (`prompts/bootstrap.md`) and work the same way.
 - At session end, write back to `state/current.md`, `state/handoff-log.md`, and the relevant registers.
+
+## 12. No Direct Line to Production Systems
+
+- AI agents **read context, diagnose, and propose**. They have no direct line to production systems: they do not change production data, deploy, merge to `main`, send external messages, or activate decisions on their own.
+- Agent output reaches production only through the Operations Layer: a reviewed branch and pull request, an approved task, or a decision approved by someone with authority (`policies/security-approvals.md`). The system that owns the data applies the change.
+- **Genealogy logging:** every production change records who did what, when, and with what sign-off. For decisions, that is `owner`, `authority_limit`, `evidence`, `decided_on`, and, for a departure from a rule, `decision_type: exception` with `exception_reason`. Git history and pull-request reviews record repository changes.
+- An exception without a recorded `exception_reason` and approver is incomplete; flag it rather than treating it as approved.
+- Visual: `diagrams/posters/operations-layer.html`.

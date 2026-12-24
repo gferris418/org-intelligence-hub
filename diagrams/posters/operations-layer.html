@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations Layer: No Direct Line to Production</title>
+<meta name="purpose" content="Show the Operations Layer between policy and production systems, the satellite systems with In/Out contracts, and the rule that AI agents have no direct line to production.">
+<meta name="audience" content="Owner, AI assistants, and reviewers">
+<meta name="source_files" content="policies/agent-operations.md; policies/security-approvals.md; catalog/integration-blueprint.md; catalog/storage-routing.yaml">
+<meta name="last_verified" content="2026-12-24">
+<style>
+  :root{--ground:#F4F2EC;--spine:#1A1A1A;--ai:#B4532A;--struct:#0F766E;--alert:#D97706;--muted:#5b5b57;--card:#FBFAF7;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--spine);font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;line-height:1.4}
+  .poster{max-width:1240px;margin:0 auto;padding:40px 36px 32px}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ai);font-weight:700}
+  h1{font-size:38px;line-height:1.1;margin:8px 0 10px}
+  .thesis{font-size:18px;color:var(--muted);max-width:940px;margin:0}
+  .rule{border:0;border-top:2px solid var(--spine);margin:24px 0}
+  .rowlabel{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .policy{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .box{background:var(--card);border:1.5px solid var(--spine);padding:12px 14px}
+  .box h3{margin:0 0 4px;font-size:15px}
+  .box p{margin:0;font-size:13px;color:var(--muted)}
+  .policy .box{border-top:6px solid var(--struct)}
+  .middle{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:18px;margin-top:26px;align-items:stretch}
+  .ops{background:var(--spine);color:var(--ground);padding:18px}
+  .ops h2{margin:0 0 12px;font-size:20px;text-align:center}
+  .ops .fn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ops .fn div{border:1px solid var(--ground);padding:10px}
+  .ops .fn strong{display:block;font-size:15px}
+  .ops .fn span{font-size:12px;opacity:.85}
+  .sat h3{margin:0 0 8px;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+  .sat .box{margin-bottom:10px;border-left:6px solid var(--struct)}
+  .io{font-size:12px;margin-top:6px}
+  .io b{color:var(--struct)}
+  .agents{border:3px solid var(--ai)!important;border-left:6px solid var(--ai)!important}
+  .agents h3{color:var(--ai)}
+  .agents .quote{font-weight:700;color:var(--ai);font-size:13px;margin-top:6px}
+  .external{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+  .external .box{border-bottom:6px solid var(--alert)}
+  .arrow{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 0}
+  .legend{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;color:var(--muted);margin-top:20px}
+  .sw{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+  .footer{margin-top:24px;background:var(--spine);color:var(--ground);padding:18px 22px}
+  .footer h2{margin:0 0 8px;font-size:14px;letter-spacing:.16em}
+  .footer ol{margin:0;padding-left:20px}
+  .meta{margin-top:14px;font-size:11px;color:var(--muted)}
+  code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:.92em}
+  @media (max-width:860px){.policy,.external,.middle{grid-template-columns:1fr}}
+  @media print{body{background:#fff}.poster{padding:20px}}
+</style>
+</head>
+<body>
+<main class="poster">
+  <!-- Tier 1 -->
+  <div class="kicker">Operations · Tier 1</div>
+  <h1>No Direct Line to Production</h1>
+  <p class="thesis">AI agents read context, diagnose, and propose. Every change to a production system passes through the Operations Layer, with an owner, an approval, and a logged record.</p>
+  <hr class="rule">
+
+  <!-- Top row: Policy Hub -->
+  <p class="rowlabel">Policy Hub · rules every action must follow</p>
+  <section class="policy" aria-label="Policy Hub">
+    <div class="box"><h3>Policies &amp; approvals</h3><p><code>policies/</code>, approval gates in <code>policies/security-approvals.md</code></p></div>
+    <div class="box"><h3>Frameworks &amp; skills</h3><p><code>frameworks/</code>, <code>skills/</code></p></div>
+    <div class="box"><h3>Schemas</h3><p><code>schemas/</code> validate registries and decisions</p></div>
+    <div class="box"><h3>Source-of-truth routing</h3><p><code>catalog/storage-routing.yaml</code></p></div>
+  </section>
+  <p class="arrow">▼ rules and approval gates ▼</p>
+
+  <!-- Middle: satellites + operations layer -->
+  <section class="middle" aria-label="Tier 2: Operations Layer and satellite systems">
+    <div class="sat">
+      <h3>Satellite systems</h3>
+      <div class="box agents">
+        <h3>AI Agents</h3>
+        <p>Assistants and personas working from repository context.</p>
+        <div class="io"><b>In:</b> context, records, signals<br><b>Out:</b> diagnoses, proposals, drafts, pull requests</div>
+        <p class="quote">Read context, diagnose, propose. No direct line to production.</p>
+      </div>
+      <div class="box">
+        <h3>Task tracking</h3>
+        <p>Operational tasks linked by canonical ID.</p>
+        <div class="io"><b>In:</b> approved tasks<br><b>Out:</b> status, links to PRs</div>
+      </div>
+    </div>
+
+    <div class="ops">
+      <h2>Operations Layer</h2>
+      <div class="fn">
+        <div><strong>Monitor</strong><span>Watch syncs, CI, telemetry, and alerts</span></div>
+        <div><strong>Orchestrate</strong><span>Route approved work to the owning system</span></div>
+        <div><strong>Record</strong><span>Log who did what, when, and with what sign-off</span></div>
+        <div><strong>People</strong><span>Owner and approvers decide and sign off</span></div>
+      </div>
+    </div>
+
+    <div class="sat">
+      <h3>Systems of record</h3>
+      <div class="box">
+        <h3>Git repository</h3>
+        <p>Policies, registries, registers.</p>
+        <div class="io"><b>In:</b> reviewed pull requests<br><b>Out:</b> versioned source of truth</div>
+      </div>
+      <div class="box">
+        <h3>Database</h3>
+        <p>Structured records, vectors, telemetry.</p>
+        <div class="io"><b>In:</b> approved writes from jobs<br><b>Out:</b> queries and views</div>
+      </div>
+      <div class="box">
+        <h3>Document &amp; mail archive</h3>
+        <p>Raw email, contracts, confidential bodies.</p>
+        <div class="io"><b>In:</b> archived messages and files<br><b>Out:</b> scoped references</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom: external / signal systems -->
+  <p class="arrow">▲ signals in · approved actions out ▲</p>
+  <p class="rowlabel" style="margin-top:14px">External &amp; signal systems</p>
+  <section class="external" aria-label="External and signal systems">
+    <div class="box"><h3>Email &amp; documents</h3><div class="io"><b>In:</b> messages, attachments<br><b>Out:</b> normalized notes</div></div>
+    <div class="box"><h3>Web &amp; subscriptions</h3><div class="io"><b>In:</b> public notices, feeds<br><b>Out:</b> signals and sources</div></div>
+    <div class="box"><h3>CRM bridge</h3><div class="io"><b>In:</b> read-first queries<br><b>Out:</b> CRM context</div></div>
+    <div class="box"><h3>Alerts</h3><div class="io"><b>In:</b> failures and anomalies<br><b>Out:</b> notifications to people</div></div>
+  </section>
+
+  <div class="legend">
+    <span><i class="sw" style="background:var(--spine)"></i>Operations Layer</span>
+    <span><i class="sw" style="background:var(--ai)"></i>AI agents (propose only)</span>
+    <span><i class="sw" style="background:var(--struct)"></i>Policy and satellite systems</span>
+    <span><i class="sw" style="background:var(--alert)"></i>External signals and alerts</span>
+    <span><b>In:</b> what enters a box · <b>Out:</b> what leaves it</span>
+  </div>
+
+  <!-- Tier 4 -->
+  <footer class="footer">
+    <h2>WHERE TO START: 1 → 2 → 3</h2>
+    <ol>
+      <li><strong>Read</strong> the Policy Hub and the relevant records to get context.</li>
+      <li><strong>Diagnose and propose</strong> through the Operations Layer: a draft, a branch, or a proposed <code>DEC-*</code>.</li>
+      <li><strong>Wait for sign-off</strong> by the owner or an approver; the change is then applied by the owning system and recorded with who, when, and the approval or exception reason.</li>
+    </ol>
+  </footer>
+  <p class="meta">Sources: policies/agent-operations.md · policies/security-approvals.md · catalog/integration-blueprint.md · catalog/storage-routing.yaml · Last verified 2026-12-24 · Design rules: frameworks/visual-design.md</p>
+</main>
+</body>
+</html>

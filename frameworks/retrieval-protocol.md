@@ -19,6 +19,13 @@ Fixed order for finding and grading evidence. Domain-neutral. Complements `polic
 - Apply the reranker step from `policies/agent-operations.md`.
 - If Neon is not provisioned, skip this step and use repository files.
 
+### Embedding metadata discipline
+
+- Every row with a non-null `embedding` records `embedding_model` (the model identifier that produced the vector) and `embedding_dim` (its dimension), on `entities`, `opportunities`, and `intelligence_notes` (schema v12, `db/neon-schema.sql`).
+- Compare vectors only when `embedding_model` and `embedding_dim` match the query embedding. Never mix vectors from different models or dimensions in one similarity search.
+- When the embedding model changes, re-embed and update both metadata columns in the same write; treat rows with a different `embedding_model` as stale until re-embedded.
+- Record the chosen model in `state/current.md` once selected. Do not store credentials or provider secrets with embedding metadata.
+
 ## Step 4: External gap search
 
 - Only for facts that are missing or stale after steps 1-3, search public web sources, preferring official or original sources; use public X data only when it adds signal.

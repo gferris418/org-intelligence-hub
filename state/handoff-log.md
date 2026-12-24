@@ -193,3 +193,10 @@ Format:
 - Files touched: added `catalog/integration-blueprint.md`; updated `catalog/platform-integrations.yaml`, `catalog/platform-capabilities.yaml`, `catalog/platforms.md`, `README.md`, `scripts/validate.py`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: Linear's native GitHub integration owns status changes for PR-linked issues; agents do not re-close them. Added `PLAT-HUBSPOT`, `PLAT-INFISICAL`, and `PLAT-TELEGRAM` so every edge references a known platform ID, and allowed `setup_status: active`. Infisical Free is recorded with 10 secret syncs, as its pricing page states.
 - Open items: Owner review of the blueprint. See `state/current.md`.
+
+## 2026-12-24 17:40 (Asia/Dhaka, UTC+6) — Grok
+
+- Summary: Added the on-demand visual design framework and diagram set, plus four upgrades: registry stewardship documentation, a decision-audit replay case, the "No Direct Line to Production" rule with `exception_reason`, and unsupervised pattern mapping with embedding metadata (schema v12). Prepared on branch `frameworks/visual-design-and-ontology-upgrades`, based on `main` (`7af92e3`, PR #21 merged).
+- Files touched: added `frameworks/visual-design.md`, `diagrams/` (README, 2 Mermaid flows, 2 HTML posters, 1 Vega-Lite chart), and `evals/cases/2026-12-24-decision-audit-contract-renewal/case.md`; updated schemas, `templates/decision.md`, policies, `knowledge/patterns/README.md`, `frameworks/retrieval-protocol.md`, `db/neon-schema.sql`, `db/README.md`, indexes, `scripts/validate.py`, and state files.
+- Decisions: `steward`, `source_of_record`, and `verified_at` already existed in `schemas/entity.schema.json`, so only descriptions and policy documentation were added. The existing `decision_type` values were kept and `standard` and `policy` were added. PCA and K-Means, earlier listed as not adopted, are now deferred modules for specific uses.
+- Open items: Owner review. See `state/current.md`.

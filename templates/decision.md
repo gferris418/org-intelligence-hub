@@ -1,6 +1,7 @@
 ---
 id: DEC-YYYY-NNN
-decision_type: bid | no_bid | pursue | drop | supplier_select | commitment | approval | exception | policy_change | other
+decision_type: bid | no_bid | pursue | drop | supplier_select | commitment | approval | exception | policy_change | standard | policy | other
+exception_reason: null   # required in practice when decision_type is exception: why the rule was departed from, and who approved it
 # ABOUT an object
 target_type: own_company | buyer | supplier | product | opportunity | project | policy | subscription | other
 target_id: null

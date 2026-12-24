@@ -34,8 +34,11 @@
         "approval",
         "exception",
         "policy_change",
-        "other"
-      ]
+        "other",
+        "standard",
+        "policy"
+      ],
+      "description": "Kind of decision. Existing values (bid, no_bid, pursue, drop, supplier_select, commitment, approval, exception, policy_change, other) stay valid. 'standard' marks an ordinary decision and 'policy' a policy decision; 'exception' marks a departure from a rule and should carry exception_reason."
     },
     "target_type": {
       "enum": [
@@ -218,6 +221,13 @@
         null
       ],
       "description": "Confidentiality tier (policies/information-science.md, section 11)"
+    },
+    "exception_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Required in practice when decision_type is exception: why the rule was departed from, and who approved the exception. Null otherwise."
     }
   },
   "allOf": [
