@@ -14,6 +14,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -54,6 +56,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Load schema (fresh database)
         run: psql -v ON_ERROR_STOP=1 -f db/neon-schema.sql
@@ -72,7 +76,17 @@ jobs:
       - name: Verify tenant identity regression
         run: psql -v ON_ERROR_STOP=1 -f db/tests/tenant-isolation.sql
 
+      - name: Check out immutable v13 baseline
+        uses: actions/checkout@v4
+        with:
+          ref: a15075632913207057236990fe068fc8954f45b6
+          path: .migration-baseline
+          persist-credentials: false
+
       - name: Exercise migration and recheck isolation
         run: |
+          createdb oih_upgrade
+          export PGDATABASE=oih_upgrade
+          psql -v ON_ERROR_STOP=1 -f .migration-baseline/db/neon-schema.sql
           psql -v ON_ERROR_STOP=1 -f db/migrations/014-authenticated-tenant-scope.sql
           psql -v ON_ERROR_STOP=1 -f db/tests/tenant-isolation.sql
