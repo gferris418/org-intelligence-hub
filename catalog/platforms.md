@@ -74,3 +74,13 @@ See `catalog/platform-integrations.yaml` for flows, constraints, and setup statu
 - GitHub Free, private repository: GitHub does not enforce branch protection rulesets or blocking CODEOWNERS checks for private repositories on this plan (requires GitHub Pro or a paid organization). Governance relies on the policy branch + PR workflow and the `Validate repository` CI check; see `CONTRIBUTING.md`.
 - Free-tier limits and quotas change; check the provider's current terms before relying on a limit. Quota and rate-limit hits are tracked as a telemetry metric.
 - AI assistants (Grok, Gemini, Claude) are interchangeable clients of this hub; none of them is the system of record.
+
+## Platform assessments
+
+Each platform can be assessed with the on-demand framework `frameworks/platform-assessment.md` (four stages: capability-based planning, system-of-record dispositions, integration contracts, fit/gap scoring). Completed assessments are stored in `catalog/assessments/<platform-slug>.md`.
+
+| Platform | Assessment | Status |
+|---|---|---|
+| GitHub | `catalog/assessments/github.md` | Complete (2026-12-24) |
+
+Next assessment queue: Microsoft 365, Neon, Cloudflare, Linear, HubSpot, Vercel / Replit.
