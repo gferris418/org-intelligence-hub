@@ -67,7 +67,7 @@ Before ending or handing off:
 | Overview, principles, MCP map | `README.md` |
 | Collaboration workflow | `CONTRIBUTING.md` |
 | Current state / handoffs | `state/` |
-| Policies | `policies/` |
+| Policies | `policies/` (incl. `policies/learning-loop.md`, the quarterly learning loop) |
 | Canonical IDs, companies, people, and roles | `registry/` (incl. `registry/people.yaml`, `registry/party-roles.yaml`) |
 | Controlled taxonomy (sector, domain, industry slugs) | `registry/taxonomy.yaml` |
 | Controlled relation vocabulary (predicates) | `registry/relations.yaml` |

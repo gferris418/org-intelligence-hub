@@ -104,3 +104,10 @@ Format:
 - Files touched: added `registry/relations.yaml`, `schemas/relation.schema.json`; updated `schemas/README.md`, `scripts/validate.py`, `policies/information-science.md`, `policies/agent-operations.md`, `policies/master-entity-registry.md`, `AGENTS.md`, `README.md`, `db/README.md`, `templates/opportunity.md`, `templates/intelligence-note.md`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: 15 predicates seeded, all from the task list; `inverse` is null for all of them because no inverse predicates were requested, and symmetric predicates (`partners_with`, `competes_with`, `related_to`) use null inverse. CI also checks that a non-null `inverse` names an existing predicate. `entity_edges.relation` has no database constraint; enforcement is by policy and vocabulary validation. No SQL change.
 - Open items: See `state/current.md` → Open questions / next decisions.
+
+## 2026-12-24 14:09 — Grok
+
+- Summary: Added cascading and deductive classification rules, hierarchical classification with a partial-credit evaluation metric, and a quarterly learning loop policy. Prepared on branch `policy/cascade-hierarchy-learning`, based on `main` (`92163ed`, PR #10 merged).
+- Files touched: added `policies/learning-loop.md`; updated `policies/agent-operations.md`, `policies/information-science.md`, `telemetry/schema.json`, `evals/README.md`, `README.md`, `AGENTS.md`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: `decision_type: policy_change` already exists in `schemas/decision.schema.json` and `templates/decision.md`, so no schema change was needed. Partial credit uses either a fixed `0.5` or the LCA depth ratio; the owner can choose. No SQL change.
+- Open items: See `state/current.md` → Open questions / next decisions.

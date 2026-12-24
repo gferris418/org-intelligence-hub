@@ -315,6 +315,36 @@
           "description": "Classifier model or rule version used (matches classified_by)"
         }
       }
+    },
+    "cascade_metrics": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Optional counts from cascading classification (see policies/agent-operations.md, section 10).",
+      "additionalProperties": false,
+      "properties": {
+        "stage0_resolved": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Items settled by deterministic Stage-0 rules (including exact duplicates linked to existing notes)"
+        },
+        "stage0_dropped": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Items dropped by Stage 0 as unambiguous noise or exact duplicates"
+        },
+        "stage1_classified": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Items classified by the fast/cheap model in Stage 1"
+        },
+        "stage2_escalated": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Items escalated to the strong model in Stage 2 (ambiguous or high-value)"
+        }
+      }
     }
   }
 }

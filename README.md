@@ -130,7 +130,7 @@ org-intelligence-hub/
 │   ├── domains/                  # Pluggable country/sector/domain packs (starter: bangladesh-maritime-gov.md)
 │   └── patterns/                 # Evaluated analytical & database patterns
 ├── skills/                       # Agent Skills: skills/<slug>/SKILL.md (see skills/README.md)
-├── policies/                     # Information science, intake, scoring, security & approvals, agent operations, master entity registry
+├── policies/                     # Information science, intake, scoring, security & approvals, agent operations, master entity registry, learning loop
 ├── personas/                     # CEO advisor, researcher, project coordinator
 ├── catalog/                      # Platforms (platform-capabilities.yaml: free/current vs paid tiers; platform-integrations.yaml: cross-platform integrations), connectors/skills, storage routing, subscriptions
 ├── templates/                    # Opportunity, project delivery, intelligence note, decision, lessons learned
@@ -187,3 +187,4 @@ Until then, governance rests on two free layers:
 
 **Turning on hard protection later (GitHub Pro or paid org):** in the repository settings, add a branch protection rule or ruleset for `main` that requires a pull request before merging, requires the `Validate repository` status check to pass, requires review from Code Owners, and blocks force pushes and deletions. Then update this section.
 
+**Learning loop:** outcomes, evaluations, and lessons learned feed a quarterly review (plus ad-hoc reviews) described in `policies/learning-loop.md`; resulting changes ship as owner-approved pull requests and are logged as `DEC-*` decisions.
