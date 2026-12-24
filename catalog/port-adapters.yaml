@@ -144,7 +144,9 @@ binding_topology:
     - jv_or_external_partner_boundary
     - restricted_nda_isolation
     - entity_carve_out_or_exit
-  resolution: "Match bindings by specificity (exact own_company_id, purpose, sensitivity, country_code, or instance_id beats wildcard '*'), breaking ties by lowest priority number."
+  resolution: "Match all supplied selectors; rank by number of non-wildcard selectors, then lowest numeric priority. Missing or tied best match, missing required context, unverified readiness or authorization: stop and escalate; never fall back."
+  sensitive_routing: "Confidential-NDA and Restricted require explicit scoped owner authorization and verified approved destination; deny by default. Native permissions remain authoritative."
+  attribution: "Resolve each own_company_ids member independently; multi-company records require a common authorized destination or stop. Never duplicate authoritative writes."
   topology_rules:
     - port_id: PORT-REPO
       topology_mode: singleton
@@ -178,41 +180,41 @@ binding_topology:
     - capability: ai_model_routing
       topology_mode: many_to_many
       binding_keys: [sensitivity]
-      notes: "Not a PORT-* entry. Route Public and Internal content to the default model path; Restricted content stays on an owner-approved restricted path and is never sent to an unapproved model."
+      notes: "Not a PORT-* entry. Route Public and Internal content to the default model path; Confidential-NDA and Restricted content stay on an owner-approved restricted path and is never sent to an unapproved model."
   instances:
     - instance_id: INST-FILES-SHARED
       port_id: PORT-FILES
       adapter: sharepoint
-      status: active_default
+      status: configured_default
       credential_pointer: "oauth:m365_graph (Power Automate / connector vault)"
     - instance_id: INST-EMAIL-SHARED
       port_id: PORT-EMAIL
       adapter: outlook_m365
-      status: active_default
+      status: configured_default
       credential_pointer: "oauth:m365_graph (Power Automate / connector vault)"
     - instance_id: INST-CRM-SHARED
       port_id: PORT-CRM
       adapter: hubspot
-      status: active_default
+      status: configured_default
       credential_pointer: "oauth:hubspot (connector vault)"
     - instance_id: INST-TASKS-SHARED
       port_id: PORT-TASKS
       adapter: linear
-      status: active_default
+      status: configured_default
       credential_pointer: "oauth:linear (connector vault)"
     - instance_id: INST-SECRETS-SHARED
       port_id: PORT-SECRETS
       adapter: vault_and_github_secrets
-      status: active_default
+      status: configured_default
       credential_pointer: "vault pointers and GitHub Secrets names only"
     - instance_id: INST-AI-DEFAULT
       capability: ai_model_routing
-      status: active_default
+      status: configured_default
       notes: "Default model path for Public and Internal content."
     - instance_id: INST-AI-RESTRICTED
       capability: ai_model_routing
       status: owner_approval_required
-      notes: "Restricted path. Not provisioned by this change."
+      notes: "Confidential-NDA and Restricted path. Not provisioned by this change."
   bindings:
     - binding_id: BIND-FILES-DEFAULT
       port_id: PORT-FILES
@@ -249,6 +251,6 @@ binding_topology:
       priority: 100
     - binding_id: BIND-AI-RESTRICTED
       capability: ai_model_routing
-      sensitivity: ["Restricted"]
+      sensitivity: ["Confidential-NDA", "Restricted"]
       instance_id: INST-AI-RESTRICTED
       priority: 10
