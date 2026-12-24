@@ -221,3 +221,10 @@ Format:
 - Files touched: `frameworks/workforce-evaluation.md`, `telemetry/schema.json`, `diagrams/posters/workforce-performance-dashboard.html`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: `started_at` already existed in `telemetry/schema.json` and was left unchanged; the other scoreboard fields are optional.
 - Open items: Owner review. See `state/current.md`.
+
+## 2026-12-24 19:20 (Asia/Dhaka, UTC+6) — Grok
+
+- Summary: PR #24 merged into `main`. The free-tier Neon Postgres 17.12 database is live (project `dawn-paper-29377443`, region `aws-ap-southeast-1`, database `neondb`, SQL v12 applied). Prepared PR #25 on branch `architecture/tool-portability-and-adapters`: on-demand ports-and-adapters policy, adapter switchboard for 11 ports, swap-tool skill, vendor-neutral file pointers and `external_refs` in templates, and validator check #16.
+- Files touched: added `policies/tool-portability.md`, `catalog/port-adapters.yaml`, `skills/swap-tool/SKILL.md`; updated `catalog/storage-routing.yaml`, `templates/opportunity.md`, `templates/project-delivery.md`, `README.md`, `skills/README.md`, `scripts/validate.py`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: Instabox is listed as an optional standby sandbox under PORT-COMPUTE, with its free-plan limits from its official pricing page checked on 2026-12-24. Non-secret Neon metadata is recorded in `catalog/storage-routing.yaml`; no connection string is stored.
+- Open items: `db/README.md` still says Neon provisioning is deferred. Owner review. See `state/current.md`.

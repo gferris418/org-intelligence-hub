@@ -1,0 +1,130 @@
+# Port-adapter switchboard (Ports-and-Adapters)
+# Skills, policies, and registers target PORT-* capabilities. Adapters are replaceable.
+# Policy: policies/tool-portability.md. Swap procedure: skills/swap-tool/SKILL.md.
+# No secrets, connection strings, or tokens in this file.
+
+schema_version: 1
+policy: policies/tool-portability.md
+routing: catalog/storage-routing.yaml
+
+ports:
+  - port_id: PORT-REPO
+    capability: "Policy, schema, and register Git version control"
+    authority_role: source_of_truth
+    active_adapter: github
+    standby_adapters: [gitlab_free]
+    portability_format: "Git repository (plain Markdown, YAML, JSON) with full history"
+    external_ref_namespace: "github"
+    max_cutover_rto: "4h"
+    rollback_cooldown_days: 30
+    swap_notes: "Mirror the repository with full history; keep branch protection and CI checks equivalent before the flip."
+
+  - port_id: PORT-DB
+    capability: "Structured SQL, vector search (pgvector), and bitemporal analytics"
+    authority_role: source_of_truth
+    active_adapter: neon
+    standby_adapters: [supabase_postgres, aiven_postgres, prisma_postgres]
+    portability_format: "ANSI SQL schema and pg_dump (custom or plain format)"
+    external_ref_namespace: "neon"
+    max_cutover_rto: "4h"
+    rollback_cooldown_days: 30
+    swap_notes: "Target must support PostgreSQL with pgvector and row-level security; verify tenant isolation with app.own_company_id."
+
+  - port_id: PORT-FILES
+    capability: "Heavy working documents, PDFs, Office files, drawings, contracts, NDAs"
+    authority_role: source_of_truth
+    active_adapter: sharepoint
+    standby_adapters: [nextcloud, cloudflare_r2]
+    portability_format: "Standard POSIX folder tree with canonical-ID folder and file names"
+    external_ref_namespace: "sharepoint"
+    max_cutover_rto: "24h"
+    rollback_cooldown_days: 30
+    swap_notes: "Cloudflare R2 is for machine archives only; keep permission-scoped HR, Finance, and confidential folders scoped after any swap."
+
+  - port_id: PORT-TASKS
+    capability: "Staff task tracking and milestones mirror"
+    authority_role: mirror
+    active_adapter: linear
+    standby_adapters: [jira_free, plane_free]
+    portability_format: "CSV or JSON export keyed by canonical OPP-* / PRJ-* IDs"
+    external_ref_namespace: "linear"
+    max_cutover_rto: "4h"
+    rollback_cooldown_days: 14
+    swap_notes: "Tasks are a mirror of Git registers; rebuild from registers and keep vendor IDs only in external_refs."
+
+  - port_id: PORT-CRM
+    capability: "External commercial and pipeline mirror"
+    authority_role: mirror
+    active_adapter: hubspot
+    standby_adapters: [attio, twenty_crm, zoho_crm]
+    portability_format: "CSV or JSON export keyed by canonical IDs"
+    external_ref_namespace: "hubspot"
+    max_cutover_rto: "24h"
+    rollback_cooldown_days: 14
+    swap_notes: "CRM is a read-first bridge; registry/ and registers/ remain the masters."
+
+  - port_id: PORT-EMAIL
+    capability: "Corporate email and overnight ingestion source"
+    authority_role: source_of_truth
+    active_adapter: outlook_m365
+    standby_adapters: [proton_or_imap]
+    portability_format: ".eml or .mbox export"
+    external_ref_namespace: "outlook"
+    max_cutover_rto: "24h"
+    rollback_cooldown_days: 30
+    swap_notes: "Archive raw mail in the open format before cutover; keep message IDs for deduplication."
+
+  - port_id: PORT-CHAT
+    capability: "Internal team messaging and notifications"
+    authority_role: mirror
+    active_adapter: teams_m365
+    standby_adapters: [slack_or_telegram]
+    portability_format: "JSON export of notification records; chat is not a system of record"
+    external_ref_namespace: "teams"
+    max_cutover_rto: "2h"
+    rollback_cooldown_days: 14
+    swap_notes: "Notifications are drafts until approved; update alert webhook targets in the switchboard only."
+
+  - port_id: PORT-WORKFLOW
+    capability: "Event, webhook, and scheduled automation glue"
+    authority_role: execution_runtime
+    active_adapter: cloudflare_workers_and_power_automate
+    standby_adapters: [activepieces, n8n]
+    portability_format: "Documented workflow definitions in Git (Markdown/YAML) plus standard webhook payloads"
+    external_ref_namespace: "workflow"
+    max_cutover_rto: "4h"
+    rollback_cooldown_days: 14
+    swap_notes: "Keep business rules in Git, not in the workflow builder; re-create flows from the documented definitions."
+
+  - port_id: PORT-SECRETS
+    capability: "Credential and environment-secret vault"
+    authority_role: vault
+    active_adapter: vault_and_github_secrets
+    standby_adapters: [infisical_free, doppler_developer]
+    portability_format: "Secret pointers only in Git; secrets exported directly vault-to-vault, never through the repository"
+    external_ref_namespace: "vault"
+    max_cutover_rto: "2h"
+    rollback_cooldown_days: 14
+    swap_notes: "Rotate credentials after the swap and revoke old ones at decommission."
+
+  - port_id: PORT-COMPUTE
+    capability: "Serverless or ephemeral compute, CI, and agent sandboxes"
+    authority_role: execution_runtime
+    active_adapter: cloudflare_workers_and_github_actions
+    standby_adapters: [instabox, gitlab_free, netlify_free]
+    portability_format: "Source code and CI configuration in Git; container or standard runtime definitions"
+    external_ref_namespace: "compute"
+    max_cutover_rto: "4h"
+    rollback_cooldown_days: 14
+    swap_notes: "Instabox is an optional standby sandbox (free plan: 1 machine, 4 vCPU / 8 GiB, 20 GiB disk; https://instabox.sh/docs/account/pricing, checked 2026-12-24)."
+
+  - port_id: PORT-VISUALIZE
+    capability: "Local zero-runtime Markdown, graph, and diagram viewer"
+    authority_role: viewer
+    active_adapter: obsidian_and_graphify
+    standby_adapters: [logseq, foam_vscode]
+    portability_format: "Markdown with YAML frontmatter and [[wikilinks]] in a POSIX folder tree"
+    external_ref_namespace: "viewer"
+    max_cutover_rto: "2h"
+    rollback_cooldown_days: 14
+    swap_notes: "Viewers read the Git clone directly; swapping a viewer changes no records."
