@@ -297,3 +297,10 @@ Format:
 - Files touched: `registry/companies.yaml`, `schemas/company.schema.json`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: Added unknown company status to avoid asserting current operations without evidence; source references only, no raw documents or personal details. No live database changes.
 - Open items: PR review and CI; updated company evidence and classification; seeded buyer/product verification; PHA-55 before v14 deployment.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- Summary: Prepared PHA-55 owner-consolidated native-login RLS and compatibility remediation on branch `fix/owner-scope-and-status-compat` after merged PRs #33–34. Recovered Grok's missing assistant division-of-labor and document-freeze decisions.
+- Files touched: `db/neon-schema.sql`, `db/migrations/014-authenticated-tenant-scope.sql`, `db/tests/tenant-isolation.sql`, `db/README.md`, `catalog/platform-integrations.yaml`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: Preserve native PostgreSQL authentication, explicit owner-wide login mapping and separate narrowly scoped service-login mapping; unmapped access fails closed. Accept company status `unknown` in SQL, matching the canonical registry. No new custom IAM, production database writes, or platform purchases.
+- Open items: Validate repository CI and owner review; assess existing production grants/roles before authorized deployment, obtain current company evidence and verify seeded buyers/products. Grok reviews after merge.
