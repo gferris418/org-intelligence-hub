@@ -70,3 +70,39 @@ class IdentifierTests(unittest.TestCase):
         row["previous_locators"].append("file:b")
         row["locator"] = "file:a"
         self.assertEqual([],validate(returned,self.expected,SPEC,moved))
+
+
+    def test_new_company_mnemonic_omits_repeated_type_and_scope(self):
+        spec = {"types":["FLD","FIL","OWN"],"scopes":["GLB","BD"]}
+        company = dict(FILE,type="OWN",scope="BD",
+                       aliases=["OWN-BD-EXAMPLE"],mnemonic="OWN-BD-EXAMPLE")
+        expected = dict(self.expected, **{"record:company":company})
+        proposal = propose(self.ledger,expected,spec)
+        self.assertEqual("OIH-0000000003-OWN-BD-EXAMPLE",
+                         resolve(proposal,"OWN-BD-EXAMPLE")["uid"])
+        self.assertEqual(self.ledger["entries"],proposal["entries"][:2])
+
+    def test_new_buyer_and_product_mnemonics_omit_legacy_prefix(self):
+        spec = {"types":["FLD","FIL","BUY","PRD"],"scopes":["GLB","BD","MAR"]}
+        buyer = dict(FILE,type="BUY",scope="BD",aliases=["ENT-BUY-BD-EXAMPLE"],
+                     mnemonic="ENT-BUY-BD-EXAMPLE")
+        product = dict(FILE,type="PRD",scope="MAR",aliases=["PRD-MAR-EXAMPLE"],
+                       mnemonic="PRD-MAR-EXAMPLE")
+        expected = dict(self.expected, **{"record:buyer":buyer,"record:product":product})
+        proposal = propose(self.ledger,expected,spec)
+        self.assertEqual("OIH-0000000003-BUY-BD-EXAMPLE",
+                         resolve(proposal,"ENT-BUY-BD-EXAMPLE")["uid"])
+        self.assertEqual("OIH-0000000004-PRD-MAR-EXAMPLE",
+                         resolve(proposal,"PRD-MAR-EXAMPLE")["uid"])
+
+    def test_legacy_redundant_mnemonic_remains_immutable(self):
+        spec = {"types":["FLD","FIL","OWN"],"scopes":["GLB","BD"]}
+        company = dict(FILE,type="OWN",scope="BD",aliases=["OWN-BD-EXAMPLE"],
+                       mnemonic="OWN-BD-EXAMPLE")
+        expected = dict(self.expected, **{"record:company":company})
+        legacy = copy.deepcopy(self.ledger)
+        legacy["entries"].append(dict(uid="OIH-0000000003-OWN-BD-OWN-BD-EXAMPLE",
+            locator="record:company",parent_uid=resolve(legacy,"dir:.")["uid"],
+            aliases=["OWN-BD-EXAMPLE"],status="active",previous_locators=[]))
+        self.assertEqual(legacy,propose(legacy,expected,spec))
+        self.assertEqual([],validate(legacy,expected,spec,legacy))
