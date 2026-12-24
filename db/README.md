@@ -45,6 +45,7 @@ Tables:
 | `telemetry_runs` | Agent/automation run logs and lean metrics |
 | `people` | Canonical person identities (`PER-*`), Party-Role pattern |
 | `party_roles` | Time-bounded, many-to-many role assignments (`ROLE-*`) linking people or organizations to target organizations |
+| `opportunity_awards` | Post-award records (`AWD-*`) for any tracked opportunity outcome, linked to `opportunities` (schema v10) |
 | `temporal_events` | Append-only bitemporal events (`TEV-*`): valid time (`valid_from`, `valid_to`) vs recorded time (`recorded_at`), `scale_level`, corrections via `supersedes_event_id` (schema v9) |
 | `indicators` | Append-only bitemporal indicator observations (`OBS-*`) across macro/meso/micro scales, revisions via `supersedes_obs_id` (schema v9) |
 | `forecasts` | First-class forecasts (`FCST-*`) with `factor_snapshot`, resolution, error score, and `factor_attribution` (schema v9) |
@@ -103,3 +104,12 @@ See `policies/forecasting-and-calibration.md`.
   - `v_latest_indicators`: latest non-superseded observation per indicator, subject, and own company.
   - `v_open_forecasts`: forecasts with `status = 'open'`.
 - **Upgrades:** the v9 section uses `IF NOT EXISTS` / `CREATE OR REPLACE`, so applying this file to a database created by an earlier version adds the new tables, triggers, and views without touching existing data.
+
+## 11. 360° commercial intelligence (schema v10)
+
+- **Upstream stages:** `opportunities.status` accepts `signal`, `hypothesis`, and `pre_solicitation` ahead of `intake`; all earlier values are kept. Optional upstream fields: `upstream_signal_type`, `programme_ref`, `hypothesis_rationale`, `hypothesis_provenance_tier` (`verified`, `reported`, `inferred`), `expected_solicitation_date`.
+- **Competitors:** `opportunities.competitor_ids` (`text[]`) holds canonical organization IDs, and `opportunities.competitors` (`jsonb` array) holds details such as `{org_id, is_incumbent, expected_role, estimated_strength, notes}`. No separate competitor registry.
+- **Partnerability:** supplier rows in `entities` may carry `partner_types` (`text[]`, checked against the allowed values) and `partnerability` (`jsonb` object).
+- **Post-award:** `opportunity_awards` (`award_id` matches `^AWD-[0-9]{4}-[0-9]{4,}$`, `opportunity_id` references `opportunities`) records `our_outcome`, winner, `awarded_value` with ISO 4217 `currency`, award and contract dates, `renewal_window_date`, and `post_award_status`.
+- **View `v_upcoming_renewals`:** awards whose `renewal_window_date` or `contract_end_date` is today or later, excluding `terminated`, with `next_renewal_date`. These feed future pre-solicitation signals.
+- **Upgrades:** the v10 section is safe to re-run. On a database created by v9 or earlier, it replaces the old `opportunities_status_check` once with the extended list and adds the new columns, constraints, table, and view.

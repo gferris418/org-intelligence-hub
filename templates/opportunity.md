@@ -1,7 +1,7 @@
 ---
 id: OPP-YYYY-NNN
 title: ""
-status: intake
+status: intake         # signal | hypothesis | pre_solicitation | intake | qualifying | pursuing | submitted | won | lost | no_bid | cancelled
 own_company_id: null   # OWN-<COUNTRY>-<SLUG>
 buyer_id: ENT-BUY-...
 country_code: null    # ISO 3166-1 alpha-2
@@ -12,6 +12,13 @@ product_ids: []
 lots: []               # optional: one OPP per tender reference; list lots here unless scored, bid, or awarded independently
                        # - {lot_no: 1, title: "<lot title>", product_ids: [PRD-...], estimated_value: null, currency: null}
 supplier_candidates: []
+competitor_ids: []     # canonical org IDs (ENT-BUY-*, ENT-SUP-*, OWN-*) expected to compete; an organization can be a partner on one bid and a competitor on another
+# Upstream pre-solicitation provenance (optional; used while status is signal, hypothesis, or pre_solicitation)
+upstream_signal_type: null       # need | programme | project | budget | approval | rfi_market_sounding | formal_solicitation | other
+programme_ref: null              # programme, project, or budget line reference
+hypothesis_rationale: null       # why we believe a procurement/commercial opportunity will materialize
+hypothesis_provenance_tier: null # verified | reported | inferred
+expected_solicitation_date: null # YYYY-MM-DD, optional
 tender_reference: null
 deadline: null         # date; record submission time and time zone in the Submission deadline row below
 estimated_value: null
@@ -96,3 +103,27 @@ Fit score: · Rubric version: · Confidence: · Evaluator checked:
 ## Decision
 
 _Link to registers/decisions/DEC-*.md when decided._
+
+## Upstream signal / hypothesis
+
+_For `signal`, `hypothesis`, or `pre_solicitation` records: the upstream signal (`upstream_signal_type`), programme/project/budget reference, rationale, provenance tier, and expected solicitation date. Upstream records follow the same canonical ID and approval discipline as formal opportunities._
+
+| Signal type | Programme / project / budget ref | Rationale | Provenance tier | Expected solicitation date | Source |
+|---|---|---|---|---|---|
+| | | | verified / reported / inferred | | |
+
+## Competitors
+
+_Organizations expected to compete for this opportunity, by canonical ID. Use the existing `ENT-*` / `OWN-*` record; do not create duplicate organization records. The relation `competes_with` (`registry/relations.yaml`) records competition between organizations._
+
+| Org ID | Name | Incumbent? | Expected role | Estimated strength | Notes | Source |
+|---|---|---|---|---|---|---|
+| ENT-... | | yes / no | prime bidder / consortium member / subcontractor / other | high / medium / low / unknown | | |
+
+## Post-award
+
+_Record for every tracked opportunity once the outcome is known (won, lost, no-bid, cancelled, withdrawn) or while pending. Award records use `AWD-YYYY-NNNN` IDs (schema `schemas/opportunity-award.schema.json`, table `opportunity_awards`). Renewal windows feed future pre-solicitation hypotheses._
+
+| Award ID | Our outcome | Winner (canonical ID) | Winner name as written | Awarded value | Currency | Award date | Contract start | Contract end | Renewal window | Post-award status | Source |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| AWD-YYYY-NNNN | won / lost / no_bid / cancelled / withdrawn / pending | ENT-... / OWN-... | | | ISO 4217 | | | | | active / delayed / extended / disputed / completed / terminated / unknown | |

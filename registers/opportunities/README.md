@@ -18,7 +18,7 @@ One Markdown file per opportunity: `OPP-<YEAR>-<SEQ>.md` (e.g., `OPP-2026-001.md
 ```yaml
 id: OPP-2026-001
 title: ""
-status: intake | qualifying | pursuing | submitted | won | lost | no_bid | cancelled
+status: signal | hypothesis | pre_solicitation | intake | qualifying | pursuing | submitted | won | lost | no_bid | cancelled
 own_company_id: OWN-...
 buyer_id: ENT-BUY-...
 country_code: <CC>

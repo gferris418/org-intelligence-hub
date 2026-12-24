@@ -43,6 +43,12 @@ For the records or outputs under review, check:
 - Compute `classification_metrics`, `cascade_metrics`, and `calibration_metrics` as defined in `telemetry/schema.json`, and record them in telemetry for the run.
 - Compare with evaluation targets in `evals/README.md`, including tender/opportunity intake recall `>= 0.95`.
 
+### 4a. Review commercial performance and post-award outcomes
+
+- Review telemetry `commercial_performance`: hypotheses created and converted to solicitation, bids submitted, awards won and lost, win rate, pipeline and realized value, and median cycle days to award.
+- Review post-award records (`AWD-*`) for all tracked opportunities, won, lost, or no-bid, and upcoming renewals (`v_upcoming_renewals`) that may become upstream signals.
+- Include these as inputs to the quarterly or ad-hoc learning loop (`policies/learning-loop.md`).
+
 ### 5. Prepare recalibration proposals
 
 - From errors and attribution, draft weight or threshold adjustments.

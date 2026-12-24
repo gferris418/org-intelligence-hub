@@ -34,6 +34,10 @@ Identify, or ask:
 
 Load only the registry entries and domain pack(s) for this slice (context trimming).
 
+### Upstream opportunities
+
+Inputs may describe an opportunity before any formal solicitation: a need, programme, project, budget line, approval, or RFI/market sounding. Record these with status `signal`, `hypothesis`, or `pre_solicitation` and the upstream fields in `templates/opportunity.md` (`upstream_signal_type`, `programme_ref`, `hypothesis_rationale`, `hypothesis_provenance_tier`, `expected_solicitation_date`). They follow the same canonical ID and approval discipline as formal opportunities. When the solicitation appears, update the existing `OPP-*` instead of creating a duplicate.
+
 ### 1. Clarify intent (Router)
 
 Ask whether the input is:

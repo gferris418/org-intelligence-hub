@@ -1,5 +1,5 @@
 -- org-intelligence-hub: Neon (Serverless Postgres + pgvector) schema
--- Schema version: 9 (adds bitemporal temporal_events and indicators, forecasts, and live-state views)
+-- Schema version: 10 (adds upstream opportunity stages, competitor and partnerability fields, and post-award intelligence)
 -- Apply to a fresh Neon database (see db/README.md):
 --   psql "$DB_PRIMARY_URL" -f db/neon-schema.sql
 -- The connection string is a secret: keep it in GitHub Secrets / local .env only.
@@ -14,6 +14,7 @@
 --       OPP-*  opportunities                PRJ-*  projects        DEC-*  decisions
 --       PER-*  people (canonical identity)  ROLE-*  party-role assignments
 --       TEV-*  temporal events              OBS-*   indicator observations   FCST-*  forecasts
+--       AWD-*  opportunity awards
 --   * Dimensions on records: own_company_id(s), country_code, sector, domain, industry.
 --   * Business Ontology metadata: version, steward, source_of_record, verified_at.
 --   * Decision Ontology: a decision is ABOUT an object (target_type, target_id),
@@ -159,7 +160,7 @@ CREATE TABLE IF NOT EXISTS opportunities (
     id                 text PRIMARY KEY CHECK (id ~ '^OPP-[0-9]{4}-[0-9]{3,}$'),
     title              text NOT NULL,
     status             text NOT NULL DEFAULT 'intake'
-                       CHECK (status IN ('intake', 'qualifying', 'pursuing', 'submitted', 'won', 'lost', 'no_bid', 'cancelled')),
+                       CHECK (status IN ('signal', 'hypothesis', 'pre_solicitation', 'intake', 'qualifying', 'pursuing', 'submitted', 'won', 'lost', 'no_bid', 'cancelled')),
     own_company_id     text REFERENCES own_companies (id),
     buyer_id           text REFERENCES entities (id),
     country_code       text CHECK (country_code ~ '^[A-Z]{2}$'),
@@ -762,6 +763,112 @@ SELECT f.*
 FROM forecasts f
 WHERE f.status = 'open';
 
+
+-- ---------------------------------------------------------------------------
+-- v10: 360-degree commercial intelligence.
+--   * Upstream pre-solicitation opportunity stages: signal, hypothesis, pre_solicitation
+--     (all existing status values kept), plus optional upstream provenance fields.
+--   * Competitors on opportunities: competitor_ids (canonical org IDs) and competitors (details).
+--   * Partnerability on supplier entities: partner_types and partnerability.
+--   * Post-award intelligence: opportunity_awards (AWD-*) and view v_upcoming_renewals.
+-- Safe to re-run. Columns and tables are added if missing; constraints are replaced only when needed.
+-- ---------------------------------------------------------------------------
+
+-- Upstream stages on opportunities.status. The old constraint is dropped only if it lacks 'signal'.
+DO $$
+DECLARE
+    def text;
+BEGIN
+    SELECT pg_get_constraintdef(oid) INTO def
+    FROM pg_constraint
+    WHERE conname = 'opportunities_status_check' AND conrelid = 'opportunities'::regclass;
+    IF def IS NOT NULL AND position('signal' in def) = 0 THEN
+        ALTER TABLE opportunities DROP CONSTRAINT opportunities_status_check;
+        def := NULL;
+    END IF;
+    IF def IS NULL THEN
+        ALTER TABLE opportunities ADD CONSTRAINT opportunities_status_check
+            CHECK (status IN ('signal', 'hypothesis', 'pre_solicitation', 'intake', 'qualifying', 'pursuing', 'submitted', 'won', 'lost', 'no_bid', 'cancelled'));
+    END IF;
+END
+$$;
+
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS upstream_signal_type text;
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS programme_ref text;
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS hypothesis_rationale text;
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS hypothesis_provenance_tier text;
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS expected_solicitation_date date;
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS competitor_ids text[] NOT NULL DEFAULT '{}';
+ALTER TABLE opportunities ADD COLUMN IF NOT EXISTS competitors jsonb NOT NULL DEFAULT '[]'::jsonb;
+
+-- Partnerability on supplier entities (registry/suppliers.yaml, ENT-SUP-*).
+ALTER TABLE entities ADD COLUMN IF NOT EXISTS partner_types text[] NOT NULL DEFAULT '{}';
+ALTER TABLE entities ADD COLUMN IF NOT EXISTS partnerability jsonb;
+
+DO $$
+DECLARE
+    c record;
+BEGIN
+    FOR c IN
+        SELECT * FROM (VALUES
+            ('opportunities', 'opportunities_upstream_signal_type_check', $def$CHECK (upstream_signal_type IS NULL OR upstream_signal_type IN ('need', 'programme', 'project', 'budget', 'approval', 'rfi_market_sounding', 'formal_solicitation', 'other'))$def$),
+            ('opportunities', 'opportunities_hypothesis_provenance_check', $def$CHECK (hypothesis_provenance_tier IS NULL OR hypothesis_provenance_tier IN ('verified', 'reported', 'inferred'))$def$),
+            ('opportunities', 'opportunities_competitors_array', $def$CHECK (jsonb_typeof(competitors) = 'array')$def$),
+            ('entities', 'entities_partner_types_check', $def$CHECK (partner_types <@ ARRAY['oem', 'supplier', 'solution_provider', 'contractor', 'distributor', 'system_integrator', 'jv_partner', 'local_agent']::text[])$def$),
+            ('entities', 'entities_partnerability_object', $def$CHECK (partnerability IS NULL OR jsonb_typeof(partnerability) = 'object')$def$)
+        ) AS t(tbl, con, def)
+    LOOP
+        IF NOT EXISTS (
+            SELECT 1 FROM pg_constraint
+            WHERE conname = c.con AND conrelid = c.tbl::regclass
+        ) THEN
+            EXECUTE format('ALTER TABLE %I ADD CONSTRAINT %I %s', c.tbl, c.con, c.def);
+        END IF;
+    END LOOP;
+END
+$$;
+
+CREATE INDEX IF NOT EXISTS opportunities_competitor_ids_idx ON opportunities USING gin (competitor_ids);
+CREATE INDEX IF NOT EXISTS opportunities_upstream_signal_idx ON opportunities (upstream_signal_type) WHERE upstream_signal_type IS NOT NULL;
+CREATE INDEX IF NOT EXISTS entities_partner_types_idx ON entities USING gin (partner_types);
+
+-- Post-award records, for every tracked opportunity outcome (won, lost, no_bid, cancelled, withdrawn, pending).
+CREATE TABLE IF NOT EXISTS opportunity_awards (
+    award_id            text PRIMARY KEY CHECK (award_id ~ '^AWD-[0-9]{4}-[0-9]{4,}$'),
+    opportunity_id      text NOT NULL REFERENCES opportunities (id),
+    own_company_id      text REFERENCES own_companies (id),
+    our_outcome         text NOT NULL DEFAULT 'pending' CHECK (our_outcome IN ('won', 'lost', 'no_bid', 'cancelled', 'withdrawn', 'pending')),
+    winner_entity_id    text CHECK (winner_entity_id IS NULL OR winner_entity_id ~ '^(OWN|ENT-BUY|ENT-SUP)-[A-Z]{2}-[A-Z0-9-]+$'),
+    winner_name_raw     text,
+    awarded_value       numeric CHECK (awarded_value IS NULL OR awarded_value >= 0),
+    currency            text CHECK (currency IS NULL OR currency ~ '^[A-Z]{3}$'),
+    award_date          date,
+    contract_start_date date,
+    contract_end_date   date,
+    renewal_window_date date,
+    post_award_status   text NOT NULL DEFAULT 'unknown' CHECK (post_award_status IN ('active', 'delayed', 'extended', 'disputed', 'completed', 'terminated', 'unknown')),
+    notes               text,
+    source_ref          text,
+    recorded_at         timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT opportunity_awards_contract_range CHECK (contract_start_date IS NULL OR contract_end_date IS NULL OR contract_end_date >= contract_start_date),
+    CONSTRAINT opportunity_awards_value_currency CHECK (awarded_value IS NULL OR currency IS NOT NULL)
+);
+
+CREATE INDEX IF NOT EXISTS opportunity_awards_opportunity_idx ON opportunity_awards (opportunity_id);
+CREATE INDEX IF NOT EXISTS opportunity_awards_own_company_idx ON opportunity_awards (own_company_id);
+CREATE INDEX IF NOT EXISTS opportunity_awards_outcome_idx ON opportunity_awards (our_outcome);
+CREATE INDEX IF NOT EXISTS opportunity_awards_winner_idx ON opportunity_awards (winner_entity_id) WHERE winner_entity_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS opportunity_awards_renewal_idx ON opportunity_awards (renewal_window_date) WHERE renewal_window_date IS NOT NULL;
+CREATE INDEX IF NOT EXISTS opportunity_awards_contract_end_idx ON opportunity_awards (contract_end_date) WHERE contract_end_date IS NOT NULL;
+
+-- Awards whose renewal window or contract end is today or later, excluding terminated contracts.
+-- Feeds future pre-solicitation signals and hypotheses (policies/intake-workflow.md).
+CREATE OR REPLACE VIEW v_upcoming_renewals AS
+SELECT a.*,
+       LEAST(coalesce(a.renewal_window_date, a.contract_end_date), coalesce(a.contract_end_date, a.renewal_window_date)) AS next_renewal_date
+FROM opportunity_awards a
+WHERE a.post_award_status <> 'terminated'
+  AND (a.renewal_window_date >= current_date OR a.contract_end_date >= current_date);
 COMMIT;
 
 -- Vector index guidance (do NOT create at scaffold time):
