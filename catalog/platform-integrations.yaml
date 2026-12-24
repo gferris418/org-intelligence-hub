@@ -289,8 +289,8 @@ integrations:
   direction: 'two-way: compute reads and writes Neon; results return to the caller'
   flow:
   - A Worker or Actions job connects through the pooled Neon connection string
-  - It sets app.own_company_id for the tenant before querying
-  - Row-Level Security limits rows to that own company
+  - It authenticates using a native Neon/PostgreSQL login registered for the designated owner or scoped service role; it never trusts a client-set tenant variable
+  - Row-Level Security grants consolidated rows only to owner-authorized logins; scoped service logins remain restricted to their assigned company
   use_case: Write and read intelligence notes, events, indicators, and telemetry with tenant isolation.
   setup_status: deferred_until_neon
   primary_action_owner: The scheduled GitHub Actions batch for bulk ingestion; Workers for small event-driven writes. Each data class has one writer job.

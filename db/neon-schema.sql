@@ -1,5 +1,5 @@
 -- org-intelligence-hub: Neon (Serverless Postgres + pgvector) schema
--- Schema version: 14 (authenticated tenant login mapping; fail-closed policies)
+-- Schema version: 15 (single-owner consolidated RLS; scoped service logins; status compatibility)
 -- Apply to a fresh Neon database (see db/README.md):
 --   psql "$DB_PRIMARY_URL" -f db/neon-schema.sql
 -- The connection string is a secret: keep it in GitHub Secrets / local .env only.
@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS own_companies (
     sectors                 text[] NOT NULL DEFAULT '{}',
     domains                 text[] NOT NULL DEFAULT '{}',
     industries              text[] NOT NULL DEFAULT '{}',
-    status                  text NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'inactive', 'planned')),
+    status                  text NOT NULL DEFAULT 'unknown' CHECK (status IN ('active', 'inactive', 'planned', 'unknown')),
     attributes              jsonb NOT NULL DEFAULT '{}'::jsonb,
     version                 integer NOT NULL DEFAULT 1,
     steward                 text,
@@ -884,19 +884,9 @@ WHERE a.post_award_status <> 'terminated'
 -- v11: missing columns, tenant Row-Level Security, and security_invoker views.
 -- Safe to re-run. Columns are added if missing. Policies are dropped and recreated.
 --
--- Tenant isolation uses the session variable app.own_company_id:
---   BEGIN;
---   SET LOCAL app.own_company_id = 'OWN-BD-A';   -- or '__ADMIN__' for admin/migration roles
---   SELECT * FROM v_open_forecasts;
---   COMMIT;
--- A row is visible when
---   * the session is '__ADMIN__', or
---   * the row belongs to the session's own company, or
---   * the row is shared (own_company_id IS NULL, or own_company_ids is empty for
---     intelligence_notes) and its confidentiality_tier is 'Public' or 'Internal'.
--- With no session variable set, only shared Public/Internal rows are visible.
--- FORCE ROW LEVEL SECURITY makes the policies apply to the table owner too.
--- Superusers and roles with BYPASSRLS always bypass RLS; application roles must be neither.
+-- Legacy v11 tenant GUC notes superseded by authenticated login policy below.
+-- Owner logins access consolidated company-attributed records; scoped service logins
+-- access only their assigned company. Unmapped logins fail closed.
 -- ---------------------------------------------------------------------------
 
 ALTER TABLE opportunity_awards ADD COLUMN IF NOT EXISTS confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted'));
@@ -941,7 +931,8 @@ ALTER TABLE forecasts          FORCE  ROW LEVEL SECURITY;
 ALTER TABLE opportunity_awards ENABLE ROW LEVEL SECURITY;
 ALTER TABLE opportunity_awards FORCE  ROW LEVEL SECURITY;
 
--- v14: authenticated login mapping; never trust a client-set GUC.
+-- v15: authenticated owner login and scoped service logins; never trust a client-set GUC.
+-- Owner login is a native database login designated by the owner, not a company tenant.
 CREATE SCHEMA IF NOT EXISTS oih_security;
 REVOKE ALL ON SCHEMA oih_security FROM PUBLIC;
 GRANT USAGE ON SCHEMA oih_security TO PUBLIC;
@@ -950,6 +941,16 @@ CREATE TABLE IF NOT EXISTS oih_security.login_scope (
     company_id text NOT NULL REFERENCES public.own_companies(id)
 );
 REVOKE ALL ON oih_security.login_scope FROM PUBLIC;
+CREATE TABLE IF NOT EXISTS oih_security.owner_logins (
+    login_name name PRIMARY KEY
+);
+REVOKE ALL ON oih_security.owner_logins FROM PUBLIC;
+CREATE OR REPLACE FUNCTION oih_security.is_owner()
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path = pg_catalog
+AS $fn$ SELECT EXISTS (SELECT 1 FROM oih_security.owner_logins WHERE login_name = session_user) $fn$;
+REVOKE ALL ON FUNCTION oih_security.is_owner() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION oih_security.is_owner() TO PUBLIC;
 CREATE OR REPLACE FUNCTION oih_security.company_id()
 RETURNS text LANGUAGE sql STABLE SECURITY DEFINER
 SET search_path = pg_catalog
@@ -960,110 +961,110 @@ GRANT EXECUTE ON FUNCTION oih_security.company_id() TO PUBLIC;
 DROP POLICY IF EXISTS tenant_isolation ON opportunities;
 CREATE POLICY tenant_isolation ON opportunities
     USING (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_id = oih_security.company_id()
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_id = oih_security.company_id()))
     )
     WITH CHECK (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_id = oih_security.company_id()
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_id = oih_security.company_id()))
     );
 
 DROP POLICY IF EXISTS tenant_isolation ON decisions;
 CREATE POLICY tenant_isolation ON decisions
     USING (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_id = oih_security.company_id()
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_id = oih_security.company_id()))
     )
     WITH CHECK (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_id = oih_security.company_id()
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_id = oih_security.company_id()))
     );
 
 DROP POLICY IF EXISTS tenant_isolation ON projects;
 CREATE POLICY tenant_isolation ON projects
     USING (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_id = oih_security.company_id()
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_id = oih_security.company_id()))
     )
     WITH CHECK (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_id = oih_security.company_id()
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_id = oih_security.company_id()))
     );
 
 -- intelligence_notes scopes companies with the array own_company_ids.
 DROP POLICY IF EXISTS tenant_isolation ON intelligence_notes;
 CREATE POLICY tenant_isolation ON intelligence_notes
     USING (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_ids = ARRAY[oih_security.company_id()]
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_ids = ARRAY[oih_security.company_id()]))
     )
     WITH CHECK (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_ids = ARRAY[oih_security.company_id()]
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_ids = ARRAY[oih_security.company_id()]))
     );
 
 DROP POLICY IF EXISTS tenant_isolation ON temporal_events;
 CREATE POLICY tenant_isolation ON temporal_events
     USING (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_id = oih_security.company_id()
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_id = oih_security.company_id()))
     )
     WITH CHECK (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_id = oih_security.company_id()
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_id = oih_security.company_id()))
     );
 
 -- indicators is tenant-scoped too and feeds v_latest_indicators.
 DROP POLICY IF EXISTS tenant_isolation ON indicators;
 CREATE POLICY tenant_isolation ON indicators
     USING (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_id = oih_security.company_id()
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_id = oih_security.company_id()))
     )
     WITH CHECK (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_id = oih_security.company_id()
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_id = oih_security.company_id()))
     );
 
 DROP POLICY IF EXISTS tenant_isolation ON forecasts;
 CREATE POLICY tenant_isolation ON forecasts
     USING (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_id = oih_security.company_id()
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_id = oih_security.company_id()))
     )
     WITH CHECK (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_id = oih_security.company_id()
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_id = oih_security.company_id()))
     );
 
 DROP POLICY IF EXISTS tenant_isolation ON opportunity_awards;
 CREATE POLICY tenant_isolation ON opportunity_awards
     USING (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_id = oih_security.company_id()
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_id = oih_security.company_id()))
     )
     WITH CHECK (
-        oih_security.company_id() IS NOT NULL
-        AND own_company_id = oih_security.company_id()
+        (oih_security.is_owner() OR (oih_security.company_id() IS NOT NULL
+             AND own_company_id = oih_security.company_id()))
     );
 
 -- Additional tenant-owned tables: unscoped rows are administrator-only.
 ALTER TABLE public.own_companies ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.own_companies FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_scope ON public.own_companies;
-CREATE POLICY tenant_scope ON public.own_companies USING (id = oih_security.company_id()) WITH CHECK (id = oih_security.company_id());
+CREATE POLICY tenant_scope ON public.own_companies USING (oih_security.is_owner() OR id = oih_security.company_id()) WITH CHECK (oih_security.is_owner() OR id = oih_security.company_id());
 ALTER TABLE public.entity_edges ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.entity_edges FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_scope ON public.entity_edges;
-CREATE POLICY tenant_scope ON public.entity_edges USING (own_company_id = oih_security.company_id()) WITH CHECK (own_company_id = oih_security.company_id());
+CREATE POLICY tenant_scope ON public.entity_edges USING (oih_security.is_owner() OR own_company_id = oih_security.company_id()) WITH CHECK (oih_security.is_owner() OR own_company_id = oih_security.company_id());
 ALTER TABLE public.telemetry_runs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.telemetry_runs FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_scope ON public.telemetry_runs;
-CREATE POLICY tenant_scope ON public.telemetry_runs USING (own_company_id = oih_security.company_id()) WITH CHECK (own_company_id = oih_security.company_id());
+CREATE POLICY tenant_scope ON public.telemetry_runs USING (oih_security.is_owner() OR own_company_id = oih_security.company_id()) WITH CHECK (oih_security.is_owner() OR own_company_id = oih_security.company_id());
 ALTER TABLE public.party_roles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.party_roles FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_scope ON public.party_roles;
-CREATE POLICY tenant_scope ON public.party_roles USING (own_company_id = oih_security.company_id()) WITH CHECK (own_company_id = oih_security.company_id());
+CREATE POLICY tenant_scope ON public.party_roles USING (oih_security.is_owner() OR own_company_id = oih_security.company_id()) WITH CHECK (oih_security.is_owner() OR own_company_id = oih_security.company_id());
 
 -- Views are recreated with explicit column lists (so re-runs stay idempotent after columns
 -- are added) and security_invoker = true: they run with the caller's permissions, so the

@@ -2,7 +2,7 @@
 
 Neon is the primary structured database. The repository (Markdown/YAML) stays the human-readable source of truth for policies and registry definitions; Neon holds structured, queryable records for search, scoring, relationships, and telemetry.
 
-Neon was chosen by the owner as the primary structured database. It is now **live**: project `org-intelligence-hub` (`dawn-paper-29377443`), region Singapore (`aws-ap-southeast-1`), PostgreSQL 17.12, database `neondb`, running schema v13 including the `ref_classification_codes` reference table (owner-reported). The repository schema (`db/neon-schema.sql`) is **v14**, which is not deployed; see section 15. The connection string is a secret and is never stored in this repository. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown, YAML, JSON, and SQL.
+Neon was chosen by the owner as the primary structured database. It is now **live**: project `org-intelligence-hub` (`dawn-paper-29377443`), region Singapore (`aws-ap-southeast-1`), PostgreSQL 17.12, database `neondb`, running schema v13 including the `ref_classification_codes` reference table (owner-reported). The repository schema (`db/neon-schema.sql`) is **v15**, which is not deployed; see section 15. The connection string is a secret and is never stored in this repository. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown, YAML, JSON, and SQL.
 
 ## 1. Create the Neon project (free tier)
 
@@ -125,23 +125,18 @@ See `policies/forecasting-and-calibration.md`.
 | `opportunities` | `lots` (jsonb array, default []), `decision_ids` (text[], default {}) |
 | `temporal_events`, `indicators`, `forecasts` | `notes` |
 
-### Tenant isolation (Row-Level Security)
+### Login-based Row-Level Security (schema v15)
 
-RLS is enabled and forced on `opportunities`, `decisions`, `projects`, `intelligence_notes`, `temporal_events`, `indicators`, `forecasts`, and `opportunity_awards`. Each has a `tenant_isolation` policy keyed on the session variable `app.own_company_id`.
+RLS is enabled and forced on the eight sensitive business tables and four additional scoped tables. Authentication uses the native PostgreSQL login (`session_user`), never a client-controlled `app.own_company_id` setting.
 
-```sql
-BEGIN;
-SET LOCAL app.own_company_id = 'OWN-BD-A';   -- the active own company; '__ADMIN__' for admin/migration roles
-SELECT forecast_id, own_company_id FROM v_open_forecasts;
-COMMIT;
-```
+- An owner-authorized login entered by the database administrator in `oih_security.owner_logins` can access rows attributed to **all** owned companies and unassigned rows, subject to its normal SQL privileges. This is the sole-human consolidated reporting path, not a user-per-company account.
+- An explicitly scoped service login in `oih_security.login_scope` can access only rows whose `own_company_id` matches its assigned company; for `intelligence_notes`, the array must equal its assigned company exactly. This deliberately does **not** allow shared multi-company or unassigned confidential records through scoped logins.
+- Unmapped logins fail closed. If a login appears in both mappings, owner privileges take precedence, so the owner must control mapping-table writes and grant them to no service account.
+- Native database authentication and permissions remain authoritative. `oih_security` functions use `SECURITY DEFINER` with a restricted search path. Never expose owner-mapping writes to service roles.
+- Views use `security_invoker = true`, preserving RLS. `BYPASSRLS` and superuser roles always bypass policies and must not be application identities.
+- Assign a distinct owner-authorized database login for consolidated access. Do not equate the default database/schema owner with a mapped application login or change production grants without separate review.
 
-- A row is visible when the session is `__ADMIN__`, or the row's `own_company_id` equals the session value (for `intelligence_notes`: the session value is in `own_company_ids`), or the row is shared (`own_company_id` IS NULL, or `own_company_ids` empty) **and** its `confidentiality_tier` is Public or Internal.
-- With no session variable set, only shared Public/Internal rows are visible.
-- Writes are checked with the same rule (`WITH CHECK`), so one company cannot insert or move rows into another company's scope.
-- `FORCE ROW LEVEL SECURITY` applies the policies to table owners too. Superusers and roles with `BYPASSRLS` always bypass RLS, so application roles must be neither.
-- The four views (`v_current_temporal_events`, `v_latest_indicators`, `v_open_forecasts`, `v_upcoming_renewals`) use `security_invoker = true` (PostgreSQL 15+), so they enforce the caller's policies instead of the view owner's.
-- The views are dropped and recreated with explicit column lists, so re-running the file stays idempotent after columns are added.
+The repository schema reflects the approved design; no production login has been registered or granted by this PR.
 
 ### Source-of-truth authority
 
@@ -167,10 +162,10 @@ All changes are additive and safe to re-run.
 - `ref_classification_crosswalks`: mappings between codes of different standards, with `mapping_type` (`exact`, `approximate`, `broader`, `narrower`, `split`, `merge`) and foreign keys to `ref_classification_codes`.
 - Seeded standards: full WCO HS 2022 (21 sections, chapters including reserved 77, headings, 6-digit subheadings) and full UN ISIC Rev. 4 (sections, divisions, groups, classes). Git spines: `catalog/classifications/`.
 
-## 15. Schema v14: authenticated tenant scope (in repository, not deployed)
+## 15. Schema v15: owner-consolidated access and company status compatibility (in repository, not deployed)
 
-- `db/neon-schema.sql` defines schema v14 for a new database. For an existing v13 database, `db/migrations/014-authenticated-tenant-scope.sql` applies the v13 to v14 upgrade.
-- v14 adds the `oih_security` schema with `oih_security.login_scope`, which maps each database login (`session_user`) to one `company_id`, and rewrites the `tenant_isolation` policies so they use that mapping instead of the client-set `app.own_company_id`. Unmapped logins see no scoped rows (fail closed). Additional `tenant_scope` policies cover `own_companies`, `entity_edges`, `telemetry_runs`, and `party_roles`.
-- CI (`.github/workflows/validate.yml`) loads the fresh v14 schema twice, runs `db/tests/tenant-isolation.sql`, and exercises the migration from the v13 baseline on a disposable PostgreSQL.
-- Status: v14 is in the repository and validated in CI only. Live Neon runs schema v13 (owner-reported). v14 deployment is not authorized or confirmed.
-- **Caveat to resolve before deploying v14:** `login_scope.login_name` is the primary key, so each database login maps to exactly one company. Under the single-owner model (`policies/security-approvals.md`), the owner needs consolidated access across all operating companies. Decide how the owner's login gets that consolidated view (for example an owner/admin path) before deploying v14. Deployment remains owner-controlled.
+- `db/neon-schema.sql` defines schema v15 for fresh databases. Existing owner-reported v13 databases use `db/migrations/014-authenticated-tenant-scope.sql` as a reviewed v13 → v15 compatibility upgrade; the migration filename is retained to preserve established CI references.
+- `oih_security.owner_logins` explicitly designates native PostgreSQL logins entitled to consolidated access. `oih_security.login_scope` retains strict single-company access for service logins. Neither trusts an arbitrary tenant GUC.
+- Company status now accepts `unknown` to match `schemas/company.schema.json` and `registry/companies.yaml`. Existing status values are retained. The legacy migration also replaces the earlier status check without deleting records.
+- SQL CI exercises the fresh schema twice, authenticates owner/scoped/unmapped role fixtures, and upgrades the immutable v13 baseline. A successful CI run is necessary before merge; it does not establish live Neon rollout readiness.
+- **Rollout gate:** live Neon is reported at v13; this PR does not execute a deployment. Before applying to production, obtain owner approval, inspect actual deployed schema and grants, choose an owner database login, back up data, stage/review login mapping and least-privilege grants, and test in a disposable copy. Never attach confidential documents or credentials to Git.
