@@ -59,3 +59,14 @@ class IdentifierTests(unittest.TestCase):
         errors = validate(bad,self.expected,SPEC)
         self.assertTrue(any("duplicate UID or alias" in x for x in errors))
         self.assertTrue(any("parent" in x for x in errors))
+
+    def test_move_back_to_prior_path(self):
+        moved = copy.deepcopy(self.ledger)
+        row = resolve(moved,"native-a")
+        row["previous_locators"].append("file:a")
+        row["locator"] = "file:b"
+        returned = copy.deepcopy(moved)
+        row = resolve(returned,"native-a")
+        row["previous_locators"].append("file:b")
+        row["locator"] = "file:a"
+        self.assertEqual([],validate(returned,self.expected,SPEC,moved))

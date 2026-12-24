@@ -132,8 +132,6 @@ def validate(ledger, expected, spec, previous=None):
             if loc in active:
                 errors.append(f"duplicate active locator {loc}")
             active[loc] = row
-        if row["locator"] in row["previous_locators"]:
-            errors.append(f"current locator in history {uid}")
     try:
         lookup = index(rows)
         for loc in active:
@@ -145,11 +143,14 @@ def validate(ledger, expected, spec, previous=None):
         errors.append(f"missing identity {loc}")
     for loc in sorted(set(active) - set(expected)):
         errors.append(f"stale identity {loc}; review move/retirement")
+    prior_uids = {r["uid"] for r in previous["entries"]} if previous else set()
     for loc in set(active) & set(expected):
         row, obj = active[loc], expected[loc]
         match = UID.fullmatch(row["uid"])
         if match and match.group(2) != obj["type"]:
             errors.append(f"wrong type {loc}")
+        if match and row["uid"] not in prior_uids and previous is not None and match.group(3) != obj["scope"]:
+            errors.append(f"wrong allocation scope {loc}")
         if not set(obj["aliases"]).issubset(row["aliases"]):
             errors.append(f"missing source alias {loc}")
         parent = active.get(obj["parent"]) if obj["parent"] else None
