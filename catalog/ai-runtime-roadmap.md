@@ -1,0 +1,31 @@
+# AI runtime architecture and delivery roadmap
+
+Status: proposed implementation roadmap; not an operational runtime.
+
+## Architecture and adoption
+Retain the vendor-neutral policy/context hub and existing ports. Governance applies across knowledge (canonical entities, documents, relationships), intelligence (retrieval, forecasting, models), application (skills), workflow (orchestration), and infrastructure. Add runtime modules only alongside tested behavior; no empty scaffold or new server required. Existing policies prevail. Native permissions and owner approvals remain mandatory; no custom IAM, production deployment or paid service without approval.
+
+## Delivery gates
+For each substantial change, record intent, spec, plan, test/eval results, review, deployment record and production signals in Git/Linear. Small changes may use the PR and issue instead of separate files. Use failing focused tests before logic changes, then passing tests and existing validation CI. Record commit, model/skill versions and evidence. Deployment approval is separate from merge. Never treat valid JSON as proof of grounded reasoning.
+
+## Incremental work packages
+| Package | Proposed implementation surface | Acceptance evidence |
+|---|---|---|
+| Supply chain | .github/workflows/validate.yml, requirements-dev.txt | Verified immutable action and image references, dependency hashes, redacted full-history scan; no paid tooling assumed |
+| Sync and ingestion | runtime/ingestion, runtime/adapters | Synthetic source revisions, idempotent replay, checkpoint after success, retry and quarantine, confidentiality preservation |
+| Hybrid retrieval | runtime/retrieval | Section-aware chunks with document/page/version references; lexical and vector ranking with existing RRF; reject incompatible embeddings, stale policy and unauthorized content; abstain on no evidence |
+| Graph retrieval | runtime/retrieval | Canonical entity and edge resolution, bounded recursive SQL traversal, cycle handling, effective dates, evidence per edge; no unauthorized paths |
+| Orchestration | runtime/orchestration | Sequential, supervisor, parallel and bounded generator-critic first; hierarchical and peer-to-peer only when justified; deterministic stop and escalation tests |
+| Approval | runtime/guardrails | Bind exact action, payload and scope to owner approval; deny missing, expired, changed or replayed approval; no production writes in tests |
+| Evaluations | evals/, scripts/ | Executable synthetic replay for prompt injection, policy freshness, grounding and trajectory; independent evaluator for model outputs; retain existing retrieval targets |
+| Recovery | runtime/observability, runtime/recovery | Redacted run IDs, latency, cost, errors, bounded retries, checkpoint recovery and reconciliation tests |
+| Onboarding | registry/, registers/ | Owner-confirmed records, canonical IDs, provenance and confidentiality; no invented data |
+
+## Agent contract
+Specify objective, context, input/output, allowed tools, approval boundary, budget, retries, stop condition, verifier and escalation. Existing five human-AI execution modes remain distinct from orchestration topology. Prefer single-agent or deterministic pipelines when sufficient. No unrestricted autonomous decisions. Store context in authorized ecosystem sources, not vendor memory.
+
+## Retrieval and model choices
+Use Neon full-text search and pgvector first; full-text ranking is not BM25. Add graph traversal using existing relationship tables only after access and provenance tests. Neo4j and LangGraph are optional candidates, not dependencies. Model routing, prompt/context optimization and caching precede fine-tuning or distillation. WebLLM is an optional local adapter subject to device, network, licensing, privacy and quality assessment. No new vendor adoption implied.
+
+## Source concepts
+Owner-supplied nine reference images: GenAI project layout; GraphRAG; layered AI delivery; six multi-agent patterns; agentic AI; distillation; RAG; artifact-driven ADLC; WebLLM. Adapted as engineering recommendations, not independently verified product claims. Existing retrieval, portability, orchestration and evaluation policies remain authoritative.
