@@ -1,5 +1,7 @@
 # Framework: Prompt Intake
 
+version: 1.0
+
 Standard parsing for any incoming request, email, or document, before acting. Domain-neutral. Complements `policies/intake-workflow.md`.
 
 ## 1. Extract

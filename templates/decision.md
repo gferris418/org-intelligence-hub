@@ -70,3 +70,14 @@ _Older decision replaced by this one (`supersedes_decision_id`), if any. The old
 ## Outcome
 
 _Fill in when known._
+
+## Approval packet (for approval requests)
+
+| Item | Content |
+|---|---|
+| Proposed action | |
+| Impact | |
+| Top 3 evidence items | 1. (provenance tier) · 2. (provenance tier) · 3. (provenance tier) |
+| Policy checks passed | |
+| Target record version / updated_at at request | |
+| Re-checked unchanged before execution | yes / no / not delayed |

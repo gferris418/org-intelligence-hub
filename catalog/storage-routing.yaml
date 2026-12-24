@@ -102,3 +102,24 @@ source_of_truth:
   vault_sole_authority:
     data:
       - "Credentials and secrets (pointers only in this repository)"
+
+# Workspace layout contract: folder blueprint, hub-card frontmatter, and discovery rules.
+workspace_layout:
+  policy: policies/workspace-layout.md
+  git_obsidian_graphify:
+    store: "GitHub org-intelligence-hub"
+    formats: [".md (YAML frontmatter)", ".yaml", ".json", ".html"]
+    visualization: "Local clone opened as an Obsidian Vault and/or indexed by Graphify; zero runtime."
+    hub_card_fields: [id, own_company_id, department_owners, status, stage, security_classification, sharepoint_folder, related_entities]
+    wikilinks: "related_entities uses Obsidian [[...]] wikilinks; Graphify parses them as graph edges."
+  sharepoint:
+    store: "Microsoft 365 SharePoint (Business Basic)"
+    sync: "OneDrive desktop client; opened in native desktop apps on demand"
+    root_per_company: "SharePoint / <OWN-COMPANY-SLUG>/"
+    folders:
+      departments: "01-Departments/{Marketing,Operations,Finance,HR,Legal-Compliance}"
+      opportunities: "02-Opportunities/OPP-YYYY-NNN_<short-slug>/{01-RFP-and-Tender-Docs,02-Supplier-Quotes,03-Working-Sheets-and-Models,04-Submission-Package}"
+      active_projects: "03-Active-Projects/PRJ-YYYY-NNN_<short-slug>/{01-Contract-and-Award,02-Technical-and-Drawings,03-Procurement-and-Suppliers,04-Finance-LC-and-Invoices,05-Delivery-and-Acceptance,06-Correspondence-Archive}"
+      archive: "04-Archive/ (closed or lost opportunities and completed projects keep their canonical-ID folder)"
+    win_to_delivery: "When an OPP-* is won, link or copy its folder into 03-Active-Projects/PRJ-* and record origin_opportunity_id (PRJ opportunity_id) in Git."
+    sensitivity: "Raw Confidential-NDA, Restricted, HR, and Finance files stay in scoped SharePoint folders; Git holds only the sanitized card and sharepoint_folder pointer."

@@ -50,3 +50,17 @@ _Proposed changes to policies, the scoring rubric, templates, taxonomy, or subsc
 
 | Proposal | Target file | Reason | Status |
 |---|---|---|---|
+
+## Flagged output (Andon)
+
+Any human or agent may flag a wrong output. Fill this section when the lesson comes from a flagged output.
+
+| Field | Value |
+|---|---|
+| Flagged by | human / agent (name or role) |
+| Flagged output | link or ID of the answer, note, score, or record |
+| Reason for the flag | |
+| Root cause | glossary / skill / policy / other |
+| Root-cause fix | target file and pull request |
+| Replay verification | pass / fail, date, commit SHA |
+| Permanent eval case | `evals/cases/<case>/case.md` |

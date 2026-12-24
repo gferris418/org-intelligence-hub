@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-24 (Asia/Dhaka)
-Updated by: Grok (visual design and ontology upgrades)
+Updated by: Grok (workspace layout and eval upgrades)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -35,15 +35,15 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Recent changes
 
-- Platform assessment framework and GitHub assessment merged into `main` (PR #18).
 - Core stack assessments (Microsoft 365, Neon, Cloudflare, Linear, HubSpot) merged into `main` (PR #19).
 - Vercel and Replit assessments merged into `main` (PR #20).
 - Unified integration blueprint merged into `main` (PR #21).
-- Visual design framework, diagrams, and ontology upgrades on branch `frameworks/visual-design-and-ontology-upgrades` (not yet merged): on-demand `frameworks/visual-design.md` and `diagrams/`, decision-audit replay case, "No Direct Line to Production" rule, unsupervised pattern mapping, schema v12 embedding metadata.
+- Visual design framework, diagrams, and ontology upgrades merged into `main` (PR #22).
+- Workspace layout and eval upgrades prepared on branch `ops/workspace-layout-and-eval-upgrades` (not yet merged): on-demand `policies/workspace-layout.md`, `frameworks/adversarial-review.md`, weekly Gemba Walk, broader eval coverage, Andon flagged-output loop, approval packets.
 
 ## Active work
 
-- Branch `frameworks/visual-design-and-ontology-upgrades` awaiting owner review. Initial platform assessment queue complete (8 assessments).
+- Branch `ops/workspace-layout-and-eval-upgrades` awaiting owner review. Initial platform assessment queue complete (8 assessments).
 
 ## Open questions / next decisions
 
@@ -58,4 +58,4 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Next steps
 
-- Owner reviews `frameworks/visual-design-and-ontology-upgrades` and the open questions above.
+- Owner reviews `ops/workspace-layout-and-eval-upgrades` and the open questions above.

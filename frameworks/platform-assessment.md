@@ -1,5 +1,7 @@
 # Platform & Stack Integration Assessment Framework
 
+version: 1.0
+
 On-demand framework. It is **not** loaded during the cold-start boot sequence; read it only when assessing, adding, upgrading, or retiring a platform or integration.
 
 It turns four established practices into one repeatable workflow for evaluating any platform in the stack (for example GitHub, Microsoft 365, Neon, Cloudflare, Linear, HubSpot, Vercel, or Replit):

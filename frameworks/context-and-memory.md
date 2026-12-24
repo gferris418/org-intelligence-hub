@@ -1,5 +1,7 @@
 # Framework: Ecosystem-Only Context and Zero-Vendor-Memory Policy
 
+version: 1.0
+
 Core invariant: **no durable fact lives in an AI assistant's private memory.** Every durable fact, rule, preference, active state, decision, entity, forecast, and handoff lives in its canonical ecosystem location. Any fresh model with zero prior chat context must be able to boot from the repository and work identically.
 
 ## 1. Rules

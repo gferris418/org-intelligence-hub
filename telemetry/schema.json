@@ -388,29 +388,34 @@
         "null"
       ],
       "additionalProperties": false,
-      "description": "Optional commercial-performance metrics for the period (360-degree commercial intelligence: upstream hypotheses through post-award outcomes).",
+      "description": "Optional commercial-performance metrics for the period (360-degree commercial intelligence: upstream hypotheses through post-award outcomes). Metric tree: north star = realized_value and win_rate; functional = pipeline_value, bids_submitted, awards_won, awards_lost; granular = hypotheses_created, hypotheses_converted_to_solicitation, median_cycle_days_to_award (see policies/learning-loop.md, section 7).",
       "properties": {
         "hypotheses_created": {
           "type": "integer",
           "minimum": 0,
-          "description": "Upstream opportunities created at signal, hypothesis, or pre_solicitation stage"
+          "description": "Upstream opportunities created at signal, hypothesis, or pre_solicitation stage",
+          "x-metric-level": "granular"
         },
         "hypotheses_converted_to_solicitation": {
           "type": "integer",
           "minimum": 0,
-          "description": "Upstream opportunities that reached a formal solicitation (intake or later)"
+          "description": "Upstream opportunities that reached a formal solicitation (intake or later)",
+          "x-metric-level": "granular"
         },
         "bids_submitted": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "x-metric-level": "functional"
         },
         "awards_won": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "x-metric-level": "functional"
         },
         "awards_lost": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "x-metric-level": "functional"
         },
         "win_rate": {
           "type": [
@@ -419,7 +424,8 @@
           ],
           "minimum": 0,
           "maximum": 1,
-          "description": "awards_won / (awards_won + awards_lost); null if no decided awards"
+          "description": "awards_won / (awards_won + awards_lost); null if no decided awards",
+          "x-metric-level": "north_star"
         },
         "reporting_currency": {
           "type": [
@@ -435,7 +441,8 @@
             "null"
           ],
           "minimum": 0,
-          "description": "Value of open opportunities in reporting_currency"
+          "description": "Value of open opportunities in reporting_currency",
+          "x-metric-level": "functional"
         },
         "realized_value": {
           "type": [
@@ -443,7 +450,8 @@
             "null"
           ],
           "minimum": 0,
-          "description": "Awarded value won in reporting_currency"
+          "description": "Awarded value won in reporting_currency",
+          "x-metric-level": "north_star"
         },
         "pipeline_value_usd": {
           "type": [
@@ -459,7 +467,8 @@
             "null"
           ],
           "minimum": 0,
-          "description": "Median days from opportunity creation (or solicitation) to award"
+          "description": "Median days from opportunity creation (or solicitation) to award",
+          "x-metric-level": "granular"
         }
       }
     }

@@ -40,3 +40,31 @@ Question whether the current rules and assumptions are right:
 - Agents prepare the review and propose changes; they do not apply them on their own.
 - Every resulting change ships as an **owner-approved pull request**.
 - Every resulting change is logged as a decision in `registers/decisions/` with `decision_type: policy_change` (`templates/decision.md`), including the evidence and the review it came from.
+
+## 6. Weekly Gemba Walk on real outputs
+
+- Once a week, sample real outputs (answers, intelligence notes, scores), **including ones that looked correct**.
+- Read each sampled output side by side against its sources.
+- Ask "why" for each gap until the cause is fixable: a glossary or taxonomy term, a skill step, or a policy.
+- Turn each finding into a permanent replay case in `evals/cases/`, and feed proposed fixes into the governance in section 5.
+
+## 7. Consumers and the metric tree
+
+**Key consumers of the hub and the questions they ask:**
+
+| Consumer | Questions |
+|---|---|
+| Business owner | Which opportunities are worth pursuing? Where does the pipeline stall? Are forecasts calibrated? |
+| Pursuit and delivery staff | What is due next, and what is blocked? Which supplier quotes or documents are missing? |
+| AI assistants and personas | Which records are active, and what evidence supports them? Which slice is weak? |
+| Reviewers and approvers | What is waiting for approval, and did the target change since it was proposed? |
+
+**Metric tree for `commercial_performance`** (telemetry `telemetry/schema.json`):
+
+| Level | Metric | Answers |
+|---|---|---|
+| North star | `realized_value` (and `win_rate`) | Are we winning valuable work? |
+| Functional | `pipeline_value`, `bids_submitted`, `awards_won`, `awards_lost` | Is the pipeline healthy and converting? |
+| Granular | `hypotheses_created`, `hypotheses_converted_to_solicitation`, `median_cycle_days_to_award` | Which stage stalls, and how long does the cycle take? |
+
+Report metrics per dimension slice (`own_company_id`, `country_code`, `domain`) where data allows, so totals do not hide weak slices.
