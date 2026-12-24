@@ -1,17 +1,52 @@
 \set ON_ERROR_STOP on
 BEGIN;
+CREATE ROLE oih_test_a NOLOGIN;
+CREATE ROLE oih_test_b NOLOGIN;
 CREATE ROLE oih_test_unmapped NOLOGIN;
-GRANT SELECT ON public.opportunities TO oih_test_unmapped;
-SET SESSION AUTHORIZATION oih_test_unmapped;
-SELECT set_config('app.own_company_id', '__ADMIN__', true);
+INSERT INTO own_companies(id,name) VALUES ('OWN-BD-TEST-A','Test A'),('OWN-BD-TEST-B','Test B');
+INSERT INTO oih_security.login_scope VALUES ('oih_test_a','OWN-BD-TEST-A'),('oih_test_b','OWN-BD-TEST-B');
+INSERT INTO opportunities(id,title,own_company_id) VALUES ('OPP-9999-001','A','OWN-BD-TEST-A'),('OPP-9999-002','B','OWN-BD-TEST-B'),('OPP-9999-003','Unscoped',NULL);
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.opportunities TO oih_test_a,oih_test_b,oih_test_unmapped;
+SET SESSION AUTHORIZATION oih_test_a;
+SELECT set_config('app.own_company_id','__ADMIN__',true);
 DO $test$
 BEGIN
-  IF oih_security.company_id() IS NOT NULL THEN
-    RAISE EXCEPTION 'Unmapped login acquired company scope';
-  END IF;
-  IF EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'public' AND policyname = 'tenant_isolation' AND (qual LIKE '%current_setting%' OR with_check LIKE '%current_setting%')) THEN
-    RAISE EXCEPTION 'Tenant policy trusts mutable session configuration';
-  END IF;
+ IF (SELECT array_agg(id ORDER BY id) FROM opportunities) IS DISTINCT FROM ARRAY['OPP-9999-001'] THEN RAISE EXCEPTION 'A visibility failure'; END IF;
+ UPDATE opportunities SET title='blocked' WHERE id='OPP-9999-002';
+ IF FOUND THEN RAISE EXCEPTION 'Cross-tenant update'; END IF;
+ DELETE FROM opportunities WHERE id='OPP-9999-002';
+ IF FOUND THEN RAISE EXCEPTION 'Cross-tenant delete'; END IF;
+ BEGIN
+  INSERT INTO opportunities(id,title,own_company_id) VALUES ('OPP-9999-004','blocked','OWN-BD-TEST-B');
+  RAISE EXCEPTION 'Cross-tenant insert';
+ EXCEPTION WHEN insufficient_privilege THEN NULL;
+ END;
+ BEGIN
+  UPDATE opportunities SET own_company_id='OWN-BD-TEST-B' WHERE id='OPP-9999-001';
+  RAISE EXCEPTION 'Tenant reassignment';
+ EXCEPTION WHEN insufficient_privilege THEN NULL;
+ END;
+ INSERT INTO opportunities(id,title,own_company_id) VALUES ('OPP-9999-005','allowed','OWN-BD-TEST-A');
+ UPDATE opportunities SET title='updated' WHERE id='OPP-9999-005';
+ IF NOT FOUND THEN RAISE EXCEPTION 'Own update denied'; END IF;
+ DELETE FROM opportunities WHERE id='OPP-9999-005';
+ IF NOT FOUND THEN RAISE EXCEPTION 'Own delete denied'; END IF;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION oih_test_b;
+SELECT set_config('app.own_company_id','OWN-BD-TEST-A',true);
+DO $test$
+BEGIN
+ IF (SELECT array_agg(id ORDER BY id) FROM opportunities) IS DISTINCT FROM ARRAY['OPP-9999-002'] THEN RAISE EXCEPTION 'B visibility failure'; END IF;
+END
+$test$;
+RESET SESSION AUTHORIZATION;
+SET SESSION AUTHORIZATION oih_test_unmapped;
+SELECT set_config('app.own_company_id','__ADMIN__',true);
+DO $test$
+BEGIN
+ IF oih_security.company_id() IS NOT NULL OR EXISTS (SELECT 1 FROM opportunities) THEN RAISE EXCEPTION 'Unmapped login acquired scope'; END IF;
 END
 $test$;
 RESET SESSION AUTHORIZATION;
