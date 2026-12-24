@@ -30,3 +30,35 @@ Stage new intended files before discovery. Proposals emit a candidate ledger wit
 4. PHA-74: design reviewed Neon, SharePoint and Linear adapters and graph retrieval while preserving source-of-truth, native permissions and confidentiality. External writes remain separately gated.
 
 Do not mistake initial declared coverage for all external resources. See policies/identifier-governance.md and Linear PHA-71.
+
+
+## Open standards and open-source adoption register (PHA-75)
+
+Owner approved open-standards-first, open-source-preferred development on 2026-12-25. Evaluate mature releases against demonstrated needs; avoid duplicate authoritative schemas, speculative services, and unnecessary dependencies. Version checks below are dated 2026-12-25, not automatic update instructions.
+
+| Standard or framework | Status | Scope and decision |
+|---|---|---|
+| JSON Schema 2020-12 / jsonschema | Implemented | Existing validation remains authoritative. |
+| [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) | Internal pilot | Derived JSON-LD projection from the existing validated ledger. |
+| [SKOS](https://www.w3.org/TR/skos-reference/) | Partial pilot | Explicit sector/domain/industry taxonomy aliases map to Concept, notation and ConceptScheme. Do not infer broader/narrower/equivalence from containment or general aliases. |
+| [PROV-O](https://www.w3.org/TR/prov-o/) | Partial pilot | Each identity node links to a ledger-derived prov:Entity keyed by the SHA-256 of a deterministic JSON serialization. This is export provenance, not evidence of business facts. |
+| [RDFLib 7.6.0](https://pypi.org/project/rdflib/7.6.0/) | Dev/CI pilot | BSD-3-Clause, Python >=3.8.1. Local parse and SPARQL test for generated JSON-LD, not a graph service. Pin stable version; PyPI release lacks provenance attestation, so review package hashes/transitive dependencies and vulnerability results before runtime adoption. |
+| [LinkML 1.12.2](https://pypi.org/project/linkml/1.12.2/) | Evaluated on paper; deferred installation | Apache-2.0, Python >=3.10; YAML modelling and JSON Schema/RDF generation fit semantic modelling. Existing JSON Schema and Git remain authoritative; introducing a second editable model risks drift. Evaluate in an isolated branch with representative schema equivalence tests and dependency/licence audit before adoption. |
+| [DCAT 3](https://www.w3.org/TR/vocab-dcat-3/) | Planned | Map actual approved datasets/catalogue resources, not every UID indiscriminately. Require defined metadata, access constraints and source authority. |
+| [SHACL](https://www.w3.org/TR/shacl/) / pySHACL | Planned | Add graph constraints when graph-level invariants are required; compare against existing validator and test negative cases. |
+| Pydantic / NetworkX | Deferred | Introduce only if typed runtime or graph analysis requirements justify them. |
+| OpenLineage / OpenMetadata / OpenTelemetry | Deferred | Evaluate after real operational workloads and observability needs; avoid duplicating existing Git/Neon authority. |
+
+### Internal semantic projection
+
+```sh
+python scripts/validate_ids.py check
+python scripts/validate_ids.py semantic > /tmp/oih-identities.jsonld
+python -m unittest -v scripts/test_identifiers.py
+```
+
+The semantic command runs the existing inventory validation before printing the projection. It is read-only and does not allocate, mutate, publish or sync anything. The context is embedded, with no remote context retrieval; only locally generated data is parsed by RDFLib tests. Each ledger UID maps to one provisional IRI under the reserved `https://oih.invalid/` namespace. Do not use these IRIs as external production identifiers; a durable owner-controlled namespace and migration policy require explicit approval first. The graph has identifiers, status/type, recorded structural parent, provenance and explicit taxonomy notations; it omits raw locators, most aliases, business payloads and credentials. UIDs themselves may reveal internal mnemonics: treat the entire graph as internal metadata, do not commit generated exports or share them outside authorized storage. No identity mapping grants access.
+
+### Adoption gates
+
+Record source, release/version, licence, maintenance, security and compatibility review; identify the problem and source-of-truth boundary; prove the feature on isolated fixtures with positive/negative tests; pin direct dependencies and review transitive dependency risks; obtain owner approval through a green PR before adoption. LinkML prototype must generate schemas preserving required fields, nullability, cardinality, patterns and immutable UID semantics without changing the existing ledger. DCAT and SHACL must have a real catalogue/graph consumer and testable constraints. External adapter deployment and production writes remain separately gated. No claim of standards certification or full semantic coverage.

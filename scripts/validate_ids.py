@@ -235,6 +235,58 @@ def resolve(ledger, key):
     return result or matches[0]
 
 
+def semantic_projection(ledger):
+    """Deterministic INTERNAL pilot; no payloads, raw aliases or path locators.
+
+    The .invalid IRI namespace is intentionally non-production. The source
+    entity identifies a canonical JSON serialization of the ledger, not a
+    claimed Git commit, business fact or external source.
+    """
+    import hashlib
+
+    base = "https://oih.invalid/"
+    digest = hashlib.sha256(json.dumps(
+        ledger, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")).hexdigest()
+    source = base + "ledger/sha256/" + digest
+    graph = [{"@id": source, "@type": ["prov:Entity"],
+              "dcterms:identifier": "sha256:" + digest}]
+    schemes = set()
+    for row in sorted(ledger["entries"], key=lambda r: r["uid"]):
+        kind = UID.fullmatch(row["uid"]).group(2)
+        node = {"@id": base + "id/" + row["uid"],
+                "@type": ["oih:ManagedIdentity"],
+                "dcterms:identifier": row["uid"],
+                "oih:objectType": kind,
+                "oih:status": row["status"],
+                "prov:wasDerivedFrom": {"@id": source}}
+        if row["parent_uid"] is not None:
+            node["dcterms:isPartOf"] = {"@id": base + "id/" + row["parent_uid"]}
+        if kind == "TAX":
+            tax = [re.fullmatch(r"taxonomy:(sectors|domains|industries):([a-z0-9]+(?:-[a-z0-9]+)*)", alias)
+                   for alias in row["aliases"]]
+            tax = [match for match in tax if match]
+            if len(tax) > 1:
+                raise ValueError("ambiguous taxonomy mapping: " + row["uid"])
+            if tax:
+                dimension, slug = tax[0].groups()
+                scheme = base + "scheme/" + dimension
+                schemes.add(scheme)
+                node["@type"].append("skos:Concept")
+                node["skos:notation"] = slug
+                node["skos:inScheme"] = {"@id": scheme}
+        graph.append(node)
+    graph.extend({"@id": scheme, "@type": ["skos:ConceptScheme"]}
+                 for scheme in sorted(schemes))
+    return {"@context": {
+        "@version": 1.1,
+        "oih": base + "vocab/",
+        "dcterms": "http://purl.org/dc/terms/",
+        "prov": "http://www.w3.org/ns/prov#",
+        "skos": "http://www.w3.org/2004/02/skos/core#",
+    }, "@graph": graph}
+
+
 def baseline(root, ref):
     if not ref:
         return None
@@ -247,7 +299,7 @@ def baseline(root, ref):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["check","propose","resolve"])
+    parser.add_argument("command", choices=["check","propose","resolve","semantic"])
     parser.add_argument("key", nargs="?")
     parser.add_argument("--base-ref")
     args = parser.parse_args()
@@ -267,6 +319,9 @@ def main():
         if errors:
             print("\n".join(errors), file=sys.stderr)
             return 1
+        if args.command == "semantic":
+            print(json.dumps(semantic_projection(ledger), indent=2))
+            return 0
         print(f"IDENTIFIERS OK: {len(expected)} active locators; {len(ledger['entries'])} lifetime allocations")
         return 0
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError,

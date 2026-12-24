@@ -141,3 +141,22 @@ class SemanticExportTests(unittest.TestCase):
         self.assertEqual("maritime",node["skos:notation"])
         self.assertEqual({"@id":"https://oih.invalid/scheme/domains"},node["skos:inScheme"])
         self.assertNotIn("skos:Concept",nodes["https://oih.invalid/id/"+resolve(ledger,"file:a")["uid"]]["@type"])
+
+
+    def test_rdflib_parses_projection_and_queries_parent(self):
+        import json
+        from rdflib import Graph, URIRef, Literal
+        from rdflib.namespace import DCTERMS, RDF, SKOS
+        from scripts.validate_ids import semantic_projection
+        ledger = propose(EMPTY,{"dir:.":ROOT,"file:a":FILE},SPEC)
+        projection = semantic_projection(ledger)
+        self.assertEqual(projection,semantic_projection(ledger))
+        graph = Graph().parse(data=json.dumps(projection),format="json-ld")
+        root = URIRef("https://oih.invalid/id/"+resolve(ledger,"dir:.")["uid"])
+        child = URIRef("https://oih.invalid/id/"+resolve(ledger,"file:a")["uid"])
+        self.assertIn((child,DCTERMS.isPartOf,root),graph)
+        self.assertIn((child,DCTERMS.identifier,Literal(resolve(ledger,"file:a")["uid"])),graph)
+        rows = list(graph.query("SELECT ?child WHERE { ?child <http://purl.org/dc/terms/isPartOf> ?parent . }",
+                                initBindings={"parent":root}))
+        self.assertEqual([child],[row.child for row in rows])
+        self.assertNotIn((child,RDF.type,SKOS.Concept),graph)
