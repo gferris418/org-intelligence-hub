@@ -1,5 +1,5 @@
 -- org-intelligence-hub: Neon (Serverless Postgres + pgvector) schema
--- Schema version: 6 (adds org_type, parent_org_id, unit_type, and influence_type)
+-- Schema version: 7 (adds intelligence note metadata subtypes, rights, provenance, and deduplication lineage)
 -- Apply to a fresh Neon database (see db/README.md):
 --   psql "$DB_PRIMARY_URL" -f db/neon-schema.sql
 -- The connection string is a secret: keep it in GitHub Secrets / local .env only.
@@ -265,6 +265,26 @@ CREATE TABLE IF NOT EXISTS intelligence_notes (
     classification_status  text NOT NULL DEFAULT 'classified' CHECK (classification_status IN ('classified', 'unclassified')),
     retention_class        text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d')),
     confidentiality_tier   text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted')),
+    -- v7 metadata: descriptive / structural / administrative
+    language               text CHECK (language IS NULL OR language ~ '^[a-z]{2}$'),   -- ISO 639-1, e.g. en, bn
+    mime_type              text,
+    page_count             integer CHECK (page_count IS NULL OR page_count >= 0),
+    content_hash           text CHECK (content_hash IS NULL OR content_hash ~ '^[a-f0-9]{64}$'),   -- SHA-256 of normalized content, lowercase hex
+    rights_status          text DEFAULT 'unknown' CHECK (rights_status IN ('public', 'licensed', 'confidential', 'unknown')),
+    attachments            jsonb DEFAULT '[]'::jsonb,   -- [{name, mime_type, storage_uri, content_hash}]
+    -- v7 provenance
+    publisher              text,
+    author                 text,
+    dateline               text,
+    article_type           text CHECK (article_type IS NULL OR article_type IN ('breaking_news', 'report', 'tender_notice', 'official_release', 'analysis', 'opinion', 'correspondence', 'other')),
+    source_role            text CHECK (source_role IS NULL OR source_role IN ('primary', 'secondary')),
+    canonical_url          text,
+    -- v7 deduplication and correction lineage
+    duplicate_of           text,            -- NOTE id of the canonical copy (near-duplicates); not itself
+    supersedes_note_id     text,            -- NOTE id this update/correction/retraction replaces; not itself
+    correction_note        text,
+    CONSTRAINT intelligence_notes_duplicate_of_not_self CHECK (duplicate_of IS NULL OR duplicate_of <> id),
+    CONSTRAINT intelligence_notes_supersedes_not_self CHECK (supersedes_note_id IS NULL OR supersedes_note_id <> id),
     search_vector          tsvector GENERATED ALWAYS AS (
                                to_tsvector('simple', coalesce(title, '') || ' ' || coalesce(summary, '') || ' ' || coalesce(body_markdown, ''))
                            ) STORED,
@@ -490,6 +510,61 @@ CREATE INDEX IF NOT EXISTS own_companies_org_type_idx ON own_companies (org_type
 CREATE INDEX IF NOT EXISTS entities_parent_org_idx ON entities (parent_org_id);
 CREATE INDEX IF NOT EXISTS entities_org_type_idx ON entities (org_type);
 CREATE INDEX IF NOT EXISTS party_roles_influence_type_idx ON party_roles (influence_type);
+
+
+-- ---------------------------------------------------------------------------
+-- v7: intelligence note metadata subtypes, rights, provenance, and deduplication lineage.
+-- Safe to re-run. Columns are added if missing; constraints are added only if absent.
+-- Lookup indexes are intentionally NOT unique: different own companies may hold
+-- separate notes for the same public URL or content (cross-company isolation).
+-- ---------------------------------------------------------------------------
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS language text;
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS mime_type text;
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS page_count integer;
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS content_hash text;
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS rights_status text DEFAULT 'unknown';
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS attachments jsonb DEFAULT '[]'::jsonb;
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS publisher text;
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS author text;
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS dateline text;
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS article_type text;
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS source_role text;
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS canonical_url text;
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS duplicate_of text;
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS supersedes_note_id text;
+ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS correction_note text;
+
+DO $$
+DECLARE
+    c record;
+BEGIN
+    FOR c IN
+        SELECT * FROM (VALUES
+            ('intelligence_notes_language_check', $def$CHECK (language IS NULL OR language ~ '^[a-z]{2}$')$def$),
+            ('intelligence_notes_page_count_check', $def$CHECK (page_count IS NULL OR page_count >= 0)$def$),
+            ('intelligence_notes_content_hash_check', $def$CHECK (content_hash IS NULL OR content_hash ~ '^[a-f0-9]{64}$')$def$),
+            ('intelligence_notes_rights_status_check', $def$CHECK (rights_status IN ('public', 'licensed', 'confidential', 'unknown'))$def$),
+            ('intelligence_notes_article_type_check', $def$CHECK (article_type IS NULL OR article_type IN ('breaking_news', 'report', 'tender_notice', 'official_release', 'analysis', 'opinion', 'correspondence', 'other'))$def$),
+            ('intelligence_notes_source_role_check', $def$CHECK (source_role IS NULL OR source_role IN ('primary', 'secondary'))$def$),
+            ('intelligence_notes_duplicate_of_not_self', $def$CHECK (duplicate_of IS NULL OR duplicate_of <> id)$def$),
+            ('intelligence_notes_supersedes_not_self', $def$CHECK (supersedes_note_id IS NULL OR supersedes_note_id <> id)$def$)
+        ) AS t(con, def)
+    LOOP
+        IF NOT EXISTS (
+            SELECT 1 FROM pg_constraint
+            WHERE conname = c.con AND conrelid = 'intelligence_notes'::regclass
+        ) THEN
+            EXECUTE format('ALTER TABLE intelligence_notes ADD CONSTRAINT %I %s', c.con, c.def);
+        END IF;
+    END LOOP;
+END
+$$;
+
+CREATE INDEX IF NOT EXISTS intelligence_notes_content_hash_idx ON intelligence_notes (content_hash) WHERE content_hash IS NOT NULL;
+CREATE INDEX IF NOT EXISTS intelligence_notes_canonical_url_idx ON intelligence_notes (canonical_url) WHERE canonical_url IS NOT NULL;
+CREATE INDEX IF NOT EXISTS intelligence_notes_duplicate_of_idx ON intelligence_notes (duplicate_of) WHERE duplicate_of IS NOT NULL;
+CREATE INDEX IF NOT EXISTS intelligence_notes_supersedes_idx ON intelligence_notes (supersedes_note_id) WHERE supersedes_note_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS intelligence_notes_rights_status_idx ON intelligence_notes (rights_status);
 
 COMMIT;
 

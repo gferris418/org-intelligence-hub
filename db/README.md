@@ -40,7 +40,7 @@ Tables:
 | `entity_edges` | Relationships between objects (knowledge graph) |
 | `opportunities` | `OPP-*` pursuit records |
 | `projects` | `PRJ-*` won projects |
-| `intelligence_notes` | Normalized emails, articles, tenders, documents |
+| `intelligence_notes` | Normalized emails, articles, tenders, documents; optional metadata subtypes, rights, source provenance, and deduplication/correction lineage (schema v7) |
 | `decisions` | Decision Ontology records |
 | `telemetry_runs` | Agent/automation run logs and lean metrics |
 | `people` | Canonical person identities (`PER-*`), Party-Role pattern |

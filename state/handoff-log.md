@@ -76,3 +76,10 @@ Format:
 - Files touched: added `registry/taxonomy.yaml`, `schemas/taxonomy.schema.json`; updated `schemas/README.md`, `registry/buyers.yaml`, `registry/products.yaml`, `registry/suppliers.yaml`, `registry/companies.yaml`, `catalog/subscriptions.yaml`, `policies/information-science.md`, `policies/agent-operations.md`, `AGENTS.md`, `README.md`, `evals/README.md`, `telemetry/schema.json`, `scripts/validate.py`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: multi-word tags such as "maritime security" were normalized to kebab-case slugs (`maritime-security`) so tags match canonical slugs; the old spellings are aliases. `unclassified` is seeded as `provisional`. The dimension-tag check also covers `catalog/subscriptions.yaml`. `proposed_tags`, `classified_by`, `classification_confidence`, and `needs_review` are documented as optional fields; no records use them yet.
 - Open items: See `state/current.md` → Open questions / next decisions.
+
+## 2026-12-24 13:29 — Grok
+
+- Summary: Added metadata subtypes and rights, source provenance, and deduplication/correction lineage for intelligence notes, following the audit of information-science articles. Prepared on branch `schema/metadata-provenance-dedup`, based on `main` (`d45bc12`, PR #6 merged).
+- Files touched: updated `policies/information-science.md`, `policies/agent-operations.md`, `templates/intelligence-note.md`, `db/neon-schema.sql`, `db/README.md`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: `intelligence_notes.id` is `text`, so `duplicate_of` and `supersedes_note_id` are `text`. Indexes on `content_hash` and `canonical_url` are non-unique lookup indexes because different own companies may hold separate notes for the same public source; deduplication is scoped per own company. `duplicate_of`/`supersedes_note_id` have no foreign key, matching `parent_org_id`. No new CI check was added because intelligence notes are Markdown records without a schema.
+- Open items: See `state/current.md` → Open questions / next decisions.
