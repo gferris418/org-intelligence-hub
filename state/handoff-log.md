@@ -179,3 +179,10 @@ Format:
 - Files touched: added `catalog/assessments/microsoft-365.md`, `catalog/assessments/neon.md`, `catalog/assessments/cloudflare.md`, `catalog/assessments/linear.md`, `catalog/assessments/hubspot.md`; updated `catalog/platforms.md`, `catalog/platform-capabilities.yaml`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: HubSpot is a bridge only; the Git registry and registers stay the entity and opportunity masters. Power Automate premium boundary confirmed: HTTP, PostgreSQL, and SQL Server connectors are Premium. Scorecards are proposals; no `DEC-*` record created.
 - Open items: Confirm the HubSpot subscription tier and pricing model; decide the Microsoft 365 mailbox sync scope. See `state/current.md`.
+
+## 2026-12-24 16:26 (Asia/Dhaka, UTC+6) — Grok
+
+- Summary: Assessed the final two platforms in the initial queue, Vercel and Replit, with `frameworks/platform-assessment.md`. The initial platform assessment queue is now complete with 8 assessments. Prepared on branch `catalog/vercel-replit-assessments`, based on `main` (`8ec5d56`, PR #19 merged).
+- Files touched: added `catalog/assessments/vercel.md`, `catalog/assessments/replit.md`; updated `catalog/platforms.md`, `catalog/platform-capabilities.yaml`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: Vercel Hobby is rejected for commercial hub workloads because its Terms of Service limit it to personal or non-commercial use; Vercel Pro is deferred. Replit stays deprecated and rejected. Cloudflare Pages/Workers remains the dashboard and edge tier. Scorecards are proposals; no `DEC-*` record created.
+- Open items: Final integration design after the owner's review. See `state/current.md`.

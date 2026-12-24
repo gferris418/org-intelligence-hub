@@ -323,8 +323,46 @@ platforms:
     agent_guidance:
       - "Deprecated: Replit is replaced by Cloudflare Pages for dashboards. Do not propose Replit."
       - "For dashboards, first consider GitHub Actions artifacts, Cloudflare Pages, or static exports that fit current free tiers."
+      - "Full assessment: catalog/assessments/replit.md."
     verified_at: "2026-12-24"
     source_url:
       - "https://replit.com/pricing"
       - "https://docs.replit.com/billing/plans/starter-plan"
       - "https://docs.replit.com/billing/plans/replit-core"
+      - "https://docs.replit.com/cloud-services/deployments/about-deployments"
+      - "https://docs.replit.com/cloud-services/storage-and-databases/sql-database"
+
+  - id: PLAT-VERCEL
+    name: Vercel (assessed; not in use)
+    current_tier: "Not in use; assessed against the free Hobby plan"
+    status: optional
+    free_or_current_capabilities:
+      - feature: Hobby commercial use
+        limit: "Terms of Service: the Hobby plan may only be used for personal or non-commercial use; Vercel may remove Hobby deployments with or without notice"
+      - feature: Hobby included usage
+        limit: "Fast Data Transfer first 100 GB; CDN requests first 1,000,000; Function invocations first 1,000,000; Active CPU 4 CPU-hrs; 100 deployments per day; function maximum duration 300s. Exceeding a limit pauses that feature, in most cases for 30 days"
+      - feature: Cron Jobs
+        limit: "Hobby: 100 cron jobs per project, at most once per day, within the scheduled UTC hour. Pro: once per minute. Cron Jobs are marked legacy and will migrate to Schedules"
+      - feature: Blob and Global Config
+        limit: "Blob Hobby: 1 GB/month storage. Global Config Hobby: 1 store, 1 MB, first 50,000 reads and 250 writes"
+      - feature: Vercel MCP
+        limit: "Available on all plans; remote MCP with OAuth"
+    paid_tier_unlocks:
+      - tier: Pro
+        features:
+          - "Commercial use allowed; pay-as-you-go beyond monthly credit"
+          - "Function duration configurable up to 800s; cron jobs once per minute; 6,000 deployments per day"
+    upgrade_triggers:
+      - "A web app needs capabilities Cloudflare Pages/Workers cannot provide; evaluate Pro only, never Hobby, for commercial use"
+    agent_guidance:
+      - "Do not propose Vercel Hobby for commercial hub workloads; Cloudflare Pages/Workers is the dashboard and edge tier."
+      - "Full assessment: catalog/assessments/vercel.md."
+    verified_at: "2026-12-24"
+    source_url:
+      - "https://vercel.com/legal/terms"
+      - "https://vercel.com/docs/plans/hobby"
+      - "https://vercel.com/docs/cron-jobs/usage-and-pricing"
+      - "https://vercel.com/docs/vercel-blob/usage-and-pricing"
+      - "https://vercel.com/docs/global-config/global-config-limits"
+      - "https://vercel.com/docs/mcp/vercel-mcp"
+
