@@ -9,6 +9,8 @@ sector: null
 domain: null
 industry: null
 product_ids: []
+lots: []               # optional: one OPP per tender reference; list lots here unless scored, bid, or awarded independently
+                       # - {lot_no: 1, title: "<lot title>", product_ids: [PRD-...], estimated_value: null, currency: null}
 supplier_candidates: []
 tender_reference: null
 deadline: null         # date; record submission time and time zone in the Submission deadline row below

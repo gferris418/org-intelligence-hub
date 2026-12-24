@@ -70,6 +70,8 @@ Before ending a session (or switching to another assistant):
 
 These tags appear on registry entries, register records, templates, and SQL tables.
 
+**Relation vocabulary:** relationships between objects are semantic triples (subject -> predicate -> object) stored in `entity_edges`. Predicates come only from `registry/relations.yaml` (schema `schemas/relation.schema.json`); agents must not invent predicates and propose new ones through a pull request.
+
 **Classification governance:** `sector`, `domain`, and `industry` use canonical slugs from `registry/taxonomy.yaml` (schema `schemas/taxonomy.schema.json`). Agents never invent unapproved taxonomy slugs during intake; when no approved term fits they use `unclassified` and record the idea in `proposed_tags`. New terms are added only through a reviewed pull request. See `policies/information-science.md`, section 13.
 
 ## Two ontologies
@@ -118,7 +120,8 @@ org-intelligence-hub/
 │   ├── projects.yaml             # PRJ-* master index
 │   ├── people.yaml               # Canonical person identities (PER-*), Party-Role pattern
 │   ├── party-roles.yaml          # Time-bounded role assignments (ROLE-*)
-│   └── taxonomy.yaml             # Controlled vocabularies: sectors, domains, industries
+│   ├── taxonomy.yaml             # Controlled vocabularies: sectors, domains, industries
+│   └── relations.yaml            # Controlled relation vocabulary (predicates for entity_edges)
 ├── registers/
 │   ├── opportunities/            # OPP-* pursuit records (Markdown + frontmatter)
 │   ├── projects/                 # PRJ-* delivery workspaces

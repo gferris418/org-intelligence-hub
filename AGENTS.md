@@ -27,6 +27,7 @@ Load only the registry entries, records, and `knowledge/domains/` packs for that
 - **Operations:** apply `policies/agent-operations.md` (model routing, context trimming, reranking, output guardrails).
 - **Platform tiers:** before proposing new tools or invoking platform features, check `catalog/platform-capabilities.yaml`. Exhaust Free/Current-tier capabilities first, never assume a paid-only feature is available on a free account, and cite the exact `upgrade_triggers` entry if a paid feature is genuinely needed. Purchases and plan changes need owner approval.
 - **Classification:** tag `sector`, `domain`, and `industry` only with canonical slugs from `registry/taxonomy.yaml` (schema `schemas/taxonomy.schema.json`). Never invent unapproved taxonomy slugs during intake; if no approved term fits, use `unclassified` and record the idea in `proposed_tags`. New terms are added only through a reviewed pull request. See `policies/information-science.md`, section 13.
+- **Relations:** record relationships (subject -> predicate -> object) only with approved predicates from `registry/relations.yaml` (schema `schemas/relation.schema.json`). Never invent a predicate; propose new ones through a pull request.
 - **Canonical IDs:** resolve names to IDs in `registry/` (`OWN-*`, `ENT-BUY-*`, `ENT-SUP-*`, `PRD-*`, `OPP-*`, `PRJ-*`, `DEC-*`, `PER-*`, `ROLE-*`). Never invent IDs or create silent duplicates.
 - **Party-Role separation:** people are canonical identities in `registry/people.yaml` (`PER-*`, schema `schemas/person.schema.json`); roles are time-bounded assignments in `registry/party-roles.yaml` (`ROLE-*`, schema `schemas/party-role.schema.json`). When a role changes, keep the same `PER-*`, close the old role, and add a new `ROLE-*`; never duplicate a person or overwrite role history. See `policies/master-entity-registry.md`.
 - **Two Ontologies:**
@@ -69,6 +70,7 @@ Before ending or handing off:
 | Policies | `policies/` |
 | Canonical IDs, companies, people, and roles | `registry/` (incl. `registry/people.yaml`, `registry/party-roles.yaml`) |
 | Controlled taxonomy (sector, domain, industry slugs) | `registry/taxonomy.yaml` |
+| Controlled relation vocabulary (predicates) | `registry/relations.yaml` |
 | Records (opportunities, projects, decisions) | `registers/` |
 | Domain knowledge packs | `knowledge/domains/` |
 | Skills | `skills/` |
