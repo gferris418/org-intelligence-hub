@@ -54,3 +54,47 @@ Before a score or CEO recommendation is shown for a high-stakes decision, a sepa
 ## Output fields
 
 `own_company_id`, `country_code`, `domain`, `fit_score`, `rubric_version`, `focus_pack`, per-criterion `score` + `justification` + `sources`, `confidence`, `focus_status`, `evaluator_checked` (true/false).
+
+## Measurement scales and data types
+
+Every scored or measured value has a **scale type**. The scale decides which comparisons and arithmetic are valid. Domain-neutral.
+
+| Scale | Meaning | Valid operations | Examples in this hub |
+|---|---|---|---|
+| **Nominal** | Categories with no order | Count, match, group. Never average, sum, or rank. | `status`, `focus_status`, `org_type`, `article_type`, `source_role`, `rights_status`, dimension tags, canonical IDs |
+| **Ordinal** | Ordered categories; gaps between levels are not necessarily equal | Compare, rank, median, min/max. Use averages only with care and never present them as exact quantities. | Rubric criterion scores 0-5, `confidence` (`low` < `medium` < `high`), `confidentiality_tier`, `provenance_tier` |
+| **Interval** | Ordered numbers with equal gaps but no true zero | Difference, average. Ratios are not meaningful. | Dates and deadlines (differences in days are meaningful; "twice the date" is not), temperatures |
+| **Ratio** | Ordered numbers with equal gaps and a true zero | All arithmetic, including ratios and weighted sums, after units are normalized | `estimated_value` (with `currency`), quantities with units, durations (days until deadline), counts |
+
+### Scoring criteria
+
+| Criterion | Scale | Rule |
+|---|---|---|
+| Eligibility screen (pass/fail) | Nominal (binary) | Pass or fail only; never added into the fit score |
+| Focus fit | Ordinal 0-5 | Anchored definitions required (below) |
+| Technical capability fit | Ordinal 0-5 | Anchored definitions required |
+| Supplier access | Ordinal 0-5 | Anchored definitions required |
+| Buyer history & relationship | Ordinal 0-5 | Anchored definitions required |
+| Timeline feasibility | Ordinal 0-5 | Anchored definitions required; derived from a ratio value (days available) |
+| Commercial attractiveness | Ordinal 0-5 | Anchored definitions required; based on sourced ratio values (`estimated_value` + `currency`) |
+| Fit score (0-100) | Derived weighted aggregate | Treat as a ranking aid, not an exact measurement |
+| Confidence | Ordinal | `high`, `medium`, `low` |
+| Focus status | Nominal | `in_focus`, `out_of_focus`, `no_focus_list` |
+
+### Key tender and project fields
+
+| Field | Scale / type | Rule |
+|---|---|---|
+| `deadline`, submission deadlines | Interval (date/time) | Compare and compute days remaining; include an explicit time zone on tender submission deadlines |
+| `estimated_value` + `currency` | Ratio + nominal currency code | Compare or sum only within one currency, or after converting with an explicit FX rate and date |
+| `status` (opportunity, project) | Nominal | Count and filter only |
+| Start/end dates, durations | Interval / ratio (duration) | Durations may be summed; dates may only be differenced |
+| Quantities and specifications | Ratio with SI/ISO unit | Never store or compare bare numbers without a unit |
+
+### Rules
+
+- **Anchor ordinal scores before aggregating:** each 0-5 rubric score must follow written, anchored definitions (what 0, 1, 3, and 5 mean for that criterion), with a justification and sources. Only then may scores be combined with the weights into the fit score. Weighted aggregation of anchored ordinal scores is a ranking aid; do not read small differences as precise.
+- **Never average or sum nominal codes**, such as status values or category labels.
+- **Never sum or compare values across mixed currencies or mixed units** without normalizing first (explicit FX rate and date for currencies; unit conversion for units).
+- **Unknown is not zero:** a missing value is recorded as unknown and lowers confidence, as Step 2 states.
+- Data type, currency, unit, and timestamp formats: see `policies/information-science.md`, section 16.

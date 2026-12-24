@@ -83,3 +83,10 @@ Format:
 - Files touched: updated `policies/information-science.md`, `policies/agent-operations.md`, `templates/intelligence-note.md`, `db/neon-schema.sql`, `db/README.md`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: `intelligence_notes.id` is `text`, so `duplicate_of` and `supersedes_note_id` are `text`. Indexes on `content_hash` and `canonical_url` are non-unique lookup indexes because different own companies may hold separate notes for the same public source; deduplication is scoped per own company. `duplicate_of`/`supersedes_note_id` have no foreign key, matching `parent_org_id`. No new CI check was added because intelligence notes are Markdown records without a schema.
 - Open items: See `state/current.md` → Open questions / next decisions.
+
+## 2026-12-24 13:37 — Grok
+
+- Summary: Implemented measurement scales for scoring, ISO data types (currencies, units, timestamps), and hybrid search documentation (RRF, language-aware full-text search, deferred chunking). Prepared on branch `policy/scales-types-and-hybrid-search`, based on `main` (`fda3b8a`, PR #7 merged). The local copy already matched `main`.
+- Files touched: updated `policies/scoring-rubric.md`, `policies/information-science.md`, `policies/agent-operations.md`, `db/neon-schema.sql`, `db/README.md`, `templates/opportunity.md`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: `opportunities` is the only table with a `currency` column. No JSON Schema has a `currency` field, so no schema changed. The inline CHECK is named `opportunities_currency_iso4217` so fresh installs and upgrades end with the same single constraint. `opportunities.deadline` stays a `date`; the policy requires the submission time and time zone to be recorded in the opportunity record. Chunking is documented only, not created.
+- Open items: See `state/current.md` → Open questions / next decisions.

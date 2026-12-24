@@ -1,5 +1,5 @@
 -- org-intelligence-hub: Neon (Serverless Postgres + pgvector) schema
--- Schema version: 7 (adds intelligence note metadata subtypes, rights, provenance, and deduplication lineage)
+-- Schema version: 8 (adds ISO 4217 currency check on opportunities.currency)
 -- Apply to a fresh Neon database (see db/README.md):
 --   psql "$DB_PRIMARY_URL" -f db/neon-schema.sql
 -- The connection string is a secret: keep it in GitHub Secrets / local .env only.
@@ -170,7 +170,7 @@ CREATE TABLE IF NOT EXISTS opportunities (
     tender_reference   text,
     deadline           date,
     estimated_value    numeric,
-    currency           text,
+    currency           text CONSTRAINT opportunities_currency_iso4217 CHECK (currency IS NULL OR currency ~ '^[A-Z]{3}$'),   -- ISO 4217, e.g. USD, BDT, EUR
     focus_pack         text,
     focus_status       text CHECK (focus_status IN ('in_focus', 'out_of_focus', 'no_focus_list')),
     fit_score          numeric CHECK (fit_score BETWEEN 0 AND 100),
@@ -565,6 +565,23 @@ CREATE INDEX IF NOT EXISTS intelligence_notes_canonical_url_idx ON intelligence_
 CREATE INDEX IF NOT EXISTS intelligence_notes_duplicate_of_idx ON intelligence_notes (duplicate_of) WHERE duplicate_of IS NOT NULL;
 CREATE INDEX IF NOT EXISTS intelligence_notes_supersedes_idx ON intelligence_notes (supersedes_note_id) WHERE supersedes_note_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS intelligence_notes_rights_status_idx ON intelligence_notes (rights_status);
+
+
+-- ---------------------------------------------------------------------------
+-- v8: ISO 4217 currency codes. Safe to re-run; the constraint is added only if absent.
+-- opportunities.currency is the only currency column in this schema.
+-- ---------------------------------------------------------------------------
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'opportunities_currency_iso4217' AND conrelid = 'opportunities'::regclass
+    ) THEN
+        ALTER TABLE opportunities ADD CONSTRAINT opportunities_currency_iso4217
+            CHECK (currency IS NULL OR currency ~ '^[A-Z]{3}$');
+    END IF;
+END
+$$;
 
 COMMIT;
 

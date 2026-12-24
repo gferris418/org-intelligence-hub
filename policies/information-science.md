@@ -233,3 +233,20 @@ Rules:
 - **Updates, corrections, retractions:** store the new version as a new note with `supersedes_note_id` pointing to the earlier note and `correction_note` describing what changed. Never overwrite the earlier note, so the audit history stays readable. Later analysis uses the latest version and can still trace earlier ones.
 - `duplicate_of` and `supersedes_note_id` must not point to the note itself.
 - Deduplication is scoped per own company: different own companies may hold separate notes for the same public source, following the cross-company isolation rules (`policies/security-approvals.md`). Database indexes on `content_hash` and `canonical_url` are therefore lookup indexes, not unique constraints.
+
+## 16. Data types, currencies, units, and timestamps
+
+Domain-neutral formats for stored values, so records can be compared, summed, and searched reliably.
+
+| Kind | Format | Rule |
+|---|---|---|
+| Currency | ISO 4217, 3 uppercase letters (`^[A-Z]{3}$`), e.g. `USD`, `BDT`, `EUR` | Store every monetary amount together with its currency. Never sum or compare mixed currencies without an explicit FX rate and the date of that rate. |
+| Physical quantities | SI/ISO units (e.g. `km`, `kg`, `MHz`, `kW`) | Never store a bare number without an explicit unit. Convert to one unit before comparing. |
+| Dates | ISO 8601 `YYYY-MM-DD` | Use for calendar dates such as `effective_date`, `verified_at`, project start/end. |
+| Timestamps | ISO 8601 with time zone: `YYYY-MM-DDTHH:MM:SS±HH:MM` or `Z` | Required whenever the time of day matters. |
+| Tender submission deadlines | Date plus time and explicit time zone | Always record the time zone stated by the buyer (e.g. `2026-03-15T12:00:00+06:00`). If the source gives no time zone, record the source's stated zone as unknown and flag it; do not assume one. |
+
+Rules:
+- `opportunities.currency` is checked in the database (`CHECK (currency IS NULL OR currency ~ '^[A-Z]{3}$')`, schema v8).
+- `opportunities.deadline` is stored as a `date` in SQL; keep the exact submission time and time zone in the opportunity record (`templates/opportunity.md`) or the source note.
+- Report times to people in the relevant local time zone and name the zone.

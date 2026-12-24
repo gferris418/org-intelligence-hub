@@ -73,3 +73,11 @@ Dimension columns across tables: `own_company_id` (or `own_company_ids`), `count
 ## 7. Loading registry seed data (optional)
 
 After the schema is applied, `registry/*.yaml` entries can be loaded into `own_companies`, `entities`, and `entity_aliases`. Define the sync direction (YAML → Neon or Neon → YAML) before automating it; until then, YAML remains the human-readable registry.
+
+## 8. Hybrid search: RRF, language-aware full-text search, and chunking
+
+- **Indexes today:** generated `tsvector` columns with GIN indexes (full-text), trigram indexes (aliases and names), and `pgvector` `embedding` columns (semantic similarity). Full-text columns are generated with the `simple` configuration.
+- **Reciprocal Rank Fusion (RRF):** run full-text and vector searches separately, take the top candidates from each, and merge them by rank: `score(d) = sum over lists of 1 / (k + rank_in_list(d))`, default `k = 60`. RRF avoids comparing `ts_rank` scores with cosine distances, which are on different scales. Then apply the reranker (`policies/agent-operations.md`, section 2).
+- **Language-aware full-text search:** use `intelligence_notes.language`. For `en`, use `to_tsvector('english', ...)` / `websearch_to_tsquery('english', ...)` so words are stemmed. For `bn` (Bangla), other languages, mixed text, or unknown language, use `simple`. Changing a generated column's configuration needs a migration; until then, language-specific matching can use query-time expressions.
+- **Optional document chunking (deferred schema extension):** `intelligence_note_chunks` with `note_id`, `chunk_index`, `text`, `search_vector`, `embedding`, and `page_ref`. Chunks let long tender PDFs match on the relevant passage and cite the page. Add this table only once retrieval evaluations on long tender PDFs show that whole-note indexing falls short.
+- **Currency:** `opportunities.currency` must be an ISO 4217 code (`^[A-Z]{3}$`) or null (schema v8).
