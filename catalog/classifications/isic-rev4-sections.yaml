@@ -1,0 +1,425 @@
+# UN ISIC Rev. 4 spine: 21 sections and 88 divisions, titles verbatim from UNSD.
+standard: UN ISIC Rev. 4
+authority: United Nations Statistics Division (UNSD)
+edition: Revision 4
+source_url: https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/ISIC_Rev_4_english_structure.Txt
+verified_at: '2026-12-24'
+scope: 'Git spine: all 21 sections and 88 divisions. Groups and classes are stored in Neon ref_classification_codes.'
+economic_tier_note: 'economic_tier is a conventional broad grouping (primary: A-B; secondary: C-F; tertiary: G-U), not an official ISIC field.'
+sections:
+- code: A
+  title: Agriculture, forestry and fishing
+  economic_tier: primary
+- code: B
+  title: Mining and quarrying
+  economic_tier: primary
+- code: C
+  title: Manufacturing
+  economic_tier: secondary
+- code: D
+  title: Electricity, gas, steam and air conditioning supply
+  economic_tier: secondary
+- code: E
+  title: Water supply; sewerage, waste management and remediation activities
+  economic_tier: secondary
+- code: F
+  title: Construction
+  economic_tier: secondary
+- code: G
+  title: Wholesale and retail trade; repair of motor vehicles and motorcycles
+  economic_tier: tertiary
+- code: H
+  title: Transportation and storage
+  economic_tier: tertiary
+- code: I
+  title: Accommodation and food service activities
+  economic_tier: tertiary
+- code: J
+  title: Information and communication
+  economic_tier: tertiary
+- code: K
+  title: Financial and insurance activities
+  economic_tier: tertiary
+- code: L
+  title: Real estate activities
+  economic_tier: tertiary
+- code: M
+  title: Professional, scientific and technical activities
+  economic_tier: tertiary
+- code: N
+  title: Administrative and support service activities
+  economic_tier: tertiary
+- code: O
+  title: Public administration and defence; compulsory social security
+  economic_tier: tertiary
+- code: P
+  title: Education
+  economic_tier: tertiary
+- code: Q
+  title: Human health and social work activities
+  economic_tier: tertiary
+- code: R
+  title: Arts, entertainment and recreation
+  economic_tier: tertiary
+- code: S
+  title: Other service activities
+  economic_tier: tertiary
+- code: T
+  title: Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use
+  economic_tier: tertiary
+- code: U
+  title: Activities of extraterritorial organizations and bodies
+  economic_tier: tertiary
+divisions:
+- code: '01'
+  title: Crop and animal production, hunting and related service activities
+  section: A
+  economic_tier: primary
+- code: '02'
+  title: Forestry and logging
+  section: A
+  economic_tier: primary
+- code: '03'
+  title: Fishing and aquaculture
+  section: A
+  economic_tier: primary
+- code: '05'
+  title: Mining of coal and lignite
+  section: B
+  economic_tier: primary
+- code: '06'
+  title: Extraction of crude petroleum and natural gas
+  section: B
+  economic_tier: primary
+- code: '07'
+  title: Mining of metal ores
+  section: B
+  economic_tier: primary
+- code: 08
+  title: Other mining and quarrying
+  section: B
+  economic_tier: primary
+- code: 09
+  title: Mining support service activities
+  section: B
+  economic_tier: primary
+- code: '10'
+  title: Manufacture of food products
+  section: C
+  economic_tier: secondary
+- code: '11'
+  title: Manufacture of beverages
+  section: C
+  economic_tier: secondary
+- code: '12'
+  title: Manufacture of tobacco products
+  section: C
+  economic_tier: secondary
+- code: '13'
+  title: Manufacture of textiles
+  section: C
+  economic_tier: secondary
+- code: '14'
+  title: Manufacture of wearing apparel
+  section: C
+  economic_tier: secondary
+- code: '15'
+  title: Manufacture of leather and related products
+  section: C
+  economic_tier: secondary
+- code: '16'
+  title: Manufacture of wood and of products of wood and cork, except furniture; manufacture of articles of straw and plaiting materials
+  section: C
+  economic_tier: secondary
+- code: '17'
+  title: Manufacture of paper and paper products
+  section: C
+  economic_tier: secondary
+- code: '18'
+  title: Printing and reproduction of recorded media
+  section: C
+  economic_tier: secondary
+- code: '19'
+  title: Manufacture of coke and refined petroleum products
+  section: C
+  economic_tier: secondary
+- code: '20'
+  title: Manufacture of chemicals and chemical products
+  section: C
+  economic_tier: secondary
+- code: '21'
+  title: Manufacture of basic pharmaceutical products and pharmaceutical preparations
+  section: C
+  economic_tier: secondary
+- code: '22'
+  title: Manufacture of rubber and plastics products
+  section: C
+  economic_tier: secondary
+- code: '23'
+  title: Manufacture of other non-metallic mineral products
+  section: C
+  economic_tier: secondary
+- code: '24'
+  title: Manufacture of basic metals
+  section: C
+  economic_tier: secondary
+- code: '25'
+  title: Manufacture of fabricated metal products, except machinery and equipment
+  section: C
+  economic_tier: secondary
+- code: '26'
+  title: Manufacture of computer, electronic and optical products
+  section: C
+  economic_tier: secondary
+- code: '27'
+  title: Manufacture of electrical equipment
+  section: C
+  economic_tier: secondary
+- code: '28'
+  title: Manufacture of machinery and equipment n.e.c.
+  section: C
+  economic_tier: secondary
+- code: '29'
+  title: Manufacture of motor vehicles, trailers and semi-trailers
+  section: C
+  economic_tier: secondary
+- code: '30'
+  title: Manufacture of other transport equipment
+  section: C
+  economic_tier: secondary
+- code: '31'
+  title: Manufacture of furniture
+  section: C
+  economic_tier: secondary
+- code: '32'
+  title: Other manufacturing
+  section: C
+  economic_tier: secondary
+- code: '33'
+  title: Repair and installation of machinery and equipment
+  section: C
+  economic_tier: secondary
+- code: '35'
+  title: Electricity, gas, steam and air conditioning supply
+  section: D
+  economic_tier: secondary
+- code: '36'
+  title: Water collection, treatment and supply
+  section: E
+  economic_tier: secondary
+- code: '37'
+  title: Sewerage
+  section: E
+  economic_tier: secondary
+- code: '38'
+  title: Waste collection, treatment and disposal activities; materials recovery
+  section: E
+  economic_tier: secondary
+- code: '39'
+  title: Remediation activities and other waste management services
+  section: E
+  economic_tier: secondary
+- code: '41'
+  title: Construction of buildings
+  section: F
+  economic_tier: secondary
+- code: '42'
+  title: Civil engineering
+  section: F
+  economic_tier: secondary
+- code: '43'
+  title: Specialized construction activities
+  section: F
+  economic_tier: secondary
+- code: '45'
+  title: Wholesale and retail trade and repair of motor vehicles and motorcycles
+  section: G
+  economic_tier: tertiary
+- code: '46'
+  title: Wholesale trade, except of motor vehicles and motorcycles
+  section: G
+  economic_tier: tertiary
+- code: '47'
+  title: Retail trade, except of motor vehicles and motorcycles
+  section: G
+  economic_tier: tertiary
+- code: '49'
+  title: Land transport and transport via pipelines
+  section: H
+  economic_tier: tertiary
+- code: '50'
+  title: Water transport
+  section: H
+  economic_tier: tertiary
+- code: '51'
+  title: Air transport
+  section: H
+  economic_tier: tertiary
+- code: '52'
+  title: Warehousing and support activities for transportation
+  section: H
+  economic_tier: tertiary
+- code: '53'
+  title: Postal and courier activities
+  section: H
+  economic_tier: tertiary
+- code: '55'
+  title: Accommodation
+  section: I
+  economic_tier: tertiary
+- code: '56'
+  title: Food and beverage service activities
+  section: I
+  economic_tier: tertiary
+- code: '58'
+  title: Publishing activities
+  section: J
+  economic_tier: tertiary
+- code: '59'
+  title: Motion picture, video and television programme production, sound recording and music publishing activities
+  section: J
+  economic_tier: tertiary
+- code: '60'
+  title: Programming and broadcasting activities
+  section: J
+  economic_tier: tertiary
+- code: '61'
+  title: Telecommunications
+  section: J
+  economic_tier: tertiary
+- code: '62'
+  title: Computer programming, consultancy and related activities
+  section: J
+  economic_tier: tertiary
+- code: '63'
+  title: Information service activities
+  section: J
+  economic_tier: tertiary
+- code: '64'
+  title: Financial service activities, except insurance and pension funding
+  section: K
+  economic_tier: tertiary
+- code: '65'
+  title: Insurance, reinsurance and pension funding, except compulsory social security
+  section: K
+  economic_tier: tertiary
+- code: '66'
+  title: Activities auxiliary to financial service and insurance activities
+  section: K
+  economic_tier: tertiary
+- code: '68'
+  title: Real estate activities
+  section: L
+  economic_tier: tertiary
+- code: '69'
+  title: Legal and accounting activities
+  section: M
+  economic_tier: tertiary
+- code: '70'
+  title: Activities of head offices; management consultancy activities
+  section: M
+  economic_tier: tertiary
+- code: '71'
+  title: Architectural and engineering activities; technical testing and analysis
+  section: M
+  economic_tier: tertiary
+- code: '72'
+  title: Scientific research and development
+  section: M
+  economic_tier: tertiary
+- code: '73'
+  title: Advertising and market research
+  section: M
+  economic_tier: tertiary
+- code: '74'
+  title: Other professional, scientific and technical activities
+  section: M
+  economic_tier: tertiary
+- code: '75'
+  title: Veterinary activities
+  section: M
+  economic_tier: tertiary
+- code: '77'
+  title: Rental and leasing activities
+  section: N
+  economic_tier: tertiary
+- code: '78'
+  title: Employment activities
+  section: N
+  economic_tier: tertiary
+- code: '79'
+  title: Travel agency, tour operator, reservation service and related activities
+  section: N
+  economic_tier: tertiary
+- code: '80'
+  title: Security and investigation activities
+  section: N
+  economic_tier: tertiary
+- code: '81'
+  title: Services to buildings and landscape activities
+  section: N
+  economic_tier: tertiary
+- code: '82'
+  title: Office administrative, office support and other business support activities
+  section: N
+  economic_tier: tertiary
+- code: '84'
+  title: Public administration and defence; compulsory social security
+  section: O
+  economic_tier: tertiary
+- code: '85'
+  title: Education
+  section: P
+  economic_tier: tertiary
+- code: '86'
+  title: Human health activities
+  section: Q
+  economic_tier: tertiary
+- code: '87'
+  title: Residential care activities
+  section: Q
+  economic_tier: tertiary
+- code: '88'
+  title: Social work activities without accommodation
+  section: Q
+  economic_tier: tertiary
+- code: '90'
+  title: Creative, arts and entertainment activities
+  section: R
+  economic_tier: tertiary
+- code: '91'
+  title: Libraries, archives, museums and other cultural activities
+  section: R
+  economic_tier: tertiary
+- code: '92'
+  title: Gambling and betting activities
+  section: R
+  economic_tier: tertiary
+- code: '93'
+  title: Sports activities and amusement and recreation activities
+  section: R
+  economic_tier: tertiary
+- code: '94'
+  title: Activities of membership organizations
+  section: S
+  economic_tier: tertiary
+- code: '95'
+  title: Repair of computers and personal and household goods
+  section: S
+  economic_tier: tertiary
+- code: '96'
+  title: Other personal service activities
+  section: S
+  economic_tier: tertiary
+- code: '97'
+  title: Activities of households as employers of domestic personnel
+  section: T
+  economic_tier: tertiary
+- code: '98'
+  title: Undifferentiated goods- and services-producing activities of private households for own use
+  section: T
+  economic_tier: tertiary
+- code: '99'
+  title: Activities of extraterritorial organizations and bodies
+  section: U
+  economic_tier: tertiary

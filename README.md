@@ -6,7 +6,7 @@ This repository is the **policy and context hub** for the AI Intelligence & Oppo
 
 The core is **multi-company, multi-country, multi-sector, and domain-neutral**. Country-, sector-, and domain-specific knowledge lives in pluggable packs under `knowledge/domains/`.
 
-Primary structured database: **Neon (Serverless Postgres + pgvector)**, chosen by the owner; provisioning is deferred until the owner is ready. See `db/README.md` and `db/neon-schema.sql`. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown/YAML/SQL.
+Primary structured database: **Neon (Serverless Postgres + pgvector)**, chosen by the owner; live on Neon Postgres 17.12 with schema v13. See `db/README.md` and `db/neon-schema.sql`. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown/YAML/SQL.
 
 ---
 
@@ -22,6 +22,7 @@ Any connected AI assistant starts a session by reading, in this order (or by fol
 2. `policies/security-approvals.md` — what you may do automatically vs. what needs human approval.
    - Workspace layout (on-demand): `policies/workspace-layout.md` — where Git/Obsidian/Graphify, SharePoint, Neon, and Linear files live, and the SharePoint folder blueprint.
    - Tool portability (on-demand): `policies/tool-portability.md` — ports-and-adapters design so any tool can be replaced; adapter switchboard `catalog/port-adapters.yaml`; swap procedure `skills/swap-tool/SKILL.md`.
+   - International classifications (on-demand): `catalog/classifications/standards-registry.yaml`, with ISIC Rev. 4 and WCO HS 2022 spines; full reference tables in Neon (`db/README.md`, schema v13).
    - Human-AI orchestration (on-demand): `policies/human-ai-orchestration.md` — actor types, execution modes, and the Managing Director → AI-CEO → actor loop.
    - Personas index (on-demand): `personas/README.md`. Onboarding skill: `skills/onboard-employee/SKILL.md`. Workforce evaluation (on-demand): `frameworks/workforce-evaluation.md`.
 3. `policies/agent-operations.md` — model routing, context trimming, reranking, and output guardrails.

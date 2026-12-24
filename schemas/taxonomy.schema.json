@@ -215,6 +215,16 @@
               "minLength": 1,
               "description": "Optional North American NAICS crosswalk"
             },
+            "nace_rev2": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Optional EU NACE Rev. 2 crosswalk"
+            },
+            "cpc_v21": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Optional UN CPC Ver. 2.1 product crosswalk"
+            },
             "mapping_note": {
               "type": "string",
               "minLength": 1,

@@ -1,0 +1,191 @@
+# International classification standards registry (on-demand; not loaded at cold-start boot)
+# Policy: policies/information-science.md, section 13. Storage: Git holds compact spines; Neon holds full reference tables (ref_classification_codes).
+
+schema_version: 1
+verified_at: 2026-12-24
+
+storage_tiers:
+  git_spine: "Compact canonical spines in catalog/classifications/ for top levels, reviewable in Git."
+  neon_full_table: "Full hierarchies in Neon ref_classification_codes, with crosswalks in ref_classification_crosswalks (schema v13)."
+
+standards:
+  # Economic activity
+  - id: ISIC_REV4
+    name: "International Standard Industrial Classification of All Economic Activities"
+    family: economic_activity
+    governs: "Economic activity of organizations (industry dimension crosswalk)"
+    authority: "United Nations Statistics Division (UNSD)"
+    edition: "Revision 4"
+    code_format: "Section letter A-U; 2-digit division; 3-digit group; 4-digit class"
+    role: primary_global
+    storage: {spine: "catalog/classifications/isic-rev4-sections.yaml", full_table: "ref_classification_codes (standard_code = ISIC_REV4)"}
+    source_url: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/ISIC_Rev_4_english_structure.Txt"
+
+  - id: NACE_REV2
+    name: "Statistical Classification of Economic Activities in the European Community"
+    family: economic_activity
+    governs: "Economic activity for EU statistics"
+    authority: "Eurostat / European Commission"
+    edition: "Revision 2"
+    code_format: "Section letter; divisions identical to ISIC Rev. 4 at 2 digits; EU detail at 4 digits"
+    role: regional_eu
+    storage: {spine: null, full_table: "ref_classification_codes (when loaded)"}
+
+  - id: NAICS_2022
+    name: "North American Industry Classification System"
+    family: economic_activity
+    governs: "Economic activity in North America"
+    authority: "US Census Bureau, Statistics Canada, INEGI"
+    edition: "2022"
+    code_format: "2 to 6 digits"
+    role: regional_north_america
+    storage: {spine: null, full_table: "ref_classification_codes (when loaded)"}
+
+  - id: GICS
+    name: "Global Industry Classification Standard"
+    family: economic_activity
+    governs: "Commercial equity-market industry classification"
+    authority: "MSCI and S&P Dow Jones Indices"
+    edition: "Current commercial edition"
+    code_format: "2, 4, 6, or 8 digits"
+    role: commercial_equity
+    storage: {spine: null, full_table: "ref_classification_codes (when licensed and loaded)"}
+    notes: "Excludes government and defense buyers; crosswalk metadata only."
+
+  - id: ICB
+    name: "Industry Classification Benchmark"
+    family: economic_activity
+    governs: "Commercial equity-market industry classification"
+    authority: "FTSE Russell"
+    edition: "Current commercial edition"
+    code_format: "Numeric industry, supersector, sector, subsector codes"
+    role: commercial_equity
+    storage: {spine: null, full_table: "ref_classification_codes (when licensed and loaded)"}
+
+  - id: SIC
+    name: "Standard Industrial Classification"
+    family: economic_activity
+    governs: "Legacy economic activity classification"
+    authority: "National statistical offices (legacy)"
+    edition: "Legacy"
+    code_format: "Typically 4 digits"
+    role: legacy
+    storage: {spine: null, full_table: "ref_classification_codes (when loaded)"}
+
+  # Physical goods and customs
+  - id: HS_2022
+    name: "Harmonized Commodity Description and Coding System"
+    family: physical_goods_customs
+    governs: "Physical goods and customs classification"
+    authority: "World Customs Organization (WCO)"
+    edition: "HS 2022"
+    code_format: "2-digit chapter, 4-digit heading, 6-digit subheading stored without dots (e.g. 852610); sections I-XXI"
+    role: primary_global
+    storage: {spine: "catalog/classifications/hs-2022-chapters.yaml", full_table: "ref_classification_codes (standard_code = HS_2022)"}
+    source_url: "https://github.com/datasets/harmonized-system (data from UN Comtrade; WCO nomenclature)"
+    notes: "Chapter 77 is reserved for future WCO use."
+
+  - id: HS_NATIONAL
+    name: "National tariff extensions of HS"
+    family: physical_goods_customs
+    governs: "Country-specific tariff lines beyond 6 digits"
+    authority: "National customs authorities (e.g. Bangladesh NBR Customs, 8-digit)"
+    edition: "Per country"
+    code_format: "8 or 10 digits, first 6 digits are the HS subheading"
+    role: optional_national
+    storage: {spine: null, full_table: "ref_classification_codes (when loaded); registry product_codes.hs_national_codes"}
+
+  # Services and unified products
+  - id: CPC_V21
+    name: "Central Product Classification"
+    family: services_unified_products
+    governs: "Goods and services products; bridges ISIC Rev. 4 and HS 2022"
+    authority: "United Nations Statistics Division (UNSD)"
+    edition: "Version 2.1"
+    code_format: "1-digit section to 5-digit subclass"
+    role: bridge
+    storage: {spine: null, full_table: "ref_classification_codes (when loaded)"}
+    source_url: "https://unstats.un.org/unsd/classifications/Econ/Download/In%20Text/CPC_Ver_2_1_english_structure.txt"
+
+  # Procurement and tenders
+  - id: UNSPSC
+    name: "United Nations Standard Products and Services Code"
+    family: procurement_tenders
+    governs: "Procurement classification of products and services"
+    authority: "UNSPSC (GS1 US manages)"
+    edition: "Current edition"
+    code_format: "8 digits (segment, family, class, commodity), optional 2-digit business function suffix"
+    role: procurement
+    storage: {spine: null, full_table: "ref_classification_codes (when loaded)"}
+
+  - id: CPV
+    name: "Common Procurement Vocabulary"
+    family: procurement_tenders
+    governs: "EU public procurement and tenders"
+    authority: "European Commission"
+    edition: "CPV 2008"
+    code_format: "8 digits plus check digit"
+    role: procurement_eu
+    storage: {spine: null, full_table: "ref_classification_codes (when loaded)"}
+
+  # Defense and export control
+  - id: NSN
+    name: "NATO Stock Number"
+    family: defense_export_control
+    governs: "Defense supply items"
+    authority: "NATO Support and Procurement Agency / national codification bureaus"
+    edition: "Current"
+    code_format: "13 digits: 4-digit NATO Supply Class + 9-digit National Item Identification Number"
+    role: optional_defense
+    storage: {spine: null, full_table: "registry product_codes.nsn"}
+
+  - id: ECCN
+    name: "Export Control Classification Number"
+    family: defense_export_control
+    governs: "Dual-use export control"
+    authority: "Export control authorities (e.g. US Commerce Control List)"
+    edition: "Current"
+    code_format: "5 characters, e.g. category digit, product group letter, 3 digits"
+    role: optional_export_control
+    storage: {spine: null, full_table: "registry product_codes.eccn"}
+
+  # Core ISO reference standards
+  - id: ISO_3166_1
+    name: "Country codes"
+    family: iso_reference
+    governs: "country_code"
+    authority: "ISO"
+    edition: "ISO 3166-1"
+    code_format: "2-letter alpha-2 (also alpha-3 and numeric)"
+    role: core_reference
+    storage: {spine: "Used directly as country_code", full_table: null}
+
+  - id: ISO_4217
+    name: "Currency codes"
+    family: iso_reference
+    governs: "currency"
+    authority: "ISO"
+    edition: "ISO 4217"
+    code_format: "3 uppercase letters"
+    role: core_reference
+    storage: {spine: "Used directly as currency", full_table: null}
+
+  - id: ISO_8601
+    name: "Date and time format"
+    family: iso_reference
+    governs: "Dates and times"
+    authority: "ISO"
+    edition: "ISO 8601"
+    code_format: "YYYY-MM-DD and ISO 8601 timestamps with time zone"
+    role: core_reference
+    storage: {spine: "Used directly in records", full_table: null}
+
+  - id: ISO_80000
+    name: "Quantities and units (SI)"
+    family: iso_reference
+    governs: "Units of measurement"
+    authority: "ISO / IEC"
+    edition: "ISO 80000"
+    code_format: "SI unit symbols"
+    role: core_reference
+    storage: {spine: "Used directly in records", full_table: null}

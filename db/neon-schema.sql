@@ -1,5 +1,5 @@
 -- org-intelligence-hub: Neon (Serverless Postgres + pgvector) schema
--- Schema version: 12 (v11 plus embedding metadata columns, decision exception_reason, and extended decision_type values)
+-- Schema version: 13 (v12 plus entities.product_codes and global classification reference tables ref_classification_codes and ref_classification_crosswalks)
 -- Apply to a fresh Neon database (see db/README.md):
 --   psql "$DB_PRIMARY_URL" -f db/neon-schema.sql
 -- The connection string is a secret: keep it in GitHub Secrets / local .env only.
@@ -1139,6 +1139,46 @@ BEGIN
             CHECK (decision_type IN ('bid', 'no_bid', 'pursue', 'drop', 'supplier_select', 'commitment', 'approval', 'exception', 'policy_change', 'other', 'standard', 'policy'));
     END IF;
 END $$;
+
+-- ---------------------------------------------------------------------------
+-- v13: product classification codes and global classification reference tables.
+-- Safe to re-run: ADD COLUMN IF NOT EXISTS, CREATE TABLE/INDEX IF NOT EXISTS.
+--   * entities.product_codes: international product codes (HS 2022, CPC 2.1, ...)
+--     mirrored from registry/products.yaml.
+--   * ref_classification_codes / ref_classification_crosswalks: global, non-tenant
+--     reference data (no row-level security); written only by admin/migration roles.
+-- ---------------------------------------------------------------------------
+ALTER TABLE entities ADD COLUMN IF NOT EXISTS product_codes jsonb NOT NULL DEFAULT '{}'::jsonb;
+CREATE INDEX IF NOT EXISTS idx_entities_product_codes ON entities USING gin (product_codes);
+
+CREATE TABLE IF NOT EXISTS ref_classification_codes (
+    standard_code  text NOT NULL,          -- e.g. ISIC_REV4, HS_2022, CPC_V21, UNSPSC, CPV
+    code           text NOT NULL,
+    parent_code    text,
+    level_rank     smallint NOT NULL,      -- 1 = section, 2 = division/chapter, 3 = group/heading, 4 = class/subheading
+    level_name     text NOT NULL,
+    title          text NOT NULL,
+    description    text,
+    edition        text NOT NULL,
+    is_active      boolean NOT NULL DEFAULT true,
+    metadata       jsonb NOT NULL DEFAULT '{}'::jsonb,
+    PRIMARY KEY (standard_code, code)
+);
+CREATE INDEX IF NOT EXISTS idx_ref_classification_parent ON ref_classification_codes (standard_code, parent_code);
+CREATE INDEX IF NOT EXISTS idx_ref_classification_level ON ref_classification_codes (standard_code, level_rank);
+CREATE INDEX IF NOT EXISTS idx_ref_classification_title_trgm ON ref_classification_codes USING gin (title gin_trgm_ops);
+
+CREATE TABLE IF NOT EXISTS ref_classification_crosswalks (
+    source_standard text NOT NULL,
+    source_code     text NOT NULL,
+    target_standard text NOT NULL,
+    target_code     text NOT NULL,
+    mapping_type    text NOT NULL CHECK (mapping_type IN ('exact', 'approximate', 'broader', 'narrower', 'split', 'merge')),
+    notes           text,
+    PRIMARY KEY (source_standard, source_code, target_standard, target_code),
+    FOREIGN KEY (source_standard, source_code) REFERENCES ref_classification_codes (standard_code, code),
+    FOREIGN KEY (target_standard, target_code) REFERENCES ref_classification_codes (standard_code, code)
+);
 
 COMMIT;
 

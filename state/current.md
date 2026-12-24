@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-24 (Asia/Dhaka)
-Updated by: Grok (tool portability and adapters)
+Updated by: Grok (international classifications and HS codes)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -15,14 +15,14 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 - Startup contract: `AGENTS.md`; universal boot prompt: `prompts/bootstrap.md`.
 - Frameworks: `frameworks/` (ecosystem-only context, intake, retrieval, analysis, output contracts; on-demand platform assessment).
 - Policies: `policies/`. Registry: `registry/`. Registers: `registers/` (including `registers/forecasts/` for pre-Neon `FCST-*`).
-- Database: `db/neon-schema.sql` (schema v12), `db/README.md`. Neon Postgres 17.12 is live (project `dawn-paper-29377443`, SQL v12 applied).
+- Database: `db/neon-schema.sql` (schema v13), `db/README.md`. Neon Postgres 17.12 is live (project `dawn-paper-29377443`, SQL v13 applied).
 - Source-of-truth authority: `catalog/storage-routing.yaml` (`source_of_truth`) and `frameworks/context-and-memory.md` section 5.
 
 ## Confirmed decisions
 
 | Decision | Choice | Date |
 |---|---|---|
-| Primary structured database | Neon (Serverless Postgres + pgvector); live, SQL v12 applied | 2026-12-24 |
+| Primary structured database | Neon (Serverless Postgres + pgvector); live, SQL v13 applied | 2026-12-24 |
 | Source of truth | Git for policies, registries, and registers; Neon for intelligence notes corpus, temporal events, indicators, telemetry | 2026-12-24 |
 | Change workflow | Branch + pull request for every change; no direct pushes to `main` | 2026-12-24 |
 | Context | Ecosystem-only; no reliance on assistant memory or chat history | 2026-12-24 |
@@ -35,20 +35,20 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Recent changes
 
-- Unified integration blueprint merged into `main` (PR #21).
 - Visual design framework, diagrams, and ontology upgrades merged into `main` (PR #22).
 - Workspace layout and eval upgrades merged into `main` (PR #23).
 - Human-AI orchestration and dashboard merged into `main` (PR #24).
-- Tool portability and adapters prepared on branch `architecture/tool-portability-and-adapters` (not yet merged): on-demand `policies/tool-portability.md`, `catalog/port-adapters.yaml` switchboard, `skills/swap-tool/`, validator check #16.
+- Tool portability and adapters merged into `main` (PR #25).
+- International classifications prepared on branch `taxonomy/international-standards-and-hs-codes` (not yet merged): `catalog/classifications/` spines, product codes, schema v13 reference tables, validator check #17.
 
 ## Active work
 
-- Branch `architecture/tool-portability-and-adapters` awaiting owner review. Initial platform assessment queue complete (8 assessments).
+- Branch `taxonomy/international-standards-and-hs-codes` awaiting owner review. Initial platform assessment queue complete (8 assessments).
 
 ## Open questions / next decisions
 
 1. List our operating companies for `registry/companies.yaml` (`OWN-*`) and their domain packs.
-2. Neon is live with SQL v12; confirm `DB_PRIMARY_URL` is stored only as a secret (never in this repo) and decide when to sync registers.
+2. Neon is live with SQL v13; confirm `DB_PRIMARY_URL` is stored only as a secret (never in this repo) and decide when to sync registers.
 3. Define which Microsoft 365 mailboxes participate in automated email sync.
 4. Confirm the AI CEO advisor's top 3 priorities and risk boundaries (`personas/ceo-advisor.md`).
 5. Confirm or adjust the provisional scoring weights (`policies/scoring-rubric.md`).
@@ -58,4 +58,4 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Next steps
 
-- Owner reviews `architecture/tool-portability-and-adapters` and the open questions above.
+- Owner reviews `taxonomy/international-standards-and-hs-codes` and the open questions above.
