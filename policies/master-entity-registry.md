@@ -37,3 +37,35 @@ A **party** is a person or an organization with one immutable canonical identity
 - Resolve names of people and organizations to canonical IDs before recording anything.
 - If a person cannot be resolved, mark it `unresolved` and propose a match or a new `PER-*` entry; never create silent duplicates.
 - Merge duplicates by marking one identity as superseded and keeping its aliases, then repoint its `ROLE-*` rows.
+
+## 4. Organization structure
+
+Optional fields on own companies (`registry/companies.yaml`), buyers (`registry/buyers.yaml`), and suppliers (`registry/suppliers.yaml`):
+
+| Field | Meaning |
+|---|---|
+| `org_type` | What kind of organization it is: `corporation`, `government_ministry`, `armed_forces`, `hybrid_soe`, `international_org`, `ngo`, `partnership`, `cooperative`, `educational_institution`, `voluntary_association`, `committee`. |
+| `parent_org_id` | Canonical `OWN-*` or `ENT-*` ID of the parent organization, or null. |
+| `unit_type` | What the unit is within its tree: `legal_entity`, `ministry`, `directorate`, `department`, `committee`, `branch`, `subsidiary`. |
+
+- Set `org_type` only when the classification is clear from a reliable source. Leave it empty rather than guess.
+- **Nested organization trees:** `parent_org_id` links a unit to its parent, for example a directorate to its ministry, a subsidiary to its holding company, or a branch to its head office. The parent may be in a different registry file (an own company can be a subsidiary of another own company; a buyer can sit under another buyer).
+- `parent_org_id` must not equal the entry's own `id`, and the chain must not form a cycle. `scripts/validate.py` checks references, self-parents, and cycles. The older buyer field `parent` is a legacy alias of `parent_org_id`; keep both in sync when both are set.
+- **Committees as organizations:** a standing or ad hoc committee, such as a tender evaluation committee, can be registered as its own organization (`org_type: committee`, `unit_type: committee`) with `parent_org_id` pointing to the body that formed it (for example the ministry or agency). This lets committee membership, decisions, and recommendations be recorded against a stable ID.
+- Resolve a unit to its top-level organization by following `parent_org_id` upward when you need to know which legal entity or ministry is ultimately responsible.
+
+## 5. Matrix and committee roles, formal authority, and informal influence
+
+- **Matrix and committee roles:** one party may hold a functional role and a project or committee role at the same time, for example `department_head` in a directorate and `committee_member` of a tender evaluation committee. Record each as its own `ROLE-*` row with its own `target_org_id`; do not merge them.
+- **`influence_type`** (optional on `registry/party-roles.yaml`) describes how a role shapes decisions:
+
+| Value | Meaning |
+|---|---|
+| `formal_approver` | Holds formal authority to approve or reject. |
+| `committee_voter` | Votes as a member of a committee. |
+| `technical_recommender` | Gives technical or expert recommendations that others decide on. |
+| `informal_influencer` | Shapes opinions or outcomes without formal authority (advisers, trusted experts, relationships). |
+| `gatekeeper` | Controls access to information, people, or the decision process. |
+
+- **Formal authority vs informal influence:** decision rights come from formal, active roles (`formal_approver`, `committee_voter`) and their `authority_limit`. Informal influence (`informal_influencer`, `gatekeeper`, `technical_recommender`) explains how decisions are shaped but does not grant authority. Record informal influence only when there is a sourced basis, tag it with the right `confidentiality_tier`, and never treat it as decision authority.
+- **Principal-agent alignment:** the principal (the organization or owner on whose behalf a decision is made) and the agent (the person or body acting for it) may have different incentives. When assessing a decision, note whose interests the approvers, voters, recommenders, influencers, and gatekeepers serve, and flag possible misalignment or conflicts of interest (see section 2) to the owner.

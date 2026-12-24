@@ -65,6 +65,17 @@
             "pattern": "^[a-z][a-z0-9_]*$",
             "description": "Lower snake_case role label, e.g. employee, shareholder, director, contact, supplier, customer, jv_partner, local_agent"
           },
+          "influence_type": {
+            "enum": [
+              "formal_approver",
+              "committee_voter",
+              "technical_recommender",
+              "informal_influencer",
+              "gatekeeper",
+              null
+            ],
+            "description": "Optional: how the party influences decisions in this role (formal authority vs informal influence)"
+          },
           "own_company_id": {
             "anyOf": [
               {

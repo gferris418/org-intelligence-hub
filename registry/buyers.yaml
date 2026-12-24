@@ -12,6 +12,28 @@
 #   industry         commercial industry
 #   own_company_ids  OWN-* IDs of our operating companies that pursue this buyer
 #                    (empty = not yet assigned to a specific company)
+# Organization structure (optional):
+#   org_type       corporation | government_ministry | armed_forces | hybrid_soe |
+#                  international_org | ngo | partnership | cooperative |
+#                  educational_institution | voluntary_association | committee
+#   parent_org_id  OWN-* or ENT-* ID of the parent organization, or null
+#                  (not equal to own id; no cycles). 'parent' is the older name
+#                  of the same relationship; keep them in sync.
+#   unit_type      legal_entity | ministry | directorate | department |
+#                  committee | branch | subsidiary
+#   Leave a field out or null when it is not clear; do not guess.
+#
+# Commented example of a nested unit (placeholder IDs, not a real body):
+#   - id: ENT-BUY-<COUNTRY>-<SLUG>-TEC
+#     name: "<Tender evaluation committee>"
+#     org_type: committee
+#     unit_type: committee
+#     parent_org_id: ENT-BUY-<COUNTRY>-<MINISTRY>   # the parent ministry
+#   - id: ENT-BUY-<COUNTRY>-<SLUG>-DIR
+#     name: "<Directorate>"
+#     unit_type: directorate
+#     parent_org_id: ENT-BUY-<COUNTRY>-<MINISTRY>
+#
 # Business Ontology object metadata on every entry:
 #   version, steward, source_of_record, verified_at
 schema_version: 2
@@ -30,8 +52,10 @@ buyers:
     industry: defense
     own_company_ids: []
     type: armed_force
+    org_type: armed_forces
+    parent_org_id: ENT-BUY-BD-MOD
     focus_domains: [FOCUS-BD-MARITIME]
-    parent: ENT-BUY-BD-MOD
+    parent: ENT-BUY-BD-MOD   # legacy alias of parent_org_id; keep both in sync
     aliases:
       - Bangladesh Navy
       - BN
@@ -75,6 +99,8 @@ buyers:
     industry: government
     own_company_ids: []
     type: ministry
+    org_type: government_ministry
+    unit_type: ministry
     focus_domains: [FOCUS-BD-MARITIME, FOCUS-BD-GOV]
     parent: null
     aliases:
@@ -97,6 +123,8 @@ buyers:
     industry: government
     own_company_ids: []
     type: ministry
+    org_type: government_ministry
+    unit_type: ministry
     focus_domains: [FOCUS-BD-GOV]
     parent: null
     aliases:
@@ -120,6 +148,8 @@ buyers:
     industry: government
     own_company_ids: []
     type: ministry
+    org_type: government_ministry
+    unit_type: ministry
     focus_domains: [FOCUS-BD-GOV]
     parent: null
     aliases:
@@ -142,6 +172,7 @@ buyers:
     industry: government
     own_company_ids: []
     type: procurement_agency
+    unit_type: directorate
     focus_domains: [FOCUS-BD-GOV, FOCUS-BD-MARITIME]
     parent: null
     aliases:

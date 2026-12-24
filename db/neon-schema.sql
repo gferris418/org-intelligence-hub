@@ -1,5 +1,5 @@
 -- org-intelligence-hub: Neon (Serverless Postgres + pgvector) schema
--- Schema version: 5 (adds Party-Role pattern: people and party_roles)
+-- Schema version: 6 (adds org_type, parent_org_id, unit_type, and influence_type)
 -- Apply to a fresh Neon database (see db/README.md):
 --   psql "$DB_PRIMARY_URL" -f db/neon-schema.sql
 -- The connection string is a secret: keep it in GitHub Secrets / local .env only.
@@ -44,6 +44,9 @@ CREATE TABLE IF NOT EXISTS own_companies (
     type                    text CHECK (type IS NULL OR type IN ('holding', 'operating', 'subsidiary', 'joint_venture', 'branch', 'other')),  -- registry/companies.yaml: type
     aliases                 text[] NOT NULL DEFAULT '{}',   -- trade names, abbreviations, local-language names
     parent_own_company_id   text REFERENCES own_companies (id),
+    org_type                text CHECK (org_type IS NULL OR org_type IN ('corporation', 'government_ministry', 'armed_forces', 'hybrid_soe', 'international_org', 'ngo', 'partnership', 'cooperative', 'educational_institution', 'voluntary_association', 'committee')),
+    parent_org_id           text,           -- OWN-* or ENT-* parent organization; may cross own_companies/entities, so no FK (CI checks references and cycles)
+    unit_type               text CHECK (unit_type IS NULL OR unit_type IN ('legal_entity', 'ministry', 'directorate', 'department', 'committee', 'branch', 'subsidiary')),
     sectors                 text[] NOT NULL DEFAULT '{}',
     domains                 text[] NOT NULL DEFAULT '{}',
     industries              text[] NOT NULL DEFAULT '{}',
@@ -54,7 +57,9 @@ CREATE TABLE IF NOT EXISTS own_companies (
     source_of_record        text,
     verified_at             date,
     captured_at             timestamptz NOT NULL DEFAULT now(),
-    updated_at              timestamptz NOT NULL DEFAULT now()
+    updated_at              timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT own_companies_parent_org_format CHECK (parent_org_id IS NULL OR parent_org_id ~ '^(OWN|ENT-BUY|ENT-SUP)-[A-Z]{2}-[A-Z0-9-]+$'),
+    CONSTRAINT own_companies_parent_org_not_self CHECK (parent_org_id IS NULL OR parent_org_id <> id)
 );
 
 -- ---------------------------------------------------------------------------
@@ -71,6 +76,9 @@ CREATE TABLE IF NOT EXISTS entities (
     own_company_ids   text[] NOT NULL DEFAULT '{}',   -- OWN-* IDs (validated by application/CI; arrays cannot use FK)
     type              text,                 -- registry YAML field `type`: e.g., organization type, manufacturer, category
     parent_id         text REFERENCES entities (id),
+    org_type          text CHECK (org_type IS NULL OR org_type IN ('corporation', 'government_ministry', 'armed_forces', 'hybrid_soe', 'international_org', 'ngo', 'partnership', 'cooperative', 'educational_institution', 'voluntary_association', 'committee')),
+    parent_org_id     text,                 -- OWN-* or ENT-* parent organization (buyers/suppliers); CI checks references and cycles
+    unit_type         text CHECK (unit_type IS NULL OR unit_type IN ('legal_entity', 'ministry', 'directorate', 'department', 'committee', 'branch', 'subsidiary')),
     focus_domains     text[] NOT NULL DEFAULT '{}',   -- focus list IDs from domain packs
     status            text NOT NULL DEFAULT 'seeded'
                       CHECK (status IN ('seeded', 'candidate', 'verified', 'inactive', 'superseded')),
@@ -391,6 +399,7 @@ CREATE TABLE IF NOT EXISTS party_roles (
     party_id             text NOT NULL,
     target_org_id        text NOT NULL,
     role_type            text NOT NULL,
+    influence_type       text CHECK (influence_type IS NULL OR influence_type IN ('formal_approver', 'committee_voter', 'technical_recommender', 'informal_influencer', 'gatekeeper')),
     own_company_id       text REFERENCES own_companies (id),
     valid_from           date NOT NULL,
     valid_to             date,
@@ -435,6 +444,52 @@ ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS retention_class text CHE
 ALTER TABLE intelligence_notes ADD COLUMN IF NOT EXISTS confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted'));
 ALTER TABLE decisions          ADD COLUMN IF NOT EXISTS retention_class text CHECK (retention_class IS NULL OR retention_class IN ('permanent', 'project_plus_5y', 'tender_plus_2y', 'ephemeral_90d'));
 ALTER TABLE decisions          ADD COLUMN IF NOT EXISTS confidentiality_tier text NOT NULL DEFAULT 'Internal' CHECK (confidentiality_tier IN ('Public', 'Internal', 'Confidential-NDA', 'Restricted'));
+
+
+-- ---------------------------------------------------------------------------
+-- v6: organization structure (org_type, parent_org_id, unit_type) and influence_type.
+-- Safe to re-run. Columns are added if missing; constraints are added only if absent.
+-- ---------------------------------------------------------------------------
+ALTER TABLE own_companies ADD COLUMN IF NOT EXISTS org_type text;
+ALTER TABLE own_companies ADD COLUMN IF NOT EXISTS parent_org_id text;
+ALTER TABLE own_companies ADD COLUMN IF NOT EXISTS unit_type text;
+ALTER TABLE entities      ADD COLUMN IF NOT EXISTS org_type text;
+ALTER TABLE entities      ADD COLUMN IF NOT EXISTS parent_org_id text;
+ALTER TABLE entities      ADD COLUMN IF NOT EXISTS unit_type text;
+ALTER TABLE party_roles   ADD COLUMN IF NOT EXISTS influence_type text;
+
+DO $$
+DECLARE
+    c record;
+BEGIN
+    FOR c IN
+        SELECT * FROM (VALUES
+            ('own_companies', 'own_companies_org_type_check',  $def$CHECK (org_type IS NULL OR org_type IN ('corporation', 'government_ministry', 'armed_forces', 'hybrid_soe', 'international_org', 'ngo', 'partnership', 'cooperative', 'educational_institution', 'voluntary_association', 'committee'))$def$),
+            ('own_companies', 'own_companies_unit_type_check', $def$CHECK (unit_type IS NULL OR unit_type IN ('legal_entity', 'ministry', 'directorate', 'department', 'committee', 'branch', 'subsidiary'))$def$),
+            ('own_companies', 'own_companies_parent_org_format', $def$CHECK (parent_org_id IS NULL OR parent_org_id ~ '^(OWN|ENT-BUY|ENT-SUP)-[A-Z]{2}-[A-Z0-9-]+$')$def$),
+            ('own_companies', 'own_companies_parent_org_not_self', $def$CHECK (parent_org_id IS NULL OR parent_org_id <> id)$def$),
+            ('entities', 'entities_org_type_check',  $def$CHECK (org_type IS NULL OR org_type IN ('corporation', 'government_ministry', 'armed_forces', 'hybrid_soe', 'international_org', 'ngo', 'partnership', 'cooperative', 'educational_institution', 'voluntary_association', 'committee'))$def$),
+            ('entities', 'entities_unit_type_check', $def$CHECK (unit_type IS NULL OR unit_type IN ('legal_entity', 'ministry', 'directorate', 'department', 'committee', 'branch', 'subsidiary'))$def$),
+            ('entities', 'entities_parent_org_format', $def$CHECK (parent_org_id IS NULL OR parent_org_id ~ '^(OWN|ENT-BUY|ENT-SUP)-[A-Z]{2}-[A-Z0-9-]+$')$def$),
+            ('entities', 'entities_parent_org_not_self', $def$CHECK (parent_org_id IS NULL OR parent_org_id <> id)$def$),
+            ('party_roles', 'party_roles_influence_type_check', $def$CHECK (influence_type IS NULL OR influence_type IN ('formal_approver', 'committee_voter', 'technical_recommender', 'informal_influencer', 'gatekeeper'))$def$)
+        ) AS t(tbl, con, def)
+    LOOP
+        IF NOT EXISTS (
+            SELECT 1 FROM pg_constraint
+            WHERE conname = c.con AND conrelid = c.tbl::regclass
+        ) THEN
+            EXECUTE format('ALTER TABLE %I ADD CONSTRAINT %I %s', c.tbl, c.con, c.def);
+        END IF;
+    END LOOP;
+END
+$$;
+
+CREATE INDEX IF NOT EXISTS own_companies_parent_org_idx ON own_companies (parent_org_id);
+CREATE INDEX IF NOT EXISTS own_companies_org_type_idx ON own_companies (org_type);
+CREATE INDEX IF NOT EXISTS entities_parent_org_idx ON entities (parent_org_id);
+CREATE INDEX IF NOT EXISTS entities_org_type_idx ON entities (org_type);
+CREATE INDEX IF NOT EXISTS party_roles_influence_type_idx ON party_roles (influence_type);
 
 COMMIT;
 

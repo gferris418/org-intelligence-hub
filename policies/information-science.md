@@ -36,6 +36,15 @@ The Business Ontology separates immutable canonical identity from time-bounded r
 
 See `policies/master-entity-registry.md`, section 2.
 
+## 2b. Organization structure and influence
+
+- Organizations (own companies, buyers, suppliers) may carry `org_type` (corporation, government ministry, armed forces, hybrid state-owned enterprise, international organization, NGO, partnership, cooperative, educational institution, voluntary association, committee).
+- Organizations form nested trees through `parent_org_id` (parent `OWN-*` or `ENT-*` ID; never itself; no cycles) and `unit_type` (legal entity, ministry, directorate, department, committee, branch, subsidiary). Committees such as tender evaluation committees can be modeled as units of the body that formed them.
+- Party roles may carry `influence_type` (formal approver, committee voter, technical recommender, informal influencer, gatekeeper) to separate formal authority from informal influence. Matrix and committee roles are separate `ROLE-*` rows held concurrently.
+- Principal-agent alignment: check whose interests each actor in a decision serves.
+
+See `policies/master-entity-registry.md`, sections 4 and 5.
+
 ## 3. Business Ontology object metadata
 
 Every registry object carries:

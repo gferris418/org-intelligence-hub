@@ -62,3 +62,10 @@ Format:
 - Files touched: added `registry/people.yaml`, `registry/party-roles.yaml`, `schemas/person.schema.json`, `schemas/party-role.schema.json`, `policies/master-entity-registry.md`; updated `schemas/README.md`, `policies/information-science.md`, `policies/agent-operations.md`, `AGENTS.md`, `README.md`, `db/README.md`, `db/neon-schema.sql`, `scripts/validate.py`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: `policies/master-entity-registry.md` did not exist, so it was created with the Party-Role Separation section. People and party-role registries are intentionally empty; examples use placeholders only. `db/neon-schema.sql` is schema version 5.
 - Open items: See `state/current.md` → Open questions / next decisions.
+
+## 2026-12-24 13:12 — Grok
+
+- Summary: Implemented three organization-modeling upgrades: `org_type` on organizations and own companies, nested organization hierarchies (`parent_org_id` + `unit_type`), and `influence_type` on party roles. Prepared on branch `schema/org-structure-and-influence`, based on `main` (PR #4, the Party-Role model, was already merged).
+- Files touched: updated `schemas/company.schema.json`, `schemas/entity.schema.json`, `schemas/party-role.schema.json`, `registry/buyers.yaml`, `registry/suppliers.yaml`, `registry/companies.yaml`, `registry/party-roles.yaml`, `policies/master-entity-registry.md`, `policies/information-science.md`, `db/neon-schema.sql`, `scripts/validate.py`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: Coast Guard `org_type` left unset because `maritime_law_enforcement` is not clearly `armed_forces`; DGDP keeps `unit_type: directorate` with `org_type` unset. Navy keeps legacy `parent` alongside `parent_org_id`, and validation flags a mismatch. `parent_org_id` has no SQL foreign key because it may point to either `own_companies` or `entities`; CI checks references and cycles. `db/neon-schema.sql` is schema version 6, with idempotent upgrades from v5.
+- Open items: See `state/current.md` → Open questions / next decisions.
