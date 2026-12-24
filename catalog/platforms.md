@@ -87,5 +87,7 @@ Each platform can be assessed with the on-demand framework `frameworks/platform-
 | Cloudflare | `catalog/assessments/cloudflare.md` | Complete (2026-12-24) |
 | Linear | `catalog/assessments/linear.md` | Complete (2026-12-24) |
 | HubSpot | `catalog/assessments/hubspot.md` | Complete (2026-12-24) |
+| Vercel | `catalog/assessments/vercel.md` | Complete (2026-12-24) |
+| Replit | `catalog/assessments/replit.md` | Complete (2026-12-24) |
 
-Optional remaining queue: Vercel / Replit.
+Initial platform assessment queue: complete (8 of 8 assessments).
