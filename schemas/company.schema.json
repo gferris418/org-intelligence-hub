@@ -104,7 +104,8 @@
             "enum": [
               "active",
               "inactive",
-              "planned"
+              "planned",
+              "unknown"
             ]
           },
           "version": {
