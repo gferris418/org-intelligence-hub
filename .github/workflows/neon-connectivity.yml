@@ -1,0 +1,33 @@
+name: Verify Neon integration
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: neon-integration-check
+  cancel-in-progress: false
+
+jobs:
+  connectivity:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check project and default branch (read-only)
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID || secrets.NEON_PROJECT_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$NEON_API_KEY" || { echo "Missing Neon API credential"; exit 1; }
+          test "$NEON_PROJECT_ID" = "dawn-paper-29377443" || { echo "Unexpected or missing project ID"; exit 1; }
+          curl --fail --silent --show-error --max-time 30 \
+            --header "Authorization: Bearer $NEON_API_KEY" \
+            --header "Accept: application/json" \
+            "https://console.neon.tech/api/v2/projects/$NEON_PROJECT_ID/branches" |
+            jq -e --arg project "$NEON_PROJECT_ID" \
+              '[.branches[] | select(.project_id == $project and .default == true and .id == "br-wandering-silence-bik1qqw3")] | length == 1' >/dev/null
+          echo "Neon project and expected default branch verified (read-only)."

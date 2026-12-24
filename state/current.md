@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-25 (Asia/Dhaka)
-Updated by: ChatGPT (PHA-60 topology safety review)
+Updated by: ChatGPT (PHA-69 Neon rehearsal)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -15,7 +15,7 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 - Startup contract: `AGENTS.md`; universal boot prompt: `prompts/bootstrap.md`.
 - Frameworks: `frameworks/` (ecosystem-only context, intake, retrieval, analysis, output contracts; on-demand platform assessment).
 - Policies: `policies/`. Registry: `registry/`. Registers: `registers/` (including `registers/forecasts/`, the Git home for `FCST-*`).
-- Database: `db/neon-schema.sql` (schema v15 in the repository, not deployed), `db/README.md`. Neon Postgres 17.12 and SQL v13 deployment are owner-reported; v15 is in the repository and is not deployed.
+- Database: `db/neon-schema.sql` (schema v15 in the repository, not deployed), `db/README.md`. Neon Postgres 17.12 production metadata independently observed (consistent with v13, 8 forced-RLS tables, no v15 mappings); v15 validated on isolated branch, not deployed to production.
 - Source-of-truth authority: `catalog/storage-routing.yaml` (`source_of_truth`) and `frameworks/context-and-memory.md` section 5.
 
 ## Confirmed decisions
@@ -53,10 +53,12 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 - P0 documentation and state cleanup merged via PR #33; post-merge Validate repository succeeded at `ad3fa47`.
 - PHA-68: initial company registry entries merged in PR #34; operating status unknown, enrichment and seeded buyer/product verification still pending (Linear auto-marked Done on merge; broader onboarding acceptance remains open).
 - PHA-55: owner-wide native-login RLS and database status compatibility merged in PR #35 (`3b40fe8`). Live v15 deployment is not authorized.
-- PHA-60: topology safety review adds fail-closed routing, sensitivity coverage, readiness and attribution rules; validation pending.
-- Flexible M:N topology: `datastore_topology` is on `architecture/flexible-datastore-topology` (`ae4da6a`). This update adds `binding_topology` in `catalog/port-adapters.yaml` and documents the shared-default and singleton rules. PR #36 merged; offline validator recovery is on `fix/topology-validation-followup`, CI pending.
-- PRs #27–36 merged. Platform-managed single-owner access is authoritative. Live database v15 deployment is not authorized or verified. Initial platform assessment queue complete (8 assessments).
+- PHA-60: topology safety review and offline validator merged in PRs #36–37; CI passed per owner report. Runtime gateway not implemented.
+- Flexible M:N topology and offline validator merged via PRs #36–37.
+- PRs #27–37 merged. Platform-managed single-owner access is authoritative. Production v15 deployment is not authorized; isolated rehearsal verified. Initial platform assessment queue complete (8 assessments).
 - Branch check (2026-12-25): `policy/cascade-hierarchy-learning` (`d9000d7`) is already merged into `main` via PR #11. Of the 33 non-`main` branches, 32 tips are in `main` history; `fix/audit-hardening` (`7a577b9`) holds only post-merge commits recovered by PR #30 or superseded by PRs #28–#29.
+
+- PHA-69: owner confirmed native GitHub integration and repository keys. Isolated Neon v15 migration and representative actual-login RLS tests passed; classification count preserved (7,727). Manual read-only Actions credential check proposed; owner review, CI and dispatch pending. PHA-70 tracks separately approved production cutover, backup/restore rehearsal and least-privilege client grant plan. No production writes; production company table empty.
 
 ## Open questions / next decisions
 
