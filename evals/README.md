@@ -55,6 +55,20 @@ No single metric, model, or classifier fits every task (no-free-lunch principle)
 
 Classification health can be logged per run in telemetry under `classification_metrics`: `unclassified_count`, `low_confidence_review_count`, `proposed_new_terms`, and `classifier_version` (`telemetry/schema.json`). A rising `unclassified_count` or repeated `proposed_new_terms` feeds taxonomy discovery (`policies/information-science.md`, section 13).
 
+
+## Hierarchical partial-credit metric
+
+For labels drawn from a taxonomy hierarchy (`broader_term` in `registry/taxonomy.yaml`), exact-match accuracy treats a near miss the same as a completely wrong label. Use partial credit instead:
+
+| Case | Credit |
+|---|---|
+| Predicted term equals the correct term | `1.0` |
+| Predicted and correct terms share a non-root ancestor along `broader_term` (same branch, different depth or sibling) | Partial credit, e.g. `0.5`, or the LCA depth ratio: `depth(LCA) / max(depth(predicted), depth(correct))` |
+| Predicted and correct terms are in unrelated top-level branches | `0.0` |
+| Predicted `unclassified` when the correct term is known | `0.0` for accuracy, but counted separately as an abstention, not a wrong branch |
+
+Report the average partial credit together with exact-match accuracy, per taxonomy dimension. Use the same labelled cases when comparing classifiers (see the classifier benchmarking rule above).
+
 ## Replay case format
 
 Store one folder per case: `evals/replays/<YYYY-MM-DD>-<short-name>/`
@@ -90,3 +104,7 @@ status: open | fixed | wont_fix
 Citation/provenance accuracy · task success rate on real cases · overnight batch error rate · free-tier quota and rate-limit hits · acceptance rate · human escalation rate · qualified opportunities surfaced early · weekly hours saved. Format: `telemetry/schema.json`.
 
 No replay cases recorded yet.
+
+## Quarterly learning loop
+
+Evaluation results, replay cases, lessons learned, and decision outcomes feed a quarterly learning loop. See `policies/learning-loop.md`.

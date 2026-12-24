@@ -67,14 +67,14 @@ Before ending or handing off:
 | Overview, principles, MCP map | `README.md` |
 | Collaboration workflow | `CONTRIBUTING.md` |
 | Current state / handoffs | `state/` |
-| Policies | `policies/` |
+| Policies | `policies/` (incl. `policies/learning-loop.md`, the quarterly learning loop, and `policies/forecasting-and-calibration.md`) |
 | Canonical IDs, companies, people, and roles | `registry/` (incl. `registry/people.yaml`, `registry/party-roles.yaml`) |
 | Controlled taxonomy (sector, domain, industry slugs) | `registry/taxonomy.yaml` |
 | Controlled relation vocabulary (predicates) | `registry/relations.yaml` |
 | Records (opportunities, projects, decisions) | `registers/` |
 | Domain knowledge packs | `knowledge/domains/` |
 | Skills | `skills/` |
-| Templates | `templates/` (incl. `templates/lessons-learned.md`) |
+| Templates | `templates/` (incl. `templates/lessons-learned.md`, `templates/forecast.md`) |
 | Database | `db/` |
 | Platform tiers, capabilities, and integrations | `catalog/platforms.md`, `catalog/platform-capabilities.yaml`, `catalog/platform-integrations.yaml` |
 | JSON Schemas | `schemas/` (incl. `schemas/person.schema.json`, `schemas/party-role.schema.json`, `schemas/taxonomy.schema.json`) |

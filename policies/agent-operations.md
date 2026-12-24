@@ -78,3 +78,26 @@ Before storing an intelligence note, check for existing notes in the same `own_c
 - Record relationships as semantic triples (subject -> predicate -> object) using only approved predicates from `registry/relations.yaml` (schema `schemas/relation.schema.json`).
 - Normalize aliases to the canonical predicate and respect `allowed_subject_types` / `allowed_object_types`.
 - Never invent a predicate; propose new predicates through a pull request with owner approval.
+
+## 10. Cascading & Deductive Classification
+
+Classify incoming items in stages, cheapest first, without losing relevant items. Domain-neutral.
+
+| Stage | What runs | Handles |
+|---|---|---|
+| **Stage 0: deterministic rules** | Sender/domain allow and deny lists; tender-keyword and canonical ID patterns; exact duplicate checks on `canonical_url` / `content_hash` (section 8); taxonomy and relation alias normalization (`registry/taxonomy.yaml`, `registry/relations.yaml`) | Items that rules settle with certainty. Stage 0 may drop **only** unambiguous noise and exact duplicates. |
+| **Stage 1: fast/cheap model** | Fast model class (section 1) | Items Stage 0 did not settle: relevance, dimension tags, entity links. |
+| **Stage 2: strong model** | Strong model class | Ambiguous items (`needs_review: true`) and high-value items: tenders, bids, NDA/`Restricted` content, CEO advisor briefs. |
+
+**Recall guard:**
+- Anything uncertain escalates to the next stage rather than being dropped. When in doubt, keep the item and mark `needs_review: true`.
+- Periodically audit a sample of Stage-0 drops against the tender/opportunity intake recall target (`>= 0.95`, `evals/README.md`). If a relevant tender was dropped, fix the Stage-0 rule and record the case as an eval replay.
+- Log per-run counts in telemetry under `cascade_metrics`: `stage0_resolved`, `stage0_dropped`, `stage1_classified`, `stage2_escalated` (`telemetry/schema.json`).
+
+**Deductive consistency rules:**
+- **Infer ancestors, don't duplicate them:** when searching or rolling up, infer ancestor terms by following `broader_term` in `registry/taxonomy.yaml`. Store only the assigned term; do not add parent tags manually.
+- **Flag contradictions for review** instead of silently changing records, for example:
+  - a party role with `status: ended` and `is_current: true`;
+  - a `deprecated` taxonomy slug assigned to a new record (use its `replaced_by` term, after review);
+  - a child term assigned together with a conflicting sibling branch.
+- Record flagged contradictions for review (`needs_review: true`) and let a person or the owner decide.

@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gferris418/org-intelligence-hub/schemas/temporal-event.schema.json",
+  "title": "Bitemporal temporal event",
+  "description": "Append-only record of a fact or event with valid time (valid_from, valid_to) separate from recorded time (recorded_at). Corrections append a new record with supersedes_event_id. See policies/forecasting-and-calibration.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "scale_level",
+    "event_type",
+    "valid_from",
+    "recorded_at"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^TEV-[0-9]{4}-[0-9]{4,}$"
+    },
+    "scale_level": {
+      "enum": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "description": "macro: global/regional; meso: country/sector/market; micro: organization and below"
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short event kind, e.g. budget_change, regulation_change, role_change, tender_published"
+    },
+    "subject_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "subject_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Canonical ID or stable key of the subject"
+    },
+    "related_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Canonical IDs linking this event across scales"
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "valid_from": {
+      "type": "string",
+      "anyOf": [
+        {
+          "format": "date"
+        },
+        {
+          "format": "date-time"
+        }
+      ],
+      "description": "Valid time: when the fact/event began to hold in the real world"
+    },
+    "valid_to": {
+      "anyOf": [
+        {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Valid time: when it stopped holding; null if open-ended"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Recorded time: when the system learned it"
+    },
+    "supersedes_event_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^TEV-[0-9]{4}-[0-9]{4,}$",
+      "description": "Earlier event record this correction/revision/retraction replaces"
+    },
+    "is_retraction": {
+      "type": "boolean",
+      "default": false,
+      "description": "true if this record retracts the superseded event"
+    },
+    "provenance_tier": {
+      "enum": [
+        "verified",
+        "reported",
+        "inferred"
+      ]
+    },
+    "own_company_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$",
+      "description": "Our operating company (OWN-*); null when the record is shared across companies"
+    },
+    "country_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2"
+    },
+    "sector": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "domain": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "industry": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidentiality_tier": {
+      "enum": [
+        "Public",
+        "Internal",
+        "Confidential-NDA",
+        "Restricted"
+      ]
+    },
+    "retention_class": {
+      "enum": [
+        "permanent",
+        "project_plus_5y",
+        "tender_plus_2y",
+        "ephemeral_90d",
+        null
+      ]
+    },
+    "source_of_record": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

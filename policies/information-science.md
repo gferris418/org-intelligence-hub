@@ -208,6 +208,16 @@ Records or tags produced by classification may carry:
 - Low-confidence and `unclassified` items go to a human review queue; do not silently accept them.
 - Run counts can be logged in telemetry under `classification_metrics` (`telemetry/schema.json`).
 
+
+### 13.5 Hierarchical classification
+
+- Classify **top-down within each taxonomy dimension** (`sectors`, `domains`, `industries`), following `broader_term` from the top-level branch toward the leaves.
+- Assign the **deepest approved term supported by evidence**.
+- If the correct branch is clear but the leaf is not, **stop at the branch term**. Never guess a leaf.
+- Use `unclassified` only when even the top-level branch is unclear, and record the free-text idea in `proposed_tags` (section 13.2).
+- Ancestors are inferred through `broader_term` during search and rollup; do not store parent tags separately (see `policies/agent-operations.md`, section 10).
+- Evaluation of hierarchical labels uses the partial-credit metric in `evals/README.md`.
+
 ## 14. Metadata subtypes and rights
 
 Metadata on intelligence notes and source records is organized into five standard classes. All fields below are optional unless stated otherwise. Domain-neutral.

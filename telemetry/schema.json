@@ -315,6 +315,72 @@
           "description": "Classifier model or rule version used (matches classified_by)"
         }
       }
+    },
+    "cascade_metrics": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Optional counts from cascading classification (see policies/agent-operations.md, section 10).",
+      "additionalProperties": false,
+      "properties": {
+        "stage0_resolved": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Items settled by deterministic Stage-0 rules (including exact duplicates linked to existing notes)"
+        },
+        "stage0_dropped": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Items dropped by Stage 0 as unambiguous noise or exact duplicates"
+        },
+        "stage1_classified": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Items classified by the fast/cheap model in Stage 1"
+        },
+        "stage2_escalated": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Items escalated to the strong model in Stage 2 (ambiguous or high-value)"
+        }
+      }
+    },
+    "calibration_metrics": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Optional forecast calibration health for the run (see policies/forecasting-and-calibration.md).",
+      "additionalProperties": false,
+      "properties": {
+        "forecasts_resolved": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Forecasts resolved (outcome known and scored) during the run"
+        },
+        "mean_brier_score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Mean Brier score over resolved probability forecasts; null if none"
+        },
+        "mean_abs_error": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Mean absolute error (MAE) over resolved point forecasts; null if none"
+        },
+        "drift_alerts": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Factor-drift or calibration-drift alerts raised during the run"
+        }
+      }
     }
   }
 }
