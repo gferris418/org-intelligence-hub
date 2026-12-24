@@ -335,3 +335,7 @@ Format:
 ## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
 
 - PR #38 merged at `bb7f003`; PR CI 51678146523 and post-merge CI 51678305877 passed. Graphify post-merge P2 identified false-green non-main dispatch. Follow-up branch explicitly fails non-main runs before credential-bearing step and adds regression coverage (local focused YAML/guard test failed before fix, passed after). No production writes. PHA-69 requires an actual successful main-only connectivity job; PHA-70 remains gated.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- PHA-70 preparation: created recovery snapshot `snap-blue-hat-bix95ttn` and restored isolated `br-rough-hill-bifxt7jk` without finalizing. Verified empty schema diff, exact row counts in 17 public tables and identical classification checksum over 7,727 rows. Observed all current production login roles have BYPASSRLS. Documented proposed non-bypass read-only owner access and separately approved two-company seed after migration. Files touched: `db/README.md`, `state/current.md`, `state/handoff-log.md`. No production SQL or permission changes; main-only connectivity result still unverified, client inventory and grants review, recovery freshness, and explicit cutover approval outstanding.
