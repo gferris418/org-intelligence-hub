@@ -178,6 +178,7 @@ All changes are additive and safe to re-run.
 - `dedicated_per_company`: one database is dedicated to a single `OWN-*` company.
 - `multi_db_per_company`: one `OWN-*` company routes different data classes, sensitivities, or regions to separate databases.
 
-Every company-scoped table in every database must keep `own_company_id`, so a company or slice can move between shared and dedicated databases without a schema rewrite. Design for M:N in configuration now, and run one shared database today. An additional datastore is provisioned only after owner approval of a split trigger: jurisdiction or data residency, a JV or partner boundary, Restricted-NDA isolation, or an entity carve-out.
+Every company-scoped table in every database must keep canonical `own_company_id` or existing `own_company_ids`, so a company or slice can move between shared and dedicated databases without a schema rewrite. Design for M:N in configuration now, and run one shared database today. An additional datastore is provisioned only after owner approval of a split trigger: jurisdiction or data residency, a JV or partner boundary, Restricted-NDA isolation, or an entity carve-out.
 
 This informs PHA-55 and schema v15 RLS: on a shared database, a login listed in `oih_security.owner_logins` has consolidated access across `own_company_id` values, while a scoped service login in `oih_security.login_scope` stays limited to its assigned company. Unmapped logins fail closed. This section does not deploy schema changes.
+Routing is configuration only: no matching or uniquely authorized destination means stop. Multi-company records require a common authorized destination; one authoritative writer per partition. Cross-database joins and transactions are not implied.
