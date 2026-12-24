@@ -19,7 +19,7 @@ recommended_by: null   # assistant/persona, if any
 state: proposed        # proposed | active | superseded
 supersedes_decision_id: null
 # Evidence and expiry
-evidence: []           # [{source: "", provenance_tier: verified | reported | inferred}]
+evidence: []           # [{evidence_id: stable-key, source: "", provenance_tier: verified | reported | inferred}]
 decided_on: null       # YYYY-MM-DD, set when state becomes active
 review_date: null
 expires_at: null

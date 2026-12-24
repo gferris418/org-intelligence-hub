@@ -53,7 +53,10 @@
     "SUB",
     "STD",
     "FCST",
-    "LL"
+    "LL",
+    "INS",
+    "LOT",
+    "DLV"
   ],
   "scopes": [
     "GLB",
