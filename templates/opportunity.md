@@ -22,9 +22,13 @@ rubric_version: null
 confidence: null
 owner: null
 linear_ref: null
-decision_ids: []
-created: YYYY-MM-DD
-updated: YYYY-MM-DD
+decision_ids: []       # DEC-* decisions about this opportunity (Markdown link list)
+version: 1
+steward: null
+source_of_record: null
+verified_at: null
+created_at: YYYY-MM-DD
+updated_at: YYYY-MM-DD
 ---
 
 # <Opportunity title>
@@ -53,7 +57,7 @@ _What is being requested or procured, by whom, for which of our companies, and b
 
 ## Existing records checked
 
-_Prior OPP-*, past tenders, decisions, and known suppliers reviewed, with results._
+_Prior OPP-*, past opportunities, decisions, and known suppliers reviewed, with results._
 
 ## Supplier shortlist
 

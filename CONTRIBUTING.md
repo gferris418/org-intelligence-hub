@@ -5,7 +5,7 @@ This guide is for both human contributors and AI agents. Agents also follow `AGE
 ## Principles
 
 - `main` is the shared source of truth. Keep it valid and reviewable.
-- When more than one human or agent may be working at the same time, do not edit `main` directly. Use a branch and a pull request (PR).
+- After the initial bootstrap, **never push directly to `main`**. Every change, by a human or an agent, goes through a branch and a pull request (PR).
 - Small, focused changes are easier to review. One purpose per PR.
 
 ## Branch naming
@@ -27,7 +27,7 @@ Add a short, descriptive slug. Optionally include the agent or person name: `reg
 4. Run the validation checks locally (below).
 5. Open a PR into `main` and complete `.github/pull_request_template.md`.
 6. `Validate repository` CI must be green.
-7. Paths in `.github/CODEOWNERS` need review by the owner (`@gferris418`).
+7. Paths in `.github/CODEOWNERS` need review by the owner (`@gferris418`). On GitHub Free this review is requested by policy, not enforced by GitHub.
 8. Before merging, update the branch with the latest `main` and resolve conflicts deliberately; never overwrite another contributor's changes blindly.
 9. The owner merges. Agents do not merge their own PRs unless the owner explicitly says so.
 
@@ -53,7 +53,7 @@ CI runs `.github/workflows/validate.yml` on every push and PR. To run the same c
 
 ```bash
 pip install pyyaml jsonschema
-# then run each "python - <<'PY'" block from .github/workflows/validate.yml
+python scripts/validate.py
 ```
 
 The checks cover:
@@ -63,6 +63,7 @@ The checks cover:
 - Decision records in `registers/decisions/` validate against `schemas/decision.schema.json`
 - Required governance files exist (`AGENTS.md`, `CONTRIBUTING.md`, `.github/CODEOWNERS`, `.github/pull_request_template.md`)
 - Skills follow `skills/<slug>/SKILL.md` with `name` and `description`, and are at most 500 lines
+- Internal Markdown links and referenced repository paths resolve
 - Accidental secret scan
 
 ## Schemas
@@ -73,3 +74,14 @@ Formal schemas live in `schemas/`:
 - `decision.schema.json` → Decision Ontology frontmatter in `registers/decisions/DEC-*.md`
 
 Change a schema and the files it validates together, in the same PR.
+
+## Governance on GitHub Free (private repository)
+
+`org-intelligence-hub` is a **private repository on GitHub Free**. On this plan, GitHub does **not** enforce branch protection rules, rulesets, or blocking CODEOWNERS reviews for private repositories; that requires GitHub Pro (personal account) or a paid organization plan. `.github/CODEOWNERS` therefore records who should review which paths, but GitHub does not block a merge without that review.
+
+Until then, governance rests on two free layers:
+1. **Policy-enforced branch + pull request workflow** for all humans and agents: after the initial bootstrap, never push directly to `main`; work on a branch (`feat/`, `policy/`, `registry/`, `ops/`) and open a pull request (see the workflow above).
+2. **Automated `Validate repository` CI** (`.github/workflows/validate.yml`) on every pull request and every push, including pushes to `main`.
+
+**Turning on hard protection later (GitHub Pro or paid org):** in the repository settings, add a branch protection rule or ruleset for `main` that requires a pull request before merging, requires the `Validate repository` status check to pass, requires review from Code Owners, and blocks force pushes and deletions. Then update this section.
+

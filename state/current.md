@@ -1,37 +1,33 @@
 # Current State
 
 Last updated: 2026-12-24 (Asia/Dhaka)
-Updated by: Grok (agent + human collaboration governance update)
+Updated by: Grok (full repository audit and cleanup)
 Paper definition version: v0.3
 
 ## Summary
 
-The private repository `org-intelligence-hub` has been scaffolded from Paper Definition v0.3. It contains the policy, registry, catalog, template, database schema, telemetry, and evaluation structure. No business records (opportunities, suppliers, projects, decisions, intelligence notes) exist yet.
+The private repository `org-intelligence-hub` holds the policy and context hub for the AI Intelligence & Opportunity System (Paper Definition v0.3), extended for multi-company, multi-country, multi-sector, and domain-neutral operation. The repository has been audited from the beginning and cleaned up. No business records (own companies, opportunities, suppliers, projects, decisions, intelligence notes) exist yet.
 
-## Architecture update (2026-12-24)
+## Baseline (after audit, 2026-12-24)
 
-- Core made multi-company, multi-country, multi-sector, and domain-neutral. Dimension tags on records: `own_company_id`, `country_code`, `sector`, `domain`, `industry`.
-- `registry/companies.yaml` added for our own operating companies (`OWN-*`); empty until the owner lists companies.
-- Business Ontology metadata (`version`, `steward`, `source_of_record`, `verified_at`) added to registry entries; Decision Ontology fields added to decisions (`templates/decision.md`).
-- Bangladesh maritime/government/defense scope is framed as the starter domain pack (`knowledge/domains/bangladesh-maritime-gov.md`).
-- Added `db/README.md` (Neon guidelines), `policies/agent-operations.md`, and `skills/README.md`.
-
-## Collaboration governance update (2026-12-24)
-
-- Added universal agent entrypoint `AGENTS.md`, with `CLAUDE.md` and `GEMINI.md` as thin pointers to it.
-- Moved the intake skill to the open Agent Skills layout: `skills/intake-opportunity/SKILL.md` (frontmatter `name`, `description`). The old flat `skills/intake-opportunity.md` is removed.
-- Added `CONTRIBUTING.md`, `.github/CODEOWNERS`, and `.github/pull_request_template.md` for human + agent collaboration via branches and pull requests.
-- Added formal JSON Schemas in `schemas/` (`company`, `entity`, `decision`) and extended CI to check governance files, skills layout, schemas, and registry/decision validation.
-- Process note: agents should use branches + PRs for parallel work; direct pushes to `main` so far were single-agent setup commits made at the owner's request.
+- **Core:** domain-neutral policies, skills, templates, schemas, and SQL. Country/sector/domain knowledge lives in pluggable packs under `knowledge/domains/`. The starter pack is `knowledge/domains/bangladesh-maritime-gov.md`; its seeded buyers and products are in `registry/`.
+- **Dimensions:** `own_company_id`, `country_code`, `sector`, `domain`, `industry` on registry entries, register records, templates, and SQL tables.
+- **Ontologies:** Business Ontology metadata (`version`, `steward`, `source_of_record`, `verified_at`) on registry objects, opportunities, and projects; Decision Ontology fields on decisions (`templates/decision.md`, `schemas/decision.schema.json`).
+- **Agent entrypoints:** `AGENTS.md` is the single source of truth; `CLAUDE.md` and `GEMINI.md` point to it. Skills use the layout `skills/<slug>/SKILL.md`.
+- **Governance:** `CONTRIBUTING.md`, `.github/CODEOWNERS`, `.github/pull_request_template.md`. After the initial bootstrap, every change goes through a branch and a pull request; nobody pushes directly to `main`.
+- **GitHub Free limits:** this is a private repository on GitHub Free, so GitHub does not enforce branch protection or blocking CODEOWNERS reviews (that needs GitHub Pro or a paid organization). Governance relies on the policy branch + PR workflow and the `Validate repository` CI check. See `CONTRIBUTING.md`.
+- **Validation:** `scripts/validate.py` runs all checks (YAML/JSON syntax, canonical IDs, governance files and skills layout, JSON Schemas, internal Markdown links and repository paths, secret scan). CI runs the same script on every pull request and push.
+- **Audit fixes:** aligned field names and enums across templates, registers, schemas, telemetry, and SQL; fixed the README repository tree; removed leftover database-choice wording; scoped subscription candidates to the starter domain pack. History is in `state/handoff-log.md`.
 
 ## Confirmed decisions
 
 | Decision | Choice | Date |
 |---|---|---|
-| Primary structured database | Neon (Serverless Postgres + pgvector) | 2026-12-24 |
+| Primary structured database | Neon (Serverless Postgres + pgvector); provisioning deferred until the owner is ready. Storage layer stays interoperable in principle. | 2026-12-24 |
 | Repository | `org-intelligence-hub` (private) | 2026-12-24 |
-| Initial focus domains (starter domain pack) | Bangladesh Navy / Maritime; Bangladesh Government Ministries & Agencies; Defense, Radar & Security Equipment | 2026-12-24 |
+| Initial focus domains (starter domain pack `bd-maritime-gov`) | Bangladesh Navy / Maritime; Bangladesh Government Ministries & Agencies; Defense, Radar & Security Equipment | 2026-12-24 |
 | Architecture direction | Multi-dimensional, modular, hybrid, interoperable, generic/neutral: multiple own companies, countries, sectors, domains, industries | 2026-12-24 |
+| Change workflow | Branch + pull request for every change after bootstrap; no direct pushes to `main` | 2026-12-24 |
 
 ## Seeded registry entries
 
@@ -52,10 +48,11 @@ The private repository `org-intelligence-hub` has been scaffolded from Paper Def
 3. Define which employee Microsoft 365 mailboxes participate in automated project email sync.
 4. Confirm the AI CEO advisor's top 3 strategic priorities and risk boundaries for `personas/ceo-advisor.md`.
 5. Confirm or adjust the provisional scoring weights in `policies/scoring-rubric.md`.
-6. Choose initial overnight subscription sources (official tender portals, ministry sites) for `catalog/subscriptions.yaml`.
+6. Choose initial overnight subscription sources (official procurement portals and buyer websites) for `catalog/subscriptions.yaml`.
 7. Decide whether and when to deploy an MCP server (e.g., Cloudflare Worker) exposing Resources, Prompts, and Tools.
+8. Optional, later: upgrade to GitHub Pro (or a paid organization) to turn on hard branch protection and required CODEOWNERS review for `main`.
 
 ## Next steps
 
-- Owner reviews the scaffold and open questions above.
-- After Neon is connected, load registry seed data into `entities` / `entity_aliases` (optional; YAML remains the human-readable source until sync is defined).
+- Owner reviews this baseline and the open questions above.
+- After Neon is connected, load registry seed data into `own_companies`, `entities`, and `entity_aliases` (optional; YAML remains the human-readable source until sync is defined).

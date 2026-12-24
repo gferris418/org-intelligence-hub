@@ -67,7 +67,7 @@
       "items": {
         "type": "string"
       },
-      "description": "Canonical IDs touched (ENT-*, PRD-*, OPP-*, PRJ-*)"
+      "description": "Canonical IDs touched (OWN-*, ENT-*, PRD-*, OPP-*, PRJ-*, DEC-*)"
     },
     "error_summary": {
       "type": [
@@ -159,13 +159,6 @@
     "details": {
       "type": "object",
       "description": "Optional structured details (no secrets)."
-    },
-    "qualified_opportunities_early": {
-      "type": [
-        "integer",
-        "null"
-      ],
-      "minimum": 0
     },
     "dimensions": {
       "type": "object",

@@ -34,3 +34,10 @@ Format:
 - Files touched: added `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CONTRIBUTING.md`, `.github/CODEOWNERS`, `.github/pull_request_template.md`, `skills/intake-opportunity/SKILL.md`, `schemas/company.schema.json`, `schemas/entity.schema.json`, `schemas/decision.schema.json`, `schemas/README.md`; updated `README.md`, `skills/README.md`, `catalog/connectors-skills.md`, `registers/opportunities/README.md`, `.github/workflows/validate.yml`, `state/current.md`; deleted `skills/intake-opportunity.md`.
 - Decisions: `AGENTS.md` is the single source of truth for all agents; skills use `skills/<slug>/SKILL.md`.
 - Open items: See `state/current.md` → Open questions / next decisions.
+
+## 2026-12-24 11:50 — Grok
+
+- Summary: Full repository audit from the beginning, at the owner's request. Fixed stale references, documentation and schema drift, and governance wording; added a local validation script and an internal link/path check to CI. Delivered through branch `ops/full-repo-audit-cleanup` and a pull request.
+- Files touched: `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `.github/CODEOWNERS`, `.github/workflows/validate.yml`, `scripts/validate.py` (new), `catalog/platforms.md`, `catalog/subscriptions.yaml`, `db/README.md`, `db/neon-schema.sql`, `evals/README.md`, `personas/ceo-advisor.md`, `personas/researcher.md`, `registers/opportunities/README.md`, `registry/buyers.yaml`, `schemas/README.md`, `schemas/decision.schema.json`, `telemetry/schema.json`, `templates/decision.md`, `templates/intelligence-note.md`, `templates/opportunity.md`, `templates/project-delivery.md`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: Neon remains the chosen primary structured database (provisioning deferred until the owner is ready); storage layer stays interoperable in principle. After bootstrap, no direct pushes to `main`. GitHub Free limits on private-repo branch protection are documented, with steps to enable hard protection after an upgrade.
+- Open items: See `state/current.md` → Open questions / next decisions.

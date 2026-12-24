@@ -6,7 +6,7 @@ This repository is the **policy and context hub** for the AI Intelligence & Oppo
 
 The core is **multi-company, multi-country, multi-sector, and domain-neutral**. Country-, sector-, and domain-specific knowledge lives in pluggable packs under `knowledge/domains/`.
 
-Primary structured database: **Neon (Serverless Postgres + pgvector)**. See `db/README.md` and `db/neon-schema.sql`.
+Primary structured database: **Neon (Serverless Postgres + pgvector)**, chosen by the owner; provisioning is deferred until the owner is ready. See `db/README.md` and `db/neon-schema.sql`. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown/YAML/SQL.
 
 ---
 
@@ -35,7 +35,7 @@ Before ending a session (or switching to another assistant):
 2. Append one entry to `state/handoff-log.md` (date/time with time zone, assistant name, summary, files touched).
 3. Record bid/no-bid or other business decisions in `registers/decisions/` using `templates/decision.md`.
 4. Leave no raw secrets, tokens, or credentials in any file. Use pointers only (see `catalog/storage-routing.yaml`).
-5. Commit with a clear message. Changes to policies, registry IDs, or approval rules should be reviewable by the owner.
+5. Put changes on a branch and open a pull request into `main` with a clear message (see `CONTRIBUTING.md`); do not push directly to `main`. Changes to policies, registry IDs, or approval rules must be reviewable by the owner.
 
 ## Core principles
 
@@ -131,10 +131,13 @@ org-intelligence-hub/
 │   └── schema.json               # Run log format for the 8 lean telemetry metrics
 ├── evals/
 │   └── README.md                 # External verification & failure replay guide
-└── .github/workflows/
-    ├── validate.yml              # Deterministic CI: syntax, schemas, IDs, governance files, skills, secrets
-    ├── CODEOWNERS                # Owner review for governance, policy, company, db, schema paths
-    └── pull_request_template.md  # PR checklist
+├── .github/
+│   ├── CODEOWNERS                # Owner review for governance, policy, company, db, schema paths
+│   ├── pull_request_template.md  # PR checklist
+│   └── workflows/
+│       └── validate.yml          # Deterministic CI: syntax, schemas, IDs, governance, skills, links, secrets
+└── scripts/
+    └── validate.py               # Runs the same validation checks locally
 ```
 
 ## Canonical ID conventions
@@ -157,4 +160,15 @@ Country- and domain-specific scope lives in `knowledge/domains/`, indexed in `kn
 
 ## Status
 
-Scaffold (initialized Dec 24, 2026; multi-company, domain-neutral update the same day). No own companies, opportunities, suppliers, projects, or decisions have been recorded yet. See `state/current.md` for open decisions.
+Baseline after full repository audit (Dec 24, 2026). No own companies, opportunities, suppliers, projects, or decisions have been recorded yet. See `state/current.md` for open decisions.
+
+## Governance on GitHub Free (private repository)
+
+`org-intelligence-hub` is a **private repository on GitHub Free**. On this plan, GitHub does **not** enforce branch protection rules, rulesets, or blocking CODEOWNERS reviews for private repositories; that requires GitHub Pro (personal account) or a paid organization plan. `.github/CODEOWNERS` therefore records who should review which paths, but GitHub does not block a merge without that review.
+
+Until then, governance rests on two free layers:
+1. **Policy-enforced branch + pull request workflow** for all humans and agents: after the initial bootstrap, never push directly to `main`; work on a branch (`feat/`, `policy/`, `registry/`, `ops/`) and open a pull request (see `CONTRIBUTING.md`).
+2. **Automated `Validate repository` CI** (`.github/workflows/validate.yml`) on every pull request and every push, including pushes to `main`.
+
+**Turning on hard protection later (GitHub Pro or paid org):** in the repository settings, add a branch protection rule or ruleset for `main` that requires a pull request before merging, requires the `Validate repository` status check to pass, requires review from Code Owners, and blocks force pushes and deletions. Then update this section.
+

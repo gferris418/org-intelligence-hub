@@ -1,4 +1,4 @@
-# Canonical buyer / ministry / department registry
+# Canonical buyer / customer organization registry
 # ID format: ENT-BUY-<COUNTRY>-<SLUG>   (COUNTRY = ISO 3166-1 alpha-2)
 # Part of the Business Ontology. IDs are immutable once assigned. Add spelling
 # variants, abbreviations, and local-language names as aliases. Do not record

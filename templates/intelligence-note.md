@@ -3,7 +3,7 @@ id: NOTE-YYYYMMDD-NNN
 title: ""
 own_company_ids: []   # OWN-<COUNTRY>-<SLUG> values this note relates to
 country_code: null    # ISO 3166-1 alpha-2
-format: email | tender_notice | tender_document | article | brochure | meeting_note | other
+format: email | tender_notice | tender_document | article | brochure | meeting_note | contract | other
 domain: ""
 industry: ""
 sector: ""

@@ -41,10 +41,11 @@ Never commit, paste, or log raw secrets (passwords, tokens, API keys, connection
 
 ## 6. Parallel work: branches and pull requests
 
-- Do not commit directly to `main` when other humans or agents may be working concurrently. Create a branch and open a pull request.
+- After the initial bootstrap, **never push directly to `main`**. Create a branch and open a pull request for every change.
 - Branch names: `feat/`, `policy/`, `registry/`, `ops/` (see `CONTRIBUTING.md`).
 - Fill in `.github/pull_request_template.md`. `Validate repository` CI must pass.
 - Files listed in `.github/CODEOWNERS` require owner review.
+- This private repository is on GitHub Free, so GitHub does not enforce branch protection or blocking CODEOWNERS checks. Follow the branch + PR rule as policy, and make sure `Validate repository` CI passes. See `CONTRIBUTING.md`.
 
 ## 7. Handoff
 

@@ -4,7 +4,7 @@ Validation comes from **outside the LLM**. An agent never grades its own high-st
 
 ## 4 Pillars of External Verification
 
-1. **Deterministic schema checks** — `.github/workflows/validate.yml` parses every YAML and JSON file, checks `telemetry/schema.json` is valid JSON Schema, checks canonical ID formats in `registry/`, and scans for accidental secrets. Runs on every push and pull request.
+1. **Deterministic schema checks** — `.github/workflows/validate.yml` (same checks as `scripts/validate.py`) parses every YAML and JSON file; checks that `telemetry/schema.json` and every schema in `schemas/` are valid JSON Schemas; validates `registry/*.yaml` against `schemas/`; validates decision records against `schemas/decision.schema.json`; checks canonical ID formats and `OWN-*` references in `registry/`; checks governance files and the `skills/<slug>/SKILL.md` layout; checks internal Markdown links and referenced repository paths; and scans for accidental secrets. Runs on every push and pull request.
 2. **Reproducible failure replays** — every failure is saved as a replay case (below) so a fix can be re-run against the same inputs.
 3. **Data lineage** — every stored fact keeps its source, `captured_at`, `effective_date`, and provenance tier; records link to canonical IDs and raw sources.
 4. **Real business outcomes** — bid/no-bid decisions and win/loss results in `registers/decisions/` are compared with original scores to recalibrate `policies/scoring-rubric.md`.
