@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-24 (Asia/Dhaka)
-Updated by: Grok (multi-company, domain-neutral update)
+Updated by: Grok (agent + human collaboration governance update)
 Paper definition version: v0.3
 
 ## Summary
@@ -15,6 +15,14 @@ The private repository `org-intelligence-hub` has been scaffolded from Paper Def
 - Business Ontology metadata (`version`, `steward`, `source_of_record`, `verified_at`) added to registry entries; Decision Ontology fields added to decisions (`templates/decision.md`).
 - Bangladesh maritime/government/defense scope is framed as the starter domain pack (`knowledge/domains/bangladesh-maritime-gov.md`).
 - Added `db/README.md` (Neon guidelines), `policies/agent-operations.md`, and `skills/README.md`.
+
+## Collaboration governance update (2026-12-24)
+
+- Added universal agent entrypoint `AGENTS.md`, with `CLAUDE.md` and `GEMINI.md` as thin pointers to it.
+- Moved the intake skill to the open Agent Skills layout: `skills/intake-opportunity/SKILL.md` (frontmatter `name`, `description`). The old flat `skills/intake-opportunity.md` is removed.
+- Added `CONTRIBUTING.md`, `.github/CODEOWNERS`, and `.github/pull_request_template.md` for human + agent collaboration via branches and pull requests.
+- Added formal JSON Schemas in `schemas/` (`company`, `entity`, `decision`) and extended CI to check governance files, skills layout, schemas, and registry/decision validation.
+- Process note: agents should use branches + PRs for parallel work; direct pushes to `main` so far were single-agent setup commits made at the owner's request.
 
 ## Confirmed decisions
 

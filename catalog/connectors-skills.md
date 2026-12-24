@@ -4,9 +4,11 @@ Every connected platform, connector, skill, and role is listed with its purpose 
 
 ## Skills (in this repository)
 
+Skills follow the open Agent Skills convention: `skills/<slug>/SKILL.md` with `name` and `description` frontmatter (see `skills/README.md`).
+
 | Skill | Purpose | Allowed actions | Approval gates |
 |---|---|---|---|
-| `skills/intake-opportunity.md` | Turn an input into a tracked opportunity and supplier shortlist (lifecycle: define; see `skills/README.md`) | Read repo/registry/DB; draft records and outreach | Confirm `OPP-*` creation; confirm new registry entries; approve assignment; human approval for any send |
+| `skills/intake-opportunity/SKILL.md` | Turn an input into a tracked opportunity and supplier shortlist (lifecycle: define; see `skills/README.md`) | Read repo/registry/DB; draft records and outreach | Confirm `OPP-*` creation; confirm new registry entries; approve assignment; human approval for any send |
 
 ## Personas
 
@@ -31,7 +33,7 @@ Every connected platform, connector, skill, and role is listed with its purpose 
 ## MCP primitives (target)
 
 - **Resources:** `state/`, `registry/`, `knowledge/`, `policies/`, `catalog/`, `registers/decisions/`
-- **Prompts:** `skills/`, `personas/`, `templates/`
+- **Prompts:** `skills/*/SKILL.md`, `personas/`, `templates/`
 - **Tools:** governed writes to registers/Neon, Linear task creation, email draft creation
 
 Update this catalog whenever a connector or skill is added or removed.

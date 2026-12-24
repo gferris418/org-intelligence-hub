@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gferris418/org-intelligence-hub/schemas/decision.schema.json",
+  "title": "Decision Ontology record (frontmatter of registers/decisions/DEC-*.md)",
+  "description": "A decision is ABOUT an object (target_type, target_id), BINDS an owner (owner, authority_limit), and SUPERSEDES an older one (state, supersedes_decision_id).",
+  "type": "object",
+  "required": [
+    "id",
+    "decision_type",
+    "target_type",
+    "target_id",
+    "own_company_id",
+    "owner",
+    "authority_limit",
+    "state",
+    "supersedes_decision_id",
+    "evidence",
+    "review_date",
+    "expires_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^DEC-[0-9]{4}-[0-9]{3,}$"
+    },
+    "decision_type": {
+      "enum": [
+        "bid",
+        "no_bid",
+        "pursue",
+        "drop",
+        "supplier_select",
+        "commitment",
+        "approval",
+        "exception",
+        "policy_change",
+        "other"
+      ]
+    },
+    "target_type": {
+      "enum": [
+        "own_company",
+        "buyer",
+        "supplier",
+        "product",
+        "opportunity",
+        "project",
+        "policy",
+        "subscription",
+        "other"
+      ]
+    },
+    "target_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "own_company_id": {
+      "type": "string",
+      "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$"
+    },
+    "country_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2"
+    },
+    "sector": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "domain": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "industry": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority_limit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recommended_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "enum": [
+        "proposed",
+        "active",
+        "superseded"
+      ]
+    },
+    "supersedes_decision_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^DEC-[0-9]{4}-[0-9]{3,}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "superseded_by_decision_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^DEC-[0-9]{4}-[0-9]{3,}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "provenance_tier"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provenance_tier": {
+            "enum": [
+              "verified",
+              "reported",
+              "inferred"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "decided_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "YYYY-MM-DD or null"
+    },
+    "review_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "YYYY-MM-DD or null"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "YYYY-MM-DD or null"
+    },
+    "outcome": {
+      "enum": [
+        "pending",
+        "won",
+        "lost",
+        "not_applicable"
+      ]
+    },
+    "related_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "active"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decided_on": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    }
+  ]
+}

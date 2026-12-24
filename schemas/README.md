@@ -1,0 +1,15 @@
+# JSON Schemas
+
+Formal schemas used by `.github/workflows/validate.yml` (and available to agents and tools) to check structured files deterministically.
+
+| Schema | Validates |
+|---|---|
+| `company.schema.json` | `registry/companies.yaml` (own operating companies, `OWN-*`) |
+| `entity.schema.json` | `registry/buyers.yaml`, `registry/suppliers.yaml`, `registry/products.yaml`, `registry/projects.yaml` |
+| `decision.schema.json` | Decision Ontology frontmatter of `registers/decisions/DEC-*.md` |
+
+All schemas use JSON Schema draft 2020-12. YAML dates are normalized to `YYYY-MM-DD` strings before validation.
+
+Rules:
+- Change a schema and the files it validates in the same pull request.
+- `schemas/` is owned by the repository owner (see `.github/CODEOWNERS`).

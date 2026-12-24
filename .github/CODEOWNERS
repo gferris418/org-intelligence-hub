@@ -1,0 +1,9 @@
+# Code owners for org-intelligence-hub
+# Changes to these paths require review from the owner.
+
+/AGENTS.md                  @gferris418
+/policies/                  @gferris418
+/registry/companies.yaml    @gferris418
+/db/                        @gferris418
+/schemas/                   @gferris418
+/.github/                   @gferris418

@@ -1,31 +1,60 @@
 # Skills
 
-Skills are small, reusable, step-by-step procedures that let any assistant do a job without prior context. Rules:
-- Each skill stays **under 500 lines**; use scripts for fixed, deterministic steps.
+Skills are small, reusable, step-by-step procedures that let any assistant do a job without prior context. This repository follows the open **Agent Skills** convention: each skill is a folder containing a `SKILL.md` file.
+
+## Convention: `skills/<slug>/SKILL.md`
+
+- `<slug>` is lowercase letters, numbers, and hyphens, and matches the skill's `name`.
+- `SKILL.md` starts with YAML frontmatter containing at least:
+  - `name` — the skill slug (must equal the folder name)
+  - `description` — what the skill does and when to use it
+- Optional frontmatter, kept under `metadata`: `version`, `lifecycle_stage`, `type`.
+- Optional supporting files (scripts, references) may live in the same folder.
+- No flat `skills/*.md` files other than this `README.md`.
+- CI (`.github/workflows/validate.yml`) checks these rules.
+
+Example:
+
+```markdown
+---
+name: example-skill
+description: What the skill does and when an agent should use it.
+metadata:
+  version: "0.1"
+  lifecycle_stage: define
+---
+
+# Skill: Example
+...
+```
+
+## Rules
+
+- Each `SKILL.md` is at most **500 lines**; use scripts for fixed, deterministic steps.
 - Skills are **domain-neutral**. Country-, sector-, or company-specific details come from `registry/` and `knowledge/domains/` packs, passed in as the active dimension slice.
 - Promote a skill to an autonomous agent only when it needs its own tools, loop, or permissions, with a hard turn cap and an independent checker.
 - Do **not** bulk-import large generic prompt or skill packs. Add a skill only for a job this system actually performs, and keep it specific to our workflow.
 
-## Lifecycle organization
+## Lifecycle stages
 
-Skills are grouped by the stage of work they support. Stage folders are created when the first skill for that stage is written.
+Each skill records its lifecycle stage in `metadata.lifecycle_stage`. Stages are labels, not folders, so the `skills/<slug>/SKILL.md` layout stays compatible with Agent Skills tooling.
 
-| Stage folder | Purpose | Skills |
+| Stage | Purpose | Skills |
 |---|---|---|
-| `skills/define/` | Intake, clarification, scoping dimensions, creating/updating records | `skills/intake-opportunity.md` (currently at the top level) |
-| `skills/research/` | Knowledge loop, sourced research, subscriptions, entity resolution | — |
-| `skills/score/` | Opportunity scoring against the rubric and pack focus lists | — |
-| `skills/deliver/` | Win-to-delivery handoff, project tracking, email triage | — |
-| `skills/verify/` | Output guardrails, rubric checks, failure replay, CI checks | — |
+| `define` | Intake, clarification, scoping dimensions, creating/updating records | `skills/intake-opportunity/SKILL.md` |
+| `research` | Knowledge loop, sourced research, subscriptions, entity resolution | — |
+| `score` | Opportunity scoring against the rubric and pack focus lists | — |
+| `deliver` | Win-to-delivery handoff, project tracking, email triage | — |
+| `verify` | Output guardrails, rubric checks, failure replay, CI checks | — |
 
-## Skill format
+## Skill body
 
-Each skill states at the top: version, type (skill or promoted agent), lifecycle stage, and approval gates. Then: before you start (files to read), steps, output, and stop conditions.
+After the frontmatter, each skill states: version, type (skill or promoted agent), lifecycle stage, and approval gates. Then: before you start (files to read), steps, output, and stop conditions.
 
 ## Adding a skill
 
 1. Confirm the job is repeated often enough to deserve a skill.
-2. Place it in the matching stage folder.
+2. Create `skills/<slug>/SKILL.md` with `name` and `description` frontmatter and its lifecycle stage.
 3. Keep it domain-neutral; reference packs and registries by ID and dimension.
 4. List it in `catalog/connectors-skills.md` and in the table above.
 5. Owner approval for changes to skills that perform writes or external actions.

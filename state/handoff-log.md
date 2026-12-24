@@ -27,3 +27,10 @@ Format:
 - Files touched: `README.md`, `registry/*`, `registers/*`, `knowledge/domains/*`, `knowledge/patterns/README.md`, `skills/*`, `policies/*`, `catalog/connectors-skills.md`, `templates/*`, `db/*`, `telemetry/schema.json`, `evals/README.md`, `state/current.md`, `.github/workflows/validate.yml`.
 - Decisions: Owner direction — architecture should be multi-dimensional, modular, hybrid, interoperable, generic/neutral across multiple companies, countries, sectors, domains, and industries. Neon provisioning to happen later.
 - Open items: See `state/current.md` → Open questions / next decisions.
+
+## 2026-12-24 — Grok
+
+- Summary: Closed human + AI collaboration gaps: universal agent entrypoints (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), Agent Skills layout (`skills/intake-opportunity/SKILL.md`), governance files (`CONTRIBUTING.md`, `.github/CODEOWNERS`, `.github/pull_request_template.md`), formal JSON Schemas (`schemas/`), and extended CI validation.
+- Files touched: added `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CONTRIBUTING.md`, `.github/CODEOWNERS`, `.github/pull_request_template.md`, `skills/intake-opportunity/SKILL.md`, `schemas/company.schema.json`, `schemas/entity.schema.json`, `schemas/decision.schema.json`, `schemas/README.md`; updated `README.md`, `skills/README.md`, `catalog/connectors-skills.md`, `registers/opportunities/README.md`, `.github/workflows/validate.yml`, `state/current.md`; deleted `skills/intake-opportunity.md`.
+- Decisions: `AGENTS.md` is the single source of truth for all agents; skills use `skills/<slug>/SKILL.md`.
+- Open items: See `state/current.md` → Open questions / next decisions.

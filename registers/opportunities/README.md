@@ -4,7 +4,7 @@ One Markdown file per opportunity: `OPP-<YEAR>-<SEQ>.md` (e.g., `OPP-2026-001.md
 
 ## Rules
 
-- Create an `OPP-*` record only after the intake skill (`skills/intake-opportunity.md`) has checked the registry and existing records for a match, and the owner has confirmed creation.
+- Create an `OPP-*` record only after the intake skill (`skills/intake-opportunity/SKILL.md`) has checked the registry and existing records for a match, and the owner has confirmed creation.
 - Tag every record with its dimensions: `own_company_id`, `country_code`, `sector`, `domain`, `industry`.
 - Reference entities only by canonical IDs (`OWN-*`, `ENT-BUY-*`, `ENT-SUP-*`, `PRD-*`). Add new aliases to `registry/` instead of inventing new names.
 - Every factual claim (deadline, value, requirement) carries a source and a provenance tier: `verified`, `reported`, or `inferred`.

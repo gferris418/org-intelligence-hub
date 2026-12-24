@@ -1,0 +1,659 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gferris418/org-intelligence-hub/schemas/entity.schema.json",
+  "title": "registry/buyers.yaml, suppliers.yaml, products.yaml, projects.yaml (Business Ontology)",
+  "type": "object",
+  "oneOf": [
+    {
+      "required": [
+        "buyers"
+      ]
+    },
+    {
+      "required": [
+        "suppliers"
+      ]
+    },
+    {
+      "required": [
+        "products"
+      ]
+    },
+    {
+      "required": [
+        "projects"
+      ]
+    }
+  ],
+  "properties": {
+    "schema_version": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "id_format": {
+      "type": "string"
+    },
+    "entry_schema": {
+      "type": "object"
+    },
+    "focus_domains": {
+      "type": "array"
+    },
+    "domains": {
+      "type": "array"
+    },
+    "next_sequence": {
+      "type": "object"
+    },
+    "buyers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "version",
+          "steward",
+          "source_of_record",
+          "verified_at",
+          "country_code",
+          "sector",
+          "domain",
+          "industry"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ENT-BUY-[A-Z]{2}-[A-Z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2"
+          },
+          "sector": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "industry": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "own_company_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$"
+            },
+            "uniqueItems": true
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "focus_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "seeded",
+              "candidate",
+              "verified",
+              "inactive",
+              "superseded"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provenance": {
+            "type": "object"
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "represents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "version": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Definition/record version"
+          },
+          "steward": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_of_record": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "YYYY-MM-DD or null"
+          }
+        }
+      }
+    },
+    "suppliers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "version",
+          "steward",
+          "source_of_record",
+          "verified_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ENT-SUP-[A-Z]{2}-[A-Z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2"
+          },
+          "sector": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "industry": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "own_company_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$"
+            },
+            "uniqueItems": true
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "focus_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "seeded",
+              "candidate",
+              "verified",
+              "inactive",
+              "superseded"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provenance": {
+            "type": "object"
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "represents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "version": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Definition/record version"
+          },
+          "steward": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_of_record": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "YYYY-MM-DD or null"
+          }
+        }
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "version",
+          "steward",
+          "source_of_record",
+          "verified_at",
+          "sector",
+          "domain",
+          "industry"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^PRD-[A-Z]+-[A-Z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2"
+          },
+          "sector": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "industry": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "own_company_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$"
+            },
+            "uniqueItems": true
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "focus_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "seeded",
+              "candidate",
+              "verified",
+              "inactive",
+              "superseded"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provenance": {
+            "type": "object"
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "represents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "version": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Definition/record version"
+          },
+          "steward": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_of_record": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "YYYY-MM-DD or null"
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "opportunity_id",
+          "own_company_id",
+          "buyer_id",
+          "status",
+          "version",
+          "steward",
+          "source_of_record",
+          "verified_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^PRJ-[0-9]{4}-[0-9]{3,}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "opportunity_id": {
+            "type": "string",
+            "pattern": "^OPP-[0-9]{4}-[0-9]{3,}$"
+          },
+          "own_company_id": {
+            "type": "string",
+            "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$"
+          },
+          "country_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[A-Z]{2}$",
+            "description": "ISO 3166-1 alpha-2"
+          },
+          "sector": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "industry": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "buyer_id": {
+            "type": "string",
+            "pattern": "^ENT-BUY-[A-Z]{2}-[A-Z0-9-]+$"
+          },
+          "product_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^PRD-[A-Z]+-[A-Z0-9-]+$"
+            }
+          },
+          "supplier_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^ENT-SUP-[A-Z]{2}-[A-Z0-9-]+$"
+            }
+          },
+          "contract_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email_tag": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "linear_project": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "mobilizing",
+              "in_delivery",
+              "on_hold",
+              "completed",
+              "closed",
+              "cancelled"
+            ]
+          },
+          "start_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "YYYY-MM-DD or null"
+          },
+          "end_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "YYYY-MM-DD or null"
+          },
+          "workspace_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Definition/record version"
+          },
+          "steward": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_of_record": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "YYYY-MM-DD or null"
+          }
+        }
+      }
+    }
+  }
+}

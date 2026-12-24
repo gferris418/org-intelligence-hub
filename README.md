@@ -10,6 +10,8 @@ Primary structured database: **Neon (Serverless Postgres + pgvector)**. See `db/
 
 ---
 
+New here? Agents start with [`AGENTS.md`](AGENTS.md); humans and agents contributing changes follow [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Agent startup read order
 
 Any connected AI assistant starts a session by reading, in this order:
@@ -86,7 +88,7 @@ The repository is designed to be exposed to any AI host through MCP using three 
 | Primitive | What it exposes | Examples in this repo |
 |---|---|---|
 | **Resources** (read-only context) | Current state, registry, knowledge, policies | `state/current.md`, `registry/*.yaml`, `knowledge/**`, `policies/**`, `catalog/**` |
-| **Prompts** (reusable instructions) | Skills, personas, templates | `skills/intake-opportunity.md`, `personas/*.md`, `templates/*.md` |
+| **Prompts** (reusable instructions) | Skills, personas, templates | `skills/<slug>/SKILL.md`, `personas/*.md`, `templates/*.md` |
 | **Tools** (governed actions) | Writes and external actions, each behind the approval rules in `policies/security-approvals.md` | Create/update `OPP-*` records, query/write Neon, create Linear tasks, draft (not send) email |
 
 A future free Cloudflare Worker MCP server can serve all three to any assistant. Until then, assistants read the files directly.
@@ -96,6 +98,10 @@ A future free Cloudflare Worker MCP server can serve all three to any assistant.
 ```
 org-intelligence-hub/
 ├── README.md                     # This file: startup order, handoff protocol, MCP map, principles
+├── AGENTS.md                     # Universal startup contract for any AI agent (single source of truth)
+├── CLAUDE.md                     # Pointer to AGENTS.md
+├── GEMINI.md                     # Pointer to AGENTS.md
+├── CONTRIBUTING.md               # Human + agent collaboration: branches, PRs, handoff log, validation
 ├── state/
 │   ├── current.md                # Human-readable handoff state
 │   └── handoff-log.md            # Chronological audit trail across assistants
@@ -112,11 +118,12 @@ org-intelligence-hub/
 ├── knowledge/
 │   ├── domains/                  # Pluggable country/sector/domain packs (starter: bangladesh-maritime-gov.md)
 │   └── patterns/                 # Evaluated analytical & database patterns
-├── skills/                       # Reusable step-by-step agent skills, grouped by lifecycle (see skills/README.md)
+├── skills/                       # Agent Skills: skills/<slug>/SKILL.md (see skills/README.md)
 ├── policies/                     # Information science, intake, scoring, security & approvals, agent operations
 ├── personas/                     # CEO advisor, researcher, project coordinator
 ├── catalog/                      # Platforms, connectors/skills, storage routing, subscriptions
 ├── templates/                    # Opportunity, project delivery, intelligence note, decision
+├── schemas/                      # JSON Schemas for registry files and decision records
 ├── db/
 │   ├── README.md                 # Neon provisioning and usage guidelines
 │   └── neon-schema.sql           # Neon Postgres + pgvector schema
@@ -125,7 +132,9 @@ org-intelligence-hub/
 ├── evals/
 │   └── README.md                 # External verification & failure replay guide
 └── .github/workflows/
-    └── validate.yml              # Deterministic CI: YAML/JSON syntax, canonical IDs, secret scan
+    ├── validate.yml              # Deterministic CI: syntax, schemas, IDs, governance files, skills, secrets
+    ├── CODEOWNERS                # Owner review for governance, policy, company, db, schema paths
+    └── pull_request_template.md  # PR checklist
 ```
 
 ## Canonical ID conventions

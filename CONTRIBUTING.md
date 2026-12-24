@@ -1,0 +1,75 @@
+# Contributing (Humans and AI Agents)
+
+This guide is for both human contributors and AI agents. Agents also follow `AGENTS.md`.
+
+## Principles
+
+- `main` is the shared source of truth. Keep it valid and reviewable.
+- When more than one human or agent may be working at the same time, do not edit `main` directly. Use a branch and a pull request (PR).
+- Small, focused changes are easier to review. One purpose per PR.
+
+## Branch naming
+
+| Prefix | Use for | Example |
+|---|---|---|
+| `feat/` | New skills, templates, workflows, capabilities | `feat/research-skill` |
+| `policy/` | Changes to `policies/`, `AGENTS.md`, personas, approval rules | `policy/approval-limits` |
+| `registry/` | Changes to `registry/` canonical IDs, aliases, companies | `registry/add-own-companies` |
+| `ops/` | CI, schemas, database, telemetry, tooling | `ops/schema-validation` |
+
+Add a short, descriptive slug. Optionally include the agent or person name: `registry/add-own-companies-grok`.
+
+## Pull request workflow (concurrent edits)
+
+1. Start from the latest `main`.
+2. Create a branch with the right prefix.
+3. Make the change. If you touch `state/current.md`, keep it accurate.
+4. Run the validation checks locally (below).
+5. Open a PR into `main` and complete `.github/pull_request_template.md`.
+6. `Validate repository` CI must be green.
+7. Paths in `.github/CODEOWNERS` need review by the owner (`@gferris418`).
+8. Before merging, update the branch with the latest `main` and resolve conflicts deliberately; never overwrite another contributor's changes blindly.
+9. The owner merges. Agents do not merge their own PRs unless the owner explicitly says so.
+
+If two agents or humans need the same file (especially `state/current.md`), coordinate in the PR description and rebase rather than racing on `main`.
+
+## Append-only handoff log
+
+- `state/handoff-log.md` is **append-only**. Add new entries at the bottom.
+- Never edit, reorder, or delete earlier entries. To correct an earlier entry, append a correction entry that references it.
+- `state/current.md` may be rewritten, but it must reflect the latest state after each handoff.
+
+## Human approval boundaries
+
+Follow `policies/security-approvals.md`. In short:
+- Agents may read, draft, classify, score, and propose.
+- Owner approval is required for registry ID changes, creating `OPP-*`/`PRJ-*` records, activating decisions, subscriptions, and policy/approval changes.
+- External sends, contacting suppliers or buyers, publishing, deletion, and payments always require explicit human approval.
+- Never commit raw secrets. Use credential pointers.
+
+## Validation checks
+
+CI runs `.github/workflows/validate.yml` on every push and PR. To run the same checks locally (requires Python 3 with `pyyaml` and `jsonschema`):
+
+```bash
+pip install pyyaml jsonschema
+# then run each "python - <<'PY'" block from .github/workflows/validate.yml
+```
+
+The checks cover:
+- YAML and JSON syntax
+- JSON Schemas in `schemas/` are valid, and `registry/*.yaml` validates against them
+- Canonical ID formats, `OWN-*` references, Business Ontology metadata, dimension tags
+- Decision records in `registers/decisions/` validate against `schemas/decision.schema.json`
+- Required governance files exist (`AGENTS.md`, `CONTRIBUTING.md`, `.github/CODEOWNERS`, `.github/pull_request_template.md`)
+- Skills follow `skills/<slug>/SKILL.md` with `name` and `description`, and are at most 500 lines
+- Accidental secret scan
+
+## Schemas
+
+Formal schemas live in `schemas/`:
+- `company.schema.json` → `registry/companies.yaml`
+- `entity.schema.json` → `registry/buyers.yaml`, `registry/suppliers.yaml`, `registry/products.yaml`, `registry/projects.yaml`
+- `decision.schema.json` → Decision Ontology frontmatter in `registers/decisions/DEC-*.md`
+
+Change a schema and the files it validates together, in the same PR.

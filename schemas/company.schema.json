@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gferris418/org-intelligence-hub/schemas/company.schema.json",
+  "title": "registry/companies.yaml — own operating companies (Business Ontology)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id_format",
+    "companies"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "id_format": {
+      "const": "OWN-<COUNTRY>-<SLUG>"
+    },
+    "entry_schema": {
+      "type": "object"
+    },
+    "companies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "country_code",
+          "status",
+          "version",
+          "steward",
+          "source_of_record",
+          "verified_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country_code": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "countries_of_operation": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          "type": {
+            "enum": [
+              "holding",
+              "operating",
+              "subsidiary",
+              "joint_venture",
+              "branch",
+              "other"
+            ]
+          },
+          "parent_own_company_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sectors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "industries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "active",
+              "inactive",
+              "planned"
+            ]
+          },
+          "version": {
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Definition/record version"
+          },
+          "steward": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_of_record": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "YYYY-MM-DD or null"
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
