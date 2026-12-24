@@ -58,3 +58,14 @@ After the frontmatter, each skill states: version, type (skill or promoted agent
 3. Keep it domain-neutral; reference packs and registries by ID and dimension.
 4. List it in `catalog/connectors-skills.md` and in the table above.
 5. Owner approval for changes to skills that perform writes or external actions.
+
+## Skill-authoring checklist (PMI Building Blocks)
+
+Use this compact checklist when writing or revising a skill:
+
+1. **Setup:** state the **task** (what the skill does and when to use it), the **role** (persona, if any), the **context** (dimension slice, files to read), and the **inputs** (input types and trust levels, see `frameworks/prompt-intake.md`).
+2. **Guidance:** add **examples** (one good and one bad, a few lines each), **constraints** (policies, approval gates, stop conditions), and when to use **interview** clarification for vague requests.
+3. **Response shaping:** define the **output format** (`frameworks/output-contracts.md`), **length** and detail, **audience**, **style**, and whether to offer **options**.
+4. **Reflection:** require the skill to **explain** key reasoning with sources, **self-check** against policies and `scripts/validate.py`, and note possible **improvements**.
+
+After changing a skill, bump `metadata.version` and re-run related replay cases (`evals/README.md`).

@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-24 (Asia/Dhaka)
-Updated by: Grok (audit hardening, schema v11)
+Updated by: Grok (prompt-engineering upgrades)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -36,11 +36,12 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 ## Recent changes
 
 - Portable Agent Runtime Kit merged into `main` (PR #15): `frameworks/`, `prompts/bootstrap.md`, deterministic helper scripts.
-- Audit hardening on branch `ops/audit-hardening-v11` (not yet merged): schema v11 with tenant Row-Level Security, source-of-truth authority, confidential-content rule for shared state, untrusted-content checklist, leaner boot, schema/template/script drift fixes, SQL CI job, catalog status alignment.
+- Audit hardening merged into `main` (PR #16): schema v11 with tenant Row-Level Security, source-of-truth authority, confidential-content rule for shared state, untrusted-content checklist, leaner boot, schema/template/script drift fixes, SQL CI job, catalog status alignment.
+- Prompt-engineering upgrades on branch `frameworks/prompt-engineering-upgrades` (not yet merged): skill examples, replay versioning, injection cases, input trust tagging, authoring checklist, interview mode.
 
 ## Active work
 
-- Branch `ops/audit-hardening-v11` awaiting owner review.
+- Branch `frameworks/prompt-engineering-upgrades` awaiting owner review.
 
 ## Open questions / next decisions
 
@@ -55,4 +56,4 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Next steps
 
-- Owner reviews `ops/audit-hardening-v11` and the open questions above.
+- Owner reviews `frameworks/prompt-engineering-upgrades` and the open questions above.

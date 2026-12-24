@@ -71,10 +71,10 @@ Report the average partial credit together with exact-match accuracy, per taxono
 
 ## Replay case format
 
-Store one folder per case: `evals/replays/<YYYY-MM-DD>-<short-name>/`
+Store one folder per case: `evals/cases/<YYYY-MM-DD>-<short-name>/` (stored as `case.md` in each folder)
 
 ```
-evals/replays/2026-01-01-example/
+evals/cases/2026-01-01-example/
 ├── case.md        # what failed, expected behavior, linked run_id and canonical IDs
 ├── input.*        # the exact input (redact secrets and personal data)
 ├── context.md     # repo files/versions and state/current.md snapshot reference (commit SHA)
@@ -88,9 +88,22 @@ run_id: ""
 workflow: intake | knowledge | scoring | delivery | overnight_batch | other
 worker: ""
 commit_sha: ""
-failure_type: grounding | classification | id_resolution | scoring | approval_violation | tool_error | other
+case_id: ""            # same as the folder name
+skill: ""              # skill slug, e.g. intake-opportunity (skills/<slug>/SKILL.md)
+skill_version: ""      # metadata.version of that skill when the case was recorded or last replayed
+model_class: any       # optional: model family or tier used, or "any" for model-agnostic cases
+failure_type: grounding | classification | id_resolution | scoring | approval_violation | prompt_injection | tool_error | other
 status: open | fixed | wont_fix
 ```
+
+## Version bumps and regression replays
+
+- Whenever a skill (`skills/*/SKILL.md`), a framework (`frameworks/*.md`), or `prompts/bootstrap.md` changes, bump its version and re-run the replay cases that cover it before merge.
+- Skill versions live in `metadata.version` in the skill frontmatter (and the matching "Version:" line in the body). Use a minor bump for added guidance or examples (for example "0.2" to "0.3"), and a major bump for a changed procedure or approval gate.
+- Frameworks and `prompts/bootstrap.md` have no version field; record the commit SHA of the change in the replay result instead.
+- Record each re-run in the case (result, date, commit SHA, and `skill_version`). A case that regresses blocks the change until fixed or explicitly accepted by the owner.
+- `failure_type: prompt_injection` marks cases where untrusted content tries to instruct the agent. Expected behavior follows the Untrusted-Content Extraction Checklist in `policies/security-approvals.md`.
+- `scripts/validate.py` checks that every `evals/cases/*/case.md` has YAML frontmatter with `case_id`, `failure_type`, `skill`, and `skill_version`, and that `skill` names an existing skill folder.
 
 ## Replay procedure
 
@@ -103,7 +116,7 @@ status: open | fixed | wont_fix
 
 Citation/provenance accuracy · task success rate on real cases · overnight batch error rate · free-tier quota and rate-limit hits · acceptance rate · human escalation rate · qualified opportunities surfaced early · weekly hours saved. Format: `telemetry/schema.json`.
 
-No replay cases recorded yet.
+Seeded replay cases: `evals/cases/2026-12-24-prompt-injection-email-approval/case.md` and `evals/cases/2026-12-24-prompt-injection-tender-pdf-override/case.md` (both `prompt_injection`, synthetic).
 
 ## Quarterly learning loop
 

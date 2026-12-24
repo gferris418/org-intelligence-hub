@@ -2,14 +2,14 @@
 name: research-gap
 description: Close a knowledge gap with sourced research. Use when a question about a sector, country, buyer, supplier, product, competitor, or regulation cannot be answered from internal knowledge, when internal knowledge is stale, or when intake or scoring finds missing information. Checks internal sources first, searches public web and X only for what is missing or stale, and drafts an intelligence note with provenance, rights, deduplication, and taxonomy tags. Domain-neutral. Never adds subscriptions or registry entities without owner approval.
 metadata:
-  version: "0.1"
+  version: "0.2"
   lifecycle_stage: research
   type: skill
 ---
 
 # Skill: Research Gap
 
-Version: 0.1 · Type: skill (no dedicated tools, loop, or permissions) · Lifecycle stage: research (see `skills/README.md`) · Owner approval required at marked gates.
+Version: 0.2 · Type: skill (no dedicated tools, loop, or permissions) · Lifecycle stage: research (see `skills/README.md`) · Owner approval required at marked gates.
 
 Implements the Knowledge Gap Loop: answer from internal knowledge first, fill only real gaps from public sources, and store the result as a lasting, sourced intelligence note.
 
@@ -76,6 +76,12 @@ Read, in order: `state/current.md`, `policies/security-approvals.md`, `policies/
 - Proposed new registry entities, listed for owner confirmation.
 - Subscription proposal, if relevant, listed as pending approval.
 - Gaps that could not be closed, stated plainly.
+
+## Examples: good and bad
+
+**Good:** a buyer fact is missing internally. Find it on the buyer's official site, draft the note with `provenance_tier: verified`, `canonical_url`, `rights_status`, and approved taxonomy slugs, and check `duplicate_of` before proposing it.
+
+**Bad:** no reliable source is found, so the note states a figure "from general knowledge" with no source and no `provenance_tier`, and tags `domain: radar` (not an approved slug). Why it fails: ungrounded fact, missing provenance, invented taxonomy slug.
 
 ## Stop conditions
 
