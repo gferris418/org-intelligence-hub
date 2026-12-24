@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-24 (Asia/Dhaka)
-Updated by: ChatGPT (audit remediation proposal)
+Last updated: 2026-12-25 (Asia/Dhaka)
+Updated by: ChatGPT (operational readiness reconciliation)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -15,14 +15,14 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 - Startup contract: `AGENTS.md`; universal boot prompt: `prompts/bootstrap.md`.
 - Frameworks: `frameworks/` (ecosystem-only context, intake, retrieval, analysis, output contracts; on-demand platform assessment).
 - Policies: `policies/`. Registry: `registry/`. Registers: `registers/` (including `registers/forecasts/` for pre-Neon `FCST-*`).
-- Database: `db/neon-schema.sql` (schema v14 in repository; deployment pending), `db/README.md`. Neon Postgres 17.12 is live (project `dawn-paper-29377443`, SQL v13 applied).
+- Database: `db/neon-schema.sql` (schema v14 in repository; deployment pending), `db/README.md`. Neon Postgres 17.12 and SQL v13 deployment are owner-reported; v14 repository migration validated, deployment not confirmed.
 - Source-of-truth authority: `catalog/storage-routing.yaml` (`source_of_truth`) and `frameworks/context-and-memory.md` section 5.
 
 ## Confirmed decisions
 
 | Decision | Choice | Date |
 |---|---|---|
-| Primary structured database | Neon (Serverless Postgres + pgvector); live, SQL v13 applied | 2026-12-24 |
+| Primary structured database | Neon (Serverless Postgres + pgvector); owner-reported v13 deployment | 2026-12-24 |
 | Source of truth | Git for policies, registries, and registers; Neon for intelligence notes corpus, temporal events, indicators, telemetry | 2026-12-24 |
 | Change workflow | Branch + pull request for every change; no direct pushes to `main` | 2026-12-24 |
 | Context | Ecosystem-only; no reliance on assistant memory or chat history | 2026-12-24 |
@@ -43,12 +43,12 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Active work
 
-- PRs #27–29 merged; reconciliation of missing regression and migration changes is in progress. Platform-managed single-owner access is authoritative. Live database v14 deployment is not authorized or verified. Initial platform assessment queue complete (8 assessments).
+- PRs #27–30 merged; reconciliation landed at `b240d9a` and post-merge CI passed. Platform-managed single-owner access is authoritative. Live database v14 deployment is not authorized or verified. Initial platform assessment queue complete (8 assessments).
 
 ## Open questions / next decisions
 
 1. List our operating companies for `registry/companies.yaml` (`OWN-*`) and their domain packs.
-2. Neon is live with SQL v13; confirm `DB_PRIMARY_URL` is stored only as a secret (never in this repo) and decide when to sync registers.
+2. Owner manages Neon credentials natively; never store credentials in Git. Decide when to sync registers and deploy v14.
 3. Define which Microsoft 365 mailboxes participate in automated email sync.
 4. Confirm the AI CEO advisor's top 3 priorities and risk boundaries (`personas/ceo-advisor.md`).
 5. Confirm or adjust the provisional scoring weights (`policies/scoring-rubric.md`).
@@ -58,4 +58,4 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Next steps
 
-- Review reconciliation PR, verify CI, and track remaining integration and supply-chain work in Linear.
+- Track integration execution, onboarding and supply-chain work in Linear. See `catalog/operational-readiness.md`.
