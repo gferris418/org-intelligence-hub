@@ -1,3 +1,4 @@
+# sector/domain/industry values are canonical slugs from registry/taxonomy.yaml (or 'unclassified').
 # Overnight monitoring subscriptions
 # Each subscription is a topic the owner approved for recurring collection.
 # Sources must be verified before activation. Add entries only with owner approval.

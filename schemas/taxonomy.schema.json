@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gferris418/org-intelligence-hub/schemas/taxonomy.schema.json",
+  "title": "registry/taxonomy.yaml - controlled vocabularies for sectors, domains, and industries",
+  "description": "Canonical taxonomy terms used to classify records. Each dimension must include the 'unclassified' sentinel term. Cross-term rules (unique slugs, alias collisions, broader_term references) are checked by scripts/validate.py.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "sectors",
+    "domains",
+    "industries"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "sectors": {
+      "$ref": "#/$defs/dimension"
+    },
+    "domains": {
+      "$ref": "#/$defs/dimension"
+    },
+    "industries": {
+      "$ref": "#/$defs/dimension"
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/term"
+      },
+      "contains": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "const": "unclassified"
+          }
+        },
+        "required": [
+          "slug"
+        ]
+      }
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "label",
+        "description",
+        "aliases",
+        "status",
+        "version",
+        "steward",
+        "source_of_record",
+        "verified_at"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "kebab-case canonical value, unique within its dimension"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "broader_term": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "active",
+            "provisional",
+            "deprecated"
+          ]
+        },
+        "version": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "steward": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_of_record": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verified_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -10,6 +10,8 @@
 #   sector           buyer/market segment
 #   domain           broad subject area
 #   industry         commercial industry
+#   sector, domain, industry values are canonical slugs from registry/taxonomy.yaml
+#   (or 'unclassified'); never invent slugs during intake.
 #   own_company_ids  OWN-* IDs of our operating companies that pursue this buyer
 #                    (empty = not yet assigned to a specific company)
 # Organization structure (optional):
@@ -72,7 +74,7 @@ buyers:
   - id: ENT-BUY-BD-BCG
     name: Bangladesh Coast Guard
     country_code: BD
-    sector: "maritime security"
+    sector: maritime-security
     domain: maritime
     industry: security
     own_company_ids: []
@@ -94,7 +96,7 @@ buyers:
   - id: ENT-BUY-BD-MOS
     name: Ministry of Shipping
     country_code: BD
-    sector: "transport & shipping"
+    sector: transport-and-shipping
     domain: maritime
     industry: government
     own_company_ids: []
@@ -143,7 +145,7 @@ buyers:
   - id: ENT-BUY-BD-MHA
     name: Ministry of Home Affairs
     country_code: BD
-    sector: "internal security"
+    sector: internal-security
     domain: security
     industry: government
     own_company_ids: []
@@ -167,7 +169,7 @@ buyers:
   - id: ENT-BUY-BD-DGDP
     name: Directorate General of Defence Purchase
     country_code: BD
-    sector: "defense procurement"
+    sector: defense-procurement
     domain: defense
     industry: government
     own_company_ids: []

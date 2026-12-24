@@ -90,9 +90,9 @@ Items are classified along **orthogonal facets**: each facet is independent, and
 |---|---|---|---|
 | Own company | Which of our operating companies the item relates to | `OWN-<COUNTRY>-<SLUG>` (list when several) | `own_company_id` / `own_company_ids` |
 | Country | Country the item concerns | ISO 3166-1 alpha-2 | `country_code` |
-| Sector | Buyer or market segment | Short label | `sector` |
-| Domain | Broad subject area | Short label from the relevant domain pack | `domain` |
-| Industry | Commercial industry | Short label | `industry` |
+| Sector | Buyer or market segment | Canonical slug from `registry/taxonomy.yaml` | `sector` |
+| Domain | Broad subject area | Canonical slug from `registry/taxonomy.yaml` | `domain` |
+| Industry | Commercial industry | Canonical slug from `registry/taxonomy.yaml` | `industry` |
 | Entity type | Kind of object | own company, buyer, supplier, product, person, party role, opportunity, project, decision, intelligence note | `entity_type` (SQL `entities.entity_type` for buyers, suppliers, products) |
 | Lifecycle stage | Where the item is in its lifecycle | Record status (e.g., opportunity `intake` … `won`/`lost`; decision `proposed`/`active`/`superseded`) | `status` / `state` |
 | Provenance tier | How well a fact is supported | `verified`, `reported`, `inferred` | `provenance_tier` |
@@ -159,3 +159,51 @@ Treat sources like cited works: a source that is often cited in useful outcomes 
   - `last_useful_hit`: date the source last produced an item that was used.
 - Review signal metrics periodically. Propose pausing or retiring low-signal feeds (no useful hits for a long period, never cited) to the owner; changes to subscriptions need owner approval.
 - Zero-hit queries in telemetry (`zero_hit_queries` in `telemetry/schema.json`) show gaps and can feed new subscription candidates (see `evals/README.md`).
+
+## 13. Classification Governance
+
+Rules for assigning `sector`, `domain`, and `industry` tags and other labels. Domain-neutral: applies to every operating company, country, and domain.
+
+### 13.1 Controlled taxonomy
+
+- `registry/taxonomy.yaml` (schema `schemas/taxonomy.schema.json`) holds the canonical controlled vocabularies for `sectors`, `domains`, and `industries`.
+- Each term has a kebab-case `slug` (the value used in tags), `label`, `description`, `aliases` (variants and spellings to normalize, for example `defence` -> `defense`), optional `broader_term`, `status` (`active`, `provisional`, `deprecated`), and Business Ontology metadata.
+- Each dimension includes the sentinel term `unclassified`.
+- CI checks that the taxonomy is valid and that every `sector`, `domain`, and `industry` tag in the registries and `catalog/subscriptions.yaml` is a canonical slug. An alias used as a tag is reported with the canonical slug to use instead.
+
+### 13.2 Routine classification vs taxonomy creation/discovery
+
+| | Routine classification | Taxonomy creation/discovery |
+|---|---|---|
+| Who | Any agent, during intake and tagging | Periodic review, proposed by agents, approved by the owner |
+| What | Assign tags **only** from `registry/taxonomy.yaml` | Review items tagged `unclassified` and their `proposed_tags`, cluster similar proposals |
+| If no term fits | Use `unclassified` and record the free-text idea in `proposed_tags` | Promote a cluster to a new term (or alias) **only through a reviewed pull request** |
+| Never | Invent a new slug, or write a `proposed_tags` value into a tag field | Add terms directly during intake |
+
+- Normalize aliases to the canonical slug before storing (for example `transport & shipping` -> `transport-and-shipping`).
+- Deprecated terms are kept for history but not assigned to new items; move existing items to the replacement term.
+- `proposed_tags` is a list of free-text suggestions. It is evidence for discovery, not a classification.
+
+### 13.3 Types of classification fields
+
+| Type | Meaning | Fields |
+|---|---|---|
+| **Binary** | Exactly one of two outcomes | Relevant vs noise (email/source filtering); go vs no-go (bid decision) |
+| **Multi-class** | Exactly one value from a fixed set | `org_type`, `confidentiality_tier`, `retention_class`, `status` |
+| **Multi-label** | Zero or more values at once | `domains`/`domain`, `industries`/`industry`, and `sectors` when an item spans several segments |
+
+Evaluate each type with metrics suited to it (see `evals/README.md`, task-specific classifier metrics).
+
+### 13.4 Classifier provenance and confidence
+
+Records or tags produced by classification may carry:
+
+| Field | Meaning |
+|---|---|
+| `classified_by` | `human`, or the model or rule version that assigned the label (for example `<model-or-rule-version>`) |
+| `classification_confidence` | Number from `0.0` to `1.0` |
+| `needs_review` | `true` when confidence is below the task's review threshold, or when the tag is `unclassified` |
+
+- Keep these fields so labels stay auditable and different classifiers or versions can be compared on the same items.
+- Low-confidence and `unclassified` items go to a human review queue; do not silently accept them.
+- Run counts can be logged in telemetry under `classification_metrics` (`telemetry/schema.json`).

@@ -8,6 +8,8 @@
 #   country_code     ISO 3166-1 alpha-2 if the product entry is country-specific,
 #                    or null when it applies across countries
 #   sector, domain, industry
+#   sector, domain, industry values are canonical slugs from registry/taxonomy.yaml
+#   (or 'unclassified'); never invent slugs during intake.
 #   own_company_ids  OWN-* IDs of our operating companies offering this product
 # Controlled vocabulary (optional, policies/information-science.md section 9):
 #   broader_term, narrower_terms, related_terms (BT/NT/RT, PRD-* IDs),
@@ -30,8 +32,8 @@ products:
   - id: PRD-MAR-COASTAL-RADAR
     name: Coastal Surveillance Radar
     domain: maritime
-    sector: "maritime security"
-    industry: "defense electronics"
+    sector: maritime-security
+    industry: defense-electronics
     country_code: null
     own_company_ids: []
     focus_domains: [FOCUS-DEF-RADAR-SEC]
@@ -55,8 +57,8 @@ products:
   - id: PRD-MAR-VTS
     name: Vessel Traffic Service
     domain: maritime
-    sector: "maritime traffic management"
-    industry: "defense electronics"
+    sector: maritime-traffic-management
+    industry: defense-electronics
     country_code: null
     own_company_ids: []
     focus_domains: [FOCUS-DEF-RADAR-SEC]
@@ -80,8 +82,8 @@ products:
   - id: PRD-SEC-BORDER-SURV
     name: Border Surveillance
     domain: security
-    sector: "border security"
-    industry: "security systems"
+    sector: border-security
+    industry: security-systems
     country_code: null
     own_company_ids: []
     focus_domains: [FOCUS-DEF-RADAR-SEC]
@@ -105,7 +107,7 @@ products:
     name: Defense Communications
     domain: defense
     sector: "defense"
-    industry: "communications"
+    industry: communications
     country_code: null
     own_company_ids: []
     focus_domains: [FOCUS-DEF-RADAR-SEC]

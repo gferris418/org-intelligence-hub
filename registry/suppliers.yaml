@@ -1,3 +1,4 @@
+# sector/domain/industry values are canonical slugs from registry/taxonomy.yaml (or 'unclassified').
 # Canonical supplier / vendor / manufacturer registry
 # ID format: ENT-SUP-<COUNTRY>-<SLUG>   (COUNTRY = ISO 3166-1 alpha-2 of the supplier's home country)
 # Example ID shape: ENT-SUP-<COUNTRY>-<SLUG>

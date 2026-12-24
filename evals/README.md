@@ -39,6 +39,22 @@ Procedure:
 3. Propose new subscription candidates or knowledge updates for repeated gaps in `catalog/subscriptions.yaml` (owner approval required).
 4. Re-run the query after the gap is filled and record whether it now returns useful results.
 
+
+## Task-specific classifier metrics
+
+No single metric, model, or classifier fits every task (no-free-lunch principle). Choose the metric by the cost of each kind of error, and evaluate and route **per task**.
+
+| Task | Field type | Prioritize | Provisional target |
+|---|---|---|---|
+| Tender / opportunity intake and anomaly alerts | Binary (relevant vs noise) | **Recall (sensitivity)**: a missed tender or alert costs more than an extra review | Recall >= 0.95 |
+| Confidentiality / NDA tiering | Multi-class (`confidentiality_tier`) | **Zero-leak strictness**: no `Confidential-NDA` or `Restricted` item classified lower | 0 false negatives on `Confidential-NDA`/`Restricted`; when uncertain, assign the stricter tier |
+| Email relevance filtering | Binary | **Precision/recall balance**, with a low-confidence human review queue | Track precision and recall; route low-confidence items (`needs_review`) to a person |
+| RAG retrieval | Ranking | Precision and recall at k | Precision@5 >= 0.80, recall@10 >= 0.70 (see above) |
+
+**Classifier benchmarking rule:** evaluate each classifier on each task's own labelled cases and its own metric, and route each task to the classifier that performs best on that task. Do not assume one model or classifier fits all tasks. Record `classified_by` (classifier and version) so results can be compared over time.
+
+Classification health can be logged per run in telemetry under `classification_metrics`: `unclassified_count`, `low_confidence_review_count`, `proposed_new_terms`, and `classifier_version` (`telemetry/schema.json`). A rising `unclassified_count` or repeated `proposed_new_terms` feeds taxonomy discovery (`policies/information-science.md`, section 13).
+
 ## Replay case format
 
 Store one folder per case: `evals/replays/<YYYY-MM-DD>-<short-name>/`
