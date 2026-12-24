@@ -254,5 +254,26 @@ class LogLossAndExactMatchTests(unittest.TestCase):
         self.assertEqual(json.loads(r.stdout)["exact_match"], 1.0)
 
 
+class TopologyTests(unittest.TestCase):
+    def test_missing_and_ambiguous_routes(self):
+        from validate_topology import select_binding
+        rows = [{"own_company_id": "*", "priority": 100, "instance_id": "A"}]
+        self.assertIsNone(select_binding([], {"own_company_id": "OWN-X"}, ["own_company_id"]))
+        self.assertIsNone(select_binding(rows + rows, {"own_company_id": "OWN-X"}, ["own_company_id"]))
+        self.assertIsNone(select_binding(rows, {}, ["own_company_id"]))
+
+    def test_specificity_before_priority(self):
+        from validate_topology import select_binding
+        rows = [{"own_company_id": "*", "priority": 1, "instance_id": "A"},
+                {"own_company_id": "OWN-X", "priority": 100, "instance_id": "B"}]
+        self.assertEqual(select_binding(rows, {"own_company_id": "OWN-X"}, ["own_company_id"])["instance_id"], "B")
+
+    def test_sensitive_requires_authorization(self):
+        from validate_topology import select_binding
+        rows = [{"sensitivity": ["Restricted"], "priority": 1, "instance_id": "A"}]
+        self.assertIsNone(select_binding(rows, {"sensitivity": "Restricted"}, ["sensitivity"]))
+        self.assertIsNotNone(select_binding(rows, {"sensitivity": "Restricted"}, ["sensitivity"], authorized=True))
+
+
 if __name__ == "__main__":
     unittest.main()
