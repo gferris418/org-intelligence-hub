@@ -1,5 +1,7 @@
 # Framework: Analytical Methods
 
+version: 1.0
+
 Portable, domain-neutral methods for commercial and organizational intelligence across public, private, and institutional markets.
 
 ## 1. Opportunity hypothesis tree

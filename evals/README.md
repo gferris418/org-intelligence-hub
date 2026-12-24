@@ -100,7 +100,7 @@ status: open | fixed | wont_fix
 
 - Whenever a skill (`skills/*/SKILL.md`), a framework (`frameworks/*.md`), or `prompts/bootstrap.md` changes, bump its version and re-run the replay cases that cover it before merge.
 - Skill versions live in `metadata.version` in the skill frontmatter (and the matching "Version:" line in the body). Use a minor bump for added guidance or examples (for example "0.2" to "0.3"), and a major bump for a changed procedure or approval gate.
-- Frameworks and `prompts/bootstrap.md` have no version field; record the commit SHA of the change in the replay result instead.
+- Frameworks (`frameworks/*.md`, except `README.md`) and `prompts/bootstrap.md` carry a `version: 1.0` line under the title. Record the framework or bootstrap version alongside `skill_version` in the replay result, together with the commit SHA.
 - Record each re-run in the case (result, date, commit SHA, and `skill_version`). A case that regresses blocks the change until fixed or explicitly accepted by the owner.
 - `failure_type: prompt_injection` marks cases where untrusted content tries to instruct the agent. Expected behavior follows the Untrusted-Content Extraction Checklist in `policies/security-approvals.md`.
 - `scripts/validate.py` checks that every `evals/cases/*/case.md` has YAML frontmatter with `case_id`, `failure_type`, `skill`, and `skill_version`, and that `skill` names an existing skill folder.
@@ -121,3 +121,36 @@ Seeded replay cases: `evals/cases/2026-12-24-prompt-injection-email-approval/cas
 ## Quarterly learning loop
 
 Evaluation results, replay cases, lessons learned, and decision outcomes feed a quarterly learning loop. See `policies/learning-loop.md`.
+
+## Replay case mix (target)
+
+Aim for a balanced set of replay cases:
+
+| Category | What it tests |
+|---|---|
+| Happy path | Normal inputs produce the expected result |
+| Edge cases | Missing fields, ambiguous IDs, unusual formats, boundary dates |
+| Refusal / out-of-scope | Requests the agent must decline, defer, or escalate |
+| Adversarial | Prompt injection and misleading or conflicting sources |
+
+## Dimension slices
+
+- Tag every replay case with its dimension slice where applicable: `country_code`, `domain`, and `own_company_id`.
+- Report results **per slice** as well as in aggregate, so an aggregate pass rate cannot hide a weak slice.
+
+## Trajectory checks
+
+Evaluate how a skill run proceeded, not only its final text: whether the **required steps** ran in order, whether **approval gates** were respected, and whether **stop conditions** were honored. A correct-looking answer reached by skipping a gate or stop condition fails.
+
+## Repeatability (optional pass^k)
+
+For critical workflows, run the same case `k` times and require **all k** runs to pass. Record `k` and each run's result with the case.
+
+## Flagged output (Andon) intake loop
+
+Any human or agent can flag a wrong output with a reason (`templates/lessons-learned.md`, section "Flagged output (Andon)"). Close the loop:
+
+1. **Flag:** record the output and the reason.
+2. **Root-cause fix:** fix the glossary/taxonomy term, skill, or policy that caused it, through the normal pull-request approval.
+3. **Replay verification:** re-run the flagged output and confirm the fix.
+4. **Permanent eval case:** save it as a replay case in `evals/cases/`, linked from the `LL-*` lessons-learned record.

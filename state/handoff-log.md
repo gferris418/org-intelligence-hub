@@ -200,3 +200,10 @@ Format:
 - Files touched: added `frameworks/visual-design.md`, `diagrams/` (README, 2 Mermaid flows, 2 HTML posters, 1 Vega-Lite chart), and `evals/cases/2026-12-24-decision-audit-contract-renewal/case.md`; updated schemas, `templates/decision.md`, policies, `knowledge/patterns/README.md`, `frameworks/retrieval-protocol.md`, `db/neon-schema.sql`, `db/README.md`, indexes, `scripts/validate.py`, and state files.
 - Decisions: `steward`, `source_of_record`, and `verified_at` already existed in `schemas/entity.schema.json`, so only descriptions and policy documentation were added. The existing `decision_type` values were kept and `standard` and `policy` were added. PCA and K-Means, earlier listed as not adopted, are now deferred modules for specific uses.
 - Open items: Owner review. See `state/current.md`.
+
+## 2026-12-24 18:03 (Asia/Dhaka, UTC+6) — Grok
+
+- Summary: PR #22 merged into `main`. Prepared PR #23 on branch `ops/workspace-layout-and-eval-upgrades`: on-demand workspace layout contract for Git/Obsidian/Graphify and SharePoint, on-demand adversarial review framework, weekly Gemba Walk, broader eval coverage, Andon flagged-output loop, approval packets with stale-state check, `version: 1.0` lines on frameworks and bootstrap, and consumer questions with a metric tree.
+- Files touched: added `policies/workspace-layout.md` and `frameworks/adversarial-review.md`; updated `catalog/storage-routing.yaml`, `templates/opportunity.md`, `templates/project-delivery.md`, `templates/decision.md`, `templates/lessons-learned.md`, `frameworks/README.md`, framework and bootstrap version lines, `skills/verify-and-calibrate/SKILL.md`, `policies/learning-loop.md`, `policies/security-approvals.md`, `evals/README.md`, `telemetry/schema.json`, `README.md`, `scripts/validate.py`, and state files.
+- Decisions: The project template is templates/project-delivery.md (there is no templates/project.md). No opportunity or project JSON Schemas exist, so the new hub-card fields are optional template fields only. `verify-and-calibrate` bumped to 0.2.
+- Open items: Owner review. See `state/current.md`.

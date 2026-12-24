@@ -1,5 +1,7 @@
 # Framework: Visual Design and Diagrams
 
+version: 1.0
+
 On-demand framework for diagrams, posters, and charts. It is **not** loaded at cold-start boot. Diagrams live in `diagrams/` (index: `diagrams/README.md`). Policies stay authoritative; a visual explains them and never replaces them.
 
 ## 1. Four information-design principles

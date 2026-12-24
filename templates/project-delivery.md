@@ -1,7 +1,7 @@
 ---
 id: PRJ-YYYY-NNN
 title: ""
-opportunity_id: OPP-YYYY-NNN
+opportunity_id: OPP-YYYY-NNN   # origin opportunity (origin_opportunity_id) for the win-to-delivery handoff
 own_company_id: null   # OWN-<COUNTRY>-<SLUG>
 country_code: null    # ISO 3166-1 alpha-2
 sector: null
@@ -13,6 +13,11 @@ supplier_ids: []
 contract_ref: null
 email_tag: "[PRJ-YYYY-NNN]"
 linear_project: null
+department_owners: []     # optional: departments accountable, e.g. [Operations, Finance]
+stage: null               # optional lifecycle stage when it differs from status
+security_classification: null   # optional: Public | Internal | Confidential-NDA | Restricted (defaults to confidentiality_tier)
+sharepoint_folder: null   # optional pointer, e.g. SharePoint/<OWN-COMPANY-SLUG>/03-Active-Projects/PRJ-YYYY-NNN_<short-slug>/
+related_entities: []      # optional Obsidian/Graphify wikilinks, e.g. ["[[OPP-YYYY-NNN]]", "[[ENT-BUY-BD-NAVY]]"]
 owner: null
 status: mobilizing
 start_date: null

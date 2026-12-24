@@ -32,6 +32,11 @@ rubric_version: null
 confidence: null
 owner: null
 linear_ref: null
+department_owners: []     # optional: departments accountable, e.g. [Operations, Finance]
+stage: null               # optional lifecycle stage when it differs from status
+security_classification: null   # optional: Public | Internal | Confidential-NDA | Restricted (defaults to confidentiality_tier)
+sharepoint_folder: null   # optional pointer, e.g. SharePoint/<OWN-COMPANY-SLUG>/02-Opportunities/OPP-YYYY-NNN_<short-slug>/
+related_entities: []      # optional Obsidian/Graphify wikilinks, e.g. ["[[ENT-BUY-BD-NAVY]]", "[[PRD-MAR-VTS]]"]
 decision_ids: []       # DEC-* decisions about this opportunity (Markdown link list)
 version: 1
 steward: null

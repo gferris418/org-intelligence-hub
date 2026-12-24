@@ -2,14 +2,14 @@
 name: verify-and-calibrate
 description: Run pre-merge or periodic quality and calibration checks. Use before merging changes, on a schedule, at the quarterly or ad-hoc learning review, or when forecasts are resolved. Runs scripts/validate.py, checks output guardrails, scores resolved FCST-* forecasts, computes classification, cascade, and calibration metrics, and prepares shadow-tested recalibration proposals for the learning loop. Domain-neutral. Policy or weight changes ship only as owner-approved pull requests logged as DEC-* (policy_change).
 metadata:
-  version: "0.1"
+  version: "0.2"
   lifecycle_stage: verify
   type: skill
 ---
 
 # Skill: Verify and Calibrate
 
-Version: 0.1 · Type: skill (uses the deterministic validator script) · Lifecycle stage: verify (see `skills/README.md`) · Owner approval required at marked gates.
+Version: 0.2 · Type: skill (uses the deterministic validator script) · Lifecycle stage: verify (see `skills/README.md`) · Owner approval required at marked gates.
 
 Checks that repository content and agent outputs meet the rules, and turns forecast outcomes into evidence-based, owner-approved improvements.
 
@@ -48,6 +48,13 @@ For the records or outputs under review, check:
 - Review telemetry `commercial_performance`: hypotheses created and converted to solicitation, bids submitted, awards won and lost, win rate, pipeline and realized value, and median cycle days to award.
 - Review post-award records (`AWD-*`) for all tracked opportunities, won, lost, or no-bid, and upcoming renewals (`v_upcoming_renewals`) that may become upstream signals.
 - Include these as inputs to the quarterly or ad-hoc learning loop (`policies/learning-loop.md`).
+
+### 4b. Weekly Gemba Walk on real outputs
+
+- Once a week, sample real outputs (answers, notes, scores), **including ones that looked correct**.
+- Read each output side by side against its sources.
+- Ask "why" for every gap until you reach a fixable root cause (a glossary term, a skill step, or a policy).
+- Turn each finding into a permanent replay case (`evals/cases/`) and record the root cause. See `policies/learning-loop.md`.
 
 ### 5. Prepare recalibration proposals
 

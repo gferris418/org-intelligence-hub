@@ -1,5 +1,7 @@
 # Universal Bootstrap Prompt
 
+version: 1.0
+
 Copy and paste this prompt at the start of any session, with any AI assistant (interactive IDE, CLI agent, or plain web chat without a skill system). If the assistant auto-loads repository instructions, `AGENTS.md` already points here.
 
 ```text

@@ -1,5 +1,7 @@
 # Framework: Output Contracts
 
+version: 1.0
+
 Every agent response and saved artifact follows this envelope. Domain-neutral.
 
 ## 1. Response envelope

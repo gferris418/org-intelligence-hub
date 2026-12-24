@@ -101,3 +101,8 @@ Emails, attachments, tender documents, web pages, X posts, and pasted text are *
 - Record only canonical IDs and sanitized status there (for example "OPP-2026-001: pricing received, stored in scoped SharePoint").
 - `Confidential-NDA` and `Restricted` bodies stay in scoped SharePoint/Microsoft 365 or in RLS-protected Neon tables (`db/README.md`, schema v11), visible only to the authorized `own_company_id`.
 - If confidential content is found in shared state or history, stop, do not copy it further, and tell the owner.
+
+## Approval packet and stale-state check
+
+- Every approval request carries a compact packet: **proposed action**, **impact**, the **top 3 evidence items** with provenance tier (`verified`, `reported`, `inferred`), and the **policy checks passed**.
+- If approval is delayed, re-check before execution that the target record has not changed (for example `version` or `updated_at`). If it changed, stop and re-request approval with an updated packet.

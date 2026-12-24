@@ -1,5 +1,7 @@
 # Framework: Retrieval Protocol
 
+version: 1.0
+
 Fixed order for finding and grading evidence. Domain-neutral. Complements `policies/agent-operations.md` (sections 2, 8, 10) and `policies/information-science.md` (sections 5, 14, 15).
 
 ## Step 1: Canonical alias and entity lookup
