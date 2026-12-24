@@ -127,3 +127,11 @@ Format:
 - Decisions: Linear, HubSpot, and the X public data plugin are recorded as `connected`, as confirmed for this work; earlier catalog text listed Linear as planned and did not mention HubSpot or X. HubSpot and X have no documented hub workflows yet, so their entries say so. The three AI agents are recorded as `available`. Check 13 also rejects a component listing itself in `integrates_with` and route steps not numbered 1..n in order.
 - Verification: `scripts/validate.py` all 13 checks passed; negative tests caught unknown references, missing `ref_path`, duplicates, schema violations, and missing files, and the staleness warning fired without failing.
 - Open items: document HubSpot and X usage in the hub; decide whether planned skills should be written.
+
+## 2026-12-24 14:43 — Grok
+
+- Summary: Added the four remaining lifecycle skills and the optional UN ISIC Rev. 4 crosswalk with `economic_tier` on taxonomy terms. Prepared on branch `skills/lifecycle-and-isic-crosswalk`, based on `main` (`9f636bf`, PR #12 merged).
+- Files touched: added `skills/research-gap/SKILL.md`, `skills/score-opportunity/SKILL.md`, `skills/deliver-project/SKILL.md`, `skills/verify-and-calibrate/SKILL.md`; updated `catalog/capabilities.yaml`, `skills/README.md`, `catalog/connectors-skills.md`, `schemas/taxonomy.schema.json`, `registry/taxonomy.yaml`, `policies/information-science.md`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: the requested project template path (templates/project.md) does not exist in the repository; the delivery skill uses the existing `templates/project-delivery.md`. ISIC Rev. 4 codes were checked against the UN Statistics Division ISIC Rev. 4 structure file. Mappings that are approximate say so in `mapping_note`. `economic_tier` is a rough analytical label (for example quinary for government, defense, and security administration; secondary for equipment industries; tertiary for transport and security services).
+- Verification: `scripts/validate.py` all 13 checks passed; negative tests confirmed the taxonomy schema rejects an invalid `economic_tier` and an unknown property inside `standard_codes`.
+- Open items: See `state/current.md` → Open questions / next decisions.

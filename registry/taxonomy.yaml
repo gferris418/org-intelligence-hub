@@ -27,6 +27,10 @@
 #   replaced_by       required when status is deprecated: canonical slug of the
 #                     active or provisional replacement term in the same dimension
 #   status            active | provisional | deprecated
+#   economic_tier     optional rough analytical label: primary | secondary | tertiary |
+#                     quaternary | quinary (crosswalk metadata only; never a tag)
+#   standard_codes    optional crosswalk: isic_rev4 (primary, UN ISIC Rev. 4), gics, icb,
+#                     sic, naics, mapping_note (crosswalk metadata only; never raw tags)
 #   version, steward, source_of_record, verified_at   Business Ontology metadata
 schema_version: 1
 
@@ -37,6 +41,10 @@ sectors:
     scope_note: "Use for the defense and armed-forces buyer or market segment. For the subject area use domain defense; for the industry use industries defense. Do not use for internal or border security."
     aliases: ["defence", "defence sector", "defense sector"]
     status: active
+    economic_tier: quinary
+    standard_codes:
+      isic_rev4: "8422"
+      mapping_note: "Market segment aligned with ISIC 8422 Defence activities; covers buyers and procurement, not manufacturing."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -47,6 +55,10 @@ sectors:
     aliases: ["defence procurement"]
     broader_term: defense
     status: active
+    economic_tier: quinary
+    standard_codes:
+      isic_rev4: "8422"
+      mapping_note: "Approximate: defense procurement is carried out within defence activities (8422); ISIC has no separate procurement class."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -56,6 +68,10 @@ sectors:
     description: "Internal and homeland security segment."
     aliases: ["internal security"]
     status: active
+    economic_tier: quinary
+    standard_codes:
+      isic_rev4: "8423"
+      mapping_note: "Aligned with ISIC 8423 Public order and safety activities."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -66,6 +82,10 @@ sectors:
     scope_note: "Use for security of maritime areas, ports, coasts, and sea lanes. Use maritime-traffic-management for vessel traffic services, and border-security for land borders."
     aliases: ["maritime security"]
     status: active
+    economic_tier: quinary
+    standard_codes:
+      isic_rev4: "8423"
+      mapping_note: "Approximate: spans public order and safety (8423) and naval defence activities (8422)."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -75,6 +95,10 @@ sectors:
     description: "Land and coastal border security segment."
     aliases: ["border security"]
     status: active
+    economic_tier: quinary
+    standard_codes:
+      isic_rev4: "8423"
+      mapping_note: "Approximate: border protection falls under public order and safety (8423)."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -84,6 +108,10 @@ sectors:
     description: "Vessel traffic services and maritime traffic management."
     aliases: ["maritime traffic management", "vessel traffic management"]
     status: active
+    economic_tier: tertiary
+    standard_codes:
+      isic_rev4: "5222"
+      mapping_note: "Aligned with ISIC 5222 Service activities incidental to water transportation (vessel traffic services)."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -93,6 +121,10 @@ sectors:
     description: "Transport, shipping, and port operations segment."
     aliases: ["transport & shipping", "transport and shipping"]
     status: active
+    economic_tier: tertiary
+    standard_codes:
+      isic_rev4: "50"
+      mapping_note: "ISIC division 50 Water transport; port operations fall under 5222."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -113,6 +145,10 @@ domains:
     description: "Maritime subject area: naval, coast guard, ports, shipping."
     aliases: []
     status: active
+    economic_tier: tertiary
+    standard_codes:
+      isic_rev4: "50"
+      mapping_note: "Approximate: subject area spanning water transport (50), ports (5222), shipbuilding (301), and naval defence (8422)."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -123,6 +159,10 @@ domains:
     scope_note: "Use for the defense subject area (armed forces, defense equipment, defense procurement topics). Sector and industry uses of \"defense\" are separate dimensions."
     aliases: ["defence"]
     status: active
+    economic_tier: quinary
+    standard_codes:
+      isic_rev4: "8422"
+      mapping_note: "Subject area aligned with ISIC 8422 Defence activities."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -132,6 +172,10 @@ domains:
     description: "Security subject area: internal, border, and public security."
     aliases: []
     status: active
+    economic_tier: quinary
+    standard_codes:
+      isic_rev4: "8423"
+      mapping_note: "Approximate: public security aligns with 8423; private security services are 80."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -153,6 +197,10 @@ industries:
     scope_note: "Use for the defense industry as a commercial industry. For the buyer segment use sectors defense; for the subject area use domains defense. Use defense-electronics for electronics-specific suppliers."
     aliases: ["defence"]
     status: active
+    economic_tier: secondary
+    standard_codes:
+      isic_rev4: "2520"
+      mapping_note: "Approximate: defense industry as manufacturing of weapons and ammunition (2520); defence activities of government are 8422."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -163,6 +211,10 @@ industries:
     aliases: ["defense electronics", "defence electronics"]
     broader_term: defense
     status: active
+    economic_tier: secondary
+    standard_codes:
+      isic_rev4: "2651"
+      mapping_note: "Approximate: radar, navigation, and sensor equipment fall under 2651; communication equipment is 2630."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -172,6 +224,10 @@ industries:
     description: "Security industry."
     aliases: []
     status: active
+    economic_tier: tertiary
+    standard_codes:
+      isic_rev4: "80"
+      mapping_note: "Approximate: security industry as ISIC division 80 Security and investigation activities."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -182,6 +238,10 @@ industries:
     aliases: ["security systems"]
     broader_term: security
     status: active
+    economic_tier: secondary
+    standard_codes:
+      isic_rev4: "2651"
+      mapping_note: "Approximate: surveillance and control equipment aligns with 2651; security systems services are 8020."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -191,6 +251,10 @@ industries:
     description: "Communications equipment and services industry."
     aliases: ["comms"]
     status: active
+    economic_tier: secondary
+    standard_codes:
+      isic_rev4: "2630"
+      mapping_note: "Approximate: communications equipment is 2630; telecommunications services are 61."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
@@ -200,6 +264,10 @@ industries:
     description: "Government and public-sector industry."
     aliases: ["public sector"]
     status: active
+    economic_tier: quinary
+    standard_codes:
+      isic_rev4: "8411"
+      mapping_note: "Aligned with ISIC 8411 General public administration activities."
     version: 1
     steward: owner
     source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"

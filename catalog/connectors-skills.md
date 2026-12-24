@@ -11,6 +11,10 @@ Skills follow the open Agent Skills convention: `skills/<slug>/SKILL.md` with `n
 | Skill | Purpose | Allowed actions | Approval gates |
 |---|---|---|---|
 | `skills/intake-opportunity/SKILL.md` | Turn an input into a tracked opportunity and supplier shortlist (lifecycle: define; see `skills/README.md`) | Read repo/registry/DB; draft records and outreach | Confirm `OPP-*` creation; confirm new registry entries; approve assignment; human approval for any send |
+| `skills/research-gap/SKILL.md` | Close knowledge gaps with sourced research and draft intelligence notes (lifecycle: research) | Read internal sources; search public web/X for gaps; draft notes | Owner approval before adding subscriptions; owner confirmation before new `ENT-*`, `PER-*`, `PRD-*` entries |
+| `skills/score-opportunity/SKILL.md` | Score an `OPP-*` against the rubric and domain pack; optional `FCST-*` forecast (lifecycle: score) | Read records and rubric; draft scores, forecasts, and `DEC-*` proposals | Owner makes go/no-go decisions; weight changes need an owner-approved pull request |
+| `skills/deliver-project/SKILL.md` | Win-to-delivery handoff, delivery tracking, email triage, close-out (lifecycle: deliver) | Draft `PRJ-*` plans, Linear proposals, response drafts, `LL-*` reviews | Confirm `PRJ-*` creation; approve Linear task creation/assignment; explicit approval for any send |
+| `skills/verify-and-calibrate/SKILL.md` | Validation, output guardrails, forecast scoring, calibration proposals (lifecycle: verify) | Run `scripts/validate.py`; compute metrics; draft proposals | Policy or weight changes ship as owner-approved pull requests logged as `DEC-*` (`policy_change`) |
 
 ## Personas
 

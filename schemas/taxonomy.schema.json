@@ -164,6 +164,63 @@
             }
           ],
           "description": "Replacement canonical slug in the same dimension; required when status is deprecated, not allowed otherwise"
+        },
+        "economic_tier": {
+          "anyOf": [
+            {
+              "enum": [
+                "primary",
+                "secondary",
+                "tertiary",
+                "quaternary",
+                "quinary"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional rough analytical label from the sector model of the economy (primary, secondary, tertiary, quaternary, quinary). Crosswalk metadata only; never used as a tag."
+        },
+        "standard_codes": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "description": "Optional crosswalk to external standard classifications. Crosswalk metadata only; never used as raw tags in records.",
+          "properties": {
+            "isic_rev4": {
+              "type": "string",
+              "minLength": 1,
+              "description": "UN ISIC Rev. 4 code, the primary global crosswalk, e.g. 8422, 2651, H, 50"
+            },
+            "gics": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Optional GICS equity-market crosswalk, commercial entities only"
+            },
+            "icb": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Optional ICB equity-market crosswalk, commercial entities only"
+            },
+            "sic": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Optional legacy US/UK SIC crosswalk"
+            },
+            "naics": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Optional North American NAICS crosswalk"
+            },
+            "mapping_note": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Brief note when the mapping is approximate or has no commercial equivalent"
+            }
+          }
         }
       }
     }
