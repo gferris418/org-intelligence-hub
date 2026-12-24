@@ -178,9 +178,11 @@ datastore_topology:
       sensitivity: ["Public", "Internal"]
       datastore_id: DS-PRIMARY-SHARED
       priority: 100
-      notes: "Default catch-all binding; more specific (own_company_id, data_class, sensitivity, country_code) bindings override by lower priority number."
+      notes: "Default catch-all binding; specificity ranks first, then lower numeric priority."
   resolution_rules:
-    - "Match bindings by specificity (exact own_company_id + data_class + sensitivity beats wildcard '*'), breaking ties by lowest priority number."
-    - "Every structured database MUST keep own_company_id on all company-scoped tables so any company or slice can move between shared and dedicated databases without schema rewrites."
+    - "Match all supplied selectors; rank by number of non-wildcard selectors, then lowest numeric priority. Missing or tied best match, missing required context, unverified readiness or authorization: stop and escalate; never fall back."
+    - "One authoritative writer per company and data-class partition; replicas and archives never become competing writers."
+    - "Resolve each own_company_ids member independently; multi-company records require a common authorized destination or stop."
+    - "Every structured database MUST retain canonical company attribution (own_company_id or existing own_company_ids array) on company-scoped tables so any company or slice can move between shared and dedicated databases without schema rewrites."
     - "Confidential-NDA and Restricted raw bodies remain governed by policies/security-approvals.md; never route them to a shared DB without explicit owner approval."
     - "Split triggers (owner approval required before provisioning an additional datastore): jurisdiction/data-residency mandate, JV or external partner boundary, Restricted-NDA isolation, or entity carve-out/exit."
