@@ -317,3 +317,7 @@ Format:
 - Summary: PHA-60 topology review corrections on existing architecture branch: fail-closed selection, Confidential-NDA handling, readiness distinction, canonical scalar/array attribution and single-writer rule; v15 documentation cleanup.
 - Files touched: catalog/port-adapters.yaml, catalog/storage-routing.yaml, policies/workspace-layout.md, db/README.md, README.md, catalog/operational-readiness.md, state/current.md, state/handoff-log.md.
 - Open items: executable topology validation and CI evidence; owner review and merge. No production changes.
+
+## 2026-12-25 03:38 (Asia/Dhaka) — ChatGPT
+
+- PR #36 merged at 84a644c before validator commits were included. Recovered offline topology validator, validation integration and selection tests on fix/topology-validation-followup; added unknown sensitivity rejection. Updated README and current state. CI and owner review pending; no live changes.
