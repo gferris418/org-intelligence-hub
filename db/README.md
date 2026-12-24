@@ -2,7 +2,7 @@
 
 Neon is the primary structured database. The repository (Markdown/YAML) stays the human-readable source of truth for policies and registry definitions; Neon holds structured, queryable records for search, scoring, relationships, and telemetry.
 
-Provisioning is planned for later. Nothing here has been applied yet.
+Neon was chosen by the owner as the primary structured database; provisioning is deferred until the owner is ready. Nothing here has been applied yet. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown, YAML, JSON, and SQL.
 
 ## 1. Create the Neon project (free tier)
 

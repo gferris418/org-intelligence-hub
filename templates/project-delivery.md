@@ -17,6 +17,10 @@ owner: null
 status: mobilizing
 start_date: null
 end_date: null
+version: 1
+steward: null
+source_of_record: null
+verified_at: null
 ---
 
 # <Project title> — Delivery Plan

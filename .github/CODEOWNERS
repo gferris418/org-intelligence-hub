@@ -1,5 +1,11 @@
 # Code owners for org-intelligence-hub
 # Changes to these paths require review from the owner.
+#
+# Note: this is a private repository on GitHub Free. GitHub does not enforce
+# branch protection or blocking CODEOWNERS reviews on private repositories on
+# this plan (that requires GitHub Pro or a paid organization). CODEOWNERS here
+# records the intended reviewer; enforcement is by policy (branch + PR workflow)
+# plus the Validate repository CI check. See CONTRIBUTING.md.
 
 /AGENTS.md                  @gferris418
 /policies/                  @gferris418

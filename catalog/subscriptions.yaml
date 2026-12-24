@@ -4,30 +4,51 @@
 schema_version: 1
 entry_schema:
   id: "SUB-<YEAR>-<SEQ>"
-  topic: "Sector, ministry, buyer, or subject to monitor"
+  topic: "Sector, buyer organization, country, domain, or subject to monitor"
+  own_company_id: "OWN-* ID of our operating company the subscription serves, or null"
+  country_code: "ISO 3166-1 alpha-2, or null"
+  sector: "Sector, or null"
+  domain: "Domain, or null"
+  industry: "Industry, or null"
+  domain_pack: "Domain pack ID under knowledge/domains/, or null"
   entity_ids: "Canonical IDs the topic relates to (ENT-BUY-*, PRD-*)"
   sources:
     - name: "Source name"
       url: "Source URL"
       type: "web | rss | email | api"
       verified: "true | false"
-  schedule: "e.g., daily overnight (Asia/Dhaka)"
+  schedule: "e.g., daily overnight (include the time zone)"
   worker: "github_actions | cloudflare_worker | power_automate"
   output: "Normalized intelligence notes (templates/intelligence-note.md) and/or Neon intelligence_notes"
   status: "proposed | active | paused | retired"
   approved_by: "Owner, when activated"
   approved_on: "YYYY-MM-DD"
 
-# Candidate topics (not active; sources not yet chosen):
+# Candidate topics (not active; sources not yet chosen).
+# These candidates come from the starter domain pack bd-maritime-gov
+# (knowledge/domains/bangladesh-maritime-gov.md) and are examples only;
+# other companies, countries, and domains add their own candidates.
 candidates:
   - topic: "Bangladesh maritime procurement (Navy, Coast Guard, Ministry of Shipping)"
     entity_ids: [ENT-BUY-BD-NAVY, ENT-BUY-BD-BCG, ENT-BUY-BD-MOS]
+    own_company_id: null
+    country_code: BD
+    domain: maritime
+    domain_pack: bd-maritime-gov
     status: proposed
   - topic: "Bangladesh defence and home affairs procurement (MoD, MHA, DGDP)"
     entity_ids: [ENT-BUY-BD-MOD, ENT-BUY-BD-MHA, ENT-BUY-BD-DGDP]
+    own_company_id: null
+    country_code: BD
+    domain: defense
+    domain_pack: bd-maritime-gov
     status: proposed
   - topic: "Defense, radar & security equipment market signals"
     entity_ids: [PRD-MAR-COASTAL-RADAR, PRD-MAR-VTS, PRD-SEC-BORDER-SURV, PRD-DEF-COMMS]
+    own_company_id: null
+    country_code: null
+    domain: defense
+    domain_pack: bd-maritime-gov
     status: proposed
 
 subscriptions: []

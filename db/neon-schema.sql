@@ -1,5 +1,5 @@
 -- org-intelligence-hub: Neon (Serverless Postgres + pgvector) schema
--- Schema version: 2 (multi-company, domain-neutral; Business + Decision Ontology)
+-- Schema version: 3 (multi-company, domain-neutral; Business + Decision Ontology; audit alignment)
 -- Apply to a fresh Neon database (see db/README.md):
 --   psql "$DB_PRIMARY_URL" -f db/neon-schema.sql
 -- The connection string is a secret: keep it in GitHub Secrets / local .env only.
@@ -17,6 +17,10 @@
 --   * Decision Ontology: a decision is ABOUT an object (target_type, target_id),
 --     BINDS an owner (owner, authority_limit), and SUPERSEDES an older one
 --     (state, supersedes_decision_id); evidence, review_date, expires_at.
+--     "Which decision superseded X" is derived: SELECT id FROM decisions WHERE supersedes_decision_id = X.
+--   * Business Ontology objects: our companies, buyers, suppliers, products,
+--     opportunities, projects (opportunities and projects are Markdown records
+--     in registers/ mirrored here).
 --   * provenance_tier: verified | reported | inferred
 --   * Bi-temporal facts: effective_date (when true) vs captured_at (when learned).
 --   * Embeddings: pgvector column without fixed dimension until the embedding
@@ -36,7 +40,8 @@ CREATE TABLE IF NOT EXISTS own_companies (
     name                    text NOT NULL,
     country_code            text CHECK (country_code ~ '^[A-Z]{2}$'),
     countries_of_operation  text[] NOT NULL DEFAULT '{}',
-    subtype                 text,              -- holding, operating, subsidiary, joint_venture, branch, other
+    type                    text CHECK (type IS NULL OR type IN ('holding', 'operating', 'subsidiary', 'joint_venture', 'branch', 'other')),  -- registry/companies.yaml: type
+    aliases                 text[] NOT NULL DEFAULT '{}',   -- trade names, abbreviations, local-language names
     parent_own_company_id   text REFERENCES own_companies (id),
     sectors                 text[] NOT NULL DEFAULT '{}',
     domains                 text[] NOT NULL DEFAULT '{}',
@@ -63,7 +68,7 @@ CREATE TABLE IF NOT EXISTS entities (
     domain            text,
     industry          text,
     own_company_ids   text[] NOT NULL DEFAULT '{}',   -- OWN-* IDs (validated by application/CI; arrays cannot use FK)
-    subtype           text,                 -- e.g., organization type, manufacturer, category
+    type              text,                 -- registry YAML field `type`: e.g., organization type, manufacturer, category
     parent_id         text REFERENCES entities (id),
     focus_domains     text[] NOT NULL DEFAULT '{}',   -- focus list IDs from domain packs
     status            text NOT NULL DEFAULT 'seeded'
@@ -111,7 +116,7 @@ CREATE INDEX IF NOT EXISTS entity_aliases_alias_trgm_idx ON entity_aliases USING
 CREATE INDEX IF NOT EXISTS entity_aliases_entity_idx ON entity_aliases (entity_id);
 
 -- ---------------------------------------------------------------------------
--- Knowledge graph edges (own companies <-> buyers <-> organizations <-> tenders <-> suppliers <-> products)
+-- Knowledge graph edges (own companies <-> buyers <-> organizations <-> past opportunities <-> suppliers <-> products)
 -- Endpoints may be own company, entity, opportunity, project, or decision IDs, so they are stored as text.
 -- Multi-hop traversal uses recursive CTEs; no separate graph database is needed.
 -- ---------------------------------------------------------------------------
@@ -122,6 +127,9 @@ CREATE TABLE IF NOT EXISTS entity_edges (
     to_id            text NOT NULL,
     own_company_id   text REFERENCES own_companies (id),
     country_code     text CHECK (country_code ~ '^[A-Z]{2}$'),
+    sector           text,
+    domain           text,
+    industry         text,
     attributes       jsonb NOT NULL DEFAULT '{}'::jsonb,
     source           text,
     provenance_tier  text CHECK (provenance_tier IN ('verified', 'reported', 'inferred')),

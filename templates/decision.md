@@ -17,7 +17,6 @@ recommended_by: null   # assistant/persona, if any
 # State and SUPERSEDES
 state: proposed        # proposed | active | superseded
 supersedes_decision_id: null
-superseded_by_decision_id: null
 # Evidence and expiry
 evidence: []           # [{source: "", provenance_tier: verified | reported | inferred}]
 decided_on: null       # YYYY-MM-DD, set when state becomes active
@@ -58,7 +57,7 @@ _What was decided, in one or two sentences._
 
 ## Supersedes
 
-_Older decision replaced by this one, if any._
+_Older decision replaced by this one (`supersedes_decision_id`), if any. The older decision's `state` becomes `superseded`._
 
 ## Review / expiry
 

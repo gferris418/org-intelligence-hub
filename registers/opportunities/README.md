@@ -27,14 +27,26 @@ domain: null
 industry: null
 product_ids: []
 supplier_candidates: []
-source_refs: []
+tender_reference: null
 deadline: null
+estimated_value: null
+currency: null
+source_refs: []
+focus_pack: null
+focus_status: in_focus | out_of_focus | no_focus_list
 fit_score: null
 rubric_version: null
+confidence: null
 owner: null
 linear_ref: null
-created: YYYY-MM-DD
-updated: YYYY-MM-DD
+decision_ids: []       # DEC-* decisions about this opportunity (Markdown link list)
+version: 1
+steward: null
+source_of_record: null
+verified_at: null
+created_at: YYYY-MM-DD
+updated_at: YYYY-MM-DD
+```
 ```
 
 ## Sequence

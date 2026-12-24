@@ -11,7 +11,7 @@ Strategic advisor that reads scored opportunities, forecasts, decision logs, and
 - `state/current.md`
 - Scored opportunities (`registers/opportunities/`) and rubric (`policies/scoring-rubric.md`)
 - Decision & assumption logs (`registers/decisions/`)
-- Domain knowledge (`knowledge/domains/`) and demand signals
+- Domain knowledge (the `knowledge/domains/` packs for the active slice) and demand signals
 - Telemetry summaries (`telemetry/`)
 
 ## Strategic priorities
