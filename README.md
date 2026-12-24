@@ -1,5 +1,9 @@
 # org-intelligence-hub
 
+## Single-owner operating model
+
+The Managing Director is the sole authorized human user and final approver across all operating companies. Company IDs represent business and legal boundaries, not separate human accounts. The owner may request consolidated or company-specific views, subject to contractual and legal restrictions. Agents, connectors and automations are non-human service principals with separate, least-privilege credentials; they must never impersonate the owner or inherit unrestricted access. Shared buyer, supplier and product reference intelligence may be reused when classification and contractual restrictions permit. Confidential pricing, banking, tender and contract records retain company attribution and storage controls. Owner access must be authenticated and audited; a prompt, company selector or client-set variable is not proof of authority. External actions, payments, destructive operations and production changes retain explicit owner approval gates. No additional human accounts are authorized.
+
 Model-agnostic AI intelligence, canonical entity registry, and opportunity management policy hub.
 
 This repository is the **policy and context hub** for the AI Intelligence & Opportunity System (Paper Definition v0.3, extended for multi-company and domain-neutral operation). It holds guidelines, schemas, canonical IDs, scoring rubrics, personas, skills, and human-readable shared state. AI assistants (Grok, Gemini, Claude, and others) and workflow automations **execute against these rules**; the repo itself is not an execution monolith. Updating one policy here updates every agent without redeploying code.
