@@ -53,6 +53,12 @@ products:
     steward: owner
     source_of_record: "Owner selection (2026-12-24)"
     verified_at: null
+    product_codes:
+      hs_2022_chapter: "85"
+      hs_2022_heading: "8526"
+      hs_2022_subheading: "852610"   # Radar apparatus
+      cpc_v21: "48220"               # Radar apparatus, radio navigational aid apparatus and radio remote control apparatus
+      mapping_note: "HS 2022 852610 'Radar apparatus' verified in datasets/harmonized-system. CPC 2.1 48220 verified in the UNSD CPC Ver. 2.1 structure. UNSPSC and CPV not assigned: not verified."
 
   - id: PRD-MAR-VTS
     name: Vessel Traffic Service
@@ -78,6 +84,10 @@ products:
     steward: owner
     source_of_record: "Owner selection (2026-12-24)"
     verified_at: null
+    product_codes:
+      hs_2022_chapter: "85"
+      hs_2022_heading: "8526"        # Radar apparatus, radio navigational aid apparatus and radio remote control apparatus
+      mapping_note: "Approximate: a VTS is an integrated system; its radar and radio-navigation components fall under HS 2022 heading 8526 (verified). No single 6-digit subheading assigned. CPC, UNSPSC, and CPV not assigned: not verified."
 
   - id: PRD-SEC-BORDER-SURV
     name: Border Surveillance
@@ -102,6 +112,10 @@ products:
     steward: owner
     source_of_record: "Owner selection (2026-12-24)"
     verified_at: null
+    product_codes:
+      hs_2022_chapter: "85"
+      hs_2022_heading: "8526"
+      mapping_note: "Approximate: border surveillance systems combine radar, sensors, and cameras; radar components fall under HS 2022 heading 8526 (verified). No single 6-digit subheading assigned. CPC, UNSPSC, and CPV not assigned: not verified."
 
   - id: PRD-DEF-COMMS
     name: Defense Communications
@@ -127,3 +141,8 @@ products:
     steward: owner
     source_of_record: "Owner selection (2026-12-24)"
     verified_at: null
+    product_codes:
+      hs_2022_chapter: "85"
+      hs_2022_heading: "8517"        # ... other apparatus for the transmission or reception of voice, images or other data ...
+      hs_2022_subheading: "851762"   # Communication apparatus ... machines for the reception, conversion and transmission or regeneration of voice, images or other data
+      mapping_note: "Approximate: defense communications equipment maps to HS 2022 851762 'Communication apparatus ... for the reception, conversion and transmission or regeneration of voice, images or other data' (verified title); military-specific items may classify elsewhere. CPC, UNSPSC, and CPV not assigned: not verified."

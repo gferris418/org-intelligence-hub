@@ -228,3 +228,11 @@ Format:
 - Files touched: added `policies/tool-portability.md`, `catalog/port-adapters.yaml`, `skills/swap-tool/SKILL.md`; updated `catalog/storage-routing.yaml`, `templates/opportunity.md`, `templates/project-delivery.md`, `README.md`, `skills/README.md`, `scripts/validate.py`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: Instabox is listed as an optional standby sandbox under PORT-COMPUTE, with its free-plan limits from its official pricing page checked on 2026-12-24. Non-secret Neon metadata is recorded in `catalog/storage-routing.yaml`; no connection string is stored.
 - Open items: `db/README.md` still says Neon provisioning is deferred. Owner review. See `state/current.md`.
+
+## 2026-12-24 19:50 (Asia/Dhaka, UTC+6) — Grok
+
+- Summary: PR #25 merged into `main`. Prepared international classification standards on branch `taxonomy/international-standards-and-hs-codes`: on-demand `catalog/classifications/` standards registry, ISIC Rev. 4 spine (21 sections, 88 divisions), and WCO HS 2022 spine (21 sections, chapters 01-97 with 77 reserved); optional `product_codes` on products; schema v13 with `entities.product_codes` and reference tables; validator check #17.
+- Live Neon: applied additive SQL v13 to `dawn-paper-29377443` / `neondb` and seeded `ref_classification_codes` with full HS 2022 and ISIC Rev. 4 hierarchies from the UNSD ISIC file and `datasets/harmonized-system`.
+- Files touched: added `catalog/classifications/standards-registry.yaml`, `catalog/classifications/isic-rev4-sections.yaml`, `catalog/classifications/hs-2022-chapters.yaml`; updated `schemas/entity.schema.json`, `schemas/taxonomy.schema.json`, `registry/products.yaml`, `policies/information-science.md`, `db/neon-schema.sql`, `db/README.md`, `README.md`, `scripts/validate.py`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: HS codes stored as 6-digit strings without dots. No UNSPSC or CPV codes assigned because none were verified. VTS, border surveillance, and defense communications mappings are marked approximate in `mapping_note`. HS chapter 99 in the source is a statistical code and is kept only in Neon, flagged in metadata.
+- Open items: Owner review. See `state/current.md`.

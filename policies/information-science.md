@@ -219,6 +219,29 @@ Records or tags produced by classification may carry:
 - Ancestors are inferred through `broader_term` during search and rollup; do not store parent tags separately (see `policies/agent-operations.md`, section 10).
 - Evaluation of hierarchical labels uses the partial-credit metric in `evals/README.md`.
 
+### 13.6 International classification standards
+
+Each classification family answers a different question. Do not substitute one for another. The master map is `catalog/classifications/standards-registry.yaml` (on-demand).
+
+| Question | Standard | Governs |
+|---|---|---|
+| What economic activity does an organization perform? | **UN ISIC Rev. 4** (primary global); NACE Rev. 2 (EU), NAICS 2022 (North America), GICS/ICB (commercial equity), SIC (legacy) | `industry` crosswalks (`standard_codes`) |
+| What physical goods are traded or cleared through customs? | **WCO HS 2022**: chapter (2 digits), heading (4), subheading (6, stored without dots, e.g. `852610`); optional national 8/10-digit tariff extensions | `product_codes.hs_2022_*`, `hs_national_codes` |
+| What product or service is it, across goods and services? | **UN CPC Ver. 2.1**, which bridges ISIC Rev. 4 and HS 2022 | `product_codes.cpc_v21`, `standard_codes.cpc_v21` |
+| How is it classified in procurement and tenders? | **UNSPSC** and **EU CPV** | `product_codes.unspsc`, `product_codes.cpv` |
+| Is it a defense item or dual-use controlled? | **NATO Stock Number (NSN)** and **ECCN** (optional) | `product_codes.nsn`, `product_codes.eccn` |
+| Reference codes | ISO 3166-1 countries, ISO 4217 currencies, ISO 8601 dates/times, SI/ISO 80000 units | `country_code`, `currency`, dates, units |
+
+- Internal kebab-case slugs (`sector`, `domain`, `industry`) remain the tags used in records. International codes are crosswalk metadata.
+- **Never guess a code.** Assign an international code only when it is verified against the authoritative source or the Neon reference table; otherwise omit it and explain in `mapping_note`. Mark approximate mappings in `mapping_note`.
+- HS codes are stored as digit strings without dots. Chapter `77` is reserved for future WCO use.
+
+**Git spine vs Neon full tables**
+
+- **Git spine (on-demand):** `catalog/classifications/isic-rev4-sections.yaml` (21 ISIC sections and 88 divisions) and `catalog/classifications/hs-2022-chapters.yaml` (21 HS sections and chapters 01-97). Small, reviewable, and version-controlled.
+- **Neon full reference tables (schema v13):** `ref_classification_codes` holds full hierarchies (for example all HS headings and 6-digit subheadings, and all ISIC groups and classes); `ref_classification_crosswalks` holds mappings between standards. These tables are global, non-tenant reference data.
+- Git remains the source of truth for the spines and registry `product_codes`; Neon reference tables support lookup and search.
+
 ## 14. Metadata subtypes and rights
 
 Metadata on intelligence notes and source records is organized into five standard classes. All fields below are optional unless stated otherwise. Domain-neutral.

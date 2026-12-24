@@ -2,7 +2,7 @@
 
 Neon is the primary structured database. The repository (Markdown/YAML) stays the human-readable source of truth for policies and registry definitions; Neon holds structured, queryable records for search, scoring, relationships, and telemetry.
 
-Neon was chosen by the owner as the primary structured database; provisioning is deferred until the owner is ready. Nothing here has been applied yet. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown, YAML, JSON, and SQL.
+Neon was chosen by the owner as the primary structured database. It is now **live**: project `org-intelligence-hub` (`dawn-paper-29377443`), region Singapore (`aws-ap-southeast-1`), PostgreSQL 17.12, database `neondb`, running schema v13 including the `ref_classification_codes` reference table. The connection string is a secret and is never stored in this repository. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown, YAML, JSON, and SQL.
 
 ## 1. Create the Neon project (free tier)
 
@@ -157,3 +157,12 @@ All changes are safe to re-run and work both on a fresh database and on a databa
 - `entities`, `opportunities`, and `intelligence_notes` gain `embedding_model text` and `embedding_dim integer` (`ADD COLUMN IF NOT EXISTS`). Record both whenever a row's `embedding` is written, and compare vectors only when both match the query embedding (`frameworks/retrieval-protocol.md`).
 - `decisions` gains `exception_reason text`, used when `decision_type = 'exception'`.
 - The `decisions.decision_type` check also allows `standard` and `policy`. On an existing database the old check is dropped and recreated only if it does not yet allow `standard`.
+
+## 14. Schema v13: product codes and international classification reference tables
+
+All changes are additive and safe to re-run.
+
+- `entities.product_codes jsonb NOT NULL DEFAULT '{}'::jsonb`, with GIN index `idx_entities_product_codes`. Mirrors optional `product_codes` in `registry/products.yaml` (HS 2022, CPC 2.1, UNSPSC, CPV, NSN, ECCN).
+- `ref_classification_codes`: global, non-tenant reference table keyed by `(standard_code, code)`, with `parent_code`, `level_rank`, `level_name`, `title`, `edition`, `is_active`, and `metadata`. Indexed by parent, level, and a `pg_trgm` GIN index on `title` for fuzzy search.
+- `ref_classification_crosswalks`: mappings between codes of different standards, with `mapping_type` (`exact`, `approximate`, `broader`, `narrower`, `split`, `merge`) and foreign keys to `ref_classification_codes`.
+- Seeded standards: full WCO HS 2022 (21 sections, chapters including reserved 77, headings, 6-digit subheadings) and full UN ISIC Rev. 4 (sections, divisions, groups, classes). Git spines: `catalog/classifications/`.

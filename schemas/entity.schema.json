@@ -686,6 +686,72 @@
               null
             ],
             "description": "Whether the vocabulary relationships are confirmed by the owner"
+          },
+          "product_codes": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "description": "Optional international product classification codes (policies/information-science.md section 13). HS 2022 codes are stored as digit strings without dots.",
+            "properties": {
+              "hs_2022_chapter": {
+                "type": "string",
+                "pattern": "^[0-9]{2}$",
+                "description": "WCO HS 2022 chapter, 2 digits"
+              },
+              "hs_2022_heading": {
+                "type": "string",
+                "pattern": "^[0-9]{4}$",
+                "description": "WCO HS 2022 heading, 4 digits"
+              },
+              "hs_2022_subheading": {
+                "type": "string",
+                "pattern": "^[0-9]{6}$",
+                "description": "WCO HS 2022 subheading, canonical 6 digits without dots, e.g. 852610"
+              },
+              "hs_national_codes": {
+                "type": "object",
+                "description": "Optional national tariff extensions keyed by ISO 3166-1 alpha-2 country code",
+                "propertyNames": {
+                  "pattern": "^[A-Z]{2}$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "pattern": "^[0-9]{8}([0-9]{2})?$"
+                }
+              },
+              "cpc_v21": {
+                "type": "string",
+                "pattern": "^[0-9]{1,5}$",
+                "description": "UN CPC Ver. 2.1 code"
+              },
+              "unspsc": {
+                "type": "string",
+                "pattern": "^[0-9]{8}([0-9]{2})?$",
+                "description": "UNSPSC code"
+              },
+              "cpv": {
+                "type": "string",
+                "pattern": "^[0-9]{8}(-[0-9])?$",
+                "description": "EU CPV code, optional check digit"
+              },
+              "nsn": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-?[0-9]{2}-?[0-9]{3}-?[0-9]{4}$|^[0-9]{13}$",
+                "description": "NATO Stock Number"
+              },
+              "eccn": {
+                "type": "string",
+                "pattern": "^[0-9][A-E][0-9]{3}([.][A-Z0-9.]+)?$",
+                "description": "Export Control Classification Number"
+              },
+              "mapping_note": {
+                "type": "string",
+                "minLength": 1,
+                "description": "How the mapping was chosen, including approximate mappings and codes deliberately not assigned"
+              }
+            }
           }
         }
       }
