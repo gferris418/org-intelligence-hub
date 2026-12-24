@@ -241,3 +241,52 @@ Format:
 
 - Proposed v14 authenticated login mapping and fail-closed tenant policies; added CI regression check and deployment gates in `db/security-remediation.md`.
 - Reconciled state and storage metadata. No live deployment, no main merge. CI and owner review pending; remaining audit findings tracked in the remediation document.
+
+## 2026-12-24 20:36 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- Summary: PR #27 (`fix/audit-hardening`) merged into `main`: proposed schema v14 with authenticated login mapping and fail-closed tenant policies, tenant-isolation regression test, and deployment gates in `db/security-remediation.md`. No live database changes.
+- Files touched: `db/`, `.github/workflows/validate.yml`, state and routing files (see PR #27).
+- Decisions: repository v14 is proposed; deployed v13 is owner-reported.
+- Open items: PR #27 was merged while its description said not to merge until reviewed; follow-up commits continued on `fix/audit-hardening` and were recovered later by PR #30.
+
+## 2026-12-25 00:30 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- Summary: PR #28 (`fix/single-owner-access`) merged into `main`: adopted the single-owner multi-company operating model in `README.md`, `AGENTS.md`, `policies/security-approvals.md`, and `db/security-remediation.md`.
+- Files touched: `README.md`, `AGENTS.md`, `policies/security-approvals.md`, `db/security-remediation.md`.
+- Decisions: the Managing Director is the sole human user and final approver; company IDs are business attribution, not human accounts.
+- Open items: owner-wide database authorization left pending at that time.
+
+## 2026-12-25 00:46 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- Summary: PR #29 (`fix/platform-managed-access`) merged into `main`: aligned policy with owner-managed native platform access and removed custom IAM and independent live access verification from scope.
+- Files touched: `README.md`, `AGENTS.md`, `policies/security-approvals.md`, `db/security-remediation.md`.
+- Decisions: native platform authentication and manually authorized connectors are authoritative; existing database safeguards stay in place.
+- Open items: none recorded.
+
+## 2026-12-25 00:56 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- Summary: PR #30 (`fix/reconcile-main`) merged into `main` at `b240d9a`: recovered the v14 migration, additional scoped database safeguards, regression fixtures, and migration regression CI from post-merge commits on `fix/audit-hardening`, without reverting PR #29.
+- Files touched: `db/migrations/014-authenticated-tenant-scope.sql`, `db/tests/tenant-isolation.sql`, `db/neon-schema.sql`, `.github/workflows/validate.yml`, `state/current.md`.
+- Decisions: disposable CI only; no live access verification or deployment.
+- Open items: review v14 compatibility before deployment.
+
+## 2026-12-25 01:09 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- Summary: PR #31 (`docs/operational-readiness`) merged into `main` at `1c003fd`: added `catalog/operational-readiness.md` with capability maturity levels, policy precedence, execution responsibilities, synchronization acceptance, and business onboarding.
+- Files touched: `catalog/operational-readiness.md` and related state files (see PR #31).
+- Decisions: never infer operational maturity from a design or connector listing.
+- Open items: the PR noted the cascade branch diff review as pending; verified on 2026-12-25 that `policy/cascade-hierarchy-learning` (`d9000d7`) is already in `main` via PR #11.
+
+## 2026-12-25 01:45 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- Summary: PR #32 (`ops/ai-runtime-roadmap`) merged into `main` at `b2a4453`: pinned `actions/checkout` v4 and `actions/setup-python` v5 to commit SHAs and added `catalog/ai-runtime-roadmap.md`.
+- Files touched: `.github/workflows/validate.yml`, `catalog/ai-runtime-roadmap.md`, and related index (see PR #32).
+- Decisions: roadmap entries are defined, not operational, until validated and configured.
+- Open items: container digest, Python dependency hashes, full-history secret scanning, and executable runtime remain outstanding.
+
+## 2026-12-25 02:30 (Asia/Dhaka, UTC+6) — Grok
+
+- Summary: Prepared the owner-approved P0 documentation and state cleanup on branch `ops/p0-doc-and-state-cleanup` for owner review (not merged): aligned schema v13/v14 wording in `README.md`, `db/README.md` (new section 15), and `catalog/storage-routing.yaml`; replaced stale "once provisioned"/"provisioning deferred" wording in the eight drifted files; refreshed `state/current.md`; cleared the stale cascade-branch note in `catalog/operational-readiness.md`; added missing paths to the README layout; replaced the repeated single-owner paragraph in `README.md`, `AGENTS.md`, and `db/security-remediation.md` with a pointer to `policies/security-approvals.md`; and appended the missing handoff entries for PRs #27–#32.
+- Files touched: `README.md`, `AGENTS.md`, `db/README.md`, `db/security-remediation.md`, `catalog/storage-routing.yaml`, `catalog/platform-integrations.yaml`, `catalog/capabilities.yaml`, `catalog/operational-readiness.md`, `policies/workspace-layout.md`, `frameworks/context-and-memory.md`, `registers/forecasts/README.md`, `registers/opportunities/README.md`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: legacy enum values (`deferred_until_neon`, `neon_only_deferred`) were kept unchanged for validator and schema compatibility. No schema, registry, or live database changes.
+- Open items: owner review and merge of the cleanup PR; decide v14 owner consolidated-access handling before any v14 deployment.

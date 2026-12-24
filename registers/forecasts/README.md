@@ -4,7 +4,7 @@ One Markdown file per forecast: `FCST-<YEAR>-<SEQ>.md` (for example `FCST-2026-0
 
 ## Pre-Neon home
 
-Until Neon is provisioned, this folder is the **Day-1 home** for forecast records. **Git is the sole source of truth** for `FCST-*` records. When Neon is live, records sync one way, Git to Neon (`forecasts` table). The prediction and `factor_snapshot` are never rewritten; resolution is appended (see `db/README.md`).
+Neon is live (owner-reported schema v13), but Git to Neon sync is not configured yet, so this folder remains the Git home for forecast records. **Git is the sole source of truth** for `FCST-*` records. Once sync is configured, records sync one way, Git to Neon (`forecasts` table). The prediction and `factor_snapshot` are never rewritten; resolution is appended (see `db/README.md`).
 
 ## Rules
 

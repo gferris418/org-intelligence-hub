@@ -2,7 +2,7 @@
 
 ## Single-owner operating model
 
-The Managing Director is the sole human user and final approver. Access is granted manually by the owner through native platform accounts, credentials, GitHub permissions, or authorized AI connectors. Each platform enforces its own authentication and permissions; the hub does not build a duplicate identity system, require separate owner provisioning, or independently audit live platform access. Company IDs organize business records and reporting, not human tenants. Agents use only owner-authorized connections and must respect platform permissions, confidentiality, and explicit approval requirements for sensitive actions. Never store raw credentials in the repository. Existing database safeguards remain in place pending a reviewed compatibility change; do not bypass them. Repository-level functional, migration and security regression tests remain required.
+The canonical statement of the single-owner operating model is in [policies/security-approvals.md](policies/security-approvals.md#single-owner-operating-model).
 
 Model-agnostic AI intelligence, canonical entity registry, and opportunity management policy hub.
 
@@ -10,7 +10,7 @@ This repository is the **policy and context hub** for the AI Intelligence & Oppo
 
 The core is **multi-company, multi-country, multi-sector, and domain-neutral**. Country-, sector-, and domain-specific knowledge lives in pluggable packs under `knowledge/domains/`.
 
-Primary structured database: **Neon (Serverless Postgres + pgvector)**, chosen by the owner; live on Neon Postgres 17.12 with schema v13. See `db/README.md` and `db/neon-schema.sql`. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown/YAML/SQL.
+Primary structured database: **Neon (Serverless Postgres + pgvector)**, chosen by the owner; live on Neon Postgres 17.12 with schema v13 (owner-reported). The repository schema is v14 (`db/neon-schema.sql`), which is not deployed. See `db/README.md` and `db/neon-schema.sql`. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown/YAML/SQL.
 
 ---
 
@@ -138,7 +138,8 @@ org-intelligence-hub/
 ├── registers/
 │   ├── opportunities/            # OPP-* pursuit records (Markdown + frontmatter)
 │   ├── projects/                 # PRJ-* delivery workspaces
-│   └── decisions/                # Decision Ontology: decision & assumption logs
+│   ├── decisions/                # Decision Ontology: decision & assumption logs
+│   └── forecasts/                # FCST-* forecast records (Git home)
 ├── knowledge/
 │   ├── domains/                  # Pluggable country/sector/domain packs (starter: bangladesh-maritime-gov.md)
 │   └── patterns/                 # Evaluated analytical & database patterns
@@ -150,11 +151,14 @@ org-intelligence-hub/
 ├── policies/                     # Information science, intake, scoring, security & approvals, agent operations, master entity registry, learning loop, forecasting & calibration
 ├── personas/                     # CEO advisor, researcher, project coordinator
 ├── catalog/                      # Platforms (platform-capabilities.yaml: free/current vs paid tiers; platform-integrations.yaml: cross-platform integrations), connectors/skills, storage routing, subscriptions
+│                                 # operational-readiness.md: capability maturity and evidence; ai-runtime-roadmap.md: runtime work packages
 ├── templates/                    # Opportunity, project delivery, intelligence note, decision, lessons learned, forecast
 ├── schemas/                      # JSON Schemas for registry files (incl. person, party-role, taxonomy) and decision records
 ├── db/
 │   ├── README.md                 # Neon provisioning and usage guidelines
-│   └── neon-schema.sql           # Neon Postgres + pgvector schema
+│   ├── neon-schema.sql           # Neon Postgres + pgvector schema (v14 in repository)
+│   ├── migrations/               # Reviewed migrations (014-authenticated-tenant-scope.sql: v13 -> v14)
+│   └── tests/                    # tenant-isolation.sql regression test (run in CI)
 ├── telemetry/
 │   └── schema.json               # Run log format for the 8 lean telemetry metrics
 ├── evals/
@@ -196,7 +200,7 @@ Country- and domain-specific scope lives in `knowledge/domains/`, indexed in `kn
 
 ## Status
 
-Baseline after full repository audit (Dec 24, 2026). No own companies, opportunities, suppliers, projects, or decisions have been recorded yet. See `state/current.md` for open decisions.
+As of Dec 25, 2026: PRs #1–#32 are merged into `main`. Schema v14 is in the repository and validated in CI but not deployed; live Neon runs schema v13 (owner-reported). No own companies, opportunities, suppliers, projects, decisions, or forecasts have been recorded yet. See `state/current.md` for open decisions.
 
 ## Governance on GitHub Free (private repository)
 
