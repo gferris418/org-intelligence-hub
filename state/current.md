@@ -45,7 +45,7 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 - CI actions pinned and incremental AI runtime roadmap added (PR #32, `b2a4453`).
 - P0 documentation cleanup merged (PR #33); two own-company records merged (PR #34), with SQL status compatibility flagged for follow-up.
 - PHA-55 owner-consolidated RLS and company status compatibility merged (PR #35, `3b40fe8`).
-- Flexible M:N `datastore_topology` added to `catalog/storage-routing.yaml` on branch `architecture/flexible-datastore-topology` (`ae4da6a`, not merged).
+- Flexible M:N `datastore_topology` added to `catalog/storage-routing.yaml` on branch `architecture/flexible-datastore-topology` (merged via PR #36, `84a644c`).
 - Earlier changes (PRs #1–#25) are recorded in `state/handoff-log.md`.
 
 ## Active work
@@ -54,8 +54,8 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 - PHA-68: initial company registry entries merged in PR #34; operating status unknown, enrichment and seeded buyer/product verification still pending (Linear auto-marked Done on merge; broader onboarding acceptance remains open).
 - PHA-55: owner-wide native-login RLS and database status compatibility merged in PR #35 (`3b40fe8`). Live v15 deployment is not authorized.
 - PHA-60: topology safety review adds fail-closed routing, sensitivity coverage, readiness and attribution rules; validation pending.
-- Flexible M:N topology: `datastore_topology` is on `architecture/flexible-datastore-topology` (`ae4da6a`). This update adds `binding_topology` in `catalog/port-adapters.yaml` and documents the shared-default and singleton rules. The branch is not merged.
-- PRs #27–35 merged. Platform-managed single-owner access is authoritative. Live database v15 deployment is not authorized or verified. Initial platform assessment queue complete (8 assessments).
+- Flexible M:N topology: `datastore_topology` is on `architecture/flexible-datastore-topology` (`ae4da6a`). This update adds `binding_topology` in `catalog/port-adapters.yaml` and documents the shared-default and singleton rules. PR #36 merged; offline validator recovery is on `fix/topology-validation-followup`, CI pending.
+- PRs #27–36 merged. Platform-managed single-owner access is authoritative. Live database v15 deployment is not authorized or verified. Initial platform assessment queue complete (8 assessments).
 - Branch check (2026-12-25): `policy/cascade-hierarchy-learning` (`d9000d7`) is already merged into `main` via PR #11. Of the 33 non-`main` branches, 32 tips are in `main` history; `fix/audit-hardening` (`7a577b9`) holds only post-merge commits recovered by PR #30 or superseded by PRs #28–#29.
 
 ## Open questions / next decisions
