@@ -65,6 +65,7 @@ The checks cover:
 - Skills follow `skills/<slug>/SKILL.md` with `name` and `description`, and are at most 500 lines
 - Internal Markdown links and referenced repository paths resolve
 - Accidental secret scan
+- `catalog/platform-capabilities.yaml` structure, required keys, `verified_at`, and `source_url`
 
 ## Schemas
 

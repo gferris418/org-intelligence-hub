@@ -41,3 +41,10 @@ Format:
 - Files touched: `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `.github/CODEOWNERS`, `.github/workflows/validate.yml`, `scripts/validate.py` (new), `catalog/platforms.md`, `catalog/subscriptions.yaml`, `db/README.md`, `db/neon-schema.sql`, `evals/README.md`, `personas/ceo-advisor.md`, `personas/researcher.md`, `registers/opportunities/README.md`, `registry/buyers.yaml`, `schemas/README.md`, `schemas/decision.schema.json`, `telemetry/schema.json`, `templates/decision.md`, `templates/intelligence-note.md`, `templates/opportunity.md`, `templates/project-delivery.md`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: Neon remains the chosen primary structured database (provisioning deferred until the owner is ready); storage layer stays interoperable in principle. After bootstrap, no direct pushes to `main`. GitHub Free limits on private-repo branch protection are documented, with steps to enable hard protection after an upgrade.
 - Open items: See `state/current.md` → Open questions / next decisions.
+
+## 2026-12-24 12:34 — Grok
+
+- Summary: At the owner's request, documented what each platform offers on its free/current tier and what paid tiers unlock, so agents use free capabilities first. Added `catalog/platform-capabilities.yaml`, upgraded `catalog/platforms.md`, wired the rule into `AGENTS.md` and `policies/agent-operations.md`, and added a CI check for the new catalog. Prepared on branch `policy/platform-tier-capabilities`.
+- Files touched: added `catalog/platform-capabilities.yaml`; updated `catalog/platforms.md`, `AGENTS.md`, `policies/agent-operations.md`, `README.md`, `scripts/validate.py`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: Limits recorded only from official pricing/docs pages, verified 2026-12-24. Replit Starter is closed to new builders (November 2026), so Replit is listed as paid (Core) rather than free. Unconfirmed limits (Cloudflare Tunnel quotas) are marked as not confirmed instead of estimated.
+- Open items: See `state/current.md` → Open questions / next decisions.

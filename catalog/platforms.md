@@ -2,6 +2,8 @@
 
 Purpose and limits of each platform in the stack. Principle: one clean tool per tier; memory and state stay decoupled from any single AI model.
 
+Machine-readable details (free/current capabilities, paid unlocks, upgrade triggers, sources) are in `catalog/platform-capabilities.yaml`. Agents must check that file before proposing new tools or using platform features (see `AGENTS.md` and `policies/agent-operations.md`).
+
 | Platform | Tier | Primary role | Status |
 |---|---|---|---|
 | GitHub | Free | Policy hub, Markdown knowledge mirror, version history, GitHub Actions for scheduled batches and validation, GitHub Secrets for credentials | In use (this repository, private) |
@@ -9,7 +11,40 @@ Purpose and limits of each platform in the stack. Principle: one clean tool per 
 | Neon | Free tier | Chosen primary structured relational database for canonical entities, aliases, edges, opportunities, projects, intelligence notes, decisions, and telemetry; `pgvector` for embeddings | Selected; provisioning deferred until the owner is ready (see `db/README.md`) |
 | Cloudflare Workers | Free tier | Lightweight webhook receivers, scheduled web/RSS monitors, telemetry ingestion; possible future MCP server | Planned |
 | Linear | Free tier | Task assignments for employees, opportunity pursuit checklists, won-project milestone tracking | Planned |
-| Replit | Free / low tier | Interactive telemetry dashboard and internal utility views | Planned |
+| Replit | Paid (Core); no free plan for new builders | Interactive telemetry dashboard and internal utility views | Planned |
+
+## Free/current tier vs paid tier (verified 2026-12-24)
+
+Limits change. Each figure was checked on 2026-12-24 against the official pages listed in `catalog/platform-capabilities.yaml`; re-check the source before relying on a number.
+
+| Platform | Free / current tier includes | Paid tier unlocks | Upgrade when |
+|---|---|---|---|
+| **GitHub** (Free, personal) | Actions: $12/month included compute for private repos (pricing page: 2,000 CI/CD minutes), 500 MB artifact storage shared with Packages, 10 GB cache per repo; public repos run standard runners free. Codespaces: 120 core hours and 15 GB-month storage per month. GitHub Apps: unlimited, fine-grained permissions. Issues & Projects included. Packages: 500 MB, 1 GB transfer/month. Dependabot included. | **Pro**: protected branches, rulesets, required reviewers and code owners in private repos; $18/month Actions compute; 180 Codespaces core hours, 20 GB-month; Pages and wikis for private repos. **Team**: similar protections plus option to buy Secret Protection. | Policy workflow is not enough and enforced protection on this private repo is needed; Actions compute or storage regularly used up; Codespaces quota regularly reached |
+| **GitHub Pages** | Public repositories only on Free | Private-repository Pages with Pro/Team (site itself is public unless Enterprise Cloud) | A private-repo site is needed |
+| **GitHub secret scanning** | Free for public repos; not listed for user-owned private repos on Free/Pro | Organization private repos: GitHub Secret Protection on Team/Enterprise | Secret scanning alerts are needed for this private repo (until then, rely on `scripts/validate.py` secret scan) |
+| **Microsoft 365 Business Basic** (current paid plan) | Exchange/Outlook business email, OneDrive + SharePoint (1 TB per user), Teams, web/mobile Office apps, Planner/Forms. Power Automate seeded rights: cloud flows with **standard connectors** | **Power Automate Premium**: premium and custom connectors (HTTP, SQL Server), attended desktop flows. **Business Standard**: desktop Office apps. **Copilot**: paid add-on | A needed flow requires HTTP/SQL/custom connectors that GitHub Actions or Cloudflare cannot replace; request limits reached |
+| **Neon** (Free) | 100 projects; 100 CU-hours per project per month; up to 2 CU; scale to zero after 5 minutes idle; 1 GB storage and 5 GB egress per project; 10 branches per project; history up to 6 hours or 1 GB of changes; 1 snapshot; `pgvector` | **Launch**: usage-based compute/storage, up to 16 CU, history up to 7 days, scheduled backups. **Scale**: up to 56 CU, history up to 30 days, SLAs, private networking | CU-hours or 1 GB storage regularly exhausted; longer restore window needed |
+| **Cloudflare** (Workers Free) | Workers: 100,000 requests/day, 10 ms CPU. Cron Triggers: 5 per account. Pages: 500 builds/month. KV: 100,000 reads and 1,000 writes per day, 1 GB. D1: 10 databases, 500 MB each, 5 GB total, 7-day Time Travel. R2: 10 GB-month, 1M Class A / 10M Class B operations, free egress. Tunnel: outbound-only connections; Zero Trust Free plan $0 up to 50 users | **Workers Paid** (from $5/month): 10M requests/month, CPU up to 5 minutes, 1,000 Cron Triggers, larger D1 limits | Requests/day, CPU time, or Cron Trigger count regularly exceeded; storage limits approached |
+| **Linear** (Free) | Unlimited members; 250 issues; 2 teams; 10 MB file uploads; API and webhooks; MCP access; GitHub issue sync | **Basic**: unlimited issues, 5 teams. **Business**: unlimited teams, private teams, Insights | Issues approach 250 after archiving; more than 2 teams needed |
+| **Replit** | Starter is closed to new builders (November 2026); eligible new users get a 3-day Core trial | **Core**: unlimited published apps, connectors, AI integrations. **Pro**: more collaborators | A dashboard cannot be built with current free capabilities elsewhere |
+
+## Using underused free capabilities first
+
+- **GitHub Codespaces** — browser-based dev and testing environment with 120 free core hours per month on a personal Free account. Stop idle codespaces to save quota.
+- **GitHub Actions** — CI (`Validate repository`) and scheduled overnight batches. Keep jobs short, use standard Linux runners, and delete old artifacts (500 MB shared with Packages).
+- **GitHub Apps** — scoped automation with fine-grained permissions and short-lived tokens instead of broad personal access tokens.
+- **GitHub Issues & Projects, Dependabot** — included on Free for tracking and dependency alerts.
+- **Cloudflare Cron Triggers, Workers, R2, D1** — zero-cost pipelines for lightweight scheduled collection, webhooks, and object storage with free egress, within the free limits above.
+- **Microsoft 365 Power Automate standard flows** — Outlook → SharePoint sync and Teams notifications without premium connectors.
+- **Neon branches and scale to zero** — test schema changes on a branch; idle compute scales to zero.
+- **Linear free API, webhooks, and GitHub sync** — mirror active tasks only; registers stay the source of truth.
+
+## Agent rules for platform tiers
+
+1. Before proposing a new tool or using a platform feature, check `catalog/platform-capabilities.yaml`.
+2. Exhaust Free/Current-tier capabilities first.
+3. Never assume a paid-only feature is available on a free account (for example enforced branch protection on this private repository, GitHub Pages from a private repository, Power Automate premium connectors, or a free Replit plan).
+4. If a paid feature is genuinely needed, name the exact `upgrade_triggers` entry and ask the owner. Purchases and plan changes always need owner approval.
 
 ## Notes
 

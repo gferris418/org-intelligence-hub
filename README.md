@@ -21,6 +21,7 @@ Any connected AI assistant starts a session by reading, in this order:
 3. `policies/agent-operations.md` — model routing, context trimming, reranking, and output guardrails.
 4. `catalog/storage-routing.yaml` — where each data class lives (GitHub, Neon, M365, local desktop) and the **credential pointer** (never a raw secret).
 5. `catalog/connectors-skills.md` — which tools and skills you may use, and for what.
+   - Also check `catalog/platform-capabilities.yaml` before proposing new tools or using platform features: use Free/Current-tier capabilities first.
 6. The persona file for the role you were asked to play (`personas/`).
 7. The skill for the task (`skills/`, see `skills/README.md`), plus `registry/` files needed to resolve entities to canonical IDs.
 8. Only the `knowledge/domains/` packs matching the active `own_company_id`, `country_code`, and `domain` slice; check internal knowledge before going to the web.
@@ -121,7 +122,7 @@ org-intelligence-hub/
 ├── skills/                       # Agent Skills: skills/<slug>/SKILL.md (see skills/README.md)
 ├── policies/                     # Information science, intake, scoring, security & approvals, agent operations
 ├── personas/                     # CEO advisor, researcher, project coordinator
-├── catalog/                      # Platforms, connectors/skills, storage routing, subscriptions
+├── catalog/                      # Platforms (incl. platform-capabilities.yaml: free/current vs paid tiers), connectors/skills, storage routing, subscriptions
 ├── templates/                    # Opportunity, project delivery, intelligence note, decision
 ├── schemas/                      # JSON Schemas for registry files and decision records
 ├── db/

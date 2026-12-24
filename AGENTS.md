@@ -10,6 +10,7 @@ This is the single source of truth for any AI agent working in this repository (
 2. Read `state/handoff-log.md` (latest entries) for recent handoffs.
 3. Read `policies/security-approvals.md` and `policies/agent-operations.md`.
 4. Check `catalog/storage-routing.yaml` for where data lives and credential **pointers** (never raw secrets).
+5. Check `catalog/platform-capabilities.yaml` (and `catalog/platforms.md`) before proposing new tools or using platform features.
 
 ## 2. Scope the work
 
@@ -24,6 +25,7 @@ Load only the registry entries, records, and `knowledge/domains/` packs for that
 
 - **Approvals:** obey `policies/security-approvals.md`. Agents draft and propose; writes to registries/records need owner confirmation where stated; external sends, publishing, deletion, and payments always need explicit human approval.
 - **Operations:** apply `policies/agent-operations.md` (model routing, context trimming, reranking, output guardrails).
+- **Platform tiers:** before proposing new tools or invoking platform features, check `catalog/platform-capabilities.yaml`. Exhaust Free/Current-tier capabilities first, never assume a paid-only feature is available on a free account, and cite the exact `upgrade_triggers` entry if a paid feature is genuinely needed. Purchases and plan changes need owner approval.
 - **Canonical IDs:** resolve names to IDs in `registry/` (`OWN-*`, `ENT-BUY-*`, `ENT-SUP-*`, `PRD-*`, `OPP-*`, `PRJ-*`, `DEC-*`). Never invent IDs or create silent duplicates.
 - **Two Ontologies:**
   - Business Ontology (`registry/`): what exists. Objects carry `version`, `steward`, `source_of_record`, `verified_at`.
@@ -68,4 +70,5 @@ Before ending or handing off:
 | Skills | `skills/` |
 | Templates | `templates/` |
 | Database | `db/` |
+| Platform tiers and capabilities | `catalog/platforms.md`, `catalog/platform-capabilities.yaml` |
 | JSON Schemas | `schemas/` |
