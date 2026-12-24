@@ -52,3 +52,57 @@ Use objectives and key results for goals, and a balanced scorecard across timeli
 
 - Report per slice (`own_company_id`, `country_code`, `domain`) so aggregates do not hide weak slices.
 - Visuals follow `frameworks/visual-design.md`: see `diagrams/posters/workforce-performance-dashboard.html` and `diagrams/charts/actor-performance.vl.json`. Until live telemetry is connected, dashboards show clearly labeled example data.
+
+## 7. Unified Scoreboard System
+
+Score every prompt, action, workflow, and milestone where scoring is possible, using the real telemetry each application or tool provides. Scores support review and improvement; they do not by themselves change assignments, approvals, or policies.
+
+### 7.1 Granularity
+
+| `event_level` | Scores |
+|---|---|
+| `prompt` | One request to an AI assistant or agent and its response |
+| `action` | One discrete action, such as a record update proposal, draft, or approval request |
+| `tool_call` | One call to a connector, API, script, or platform tool |
+| `workflow` | A complete skill run or multi-step process |
+| `milestone` | A delivery or project milestone on `OPP-*` / `PRJ-*` |
+
+### 7.2 Telemetry by application or tool
+
+| Application / tool | Typical telemetry | Usual `telemetry_availability` |
+|---|---|---|
+| GitHub | Commits, pull requests, reviews, Actions runs, check results, timestamps | `native_api`, `webhook` |
+| Linear | Issue and project status changes, cycle and due dates, timestamps | `native_api`, `webhook` |
+| Microsoft 365 (Outlook / Teams) | Message and meeting metadata, timestamps; content only within approved scope | `log_derived`, `manual` |
+| HubSpot | CRM activity and record timestamps (read-first bridge) | `native_api` |
+| Cloudflare | Worker logs, request counts, errors, latency | `log_derived` |
+| Neon | Run telemetry, query logs, stored telemetry rows | `native_api`, `log_derived` |
+| AI assistants, agents, and swarms | Run logs, tool-call traces, eval and replay results, guardrail results | `log_derived`, `manual` |
+
+Check current platform capabilities in `catalog/platform-capabilities.yaml` before relying on a source.
+
+### 7.3 Telemetry availability
+
+`telemetry_availability` is one of `native_api`, `webhook`, `log_derived`, `manual`, or `unavailable`.
+
+- **Never fabricate missing scores.** If telemetry is `unavailable` or incomplete, record the score as null and state why. Do not estimate a score and present it as measured.
+- `manual` scores name who recorded them and when.
+
+### 7.4 Identity and time
+
+- **Identity:** `actor_type`, `actor_id`, and `platform_account` (the account or handle on the application that produced the telemetry).
+- **Time:** `started_at`, `completed_at`, and `duration_ms`, in ISO 8601 timestamps with time zone.
+- **Source:** `application`, `tool_name`, and `telemetry_source` (where the measurement came from).
+
+### 7.5 Composite scoreboard rubric (0–100)
+
+| Component | Weight | Measures |
+|---|---|---|
+| Grounding / accuracy | 30 | Correct outcome; claims cite sources with provenance tiers |
+| Policy / trajectory adherence | 25 | Required steps, approval gates, and stop conditions followed |
+| Timeliness | 20 | Completed within the due date or expected duration |
+| Efficiency / cost | 15 | Cost and latency per completed task, compared with the baseline for the same event level |
+| Zero-violation gate | 10 | Full marks only with zero security, tenant-isolation, or approval violations; any violation sets this component to 0 and flags the event for review |
+
+`score_value` is the weighted sum on `score_scale` `0-100`. A component with missing telemetry is left null and reported as unscored; the scoreboard shows which components were scored rather than filling gaps.
+

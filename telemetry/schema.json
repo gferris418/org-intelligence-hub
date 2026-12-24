@@ -514,6 +514,121 @@
         "null"
       ],
       "description": "Optional department, e.g. Marketing, Operations, Finance, HR, Legal-Compliance."
+    },
+    "event_level": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "prompt",
+        "action",
+        "tool_call",
+        "workflow",
+        "milestone",
+        null
+      ],
+      "description": "Optional granularity of the scored event (frameworks/workforce-evaluation.md, section 7)."
+    },
+    "application": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional application that produced the telemetry, e.g. GitHub, Linear, Microsoft 365, HubSpot, Cloudflare, Neon."
+    },
+    "tool_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional tool or connector name."
+    },
+    "platform_account": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional account or handle on the application. Never a secret."
+    },
+    "completed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Optional completion timestamp."
+    },
+    "duration_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Optional duration in milliseconds."
+    },
+    "telemetry_source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional description of where the measurement came from."
+    },
+    "telemetry_availability": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "native_api",
+        "webhook",
+        "log_derived",
+        "manual",
+        "unavailable",
+        null
+      ],
+      "description": "Optional availability of telemetry. Missing scores are never fabricated."
+    },
+    "scoreboard": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "description": "Optional 0-100 scoreboard result.",
+      "properties": {
+        "score_value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Composite score, or null when telemetry is unavailable."
+        },
+        "score_components": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Component scores, e.g. grounding_accuracy, policy_trajectory_adherence, timeliness, efficiency_cost, zero_violation_gate. Null components are unscored.",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "score_scale": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Score scale, e.g. 0-100."
+        }
+      }
     }
   }
 }

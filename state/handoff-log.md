@@ -214,3 +214,10 @@ Format:
 - Files touched: added `policies/human-ai-orchestration.md`, `personas/README.md`, `personas/ai-ceo.md`, six department personas, `skills/onboard-employee/SKILL.md`, `frameworks/workforce-evaluation.md`, `diagrams/posters/workforce-performance-dashboard.html`, `diagrams/charts/actor-performance.vl.json`; updated `personas/ceo-advisor.md`, `frameworks/README.md`, `skills/README.md`, `diagrams/README.md`, `README.md`, `telemetry/schema.json`, `scripts/validate.py`, and state files.
 - Decisions: The dashboard uses the semantic tokens in `frameworks/visual-design.md` so visuals stay consistent. `AGT-*` and `SWM-*` are recorded as proposed actor ID formats; no registry was created. `personas/ceo-advisor.md` is kept and cross-references `personas/ai-ceo.md`.
 - Open items: Owner review. See `state/current.md`.
+
+## 2026-12-24 18:30 (Asia/Dhaka, UTC+6) — Grok
+
+- Summary: Added the owner's Unified Scoreboard System to PR #24 on `ops/human-ai-orchestration-and-dashboard`: scoring at prompt, action, tool-call, workflow, and milestone level from each application's telemetry, with identity, timestamps, telemetry availability, and a 0–100 composite rubric. Missing scores are never fabricated.
+- Files touched: `frameworks/workforce-evaluation.md`, `telemetry/schema.json`, `diagrams/posters/workforce-performance-dashboard.html`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: `started_at` already existed in `telemetry/schema.json` and was left unchanged; the other scoreboard fields are optional.
+- Open items: Owner review. See `state/current.md`.

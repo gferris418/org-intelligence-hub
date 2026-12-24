@@ -39,7 +39,7 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 - Unified integration blueprint merged into `main` (PR #21).
 - Visual design framework, diagrams, and ontology upgrades merged into `main` (PR #22).
 - Workspace layout and eval upgrades merged into `main` (PR #23).
-- Human-AI orchestration and dashboard prepared on branch `ops/human-ai-orchestration-and-dashboard` (not yet merged): on-demand `policies/human-ai-orchestration.md`, personas library, `skills/onboard-employee/`, `frameworks/workforce-evaluation.md`, performance dashboard.
+- Human-AI orchestration and dashboard prepared on branch `ops/human-ai-orchestration-and-dashboard` (not yet merged): on-demand `policies/human-ai-orchestration.md`, personas library, `skills/onboard-employee/`, `frameworks/workforce-evaluation.md`, performance dashboard, unified scoreboard system.
 
 ## Active work
 

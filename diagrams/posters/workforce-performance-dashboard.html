@@ -40,6 +40,10 @@
   .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--muted);margin-top:10px}
   .sw{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
   .trends{margin-top:22px}
+  .scoreboard{margin-top:22px}
+  .scoreboard code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:.9em}
+  .example.small{margin:0 0 0 10px;padding:1px 6px;font-size:11px;vertical-align:2px}
+  .note{font-size:12px;color:var(--muted);margin:8px 0 0}
   .footer{margin-top:22px;background:var(--spine);color:var(--ground);padding:16px 20px;font-size:14px}
   .meta{margin-top:12px;font-size:11px;color:var(--muted)}
   @media (max-width:860px){.kpis,.two{grid-template-columns:1fr}}
@@ -111,6 +115,19 @@
       <text x="640" y="140" class="lbl">Weakest slice</text><text x="640" y="160" class="sub">pass rate 78%</text>
     </svg>
     <div class="legend"><span><i class="sw" style="background:var(--struct)"></i>Slice pass rate</span><span><i class="sw" style="background:var(--alert)"></i>Override rate (dashed)</span></div>
+  </section>
+
+  <section class="panel scoreboard" aria-label="Multi-actor scoreboard">
+    <h2>Multi-Actor Scoreboard <span class="example small">EXAMPLE / PLACEHOLDER DATA</span></h2>
+    <table>
+        <tr><th>Level</th><th>Actor ID</th><th>App / Tool</th><th>Timestamp</th><th>Telemetry source</th><th>Score (0–100)</th></tr>
+        <tr><td><code>prompt</code></td><td>PER-EXAMPLE-01</td><td>Microsoft 365 / Outlook</td><td>2026-12-24 09:12 (Asia/Dhaka)</td><td>native_api</td><td><strong>88</strong></td></tr>
+        <tr><td><code>action</code></td><td>AGT-EXAMPLE-GROK</td><td>GitHub / pull request</td><td>2026-12-24 10:05 (Asia/Dhaka)</td><td>webhook</td><td><strong>92</strong></td></tr>
+        <tr><td><code>tool_call</code></td><td>AGT-EXAMPLE-RESEARCH</td><td>HubSpot / read</td><td>2026-12-24 10:40 (Asia/Dhaka)</td><td>native_api</td><td><strong>85</strong></td></tr>
+        <tr><td><code>workflow</code></td><td>SWM-EXAMPLE-01</td><td>Neon / telemetry run</td><td>2026-12-24 02:00 (Asia/Dhaka)</td><td>log_derived</td><td><strong>81</strong></td></tr>
+        <tr><td><code>milestone</code></td><td>PER-EXAMPLE-02</td><td>Linear / milestone</td><td>2026-12-23 17:30 (Asia/Dhaka)</td><td>manual</td><td><strong>— (unscored)</strong></td></tr>
+    </table>
+    <p class="note">Scores follow the composite rubric in <code>frameworks/workforce-evaluation.md</code>, section 7. Missing telemetry is shown as unscored, never estimated. Actor IDs marked EXAMPLE are placeholders.</p>
   </section>
 
   <footer class="footer"><strong>How to read:</strong> compare actor types within the same execution mode and slice; investigate late items and Andon flags before changing assignments. All figures are examples until live Neon telemetry is connected.</footer>
