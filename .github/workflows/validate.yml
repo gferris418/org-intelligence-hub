@@ -61,10 +61,13 @@ jobs:
       - name: Load schema again (idempotency check)
         run: psql -v ON_ERROR_STOP=1 -f db/neon-schema.sql
 
-      - name: Confirm v11 columns, RLS, and security_invoker views
+      - name: Confirm baseline columns, RLS, and security_invoker views
         run: |
           test "$(psql -Atc "select count(*) from pg_class where relname in ('opportunities','decisions','projects','intelligence_notes','temporal_events','indicators','forecasts','opportunity_awards') and relrowsecurity and relforcerowsecurity")" = "8"
           test "$(psql -Atc "select count(*) from pg_policies where policyname = 'tenant_isolation'")" = "8"
           test "$(psql -Atc "select count(*) from pg_class where relkind = 'v' and relname like 'v_%' and 'security_invoker=true' = any(reloptions)")" = "4"
           test "$(psql -Atc "select count(*) from information_schema.columns where (table_name, column_name) in (('opportunity_awards','confidentiality_tier'),('opportunity_awards','retention_class'),('intelligence_notes','content_state'),('intelligence_notes','steward'),('opportunities','lots'),('opportunities','decision_ids'),('temporal_events','notes'),('indicators','notes'),('forecasts','notes'))")" = "9"
-          echo "SQL v11 checks passed"
+          echo "SQL baseline checks passed"
+
+      - name: Verify tenant identity regression
+        run: psql -v ON_ERROR_STOP=1 -f db/tests/tenant-isolation.sql

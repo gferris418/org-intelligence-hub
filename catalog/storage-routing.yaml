@@ -39,7 +39,7 @@ routes:
     location: cloud
     destination: "Microsoft 365 SharePoint & Outlook"
     credential_pointer: "oauth:m365_graph (Power Automate / connector vault)"
-    handling: "Raw files stay in SharePoint/Outlook; normalized Markdown summaries link back to them."
+    handling: "Raw files stay in SharePoint/Outlook; only sanitized summaries and pointers may enter Git. Confidential derived content inherits source classification and requires explicit approved storage scope."
     availability_check: "M365 connector authorized and mailbox/site scope approved."
 
   - id: ROUTE-TASKS
@@ -141,7 +141,7 @@ live_database:
   branch_id: br-wandering-silence-bik1qqw3
   database: neondb
   postgres_version: "17.12"
-  schema_version: v12
+  schema_version: v13 # reported deployed; v14 proposed, not deployed
   tier: free
   status: live
   credential_pointer: "env:DB_PRIMARY_URL (GitHub Secrets or local .env)"
