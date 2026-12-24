@@ -11,9 +11,9 @@ industry: null
 product_ids: []
 supplier_candidates: []
 tender_reference: null
-deadline: null
+deadline: null         # date; record submission time and time zone in the Submission deadline row below
 estimated_value: null
-currency: null
+currency: null         # ISO 4217, 3 uppercase letters, e.g. USD, BDT
 source_refs: []
 focus_pack: null
 focus_status: in_focus | out_of_focus | no_focus_list
