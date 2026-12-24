@@ -26,3 +26,6 @@ Start with owner-confirmed operating companies, then buyers, suppliers, products
 
 ## Evidence and next steps
 PR #30 merged at b240d9a; post-merge CI passed (51648140199). Owner-supplied local analysis reports 17 repository checks and 34 helper tests passing; not independently rerun here. Historical cascade branch has overlapping classification, partial-credit and learning-loop definitions on main; full commit diff reconciliation remains pending. Supply-chain pinning, full-history secret scanning, approval execution and AI replay remain tracked in Linear. No live access verification or deployment required by this document.
+
+## AI runtime delivery
+See [AI runtime architecture and delivery roadmap](ai-runtime-roadmap.md) for incremental implementation packages and acceptance evidence. Roadmap entries are defined, not operational, until validated and configured.
