@@ -1,0 +1,203 @@
+# Controlled taxonomy registry (classification governance)
+# Validated by schemas/taxonomy.schema.json. Policy: policies/information-science.md
+# (Classification Governance).
+#
+# Canonical controlled vocabularies for the sector, domain, and industry
+# dimensions. Domain-neutral: shared by every operating company, country, and
+# domain pack.
+#
+# Rules for agents:
+#   - During intake, tag sector/domain/industry ONLY with a canonical slug from
+#     this file. If an alias appears in a source, normalize it to its slug.
+#   - If no approved term fits, use "unclassified" and record the free-text idea
+#     in proposed_tags. Never invent a new slug during intake.
+#   - New terms are added only through a reviewed pull request (taxonomy
+#     discovery), with owner approval.
+#
+# Term fields:
+#   slug              kebab-case canonical value used in tags (unique per dimension)
+#   label             human-readable name
+#   description       short meaning
+#   aliases           common variants/spellings that normalize to this slug
+#   broader_term      optional slug of the broader term in the same dimension
+#   status            active | provisional | deprecated
+#   version, steward, source_of_record, verified_at   Business Ontology metadata
+schema_version: 1
+
+sectors:
+  - slug: defense
+    label: "Defense"
+    description: "Defense and armed-forces market segment."
+    aliases: ["defence", "defence sector", "defense sector"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: defense-procurement
+    label: "Defense procurement"
+    description: "Procurement of defense goods and services."
+    aliases: ["defence procurement"]
+    broader_term: defense
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: internal-security
+    label: "Internal security"
+    description: "Internal and homeland security segment."
+    aliases: ["internal security"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: maritime-security
+    label: "Maritime security"
+    description: "Security of maritime areas, ports, and sea lanes."
+    aliases: ["maritime security"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: border-security
+    label: "Border security"
+    description: "Land and coastal border security segment."
+    aliases: ["border security"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: maritime-traffic-management
+    label: "Maritime traffic management"
+    description: "Vessel traffic services and maritime traffic management."
+    aliases: ["maritime traffic management", "vessel traffic management"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: transport-and-shipping
+    label: "Transport and shipping"
+    description: "Transport, shipping, and port operations segment."
+    aliases: ["transport & shipping", "transport and shipping"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: unclassified
+    label: "Unclassified"
+    description: "Sentinel: classification not yet determined. Use during intake when no approved term fits, and record the free-text idea in proposed_tags."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "Sentinel term required by classification governance"
+    verified_at: "2026-12-24"
+domains:
+  - slug: maritime
+    label: "Maritime"
+    description: "Maritime subject area: naval, coast guard, ports, shipping."
+    aliases: []
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: defense
+    label: "Defense"
+    description: "Defense subject area."
+    aliases: ["defence"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: security
+    label: "Security"
+    description: "Security subject area: internal, border, and public security."
+    aliases: []
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: unclassified
+    label: "Unclassified"
+    description: "Sentinel: classification not yet determined. Use during intake when no approved term fits, and record the free-text idea in proposed_tags."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "Sentinel term required by classification governance"
+    verified_at: "2026-12-24"
+industries:
+  - slug: defense
+    label: "Defense"
+    description: "Defense industry."
+    aliases: ["defence"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: defense-electronics
+    label: "Defense electronics"
+    description: "Defense electronics industry (radar, sensors, communications)."
+    aliases: ["defense electronics", "defence electronics"]
+    broader_term: defense
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: security
+    label: "Security"
+    description: "Security industry."
+    aliases: []
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: security-systems
+    label: "Security systems"
+    description: "Security systems and surveillance equipment industry."
+    aliases: ["security systems"]
+    broader_term: security
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: communications
+    label: "Communications"
+    description: "Communications equipment and services industry."
+    aliases: ["comms"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: government
+    label: "Government"
+    description: "Government and public-sector industry."
+    aliases: ["public sector"]
+    status: active
+    version: 1
+    steward: owner
+    source_of_record: "Existing registry/catalog dimension tags (seeded 2026-12-24)"
+    verified_at: "2026-12-24"
+  - slug: unclassified
+    label: "Unclassified"
+    description: "Sentinel: classification not yet determined. Use during intake when no approved term fits, and record the free-text idea in proposed_tags."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "Sentinel term required by classification governance"
+    verified_at: "2026-12-24"

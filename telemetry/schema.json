@@ -281,6 +281,40 @@
           }
         }
       }
+    },
+    "classification_metrics": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Optional classification health for the run (see evals/README.md, task-specific classifier metrics, and policies/information-science.md section 13).",
+      "additionalProperties": false,
+      "properties": {
+        "unclassified_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Items tagged 'unclassified' during the run"
+        },
+        "low_confidence_review_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Items flagged needs_review because classification_confidence was below the task threshold"
+        },
+        "proposed_new_terms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Free-text terms proposed in proposed_tags, candidates for taxonomy discovery"
+        },
+        "classifier_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Classifier model or rule version used (matches classified_by)"
+        }
+      }
     }
   }
 }

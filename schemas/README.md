@@ -9,6 +9,7 @@ Formal schemas used by `.github/workflows/validate.yml` through `scripts/validat
 | `decision.schema.json` | Decision Ontology frontmatter of `registers/decisions/DEC-*.md` |
 | `person.schema.json` | `registry/people.yaml` (canonical person identities, `PER-*`) |
 | `party-role.schema.json` | `registry/party-roles.yaml` (time-bounded party-role assignments, `ROLE-*`) |
+| `taxonomy.schema.json` | `registry/taxonomy.yaml` (controlled vocabularies for sectors, domains, and industries) |
 
 All schemas use JSON Schema draft 2020-12. YAML dates are normalized to `YYYY-MM-DD` strings before validation.
 

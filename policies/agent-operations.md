@@ -54,3 +54,10 @@ If a check fails, fix it or state the gap explicitly.
 - Always resolve people to canonical `PER-*` IDs in `registry/people.yaml` before recording or citing them.
 - Record roles and role transitions in `registry/party-roles.yaml` (`ROLE-*`). When a role changes, close the old role and add a new one; never create a duplicate person and never overwrite role history.
 - Read signing authority, decision authority, and access from active roles scoped to the relevant `own_company_id`, and flag possible conflicts of interest when a person holds active or recent roles across counterparties (see `policies/master-entity-registry.md`).
+
+## 7. Classification
+
+- Tag `sector`, `domain`, and `industry` only with canonical slugs from `registry/taxonomy.yaml` (schema `schemas/taxonomy.schema.json`). Normalize aliases to their slug.
+- **Never invent unapproved taxonomy slugs during intake.** If no approved term fits, use `unclassified` and record the free-text idea in `proposed_tags`.
+- Record `classified_by` and `classification_confidence` when a classifier assigns labels, and set `needs_review: true` below the task's threshold.
+- New taxonomy terms come only from periodic review of `unclassified` / `proposed_tags`, through a pull request with owner approval. See `policies/information-science.md`, section 13.

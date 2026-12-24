@@ -63,11 +63,13 @@ Before ending a session (or switching to another assistant):
 |---|---|---|
 | `own_company_id` | Which of our operating companies the record belongs to (`registry/companies.yaml`) | `OWN-<COUNTRY>-<SLUG>` |
 | `country_code` | ISO 3166-1 alpha-2 country | `<CC>` |
-| `sector` | Buyer or market segment | free text label |
-| `domain` | Broad subject area | free text label |
-| `industry` | Commercial industry | free text label |
+| `sector` | Buyer or market segment | canonical slug from `registry/taxonomy.yaml`, or `unclassified` |
+| `domain` | Broad subject area | canonical slug from `registry/taxonomy.yaml`, or `unclassified` |
+| `industry` | Commercial industry | canonical slug from `registry/taxonomy.yaml`, or `unclassified` |
 
 These tags appear on registry entries, register records, templates, and SQL tables.
+
+**Classification governance:** `sector`, `domain`, and `industry` use canonical slugs from `registry/taxonomy.yaml` (schema `schemas/taxonomy.schema.json`). Agents never invent unapproved taxonomy slugs during intake; when no approved term fits they use `unclassified` and record the idea in `proposed_tags`. New terms are added only through a reviewed pull request. See `policies/information-science.md`, section 13.
 
 ## Two ontologies
 
@@ -114,7 +116,8 @@ org-intelligence-hub/
 │   ├── products.yaml             # Canonical product & capability taxonomy
 │   ├── projects.yaml             # PRJ-* master index
 │   ├── people.yaml               # Canonical person identities (PER-*), Party-Role pattern
-│   └── party-roles.yaml          # Time-bounded role assignments (ROLE-*)
+│   ├── party-roles.yaml          # Time-bounded role assignments (ROLE-*)
+│   └── taxonomy.yaml             # Controlled vocabularies: sectors, domains, industries
 ├── registers/
 │   ├── opportunities/            # OPP-* pursuit records (Markdown + frontmatter)
 │   ├── projects/                 # PRJ-* delivery workspaces
@@ -127,7 +130,7 @@ org-intelligence-hub/
 ├── personas/                     # CEO advisor, researcher, project coordinator
 ├── catalog/                      # Platforms (platform-capabilities.yaml: free/current vs paid tiers; platform-integrations.yaml: cross-platform integrations), connectors/skills, storage routing, subscriptions
 ├── templates/                    # Opportunity, project delivery, intelligence note, decision
-├── schemas/                      # JSON Schemas for registry files (incl. person, party-role) and decision records
+├── schemas/                      # JSON Schemas for registry files (incl. person, party-role, taxonomy) and decision records
 ├── db/
 │   ├── README.md                 # Neon provisioning and usage guidelines
 │   └── neon-schema.sql           # Neon Postgres + pgvector schema
