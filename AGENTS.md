@@ -11,6 +11,7 @@ This is the single source of truth for any AI agent working in this repository (
 3. Read `policies/security-approvals.md` and `policies/agent-operations.md`.
 4. Check `catalog/storage-routing.yaml` for where data lives and credential **pointers** (never raw secrets).
 5. Check `catalog/platform-capabilities.yaml` (and `catalog/platforms.md`) before proposing new tools or using platform features, and `catalog/platform-integrations.yaml` for cross-platform flows that work on the free/current tier.
+6. Check `catalog/capabilities.yaml` (Capability & Outcome Registry) to see what each agent, skill, persona, platform, application, connector, and tool can do, its limits and fallbacks, and which `outcome_routes` apply.
 
 ## 2. Scope the work
 

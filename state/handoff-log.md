@@ -119,3 +119,11 @@ Format:
 - Decisions: used `own_company_id` (the repository's existing company dimension) rather than a new `company_id`. New ID prefixes `TEV-*` (temporal events) and `OBS-*` (indicator observations). Append-only history is enforced with triggers that reject UPDATE/DELETE on `temporal_events` and `indicators`. Forecasts allow resolution updates, but the prediction and `factor_snapshot` stay as written.
 - Verification: `scripts/validate.py` all 12 checks passed; `db/neon-schema.sql` v9 loaded cleanly in local PostgreSQL 17 with pgvector, both fresh and as an upgrade from v8, and re-ran cleanly.
 - Open items: See `state/current.md` → Open questions / next decisions.
+
+## 2026-12-24 14:27 — Grok
+
+- Summary: Added the machine-readable Capability & Outcome Registry. Prepared on branch `catalog/capability-outcome-registry`, based on `main` (`1e5b2de`, PR #11 merged).
+- Files touched: added `schemas/capabilities.schema.json`, `catalog/capabilities.yaml`; updated `scripts/validate.py`, `catalog/connectors-skills.md`, `schemas/README.md`, `README.md`, `AGENTS.md`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: Linear, HubSpot, and the X public data plugin are recorded as `connected`, as confirmed for this work; earlier catalog text listed Linear as planned and did not mention HubSpot or X. HubSpot and X have no documented hub workflows yet, so their entries say so. The three AI agents are recorded as `available`. Check 13 also rejects a component listing itself in `integrates_with` and route steps not numbered 1..n in order.
+- Verification: `scripts/validate.py` all 13 checks passed; negative tests caught unknown references, missing `ref_path`, duplicates, schema violations, and missing files, and the staleness warning fired without failing.
+- Open items: document HubSpot and X usage in the hub; decide whether planned skills should be written.
