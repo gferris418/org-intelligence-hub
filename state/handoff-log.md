@@ -331,3 +331,7 @@ Format:
 ## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
 
 - Resumed PHA-69 after connection interruption; PR #38 already open. Reverified production vs rehearsal metadata (8 vs 12 forced RLS tables), four actual non-bypass login visibility checks and 7,727 rehearsal classification records. Corrected Codex P2 finding: stage company seed before migration but execute only after v15 commits and before company-dependent login mappings. Files touched: `db/README.md`, `state/handoff-log.md`. No production writes. Owner review, latest CI and main-only Actions dispatch remain required; PHA-70 stays separately gated.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- PR #38 merged at `bb7f003`; PR CI 51678146523 and post-merge CI 51678305877 passed. Graphify post-merge P2 identified false-green non-main dispatch. Follow-up branch explicitly fails non-main runs before credential-bearing step and adds regression coverage (local focused YAML/guard test failed before fix, passed after). No production writes. PHA-69 requires an actual successful main-only connectivity job; PHA-70 remains gated.

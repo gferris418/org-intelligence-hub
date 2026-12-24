@@ -279,5 +279,23 @@ class TopologyTests(unittest.TestCase):
         self.assertIsNotNone(select_binding(rows, {"sensitivity": "Restricted"}, ["sensitivity"], authorized=True))
 
 
+
+
+class NeonConnectivityTests(unittest.TestCase):
+    def test_manual_dispatch_fails_closed_off_main(self):
+        from pathlib import Path
+        import yaml
+        workflow = Path(HERE).parent / ".github" / "workflows" / "neon-connectivity.yml"
+        job = yaml.safe_load(workflow.read_text(encoding="utf-8"))["jobs"]["connectivity"]
+        self.assertNotIn("if", job, "job-level condition can skip verification and report green")
+        guard, check = job["steps"][:2]
+        self.assertEqual(guard["if"], "github.ref != 'refs/heads/main'")
+        self.assertNotIn("env", guard)
+        self.assertNotEqual(subprocess.run(["bash", "-c", guard["run"]],
+                                          capture_output=True).returncode, 0)
+        self.assertEqual(check["if"], "github.ref == 'refs/heads/main'")
+        self.assertIn("NEON_API_KEY", check["env"])
+
+
 if __name__ == "__main__":
     unittest.main()
