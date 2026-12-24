@@ -55,10 +55,11 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 - PHA-55: owner-wide native-login RLS and database status compatibility merged in PR #35 (`3b40fe8`). Live v15 deployment is not authorized.
 - PHA-60: topology safety review and offline validator merged in PRs #36–37; CI passed per owner report. Runtime gateway not implemented.
 - Flexible M:N topology and offline validator merged via PRs #36–37.
-- PRs #27–38 merged. Platform-managed single-owner access is authoritative. Production v15 deployment is not authorized; isolated rehearsal verified. Initial platform assessment queue complete (8 assessments).
+- PRs #27–41 merged. Platform-managed single-owner access is authoritative. Production v15 deployment is not authorized; isolated rehearsal verified. Initial platform assessment queue complete (8 assessments).
 - Branch check (2026-12-25): `policy/cascade-hierarchy-learning` (`d9000d7`) is already merged into `main` via PR #11. Of the 33 non-`main` branches, 32 tips are in `main` history; `fix/audit-hardening` (`7a577b9`) holds only post-merge commits recovered by PR #30 or superseded by PRs #28–#29.
 
-- PHA-69: owner confirmed native GitHub integration and repository keys. Isolated Neon v15 migration and representative actual-login RLS tests passed; classification count preserved (7,727). PR #38 merged at bb7f003; post-merge CI passed (51678305877). Follow-up fixes false-green non-main dispatch; latest CI and actual main-only connectivity dispatch pending. PHA-70 tracks separately approved production cutover, backup/restore rehearsal and least-privilege client grant plan. No production writes; production company table empty.
+- PHA-69: owner confirmed native GitHub integration and repository keys. Isolated Neon v15 migration and representative actual-login RLS tests passed; classification count preserved (7,727). PR #38 merged at bb7f003; post-merge CI passed (51678305877). PR #39 fixes false-green non-main dispatch; merged and post-merge CI passed. Actual main-only connectivity run still unverified. PHA-70 tracks separately approved production cutover, backup/restore rehearsal and least-privilege client grant plan. No production writes; production company table empty.
+- PHA-70: manual production recovery snapshot `snap-blue-hat-bix95ttn` restored into isolated `br-rough-hill-bifxt7jk`. Empty schema diff, exact counts across all 17 public tables, classification checksum parity (7,727 rows). All observed production login roles have BYPASSRLS; proposed non-bypass owner read access and separately approved two-company seed documented in db/README.md. Production cutover, seed, client grants, and fresh recovery point verification remain gated.
 
 ## Open questions / next decisions
 
