@@ -948,7 +948,7 @@ REVOKE ALL ON oih_security.owner_logins FROM PUBLIC;
 CREATE OR REPLACE FUNCTION oih_security.is_owner()
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER
 SET search_path = pg_catalog
-AS $ SELECT EXISTS (SELECT 1 FROM oih_security.owner_logins WHERE login_name = session_user) $;
+AS $fn$ SELECT EXISTS (SELECT 1 FROM oih_security.owner_logins WHERE login_name = session_user) $fn$;
 REVOKE ALL ON FUNCTION oih_security.is_owner() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION oih_security.is_owner() TO PUBLIC;
 CREATE OR REPLACE FUNCTION oih_security.company_id()
