@@ -101,3 +101,11 @@ Classify incoming items in stages, cheapest first, without losing relevant items
   - a `deprecated` taxonomy slug assigned to a new record (use its `replaced_by` term, after review);
   - a child term assigned together with a conflicting sibling branch.
 - Record flagged contradictions for review (`needs_review: true`) and let a person or the owner decide.
+
+## 11. Ecosystem-only context (zero-vendor-memory rule)
+
+- Do not rely on any AI assistant's built-in memory, chat history, saved preferences, or hidden system context as a source of truth.
+- Every durable fact, rule, preference, active state, decision, entity, forecast, and handoff is stored in its canonical ecosystem location: this Git repository, the Neon database, SharePoint/Microsoft 365, or the secret vault. See the location map in `frameworks/context-and-memory.md`.
+- If assistant memory conflicts with the ecosystem, the ecosystem wins. If a useful fact exists only in memory or chat, propose writing it to its canonical location.
+- Any fresh model with no prior chat context must be able to boot from the repository (`prompts/bootstrap.md`) and work the same way.
+- At session end, write back to `state/current.md`, `state/handoff-log.md`, and the relevant registers.

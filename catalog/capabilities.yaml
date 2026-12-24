@@ -931,6 +931,95 @@ components:
     use_component_id: human_owner
     note: Report failures; fix before merge
   ref_path: scripts/validate.py
+- id: tool-normalize-source
+  name: Source normalizer
+  kind: tool
+  status: active
+  summary: scripts/normalize_source.py computes canonical_url (strips tracking parameters, lowercases scheme and host, removes default ports and trailing slashes) and a SHA-256 content_hash of normalized text.
+  capabilities:
+  - Canonical URL normalization for deduplication
+  - Normalized text content_hash matching ^[a-f0-9]{64}$
+  limitations:
+  - Python standard library only; http and https URLs only; URLs with credentials are refused
+  processing_model:
+    execution_mode: request_response
+    determinism: deterministic
+    cost_tier: free_tier
+    how_it_works: Command line (--url, --text, or JSON on stdin) or import; prints JSON.
+  inputs:
+  - URL and/or text
+  outputs:
+  - canonical_url
+  - content_hash
+  expected_outcomes:
+  - Identical sources get identical canonical_url and content_hash across assistants
+  integrates_with:
+  - platform-github
+  approval_gates: []
+  fallbacks:
+  - when: No shell is available (chat-only)
+    use_component_id: human_owner
+    note: Apply the normalization rules in the script docstring and frameworks/retrieval-protocol.md
+  ref_path: scripts/normalize_source.py
+- id: tool-score-rubric
+  name: Opportunity fit-score calculator
+  kind: tool
+  status: active
+  summary: scripts/score_rubric.py computes the weighted opportunity fit score (0-100) from policies/scoring-rubric.md, validating 0-5 scores and weights, and reports a band.
+  capabilities:
+  - Weighted fit score from six rubric criteria
+  - Unknown scores reported as incomplete, never treated as zero
+  - Band label (strong, moderate, weak, poor) as a reporting convention
+  limitations:
+  - Bands are a script convention, not defined by the rubric; the score supports, not replaces, the bid/no-bid decision
+  processing_model:
+    execution_mode: request_response
+    determinism: deterministic
+    cost_tier: free_tier
+    how_it_works: 'JSON input {"scores": {...}, "weights": {...}} on the command line or stdin; prints JSON.'
+  inputs:
+  - Criterion scores 0-5 (or null)
+  outputs:
+  - fit_score, band, status, unknown criteria, contributions
+  expected_outcomes:
+  - Same inputs always give the same fit score for every assistant
+  integrates_with:
+  - skill-score-opportunity
+  approval_gates: []
+  fallbacks:
+  - when: No shell is available (chat-only)
+    use_component_id: human_owner
+    note: Apply the formula in policies/scoring-rubric.md and show the calculation
+  ref_path: scripts/score_rubric.py
+- id: tool-score-forecast
+  name: Forecast error and RRF helper
+  kind: tool
+  status: active
+  summary: scripts/score_forecast.py computes brier_score, mae, mape (guarding zero actuals), days_error, and Reciprocal Rank Fusion (k=60) score merging.
+  capabilities:
+  - Forecast error metrics for calibration
+  - Reciprocal Rank Fusion of ranked lists
+  limitations:
+  - log_loss and exact_match are not implemented; MAPE refuses zero actuals unless skipping is requested
+  processing_model:
+    execution_mode: request_response
+    determinism: deterministic
+    cost_tier: free_tier
+    how_it_works: 'JSON input with a metric field on the command line or stdin; prints JSON. Tested by scripts/test_helpers.py.'
+  inputs:
+  - Predictions and actuals, dates, or ranked lists
+  outputs:
+  - Metric values or fused ranking
+  expected_outcomes:
+  - Reproducible calibration metrics and hybrid search fusion
+  integrates_with:
+  - skill-verify-and-calibrate
+  approval_gates: []
+  fallbacks:
+  - when: No shell is available (chat-only)
+    use_component_id: human_owner
+    note: Apply the formulas in the script docstring and policies/forecasting-and-calibration.md
+  ref_path: scripts/score_forecast.py
 outcome_routes:
 - route_id: overnight-email-sync
   goal: Turn approved-mailbox emails into classified, searchable intelligence notes without moving raw files.

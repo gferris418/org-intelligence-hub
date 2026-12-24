@@ -143,3 +143,11 @@ Format:
 - Decisions: no `ENT-CMP-*` prefix; competitors reference existing `ENT-*` / `OWN-*` IDs, and `competes_with` already existed in `registry/relations.yaml`. Suppliers are stored in the `entities` table, so `partner_types` and `partnerability` were added there. Added `hypothesis_provenance_tier` for the requested provenance tier on the hypothesis rationale. Commercial telemetry uses `reporting_currency` + `pipeline_value` + `realized_value`, plus optional `pipeline_value_usd`. `v_upcoming_renewals` shows awards whose renewal window or contract end is today or later, excluding terminated contracts.
 - Verification: `scripts/validate.py` all 13 checks passed; 19 schema negative/positive checks passed; PostgreSQL 17 fresh v10 load, v9 to v10 upgrade, and re-runs succeeded, with constraint checks behaving as expected.
 - Open items: See `state/current.md` → Open questions / next decisions.
+
+## 2026-12-24 15:00 (Asia/Dhaka, UTC+6) — Grok
+
+- Summary: Added the portable Agent Runtime Kit with the ecosystem-only, zero-vendor-memory rule: five framework specs, a universal bootstrap prompt, and three deterministic stdlib helper scripts with a unittest suite. Prepared on branch `frameworks/portable-runtime-kit`, based on `main` (`de73c30`, PR #14 merged).
+- Files touched: added `frameworks/README.md`, `frameworks/context-and-memory.md`, `frameworks/prompt-intake.md`, `frameworks/retrieval-protocol.md`, `frameworks/analytical-methods.md`, `frameworks/output-contracts.md`, `prompts/bootstrap.md`, `scripts/normalize_source.py`, `scripts/score_rubric.py`, `scripts/score_forecast.py`, `scripts/test_helpers.py`; updated `scripts/validate.py`, `.github/workflows/validate.yml`, `catalog/capabilities.yaml`, `AGENTS.md`, `README.md`, `policies/agent-operations.md`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: rubric score bands (strong >= 80, moderate >= 60, weak >= 40, poor < 40) are a reporting convention of `scripts/score_rubric.py`, because `policies/scoring-rubric.md` defines no bands. Unknown rubric scores give an incomplete result, not zero. Lessons learned, forecasts, and awards are mapped to their existing homes (templates, linked records, Neon tables) rather than new folders.
+- Verification: recorded in the final report for this change.
+- Open items: See `state/current.md` → Open questions / next decisions.
