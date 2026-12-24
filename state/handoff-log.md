@@ -311,3 +311,9 @@ Format:
 - Files touched: `catalog/port-adapters.yaml`, `catalog/storage-routing.yaml`, `policies/workspace-layout.md`, `db/README.md`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: Shared instances remain the default. A split requires explicit owner approval for jurisdiction or residency, a JV or partner boundary, Restricted-NDA isolation, or an entity carve-out. `PORT-REPO`, the canonical registry, and the policy hub stay singleton. `PORT-DB` delegates to `datastore_topology`. Existing port entries are unchanged. No schema, registry, or live database changes.
 - Open items: Owner review of this branch. Do not deploy schema v15 without explicit owner approval.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- Summary: PHA-60 topology review corrections on existing architecture branch: fail-closed selection, Confidential-NDA handling, readiness distinction, canonical scalar/array attribution and single-writer rule; v15 documentation cleanup.
+- Files touched: catalog/port-adapters.yaml, catalog/storage-routing.yaml, policies/workspace-layout.md, db/README.md, README.md, catalog/operational-readiness.md, state/current.md, state/handoff-log.md.
+- Open items: executable topology validation and CI evidence; owner review and merge. No production changes.
