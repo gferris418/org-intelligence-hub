@@ -74,3 +74,5 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 - Freeze new policy, framework, persona, and assessment docs until real business work exposes a concrete gap.
 - Verify the 6 seeded buyers and 4 products; run 3–5 real `OPP-*` pursuits end-to-end before implementing `runtime/*` (PHA-63–67), custom sync (PHA-57), or approval gateway (PHA-58).
 - After PR review and green CI, owner may merge; Grok performs post-merge review. Maintain matching Linear issue and append-only handoff. See `catalog/operational-readiness.md`.
+
+- PHA-60 / PR #36: added offline topology validator to scripts/validate.py and three selection regression tests in scripts/test_helpers.py; scripts/validate_topology.py is not a live authorization gateway. CI pending; no production changes.
