@@ -42,6 +42,7 @@ SET SESSION AUTHORIZATION oih_test_b;
 SELECT set_config('app.own_company_id','OWN-BD-TEST-A',true);
 DO $test$
 BEGIN
+ IF (SELECT array_agg(from_id ORDER BY from_id) FROM entity_edges) IS DISTINCT FROM ARRAY['B'] OR (SELECT array_agg(run_id ORDER BY run_id) FROM telemetry_runs) IS DISTINCT FROM ARRAY['B'] OR (SELECT array_agg(id ORDER BY id) FROM own_companies) IS DISTINCT FROM ARRAY['OWN-BD-TEST-B'] THEN RAISE EXCEPTION 'B additional tenant tables leak'; END IF;
  IF (SELECT array_agg(id ORDER BY id) FROM opportunities) IS DISTINCT FROM ARRAY['OPP-9999-002'] THEN RAISE EXCEPTION 'B visibility failure'; END IF;
 END
 $test$;
