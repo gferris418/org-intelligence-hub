@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-24 (Asia/Dhaka)
-Updated by: Grok (platform assessment framework and GitHub assessment)
+Updated by: Grok (core stack platform assessments)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -37,11 +37,12 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 - Earlier merges (PRs #15 and #16) are recorded in `state/handoff-log.md`.
 - Prompt-engineering upgrades merged into `main` (PR #17).
-- Platform assessment framework and GitHub assessment on branch `frameworks/platform-assessment-and-github` (not yet merged).
+- Platform assessment framework and GitHub assessment merged into `main` (PR #18).
+- Core stack assessments (Microsoft 365, Neon, Cloudflare, Linear, HubSpot) on branch `catalog/core-stack-assessments` (not yet merged).
 
 ## Active work
 
-- Branch `frameworks/platform-assessment-and-github` awaiting owner review. Next platform assessments: Microsoft 365, Neon, Cloudflare, Linear, HubSpot, Vercel / Replit.
+- Branch `catalog/core-stack-assessments` awaiting owner review. Optional remaining assessments: Vercel / Replit. Final integration design follows the owner's review.
 
 ## Open questions / next decisions
 
@@ -56,4 +57,4 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Next steps
 
-- Owner reviews `frameworks/platform-assessment-and-github` and the open questions above.
+- Owner reviews `catalog/core-stack-assessments` and the open questions above.

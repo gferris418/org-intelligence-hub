@@ -172,3 +172,10 @@ Format:
 - Files touched: added `frameworks/platform-assessment.md`, `templates/platform-assessment.md`, `catalog/assessments/github.md`; updated `frameworks/README.md`, `catalog/platforms.md`, `catalog/platform-capabilities.yaml`, `scripts/validate.py`, `state/current.md`, `state/handoff-log.md`.
 - Decisions: GitHub dispositions: adopt repositories, PRs/reviews, CODEOWNERS (honor system on Free private repos), Actions, Apps/MCP access, Dependabot; bridge webhooks/`repository_dispatch` and Actions repository secrets; defer environments, CodeQL, Packages, Releases, Codespaces, Copilot; reject Issues, Projects, Wiki, Discussions, Pages, reliance on secret scanning/push protection, and GitHub Models (retired 2026-07-30). Scorecards are proposals; no `DEC-*` record created.
 - Open items: See `state/current.md` → Open questions / next decisions.
+
+## 2026-12-24 16:10 (Asia/Dhaka, UTC+6) — Grok
+
+- Summary: Assessed five core stack platforms with `frameworks/platform-assessment.md`: Microsoft 365 Business Basic, Neon, Cloudflare, Linear, and HubSpot. Prepared on branch `catalog/core-stack-assessments`, based on `main` (`fc89bbf`, PR #18 merged).
+- Files touched: added `catalog/assessments/microsoft-365.md`, `catalog/assessments/neon.md`, `catalog/assessments/cloudflare.md`, `catalog/assessments/linear.md`, `catalog/assessments/hubspot.md`; updated `catalog/platforms.md`, `catalog/platform-capabilities.yaml`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: HubSpot is a bridge only; the Git registry and registers stay the entity and opportunity masters. Power Automate premium boundary confirmed: HTTP, PostgreSQL, and SQL Server connectors are Premium. Scorecards are proposals; no `DEC-*` record created.
+- Open items: Confirm the HubSpot subscription tier and pricing model; decide the Microsoft 365 mailbox sync scope. See `state/current.md`.

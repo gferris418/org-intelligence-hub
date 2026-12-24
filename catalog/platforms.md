@@ -82,5 +82,10 @@ Each platform can be assessed with the on-demand framework `frameworks/platform-
 | Platform | Assessment | Status |
 |---|---|---|
 | GitHub | `catalog/assessments/github.md` | Complete (2026-12-24) |
+| Microsoft 365 Business Basic | `catalog/assessments/microsoft-365.md` | Complete (2026-12-24) |
+| Neon | `catalog/assessments/neon.md` | Complete (2026-12-24) |
+| Cloudflare | `catalog/assessments/cloudflare.md` | Complete (2026-12-24) |
+| Linear | `catalog/assessments/linear.md` | Complete (2026-12-24) |
+| HubSpot | `catalog/assessments/hubspot.md` | Complete (2026-12-24) |
 
-Next assessment queue: Microsoft 365, Neon, Cloudflare, Linear, HubSpot, Vercel / Replit.
+Optional remaining queue: Vercel / Replit.
