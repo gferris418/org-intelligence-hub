@@ -28,6 +28,8 @@ If a dimension is unknown, record it as `unknown` rather than guessing. Domain p
 
 ## 2a. Party-Role separation in the entity model
 
+**PHA-85 transition:** the role-neutral contextual architecture in `policies/master-entity-registry.md` section 0 governs new design; the following paragraphs describe existing compatibility structures. Identity, role definition, contextual assignment, unit, function, position, agent definition/instance/run and platform permissions must not be conflated.
+
 The Business Ontology separates immutable canonical identity from time-bounded roles:
 
 - People are canonical identities (`PER-<COUNTRY>-<SLUG>`, `registry/people.yaml`); organizations are `OWN-*` and `ENT-*`.

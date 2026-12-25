@@ -460,3 +460,7 @@ Format:
 ## 2026-12-25 (Asia/Dhaka) — ChatGPT
 
 - PR #69 review: incorporate PHA-84 and PR #68 via non-force merge, retain state, replace unsupported landscape trend assertions with official capability references. No technical lineage installation or production changes.
+
+## 2026-12-25 (Asia/Dhaka) — ChatGPT
+
+- PHA-85: owner identified identity vs contextual role and unit/function issue. Reviewed existing master registry, relations, SQL, Party-Role and UID rules; sourced OMG Commons 1.3, W3C ORG/PROV-O/OWL-Time, OCDS, UBL 2.5 and ISO reference metadata. Added read-only synthetic pilot and tests, policy/agent guidance, CI test inclusion, four proposed script UIDs. Local 10 tests passed; full CI pending. No new dependency, production change, role inference or rekeying. Further schema migration remains open.
