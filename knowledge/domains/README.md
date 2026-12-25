@@ -7,6 +7,7 @@ Domain packs hold grounded, sourced knowledge for a specific country, sector, do
 | Pack | Country | Domains | File | Status |
 |---|---|---|---|---|
 | `bd-maritime-gov` (starter) | BD | maritime, defense, security | `knowledge/domains/bangladesh-maritime-gov.md` | Starting notes only |
+| `bd-government-structure` (starter) | BD | government, public-administration, procurement | `knowledge/domains/bangladesh-government-structure.md` | Hierarchy overview (2026-12-25) |
 
 ## Adding a pack
 
