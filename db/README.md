@@ -2,7 +2,7 @@
 
 Neon is the primary structured database. The repository (Markdown/YAML) stays the human-readable source of truth for policies and registry definitions; Neon holds structured, queryable records for search, scoring, relationships, and telemetry.
 
-Neon was chosen by the owner as the primary structured database. It is now **live**: project `org-intelligence-hub` (`dawn-paper-29377443`), region Singapore (`aws-ap-southeast-1`), PostgreSQL 17.12, database `neondb`. Repository evidence: `db/neon-schema.sql` is schema **v15** on `main` @ `ab3c3f1`. Live platform state: production is independently verified at schema **v15** as of 2026-12-25 03:54 UTC / 09:54 UTC+6, including the `ref_classification_codes` reference table. Keep those two records separate (PHA-56 / AUD006); see sections 15 and 18. The connection string is a secret and is never stored in this repository. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown, YAML, JSON, and SQL.
+Neon was chosen by the owner as the primary structured database. See `state/current.md` for the separately observed repository and live deployment state (PHA-56 / AUD006), and sections 15 and 18 for schema and dated cutover evidence. The connection string is a secret and is never stored in this repository. Storage routing lives in `catalog/storage-routing.yaml`; records are plain Markdown, YAML, JSON, and SQL.
 
 ## 1. Create the Neon project (free tier)
 
@@ -168,7 +168,7 @@ All changes are additive and safe to re-run.
 - `oih_security.owner_logins` explicitly designates native PostgreSQL logins entitled to consolidated access. `oih_security.login_scope` retains strict single-company access for service logins. Neither trusts an arbitrary tenant GUC.
 - Company status now accepts `unknown` to match `schemas/company.schema.json` and `registry/companies.yaml`. Existing status values are retained. The legacy migration also replaces the earlier status check without deleting records.
 - SQL CI exercises the fresh schema twice, authenticates owner/scoped/unmapped role fixtures, and upgrades the immutable v13 baseline. A successful CI run is necessary before merge; it does not by itself prove live Neon state (PHA-56 / AUD006).
-- **Repository evidence:** schema v15 is on `main` @ `ab3c3f1`. **Live platform state:** production cutover is recorded in section 18. Later production changes still need owner approval, a recovery point, and disposable-copy testing. Never attach confidential documents or credentials to Git.
+- **Historical repository evidence:** schema v15 was verified at `ab3c3f1` (see `state/current.md` for current evidence). **Live platform state:** production cutover is recorded in section 18. Later production changes still need owner approval, a recovery point, and disposable-copy testing. Never attach confidential documents or credentials to Git.
 
 ## 16. Datastore topology (flexible M:N)
 
@@ -224,7 +224,7 @@ PHA-69 owner screenshot and independently verified [Actions run 51684502239](htt
 
 ## 18. Live production cutover (PHA-70) and documentation reconciliation (PHA-56 / AUD006)
 
-Recorded 2026-12-25 03:54 UTC / 09:54 UTC+6. Cutover facts match the verified observation window of 2026-12-25 ~02:50 UTC / 08:50 UTC+6. Current repository tip is `main` @ `ab3c3f1` (PR #56). Post-cutover verification was read-only; no synthetic write fixtures were run on production.
+Recorded 2026-12-25 03:54 UTC / 09:54 UTC+6. Cutover facts match the verified observation window of 2026-12-25 ~02:50 UTC / 08:50 UTC+6. The repository tip at that historical observation was `main` @ `ab3c3f1` (PR #56). See `state/current.md` for current evidence. Post-cutover verification was read-only; no synthetic write fixtures were run on production.
 
 ### Repository evidence
 
