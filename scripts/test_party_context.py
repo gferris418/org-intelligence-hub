@@ -85,5 +85,115 @@ class ContextTests(unittest.TestCase):
         self.assertEqual({'one': 'organization_record', 'two': 'organization_record'}, legacy_index(ledger))
 
 
+# Persistent catalogue fixtures: entirely synthetic; ledger aliases are real join contracts.
+from copy import deepcopy
+from scripts import party_context as pc
+
+
+def registry_fixture():
+    data = {k: [] for k in ('organizations', 'people', 'units', 'positions',
+                            'agent_instances', 'contexts', 'functions',
+                            'role_definitions', 'assignments', 'revisions')}
+    data['schema_version'] = 1
+    data['functions'] = [{'id': 'FUNC-FINANCE', 'label': 'Finance'}]
+    data['units'] = [
+        {'id': 'UNIT-A-FIN', 'name': 'Finance', 'parent_id': 'ENT-BUY-BD-A', 'function_id': 'FUNC-FINANCE', 'evidence_ref': 'fixture'},
+        {'id': 'UNIT-B-FIN', 'name': 'Finance', 'parent_id': 'OWN-BD-B', 'function_id': 'FUNC-FINANCE', 'evidence_ref': 'fixture'},
+    ]
+    data['contexts'] = [{'id': 'CTX-CONTRACT', 'name': 'Contract', 'context_kind': 'contract', 'evidence_ref': 'fixture'}]
+    data['role_definitions'] = [
+        {'id': 'RLD-BUYER', 'label': 'Buyer', 'subject_kinds': ['organization'], 'scope_kinds': ['context']},
+        {'id': 'RLD-SUPPLIER', 'label': 'Supplier', 'subject_kinds': ['organization'], 'scope_kinds': ['context']},
+    ]
+    data['assignments'] = [
+        {'id': 'ASG-ONE', 'subject_id': 'ENT-BUY-BD-A', 'role_id': 'RLD-BUYER', 'scope_id': 'CTX-CONTRACT', 'counterparty_id': 'OWN-BD-B', 'own_company_id': 'OWN-BD-B'},
+        {'id': 'ASG-TWO', 'subject_id': 'ENT-BUY-BD-A', 'role_id': 'RLD-SUPPLIER', 'scope_id': 'CTX-CONTRACT', 'counterparty_id': 'OWN-BD-B', 'own_company_id': 'OWN-BD-B'},
+    ]
+    def rev(key, assignment, seq, at, status='confirmed', end=None):
+        return {'id': key, 'assignment_id': assignment, 'revision_no': seq,
+                'valid_from': '2026-01-01', 'valid_to': end,
+                'recorded_at': at, 'status': status, 'evidence_ref': 'fixture'}
+    data['revisions'] = [
+        rev('REV-ONE', 'ASG-ONE', 1, '2026-01-01T00:00:00Z'),
+        rev('REV-TWO', 'ASG-TWO', 1, '2026-01-01T00:00:00Z'),
+        rev('REV-THREE', 'ASG-ONE', 2, '2026-07-01T00:00:00Z', end='2026-03-01'),
+        rev('REV-FOUR', 'ASG-TWO', 2, '2026-08-01T00:00:00Z', status='retracted'),
+    ]
+    entries = []
+    def add(alias, locator, kind):
+        uid = f'OIH-{len(entries)+1:010d}-{kind}-GLB-FIXTURE'
+        entries.append({'uid': uid, 'locator': locator, 'aliases': [alias], 'status': 'active'})
+    add('ENT-BUY-BD-A', 'record:registry/buyers.yaml#buyers/ENT-BUY-BD-A', 'BUY')
+    add('OWN-BD-B', 'record:registry/companies.yaml#companies/OWN-BD-B', 'OWN')
+    kinds = {'units': 'UNIT', 'contexts': 'CTX', 'functions': 'FUNC',
+             'role_definitions': 'RLD', 'assignments': 'ROLE', 'revisions': 'REV'}
+    for collection, kind in kinds.items():
+        for row in data[collection]:
+            add(row['id'], f"record:catalog/contextual-parties.json#{collection}/{row['id']}", kind)
+    return data, {'entries': entries}
+
+
+class RegistryTests(unittest.TestCase):
+    def test_durable_query_contract(self):
+        self.assertTrue(callable(getattr(pc, 'registry_roles_as_of', None)),
+                        'missing revision-aware durable query')
+
+    def test_correction_and_retraction_as_of(self):
+        data, ledger = registry_fixture()
+        self.assertEqual([], pc.validate_registry(data, ledger))
+        def roles(known):
+            return {r['role_id'] for r in pc.registry_roles_as_of(data, ledger, 'ENT-BUY-BD-A', '2026-06-01', known)}
+        self.assertEqual({'RLD-BUYER', 'RLD-SUPPLIER'}, roles('2026-06-15T00:00:00Z'))
+        self.assertEqual({'RLD-SUPPLIER'}, roles('2026-07-15T00:00:00Z'))
+        self.assertEqual(set(), roles('2026-08-15T00:00:00Z'))
+
+    def test_uid_and_alias_query_same_identity(self):
+        data, ledger = registry_fixture()
+        uid = ledger['entries'][0]['uid']
+        args = ('2026-02-01', '2026-06-01T00:00:00Z')
+        self.assertEqual(pc.registry_roles_as_of(data, ledger, uid, *args),
+                         pc.registry_roles_as_of(data, ledger, 'ENT-BUY-BD-A', *args))
+        self.assertEqual([], pc.registry_roles_as_of(data, ledger, uid, *args, own_company_id='ENT-BUY-BD-A'))
+
+    def test_unregistered_identity_rejected(self):
+        data, ledger = registry_fixture()
+        data['assignments'][0]['subject_id'] = 'ORG-UNREGISTERED'
+        self.assertTrue(pc.validate_registry(data, ledger))
+
+    def test_missing_revision_and_duplicate_sequence_rejected(self):
+        data, ledger = registry_fixture()
+        data['revisions'][2]['revision_no'] = 1
+        self.assertTrue(pc.validate_registry(data, ledger))
+        data, ledger = registry_fixture()
+        data['revisions'] = [r for r in data['revisions'] if r['assignment_id'] != 'ASG-ONE']
+        self.assertTrue(pc.validate_registry(data, ledger))
+
+    def test_history_is_append_only(self):
+        data, ledger = registry_fixture()
+        previous = deepcopy(data)
+        data['revisions'][0]['evidence_ref'] = 'rewritten'
+        self.assertTrue(pc.validate_registry_history(data, previous))
+        data = deepcopy(previous)
+        data['assignments'][0]['scope_id'] = 'UNIT-A-FIN'
+        self.assertTrue(pc.validate_registry_history(data, previous))
+        self.assertEqual([], pc.validate_registry_history(previous, previous))
+
+    def test_same_name_units_remain_distinct_and_cycles_fail(self):
+        data, ledger = registry_fixture()
+        self.assertEqual([], pc.validate_registry(data, ledger))
+        data['units'][0]['parent_id'] = 'UNIT-B-FIN'
+        data['units'][1]['parent_id'] = 'UNIT-A-FIN'
+        self.assertTrue(pc.validate_registry(data, ledger))
+
+    def test_invalid_role_scope_and_candidate(self):
+        data, ledger = registry_fixture()
+        data['assignments'][0]['scope_id'] = 'FUNC-FINANCE'
+        self.assertTrue(pc.validate_registry(data, ledger))
+        data, ledger = registry_fixture()
+        data['revisions'][0]['status'] = 'candidate'
+        roles = pc.registry_roles_as_of(data, ledger, 'ENT-BUY-BD-A', '2026-02-01', '2026-06-01T00:00:00Z')
+        self.assertEqual(['RLD-SUPPLIER'], [r['role_id'] for r in roles])
+
+
 if __name__ == '__main__':
     unittest.main()
