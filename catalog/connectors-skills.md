@@ -15,6 +15,11 @@ Skills follow the open Agent Skills convention: `skills/<slug>/SKILL.md` with `n
 | `skills/score-opportunity/SKILL.md` | Score an `OPP-*` against the rubric and domain pack; optional `FCST-*` forecast (lifecycle: score) | Read records and rubric; draft scores, forecasts, and `DEC-*` proposals | Owner makes go/no-go decisions; weight changes need an owner-approved pull request |
 | `skills/deliver-project/SKILL.md` | Win-to-delivery handoff, delivery tracking, email triage, close-out (lifecycle: deliver) | Draft `PRJ-*` plans, Linear proposals, response drafts, `LL-*` reviews | Confirm `PRJ-*` creation; approve Linear task creation/assignment; explicit approval for any send |
 | `skills/verify-and-calibrate/SKILL.md` | Validation, output guardrails, forecast scoring, calibration proposals (lifecycle: verify) | Run `scripts/validate.py`; compute metrics; draft proposals | Policy or weight changes ship as owner-approved pull requests logged as `DEC-*` (`policy_change`) |
+| `skills/onboard-employee/SKILL.md` | Onboard a human or agent with scoped roles and access | Draft onboarding and access requests | Owner approves access and roles |
+| `skills/swap-tool/SKILL.md` | Evaluate and replace a tool within the portability policy | Inspect and propose adapter changes | Owner approves tool changes and subscriptions |
+| `skills/allocate-identifier/SKILL.md` | Propose serial UID allocation | Resolve first; run identifier proposal | Owner-reviewed PR; preserve prior allocations |
+| `skills/audit-identifiers/SKILL.md` | Check identity coverage and allocation lineage | Read-only validation and tests | Report discrepancies; no silent rekeying |
+| `skills/resolve-identifier/SKILL.md` | Resolve an exact UID, alias or locator | Read-only lookup | Stop on ambiguity; native access controls apply |
 
 ## Personas
 
