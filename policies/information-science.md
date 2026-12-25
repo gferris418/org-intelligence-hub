@@ -397,3 +397,68 @@ Before a note moves to `active`, it must have:
 7. `confidentiality_tier`
 
 If any item is missing, keep the note as `draft` or `reviewed` and record what is missing.
+
+## 23. Universal metadata application profile (PHA-92/93, proposed)
+
+**Intelligence goal:** answer what entities participate in a sector, who currently works in a particular organization/unit, which public bodies hold specific sector mandates, and who held an office during a historical interval. Extend the same pattern to every object kind and domain. PHA-85/86 supplies the identity/role foundation; metadata classification and evidence-bearing relationships must not be collapsed into identity or simple keywords.
+
+### 23.1 Metadata layers and intake contract
+
+Use a core application profile with object-type extensions, not one flat table of compulsory fields for every file or person. Reuse existing authoritative sources and the OIH UID ledger; metadata can be carried in native structured records or a linked sidecar/index when source format is not editable. Do not allocate a new business identity for a document mention, a role change, name change, or translated name. Fields below are target contracts to be implemented in PHA-93/94, not permission to add unknown keys to the existing schemas.
+
+| Layer | Information to capture | Scope |
+|---|---|---|
+| Identity | UID, native/external identifiers with scheme and issuer, object kind, source locator | Every registered object, including documents, files, concepts, software and assertions |
+| Description | Preferred name/title, description where useful, language-tagged labels, alternate names, summary | Object-appropriate; retain original spelling |
+| Classification | References to controlled concepts by scheme, version and code/UID; facet, mapping relation and evidence | Multiple independent facets; only applicable to object |
+| Relationships | Subject UID, controlled predicate/role, object UID, context, company viewpoint and jurisdiction where relevant | Independent evidence-bearing assertion, not a string tag |
+| Time | Effective start/end, date precision, recorded timestamp, publication/source date, checked timestamp, review due if relevant | Distinguish actual validity from what the hub knows |
+| Provenance | Source/evidence UID or exact locator, publisher, cited page/section, extraction method, assertion status, steward | Each material fact, not just each document |
+| Governance | Rights, confidentiality, retention, content state, schema/profile version | Reuse current policy; minimize personal data |
+
+Maintain unknown, not applicable, not collected and conflicting evidence as distinct states in the future schema; do not manufacture exact dates or values. For legacy schemas use their existing allowed null/unknown/unclassified and proposed_tags mechanisms with a documented gap rather than invalid values. For high-volume files/folders, derive only deterministic technical metadata from the existing UID/locator and add semantic tags when actually useful and supported. No redundant manual records or unrestricted raw data copy.
+
+### 23.2 Independent dimensions and qualified assertions
+
+- Organization kind (ministry, authority, corporation, association, research institute, organizational unit, etc.) is separate from legal personality, ownership/control, commercial role, market sector, economic activity, product class and geography. Resolve legal identity only with evidence.
+- Sector participation is not identical to ISIC economic activity. A port authority, shipping operator, shipyard, customs office, training institute and supplier may all relate to maritime, but in different ways. A regulator of garments is not a garment manufacturer. Multi-valued assignments must retain the relationship kind (operates_in, supplies_to, serves, regulates, licenses, promotes, etc.) and applicable context. These names are design examples, **not** additions to the approved predicate registry.
+- A person's occupation, actual appointment, employer, unit, office/post, rank or professional function are separate. Shared post/function definitions differ from the actual post belonging to a particular institution. Current and former appointments must not overwrite one another.
+- A government mandate must identify the authority, function, regulated object/industry, jurisdiction, legal or official administrative basis, extent of responsibility, effective period and provenance. Distinguish regulation, inspection, licensing, policy-making, trade promotion and industry representation. COFOG is a government-purpose classification, not proof of legal authority.
+- Person and software-agent roles follow contextual identity principles. A document about an industry is not an organization operating in it; a mention, classification and verified relationship are separate.
+- For each external mapping record use scheme and edition plus code, mapping relationship (exact/broader/narrower/related/unmapped), mapping evidence and date. Preserve existing ISIC Rev.4 assignments; do not replace codes with Rev.5 until a reviewed crosswalk establishes meaning. Use scheme-qualified identifiers, not identical labels as proof of equality.
+- Keep candidate/reported/inferred facts distinct from confirmed facts. Multiple independent sources may disagree; retain claims and review rather than silently choose one. Historical and current facts must be retrievable separately.
+
+### 23.3 Temporal and evidence rules
+
+Use half-open intervals [valid_from, valid_to) where dates are established, with explicit precision/unknown boundaries when the source is incomplete. A missing end is not by itself proof that an appointment is still held: record whether the source affirmatively supports an ongoing assignment and how recently it was checked. A current-role query must distinguish confirmed current, last-known, ended, and unknown. A historical year query uses interval overlap, not just a snapshot at the year's first day. Preserve recorded-time revisions/retractions and select latest known revision before filtering effective time. Do not conflate publication date with start date. Mark unresolved conflicting records and identify coverage gaps; absence of a row is not evidence of absence.
+
+For public officials and professionals collect public official name/title/organization/appointment details relevant to the question only. Prefer official gazettes and appointment/transfer notices, institutional directories, statutes and allocation-of-business instruments; distinguish official statements from secondary reporting. Store no private addresses, personal numbers, credentials or unnecessary personal details. Never treat a scraped directory or old news report as a complete current staff roster.
+
+### 23.4 Standards profile and implementation
+
+| Reference | Application |
+|---|---|
+| [DCMI Metadata Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/) and [W3C DCAT 3](https://www.w3.org/TR/vocab-dcat-3/) | Reusable descriptive terms and dataset/service discovery; DCAT is for catalogs, not a universal party ontology. |
+| [W3C ORG](https://www.w3.org/TR/vocab-org/) and [PROV-O](https://www.w3.org/TR/prov-o/) | Organizations, distinct units, posts, membership and provenance/qualified associations. |
+| [SKOS](https://www.w3.org/TR/skos-reference/) and existing ISO 25964 conventions | Controlled concept schemes, language labels, aliases, hierarchy and crosswalks; preserve existing single-parent canonical taxonomy until reviewed extension. |
+| [OWL-Time](https://www.w3.org/TR/owl-time/) | Temporal intervals and date precision, combined with repository effective/recorded-time revision logic. |
+| [UN ISIC Rev.5](https://unstats.un.org/unsd/econstats/classifications/isic) and existing Rev.4 | Economic activity classification, edition-specific, not a regulatory mandate or occupation. |
+| [ILO ISCO-08](https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/) and optional ESCO | Occupation and skill concepts, not proof of actual appointments. |
+| [UN COFOG](https://unstats.un.org/unsd/econstats/classifications/family/detail/4) | Government purpose/function classification; review edition and ongoing revision before adoption. |
+| [ELI](https://eur-lex.europa.eu/eli-register/what_is_eli.html) | Optional legislative metadata design reference; not a claim that Bangladesh publishes ELI identifiers. Use actual local official identifiers. |
+| ISO/IEC 11179 and ISO 8000 | Metadata registry semantics and quality; see existing standards programme, no compliance claim. |
+| [LinkML](https://linkml.io/linkml/), JSON Schema, RDFLib, [SHACL](https://www.w3.org/TR/shacl/) / pySHACL | Reuse existing validators and evaluate generation/semantic projection on small fixtures; no new parallel authoritative schema store. |
+| [OpenRefine](https://github.com/OpenRefine/OpenRefine) | Optional local reconciliation/cleaning; proposed matches require reviewed evidence, not automatic merging. |
+
+Official reference scope checked 2026-12-25. PHA-81 owns edition/rights catalogue verification. No additional services or dependencies are adopted here. Use Git for governed definitions, existing Neon for structured query projections, existing Python validation, and hybrid SQL/graph/text retrieval. Do not install paid graph/catalogue services.
+
+### 23.5 Competency-query acceptance criteria
+
+| Query | Required path and acceptance |
+|---|---|
+| Which types of organizations/persons participate in maritime? | Controlled maritime concept + typed sector-participation assertions + subject kind; group by kind, distinguish operators, regulators and suppliers, show evidence and unknown coverage. |
+| Who currently works in port authorities? | Port-authority kind or verified classification -> actual institution/unit -> appointment/membership/post -> person -> effective and recorded date; distinguish current from last-known, cite public official source and date; no claim of exhaustive roster. |
+| Which government agencies are responsible for garments? | Garment industry concept -> qualified mandate -> institution -> function/jurisdiction/legal basis/effective date; distinguish manufacturing, regulation, inspection and promotion; never infer mandate from co-occurring tags. |
+| Who held Home Affairs ministerial office during 2021? | Country/jurisdiction -> ministry -> specific ministerial post -> appointment -> person; overlap 2021-01-01 through 2022-01-01 exclusive; return all evidenced incumbents including acting status if supported, not guessed full-year tenure. |
+
+These four tests are the minimum acceptance suite for PHA-95. PHA-96 will create a small public-source pilot only after schemas and query contracts are implemented; no actual officeholder, staff, sector or mandate facts are asserted here. PHA-93 schema/validation, PHA-94 typed classification/mandate assertions and PHA-95 retrieval remain implementation tasks.

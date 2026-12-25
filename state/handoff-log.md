@@ -476,3 +476,5 @@ Format:
 - PHA-90: added read-only migration planner and regression tests; exact UID/locator matching, dependency ordering, role/revision preservation, review queues and digest. No changes to the ledger or live database. Full CI pending.
 
 - PHA-91: add disposable actual Git plan materialization and typed parity/rollback checks. One additive test-file UID, 977 total proposed; no live change. CI pending.
+
+- PHA-92/93: owner clarified metadata-driven questions; added proposed application-profile, intake and retrieval competency contracts in existing docs; registered PHA-92–96 in Linear. No new IDs/files, dependencies, actual public-person facts or production changes; policy CI pending. Machine-readable schema and assertion/query implementation outstanding.
