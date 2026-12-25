@@ -42,10 +42,10 @@ Each skill records its lifecycle stage in `metadata.lifecycle_stage`. Stages are
 | Stage | Purpose | Skills |
 |---|---|---|
 | `define` | Intake, clarification, scoping dimensions, creating/updating records | `skills/intake-opportunity/SKILL.md`, `skills/onboard-employee/SKILL.md`, `skills/allocate-identifier/SKILL.md` |
-| `research` | Knowledge loop, sourced research, subscriptions, entity resolution | `skills/research-gap/SKILL.md` |
+| `research` | Knowledge loop, sourced research, subscriptions, entity resolution | `skills/research-gap/SKILL.md`, `skills/improve-codebase/SKILL.md` |
 | `score` | Opportunity scoring against the rubric and pack focus lists | `skills/score-opportunity/SKILL.md` |
 | `deliver` | Win-to-delivery handoff, project tracking, email triage | `skills/deliver-project/SKILL.md`, `skills/swap-tool/SKILL.md` |
-| `verify` | Output guardrails, rubric checks, failure replay, CI checks | `skills/verify-and-calibrate/SKILL.md`, `skills/audit-identifiers/SKILL.md`, `skills/resolve-identifier/SKILL.md` |
+| `verify` | Output guardrails, rubric checks, failure replay, CI checks | `skills/verify-and-calibrate/SKILL.md`, `skills/audit-identifiers/SKILL.md`, `skills/resolve-identifier/SKILL.md`, `skills/secret-scan-and-rotation/SKILL.md`, `skills/pr-reviewer/SKILL.md` |
 
 ## Skill body
 
@@ -67,5 +67,7 @@ Use this compact checklist when writing or revising a skill:
 2. **Guidance:** add **examples** (one good and one bad, a few lines each), **constraints** (policies, approval gates, stop conditions), and when to use **interview** clarification for vague requests.
 3. **Response shaping:** define the **output format** (`frameworks/output-contracts.md`), **length** and detail, **audience**, **style**, and whether to offer **options**.
 4. **Reflection:** require the skill to **explain** key reasoning with sources, **self-check** against policies and `scripts/validate.py`, and note possible **improvements**.
+
+The repository-native engineering skills can be invoked by explicitly reading their `SKILL.md` path from Claude Code or another assistant after `AGENTS.md` startup. They do not require a vendor-specific installation or automatic discovery. See each skill's attribution notice for upstream source and license.
 
 After changing a skill, bump `metadata.version` and re-run related replay cases (`evals/README.md`).

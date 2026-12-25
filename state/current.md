@@ -51,6 +51,8 @@ PR #91 merged at 4520049128999e219e684a2d51675d19094f1883; all six post-merge CI
 
 ## Active work and next steps
 
+- PHA-104/107: Proposed three portable engineering playbook adaptations (secret-scan-and-rotation, improve-codebase, pr-reviewer) on a reviewed branch. Source attribution, capability registration and nine additive asset UIDs included. `CLAUDE.md` remains a pointer to `AGENTS.md`. Adoption awaits CI and owner review; no live agent execution, new provider, or changes to approval authority.
+
 - Urgent: PHA-86/89 — canonical entity reconciliation and source enrichment; initial production cutover completed.
 - Urgent: PHA-99 — public-source assertion persistence and edition-specific classification references. PR #85 merged the first three port authorities, three mandates and four evidence sources. PR #86 merged three edition references, eight selected code records, exact lookup and typed predicates; full reference hierarchies remain outstanding. Migration 017 and deterministic public knowledge export merged in PR #88; disposable SQL parity and competency queries passed. Migration 018 merged and deployed; initial/repeat imports verified in live Neon. PR #91 merged and materialized the three top-level classification spines (49 total reviewed code records). Bulk source staging proposed; complete authoritative source files and persistent parent hierarchy remain outstanding.
 - Urgent: PHA-95 — full temporal and evidence-grounded competency queries, including canonical post and appointment history; assertion query merged; historical public officeholder query and five sourced appointment terms merged in PR #87; SQL projection merged in PR #88 and live competency queries passed.

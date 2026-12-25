@@ -532,6 +532,108 @@ components:
     use_component_id: human_owner
     note: Report failures; fix before merge
   ref_path: skills/verify-and-calibrate/SKILL.md
+- id: skill-secret-scan-and-rotation
+  name: "Secret Scan and Rotation"
+  kind: skill
+  status: active
+  summary: "Redacted secret-hygiene review and owner-approved rotation-first remediation planning."
+  capabilities:
+  - "Review redacted scanner results and coverage of reachable history"
+  - "Classify confirmed, suspected and fixture hits without reproducing secrets"
+  - "Prepare a private rotation-first remediation plan"
+  limitations:
+  - "Read-only analysis and drafts; no autonomous external actions, production changes, or approval authority"
+  processing_model:
+    execution_mode: interactive
+    determinism: hybrid
+    cost_tier: included_subscription
+    how_it_works: "Follow skills/secret-scan-and-rotation/SKILL.md after canonical startup; use existing authorized tools and evidence."
+  inputs:
+  - "Authorized repository and redacted CI evidence"
+  - "Owner-defined review scope"
+  outputs:
+  - "Private sanitized findings and remediation proposal"
+  - "Coverage gaps and verification evidence"
+  expected_outcomes:
+  - "Credential incidents are contained without further exposure."
+  integrates_with:
+  - platform-github
+  - skill-verify-and-calibrate
+  approval_gates:
+  - "Owner approval for writes and external actions as required by repository policy; no self-approval"
+  fallbacks:
+  - when: "Required evidence or access is unavailable"
+    use_component_id: human_owner
+    note: "Report the limitation; do not claim verification or bypass controls"
+  ref_path: skills/secret-scan-and-rotation/SKILL.md
+- id: skill-improve-codebase
+  name: "Improve Codebase"
+  kind: skill
+  status: active
+  summary: "Read-only code audit and self-contained implementation handoff planning."
+  capabilities:
+  - "Inspect pinned source and tests within approved scope"
+  - "Rank verified findings by impact, effort, risk and confidence"
+  - "Draft bounded implementation plans and regression gates"
+  limitations:
+  - "Read-only analysis and drafts; no autonomous external actions, production changes, or approval authority"
+  processing_model:
+    execution_mode: interactive
+    determinism: hybrid
+    cost_tier: included_subscription
+    how_it_works: "Follow skills/improve-codebase/SKILL.md after canonical startup; use existing authorized tools and evidence."
+  inputs:
+  - "Pinned repository revision and requested scope"
+  - "Existing Linear backlog and repository policies"
+  outputs:
+  - "Vetted findings and proposed implementation sequence"
+  - "Self-contained handoff plan drafts"
+  expected_outcomes:
+  - "Avoid duplicate work and prioritize testable behavior-preserving improvements."
+  integrates_with:
+  - platform-github
+  - skill-verify-and-calibrate
+  approval_gates:
+  - "Owner approval for writes and external actions as required by repository policy; no self-approval"
+  fallbacks:
+  - when: "Required evidence or access is unavailable"
+    use_component_id: human_owner
+    note: "Report the limitation; do not claim verification or bypass controls"
+  ref_path: skills/improve-codebase/SKILL.md
+- id: skill-pr-reviewer
+  name: "PR Reviewer"
+  kind: skill
+  status: active
+  summary: "Evidence-grounded PR review separate from implementation and merge authorization."
+  capabilities:
+  - "Review pinned PR diff and related behavior"
+  - "Check CI results, identity lineage and approval boundaries"
+  - "Produce prioritized findings and a review verdict"
+  limitations:
+  - "Read-only analysis and drafts; no autonomous external actions, production changes, or approval authority"
+  processing_model:
+    execution_mode: interactive
+    determinism: hybrid
+    cost_tier: included_subscription
+    how_it_works: "Follow skills/pr-reviewer/SKILL.md after canonical startup; use existing authorized tools and evidence."
+  inputs:
+  - "PR base and head SHAs, changed files and review evidence"
+  - "Applicable policies and CI results"
+  outputs:
+  - "Actionable review findings and test gaps"
+  - "Review verdict and release blockers"
+  expected_outcomes:
+  - "Release decisions use traceable evidence rather than bot signals alone."
+  integrates_with:
+  - platform-github
+  - skill-verify-and-calibrate
+  approval_gates:
+  - "Owner approval for writes and external actions as required by repository policy; no self-approval"
+  fallbacks:
+  - when: "Required evidence or access is unavailable"
+    use_component_id: human_owner
+    note: "Report the limitation; do not claim verification or bypass controls"
+  ref_path: skills/pr-reviewer/SKILL.md
 - id: platform-github
   name: GitHub
   kind: platform
