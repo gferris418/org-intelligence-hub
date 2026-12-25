@@ -579,3 +579,7 @@ PHA-98: reproduced missing optional date-time validation locally; PR #79 propose
 ## 2026-12-25 (Asia/Dhaka) — ChatGPT
 
 - PR #87 merged at 13ec3ca. PHA-99 next increment proposes additive migration 017 (six knowledge projection tables), deterministic source-linked export bound to the 016 contextual plan, SQL temporal assertions/officeholder queries, and disposable full typed parity/replay/rollback rehearsal. Public-source labels only; legacy names/notes omitted. One additional file UID; 1,046 prior allocations preserved. Intermediate export validation passed at e0b06fd; final integrated SQL CI required. No production writes or new services. Git authoritative; incremental refresh and approved cutover outstanding.
+
+## 2026-12-25 (Asia/Dhaka) — ChatGPT
+
+- PR #88 merged at 17c3f0c; main core/SQL/semantic/AI evals passed. PHA-89 proposed migration 018: reviewed contextual/knowledge snapshot import with dependency order, exact existing-row subset check, full row parity, transactional append-only inserts and repeat-load zero-insert report. Added disposable initial/replay/incremental/stale/conflict/rollback checks and SQL emitter for manual import. One additional UID, 1,047 prior preserved. Live Neon read-only preflight: 17 public tables, two internal mapping tables, no contextual or knowledge schema; both company IDs match Git exactly. No production changes; separate cutover decision remains required. No new services/dependencies.
