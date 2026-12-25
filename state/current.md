@@ -12,11 +12,11 @@ This is the canonical current operational snapshot. Historical evidence lives in
 
 ## Repository evidence
 
-Observed main baseline: `e2611e28c2344c0d774ef2d488c5c5fdc52fea25` (PR #89 merged). All six post-merge CI checks passed. [Workflow evidence](https://app.circleci.com/workflow/c249b921-f13b-49ec-ad7c-ca6c70dbc1b8).
+Observed main baseline: `4f3614ee4b56e108696950341f8d56689c825f51` (PR #90 merged, production cutover documented). Core, SQL, semantic, AI evaluations and dependency audit passed; secret scan pending at first check. [Workflow evidence](https://app.circleci.com/workflow/9887a4b1-f36f-46df-97c5-520c5a7770e3).
 
 - Git contains the role-neutral contextual catalogue, revision-aware role assignments, additive migration 016, deterministic source reconciliation and disposable materialization rehearsal (PRs #72–#75). Legacy identities and existing UIDs are preserved. Actual-source review remains outstanding; owner-approved initial production cutover completed.
 - The metadata application profile, ledger-linked intake checks and typed assertions for sector participation, government mandates and appointments are merged (PRs #76–#78). PHA-98 deterministic timestamp repair (PR #79) is merged.
-- The identifier ledger contains 1,048 entries at the observed baseline, preserving prior allocations.
+- The identifier ledger contains 1,048 entries at the observed baseline. PHA-99/96 collection proposal adds 58 identifiers, preserving prior allocations (1,106 proposed).
 - PR #80 restricts the approval gateway to simulation, rejects asymmetric scope and external executors, and labels simulated outcomes. Caller-supplied approvals are not authenticated. No live execution authorization follows from an allow result.
 - Deterministic AI replay is implemented in CI; live-model evidence is not implied by an offline pass.
 
@@ -49,9 +49,9 @@ Owner-approved production cutover from `e2611e28c2344c0d774ef2d488c5c5fdc52fea25
 ## Active work and next steps
 
 - Urgent: PHA-86/89 — canonical entity reconciliation and source enrichment; initial production cutover completed.
-- Urgent: PHA-99 — public-source assertion persistence and edition-specific classification references. PR #85 merged the first three port authorities, three mandates and four evidence sources. PR #86 merged three edition references, eight selected code records, exact lookup and typed predicates; full reference hierarchies remain outstanding. Migration 017 and deterministic public knowledge export merged in PR #88; disposable SQL parity and competency queries passed. Migration 018 merged and deployed; initial/repeat imports verified in live Neon. Next: full reference datasets and data collection.
+- Urgent: PHA-99 — public-source assertion persistence and edition-specific classification references. PR #85 merged the first three port authorities, three mandates and four evidence sources. PR #86 merged three edition references, eight selected code records, exact lookup and typed predicates; full reference hierarchies remain outstanding. Migration 017 and deterministic public knowledge export merged in PR #88; disposable SQL parity and competency queries passed. Migration 018 merged and deployed; initial/repeat imports verified in live Neon. Next collection proposal completes the three top-level classification spines (49 total reviewed code records); full authoritative source files and lower-level hierarchies remain outstanding.
 - Urgent: PHA-95 — full temporal and evidence-grounded competency queries, including canonical post and appointment history; assertion query merged; historical public officeholder query and five sourced appointment terms merged in PR #87; SQL projection merged in PR #88 and live competency queries passed.
-- Urgent: PHA-96 — public-source Bangladesh maritime and garments intelligence pilot; first port authority batch merged. PR #86 merged two garments agencies and scoped registration/inspection mandates; PHA-95 merged selected historical Home Affairs ministerial terms. Port positions and broader agency coverage remain next.
+- Urgent: PHA-96 — public-source Bangladesh maritime and garments intelligence pilot; first port authority batch merged. PR #86 merged two garments agencies and scoped registration/inspection mandates; PHA-95 merged selected historical Home Affairs ministerial terms. Proposed expanded maritime directory batch and three participation assertions; port positions and broader garments coverage remain next.
 - Deferred at owner direction: PHA-100/53/102/103 additional security and release-control work. Existing controls remain; focus on canonical data and knowledge collection. PHA-101 documentation reconciliation merged; inventory-drift improvements when relevant.
 - Continue PHA-81, PHA-63/PHA-65 and PHA-57 under existing security and source-of-truth rules.
 

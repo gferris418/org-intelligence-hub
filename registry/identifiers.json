@@ -9686,6 +9686,586 @@
       "aliases": [],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001049-CLS-GLB-CLASSIFICATION-REFERENCE-COFOG-1999-01",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/COFOG_1999:01",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:COFOG_1999:01"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001050-CLS-GLB-CLASSIFICATION-REFERENCE-COFOG-1999-02",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/COFOG_1999:02",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:COFOG_1999:02"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001051-CLS-GLB-CLASSIFICATION-REFERENCE-COFOG-1999-03",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/COFOG_1999:03",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:COFOG_1999:03"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001052-CLS-GLB-CLASSIFICATION-REFERENCE-COFOG-1999-05",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/COFOG_1999:05",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:COFOG_1999:05"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001053-CLS-GLB-CLASSIFICATION-REFERENCE-COFOG-1999-06",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/COFOG_1999:06",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:COFOG_1999:06"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001054-CLS-GLB-CLASSIFICATION-REFERENCE-COFOG-1999-07",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/COFOG_1999:07",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:COFOG_1999:07"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001055-CLS-GLB-CLASSIFICATION-REFERENCE-COFOG-1999-08",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/COFOG_1999:08",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:COFOG_1999:08"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001056-CLS-GLB-CLASSIFICATION-REFERENCE-COFOG-1999-09",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/COFOG_1999:09",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:COFOG_1999:09"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001057-CLS-GLB-CLASSIFICATION-REFERENCE-COFOG-1999-10",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/COFOG_1999:10",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:COFOG_1999:10"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001058-CLS-GLB-CLASSIFICATION-REFERENCE-ISCO-08-0",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISCO_08:0",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISCO_08:0"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001059-CLS-GLB-CLASSIFICATION-REFERENCE-ISCO-08-1",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISCO_08:1",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISCO_08:1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001060-CLS-GLB-CLASSIFICATION-REFERENCE-ISCO-08-2",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISCO_08:2",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISCO_08:2"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001061-CLS-GLB-CLASSIFICATION-REFERENCE-ISCO-08-3",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISCO_08:3",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISCO_08:3"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001062-CLS-GLB-CLASSIFICATION-REFERENCE-ISCO-08-4",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISCO_08:4",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISCO_08:4"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001063-CLS-GLB-CLASSIFICATION-REFERENCE-ISCO-08-5",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISCO_08:5",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISCO_08:5"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001064-CLS-GLB-CLASSIFICATION-REFERENCE-ISCO-08-6",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISCO_08:6",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISCO_08:6"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001065-CLS-GLB-CLASSIFICATION-REFERENCE-ISCO-08-7",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISCO_08:7",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISCO_08:7"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001066-CLS-GLB-CLASSIFICATION-REFERENCE-ISCO-08-8",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISCO_08:8",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISCO_08:8"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001067-CLS-GLB-CLASSIFICATION-REFERENCE-ISCO-08-9",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISCO_08:9",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISCO_08:9"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001068-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-A",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:A",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:A"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001069-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-B",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:B",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:B"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001070-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-C",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:C",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:C"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001071-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-D",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:D",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:D"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001072-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-E",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:E",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:E"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001073-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-F",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:F",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:F"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001074-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-G",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:G",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:G"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001075-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-H",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:H",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:H"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001076-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-I",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:I",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:I"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001077-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-J",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:J",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:J"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001078-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-K",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:K",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:K"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001079-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-L",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:L",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:L"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001080-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-M",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:M",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:M"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001081-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-N",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:N",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:N"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001082-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-O",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:O",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:O"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001083-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-P",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:P",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:P"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001084-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-Q",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:Q",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:Q"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001085-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-R",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:R",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:R"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001086-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-S",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:S",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:S"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001087-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-T",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:T",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:T"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001088-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-U",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:U",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:U"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001089-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-V",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:V",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:V"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001090-ORG-GLB-ORG-BD-BIWTA",
+      "locator": "record:catalog/contextual-parties.json#organizations/ORG-BD-BIWTA",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ORG-BD-BIWTA"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001091-ORG-GLB-ORG-BD-BIWTC",
+      "locator": "record:catalog/contextual-parties.json#organizations/ORG-BD-BIWTC",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ORG-BD-BIWTC"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001092-ORG-GLB-ORG-BD-BLPA",
+      "locator": "record:catalog/contextual-parties.json#organizations/ORG-BD-BLPA",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ORG-BD-BLPA"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001093-ORG-GLB-ORG-BD-BSC",
+      "locator": "record:catalog/contextual-parties.json#organizations/ORG-BD-BSC",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ORG-BD-BSC"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001094-ORG-GLB-ORG-BD-DEPARTMENT-OF-SHIPPING",
+      "locator": "record:catalog/contextual-parties.json#organizations/ORG-BD-DEPARTMENT-OF-SHIPPING",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ORG-BD-DEPARTMENT-OF-SHIPPING"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001095-ORG-GLB-ORG-BD-MARINE-ACADEMY-CHATTOGRAM",
+      "locator": "record:catalog/contextual-parties.json#organizations/ORG-BD-MARINE-ACADEMY-CHATTOGRAM",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ORG-BD-MARINE-ACADEMY-CHATTOGRAM"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001096-ORG-GLB-ORG-BD-NATIONAL-MARITIME-INSTITUTE",
+      "locator": "record:catalog/contextual-parties.json#organizations/ORG-BD-NATIONAL-MARITIME-INSTITUTE",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ORG-BD-NATIONAL-MARITIME-INSTITUTE"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001097-ORG-GLB-ORG-BD-NRCC",
+      "locator": "record:catalog/contextual-parties.json#organizations/ORG-BD-NRCC",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ORG-BD-NRCC"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001098-INT-GLB-AST-BD-BIWTA-MARITIME-PARTICIPATION",
+      "locator": "record:catalog/intelligence-assertions.json#assertions/AST-BD-BIWTA-MARITIME-PARTICIPATION",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "AST-BD-BIWTA-MARITIME-PARTICIPATION"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001099-INT-GLB-AST-BD-BSC-MARITIME-PARTICIPATION",
+      "locator": "record:catalog/intelligence-assertions.json#assertions/AST-BD-BSC-MARITIME-PARTICIPATION",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "AST-BD-BSC-MARITIME-PARTICIPATION"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001100-INT-GLB-AST-BD-DOS-MARITIME-PARTICIPATION",
+      "locator": "record:catalog/intelligence-assertions.json#assertions/AST-BD-DOS-MARITIME-PARTICIPATION",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "AST-BD-DOS-MARITIME-PARTICIPATION"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001101-REV-GLB-ARV-BD-BIWTA-MARITIME-PARTICIPATION-1",
+      "locator": "record:catalog/intelligence-assertions.json#revisions/ARV-BD-BIWTA-MARITIME-PARTICIPATION-1",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "ARV-BD-BIWTA-MARITIME-PARTICIPATION-1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001102-REV-GLB-ARV-BD-BSC-MARITIME-PARTICIPATION-1",
+      "locator": "record:catalog/intelligence-assertions.json#revisions/ARV-BD-BSC-MARITIME-PARTICIPATION-1",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "ARV-BD-BSC-MARITIME-PARTICIPATION-1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001103-REV-GLB-ARV-BD-DOS-MARITIME-PARTICIPATION-1",
+      "locator": "record:catalog/intelligence-assertions.json#revisions/ARV-BD-DOS-MARITIME-PARTICIPATION-1",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "ARV-BD-DOS-MARITIME-PARTICIPATION-1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001104-EVD-GLB-SRC-BD-BIWTA-PIWTT-SERVICES",
+      "locator": "record:catalog/intelligence-assertions.json#sources/SRC-BD-BIWTA-PIWTT-SERVICES",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "SRC-BD-BIWTA-PIWTT-SERVICES"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001105-EVD-GLB-SRC-BD-BSC-ISM-PROFILE",
+      "locator": "record:catalog/intelligence-assertions.json#sources/SRC-BD-BSC-ISM-PROFILE",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "SRC-BD-BSC-ISM-PROFILE"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001106-EVD-GLB-SRC-BD-DOS-REGULATORY-PROFILE",
+      "locator": "record:catalog/intelligence-assertions.json#sources/SRC-BD-DOS-REGULATORY-PROFILE",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "SRC-BD-DOS-REGULATORY-PROFILE"
+      ],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }

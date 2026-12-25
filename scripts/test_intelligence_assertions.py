@@ -162,6 +162,31 @@ class ClassificationReferenceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 classification_reference(references, edition, code)
 
+    def test_complete_top_level_classification_coverage(self):
+        from scripts.intelligence_assertions import ROOT, load_reference_codes
+        references = load_reference_codes(ROOT)
+        for edition, level, expected in (
+            ("ISIC_REV5", "section", set("ABCDEFGHIJKLMNOPQRSTUV")),
+            ("ISCO_08", "major_group", set("0123456789")),
+            ("COFOG_1999", "division", {f"{i:02d}" for i in range(1, 11)}),
+        ):
+            self.assertEqual(expected, {code for (scheme, code), row in references.items()
+                                        if scheme == edition and row["level"] == level})
+
+    def test_maritime_participation_separate_from_mandates(self):
+        import json
+        from scripts.intelligence_assertions import ROOT, assertions_as_of
+        data = json.loads((ROOT / "catalog/intelligence-assertions.json").read_text())
+        ledger = json.loads((ROOT / "registry/identifiers.json").read_text())
+        object_uid = next(r["uid"] for r in ledger["entries"]
+                          if r["locator"] == "record:registry/taxonomy.yaml#sectors/maritime")
+        rows = assertions_as_of(data, "2026-12-26T00:00:00Z", object_uid=object_uid,
+                                predicate="sector_participation", jurisdiction_ref="BD",
+                                valid_on="2026-12-25")
+        self.assertTrue({"regulator", "operator", "service_provider"} <=
+                        {r["assertion"]["qualifiers"]["participation"] for r in rows})
+        self.assertTrue(all(r["temporal_status"] == "uncertain" for r in rows))
+
     def test_classification_dimensions_cannot_be_interchanged(self):
         from scripts.intelligence_assertions import validate_assertion
         kinds = dict(KINDS, activity="economic_activity_code", occupation="occupation_code",

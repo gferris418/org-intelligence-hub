@@ -45,6 +45,78 @@
       "organization_kind": "government_agency",
       "verified_at": "2026-12-25",
       "steward": "owner"
+    },
+    {
+      "id": "ORG-BD-BIWTA",
+      "name": "Bangladesh Inland Water Transport Authority",
+      "organization_kind": "public_authority",
+      "country_code": "BD",
+      "evidence_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+      "verified_at": "2026-12-25",
+      "steward": "owner"
+    },
+    {
+      "id": "ORG-BD-BIWTC",
+      "name": "Bangladesh Inland Water Transport Corporation",
+      "organization_kind": "company",
+      "country_code": "BD",
+      "evidence_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+      "verified_at": "2026-12-25",
+      "steward": "owner"
+    },
+    {
+      "id": "ORG-BD-BLPA",
+      "name": "Bangladesh Land Port Authority",
+      "organization_kind": "public_authority",
+      "country_code": "BD",
+      "evidence_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+      "verified_at": "2026-12-25",
+      "steward": "owner"
+    },
+    {
+      "id": "ORG-BD-BSC",
+      "name": "Bangladesh Shipping Corporation",
+      "organization_kind": "company",
+      "country_code": "BD",
+      "evidence_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+      "verified_at": "2026-12-25",
+      "steward": "owner"
+    },
+    {
+      "id": "ORG-BD-DEPARTMENT-OF-SHIPPING",
+      "name": "Department of Shipping",
+      "organization_kind": "government_agency",
+      "country_code": "BD",
+      "evidence_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+      "verified_at": "2026-12-25",
+      "steward": "owner"
+    },
+    {
+      "id": "ORG-BD-MARINE-ACADEMY-CHATTOGRAM",
+      "name": "Bangladesh Marine Academy, Chattogram",
+      "organization_kind": "educational_institution",
+      "country_code": "BD",
+      "evidence_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+      "verified_at": "2026-12-25",
+      "steward": "owner"
+    },
+    {
+      "id": "ORG-BD-NATIONAL-MARITIME-INSTITUTE",
+      "name": "National Maritime Institute",
+      "organization_kind": "educational_institution",
+      "country_code": "BD",
+      "evidence_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+      "verified_at": "2026-12-25",
+      "steward": "owner"
+    },
+    {
+      "id": "ORG-BD-NRCC",
+      "name": "National River Conservation Commission",
+      "organization_kind": "government_agency",
+      "country_code": "BD",
+      "evidence_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+      "verified_at": "2026-12-25",
+      "steward": "owner"
     }
   ],
   "people": [
