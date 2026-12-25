@@ -145,3 +145,32 @@ class PersistentAssertionTests(unittest.TestCase):
         bad["assertions"][0].update(predicate="appointment", subject_uid="person",
                                     object_uid="post", qualifiers={"appointment_kind":"substantive"})
         self.assertTrue(self.validate(bad))
+
+
+class ClassificationReferenceTests(unittest.TestCase):
+    def test_exact_edition_code_lookup(self):
+        from scripts.intelligence_assertions import classification_reference, load_reference_codes, ROOT
+        references = load_reference_codes(ROOT)
+        self.assertEqual("Manufacture of wearing apparel",
+                         classification_reference(references, "ISIC_REV5", "14")["label"])
+        self.assertEqual("Ships' Deck Officers and Pilots",
+                         classification_reference(references, "ISCO_08", "3152")["label"])
+        self.assertEqual("Water transport",
+                         classification_reference(references, "COFOG_1999", "04.5.2")["label"])
+        for edition, code in (("ISIC_REV4", "14"), ("ISIC_REV5", "9999"),
+                              ("COFOG_1999", "4.5.2"), ("ISCO_08", "315")):
+            with self.assertRaises(ValueError):
+                classification_reference(references, edition, code)
+
+    def test_registry_contains_source_backed_garment_mandates(self):
+        import json
+        from scripts.intelligence_assertions import ROOT, assertions_as_of, load_kinds
+        data = json.loads((ROOT / "catalog/intelligence-assertions.json").read_text())
+        ledger = json.loads((ROOT / "registry/identifiers.json").read_text())
+        object_uid = next(r["uid"] for r in ledger["entries"]
+                          if r["locator"] == "record:registry/taxonomy.yaml#industries/garment-manufacturing")
+        rows = assertions_as_of(data, "2026-12-26T00:00:00Z", object_uid=object_uid,
+                               predicate="government_mandate", jurisdiction_ref="BD")
+        self.assertGreaterEqual(len(rows), 2)
+        self.assertTrue(all(load_kinds(ROOT)[r["assertion"]["subject_uid"]] == "organization" for r in rows))
+        self.assertEqual({"inspection", "administration"}, {r["assertion"]["qualifiers"]["mandate_kind"] for r in rows})
