@@ -137,3 +137,20 @@ Following the Party-Role model, an organization's role depends on the opportunit
 - On an opportunity, `competitor_ids` lists canonical organization IDs expected to compete, and the Competitors section (`templates/opportunity.md`; `competitors` JSONB in `opportunities`) records `{org_id, is_incumbent, expected_role, estimated_strength, notes}`.
 - Competition between organizations is recorded with the approved relation `competes_with` (`registry/relations.yaml`).
 - **Partnerability** is optional metadata on supplier records (`registry/suppliers.yaml`, schema `schemas/entity.schema.json`): `partner_types` (`oem`, `supplier`, `solution_provider`, `contractor`, `distributor`, `system_integrator`, `jv_partner`, `local_agent`) and `partnerability` (`exclusivity_status`, `local_representation`, `compliance_status`, `responsiveness`, `co_bid_history_note`). It describes how an organization can partner with us; it does not fix its role.
+
+## PHA-87 — durable contextual catalogue (first migration increment)
+
+The machine-readable [contextual party catalogue](../catalog/contextual-parties.json) and [schema](../schemas/contextual-parties.schema.json) establish a neutral onboarding surface for future organizations, persons, units, posts, configured agent instances and transaction/activity contexts, separate from shared function definitions and role definitions. Exact active UID/alias references resolve to the existing identity ledger; legacy organization records remain compatibility references, not assertions of legal identity, current role or equivalence. Current scope is private Git-side metadata, not live PostgreSQL. Do not create a duplicate neutral record for an existing party: use its existing UID. New party/unit records need the normal owner review and factual evidence; do not infer a department from its function label.
+
+The first controlled vocabulary contains 10 common functions and 17 contextual roles; no real organization, person, department, agent instance or assignment has been added. New neutral IDs use ORG-, PERSON-, UNIT-, POST-, AGINST-, CTX-; the universal allocator assigns the controlled type, including UNIT, POST, FUNC, CTX, RLD, REV. Software instances use INS; definitions remain AGT. Every identified assignment and revision is individually registered. Role definitions specify permitted subject and context kinds; business relationships never authorize execution or access.
+
+Assignments fix subject, role, context, counterparty and our-company viewpoint; corrections to those identity fields require a new assignment and a retraction of the previous one. Revisions are separately identified, numbered from 1, strictly increasing in recorded time, with effective half-open date intervals [valid_from, valid_to), candidate/confirmed/retracted status and evidence reference. The latest revision known by the query observation timestamp is selected **before** effective-date/status filtering. CI checks prior assignments, role definitions and revisions remain unchanged against the comparison base; new revisions append. Retraction preserves previous knowledge. Structure/classification revision history and duplicate/equivalence review remain further migration scope, not a full temporal graph yet.
+
+```sh
+python scripts/party_context.py
+python scripts/party_context.py --base-ref origin/main
+python -m unittest -v scripts/test_party_context.py
+python scripts/validate_ids.py check
+```
+
+The query is read-only, not a permission engine. Legacy data is not silently converted, merged or moved. PHA-88 adds isolated PostgreSQL persistence and compatibility; PHA-89 reconciles actual sources, tests migration/recovery, and prepares separate owner-approved production cutover. PHA-57/74/64 integrate the canonical interfaces only after the relevant contract is stable. No new dependency or paid service.
