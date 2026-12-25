@@ -326,6 +326,14 @@ jobs:
             fi
             psql -v ON_ERROR_STOP=1 -f db/tests/tenant-isolation.sql
       - run:
+          name: Exercise contextual identity persistence
+          command: |
+            set -euo pipefail
+            if [ "${RUN_SQL:-true}" != "true" ]; then
+              exit 0
+            fi
+            psql -v ON_ERROR_STOP=1 -f db/tests/contextual-parties.sql
+      - run:
           name: Exercise v13 upgrade migration and recheck isolation
           command: |
             set -euo pipefail

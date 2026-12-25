@@ -8904,6 +8904,14 @@
       ],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000965-FIL-GLB-DB-TESTS-CONTEXTUAL-PARTIES-SQL",
+      "locator": "file:db/tests/contextual-parties.sql",
+      "parent_uid": "OIH-0000000010-FLD-GLB-DB-TESTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }

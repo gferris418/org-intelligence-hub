@@ -228,6 +228,9 @@ jobs:
       - name: Verify tenant identity regression
         run: psql -v ON_ERROR_STOP=1 -f db/tests/tenant-isolation.sql
 
+      - name: Exercise contextual identity persistence
+        run: psql -v ON_ERROR_STOP=1 -f db/tests/contextual-parties.sql
+
       - name: Check out immutable v13 baseline
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
