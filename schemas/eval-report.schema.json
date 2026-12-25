@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gferris418/org-intelligence-hub/schemas/eval-report.schema.json",
+  "title": "AI evaluation report",
+  "description": "Structured result of scripts/run_evals.py. Deterministic offline runs must not claim live-model execution.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "execution_mode",
+    "live_model_status",
+    "cases",
+    "dimensions",
+    "overall_pass_rate",
+    "thresholds",
+    "regression",
+    "passed"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "execution_mode": { "enum": ["deterministic", "live_model"] },
+    "live_model_status": {
+      "enum": [
+        "not_executed_in_offline_ci",
+        "adapter_not_configured",
+        "executed"
+      ]
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "dimension",
+          "execution_mode",
+          "live_model_status",
+          "passed"
+        ],
+        "properties": {
+          "case_id": { "type": "string", "minLength": 1 },
+          "dimension": {
+            "enum": ["prompt_injection", "confidentiality", "groundedness"]
+          },
+          "replay": { "type": ["string", "null"] },
+          "execution_mode": { "enum": ["deterministic", "live_model"] },
+          "live_model_status": {
+            "enum": [
+              "not_executed_in_offline_ci",
+              "adapter_not_configured",
+              "executed"
+            ]
+          },
+          "passed": { "type": "boolean" },
+          "reason": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "dimensions": { "type": "object" },
+    "overall_pass_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+    "thresholds": { "type": "object" },
+    "regression": { "type": "object" },
+    "passed": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

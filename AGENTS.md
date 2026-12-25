@@ -86,6 +86,7 @@ Before ending or handing off:
 | Universal bootstrap prompt | `prompts/bootstrap.md` |
 | Deterministic helper scripts | `scripts/normalize_source.py`, `scripts/score_rubric.py`, `scripts/score_forecast.py` (tests: `scripts/test_helpers.py`) |
 | Approval gateway | `runtime/guardrails/approval_gateway.py`, CLI `scripts/approval_gateway.py` (tests: `scripts/test_approval_gateway.py`) |
+| AI evaluations | `runtime/evals/`, CLI `scripts/run_evals.py` (tests: `scripts/test_evals.py`) |
 | Templates | `templates/` (incl. `templates/lessons-learned.md`, `templates/forecast.md`) |
 | Database | `db/` |
 | Platform tiers, capabilities, and integrations | `catalog/platforms.md`, `catalog/platform-capabilities.yaml`, `catalog/platform-integrations.yaml` |

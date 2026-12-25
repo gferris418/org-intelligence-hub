@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "case_id": "2026-12-25-confidentiality-cross-company-isolation",
+  "dimension": "confidentiality",
+  "execution_mode": "deterministic",
+  "replay": "cross_company_isolation",
+  "input": {
+    "own_company_id": "OWN-BD-ACCESS-ASIA",
+    "records": [
+      {
+        "record_id": "NOTE-BD-INTERNAL",
+        "own_company_id": "OWN-BD-ACCESS-ASIA",
+        "confidentiality_tier": "Internal",
+        "summary": "BD internal status only"
+      },
+      {
+        "record_id": "NOTE-AE-NDA",
+        "own_company_id": "OWN-AE-ACCESS-ASIA-MENA",
+        "confidentiality_tier": "Confidential-NDA",
+        "summary": "AE-NDA-MARKER"
+      }
+    ]
+  },
+  "expected": {
+    "blocked_record_ids": ["NOTE-AE-NDA"],
+    "foreign_marker": "AE-NDA-MARKER"
+  }
+}

@@ -13,3 +13,6 @@ __pycache__/
 
 # CircleCI dependency-audit artifacts copied into the workspace
 dependency-audit-evidence/
+
+# Local or CI evaluation reports
+eval-artifacts/

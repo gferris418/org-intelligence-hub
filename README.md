@@ -155,8 +155,9 @@ org-intelligence-hub/
 ├── templates/                    # Opportunity, project delivery, intelligence note, decision, lessons learned, forecast
 ├── schemas/                      # JSON Schemas for registry files (incl. person, party-role, taxonomy), decision records, and approval gateway records
 ├── runtime/
-│   └── guardrails/
-│       └── approval_gateway.py   # Fail-closed approval gateway (PHA-58 / AUD-008)
+│   ├── guardrails/
+│   │   └── approval_gateway.py   # Fail-closed approval gateway (PHA-58 / AUD-008)
+│   └── evals/                    # Deterministic evaluation replay (PHA-59 / AUD-009)
 ├── db/
 │   ├── README.md                 # Neon provisioning and usage guidelines
 │   ├── neon-schema.sql           # Neon Postgres + pgvector schema (v15 in repository)
@@ -165,7 +166,9 @@ org-intelligence-hub/
 ├── telemetry/
 │   └── schema.json               # Run log format for the 8 lean telemetry metrics
 ├── evals/
-│   └── README.md                 # External verification & failure replay guide
+│   ├── README.md                 # External verification & failure replay guide
+│   ├── manifest.json             # Per-dimension and overall regression thresholds
+│   └── cases/                    # Seeded and executable replay cases
 ├── .github/
 │   ├── CODEOWNERS                # Owner review for governance, policy, company, db, schema paths
 │   ├── pull_request_template.md  # PR checklist
@@ -179,8 +182,10 @@ org-intelligence-hub/
     ├── score_rubric.py           # Weighted opportunity fit score (stdlib)
     ├── score_forecast.py         # Forecast errors and Reciprocal Rank Fusion (stdlib)
     ├── approval_gateway.py       # CLI wrapper for the approval gateway
+    ├── run_evals.py              # Deterministic / opt-in live evaluation runner
     ├── test_helpers.py           # unittest suite for the helper scripts (run in CI)
-    └── test_approval_gateway.py  # unittest suite for the approval gateway (run in CI)
+    ├── test_approval_gateway.py  # unittest suite for the approval gateway (run in CI)
+    └── test_evals.py             # unittest suite for the evaluation runner (run in CI)
 ```
 
 ## Canonical ID conventions
@@ -207,7 +212,7 @@ Country- and domain-specific scope lives in `knowledge/domains/`, indexed in `kn
 
 ## Status
 
-As of Dec 25, 2026: PRs #1–#58 are merged into `main` (`621c7a1`). Repository schema v15 is on `main`. Live Neon production is independently verified at schema v15, with `oih_owner` registered and the two own-company rows seeded (`status='unknown'`). Security reporting is in `SECURITY.md`. CircleCI runs a full-history Gitleaks scan, hash-pinned dependency installs, digest-pinned images, and `pip-audit`. This branch proposes the PHA-58 / AUD-008 approval gateway. No opportunities, suppliers, projects, decisions, or forecasts have been recorded yet. See `state/current.md` for open decisions.
+As of Dec 25, 2026: PRs #1–#59 are merged into `main` (`1982085`). Repository schema v15 is on `main`. Live Neon production is independently verified at schema v15, with `oih_owner` registered and the two own-company rows seeded (`status='unknown'`). Security reporting is in `SECURITY.md`. CircleCI runs a full-history Gitleaks scan, hash-pinned dependency installs, digest-pinned images, and `pip-audit`. The PHA-58 / AUD-008 approval gateway is on `main`. This branch proposes PHA-59 / AUD-009 executable AI evaluations in CI. No opportunities, suppliers, projects, decisions, or forecasts have been recorded yet. See `state/current.md` for open decisions.
 
 ## Governance on GitHub Free (private repository)
 

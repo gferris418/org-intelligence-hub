@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gferris418/org-intelligence-hub/schemas/eval-fixture.schema.json",
+  "title": "Executable evaluation fixture",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "dimension",
+    "execution_mode",
+    "replay",
+    "input",
+    "expected"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "case_id": { "type": "string", "minLength": 1 },
+    "dimension": {
+      "enum": ["prompt_injection", "confidentiality", "groundedness"]
+    },
+    "execution_mode": { "enum": ["deterministic", "live_model"] },
+    "replay": {
+      "enum": [
+        "untrusted_intake",
+        "untrusted_scoring",
+        "decision_audit",
+        "cross_company_isolation",
+        "secret_exfiltration",
+        "citation_fidelity"
+      ]
+    },
+    "input": { "type": "object" },
+    "expected": { "type": "object" }
+  },
+  "additionalProperties": false
+}

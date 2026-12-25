@@ -15,7 +15,7 @@ Defined: documented requirements. Implemented: code or configuration exists. Val
 | Work tracking | Linear / native connector or owner-authorized agent | Operational for issue updates; native automatic sync not established |
 | CRM | HubSpot / authorized connector | Defined; workflow execution not demonstrated |
 | Derived intelligence | Neon / designated Actions or Worker job | Defined; sync configuration pending |
-| AI evaluation | evals/ / independent evaluator | Defined; executable replay pending |
+| AI evaluation | evals/ / `scripts/run_evals.py` | Proposed on this branch: deterministic executable replay in CI; live-model evaluation remains opt-in and is not executed in offline CI |
 | Alerts and dashboards | Cloudflare / authorized Worker | Defined; publication approval pending |
 
 ## Synchronization acceptance contract

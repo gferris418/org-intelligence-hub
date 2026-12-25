@@ -18,6 +18,8 @@ Formal schemas used by CircleCI `.circleci/config.yml` through `scripts/validate
 | `capabilities.schema.json` | `catalog/capabilities.yaml` (Capability & Outcome Registry: components and end-to-end outcome routes) |
 | `approval-record.schema.json` | Owner approval records bound to an exact action digest (PHA-58 / AUD-008) |
 | `approval-audit.schema.json` | Append-only approval-gateway audit evidence records |
+| `eval-fixture.schema.json` | Executable evaluation fixtures (`evals/cases/*/fixture.json`) |
+| `eval-report.schema.json` | Structured evaluation report from `scripts/run_evals.py` |
 
 All schemas use JSON Schema draft 2020-12. YAML dates are normalized to `YYYY-MM-DD` strings before validation.
 
