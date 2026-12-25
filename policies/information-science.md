@@ -507,3 +507,24 @@ Example: `python scripts/party_context.py --officeholders POST-BD-MHA-MINISTER -
 The next collection batch retains the existing eight reviewed classification references and adds 41 top-level records: all 22 ISIC Rev.5 sections (A–V), all ten ISCO-08 major groups (0–9), and the nine previously absent COFOG 1999 divisions (01–10 complete). This is complete top-level coverage, not the full hierarchies. Source links and editions are recorded per code. Adds eight role-neutral Ministry of Shipping directory organizations (BIWTA, BIWTC, BLPA, BSC, Department of Shipping, Bangladesh Marine Academy Chattogram, National Maritime Institute and NRCC), three additional first-party sources, and three scoped sector participation assertions (DOS regulator, BSC operator, BIWTA service provider). The three existing ports are reused. Directory listing is evidence of identity, not legal subordination, current activity, or buyer role. Deep Sea Port Cell is not registered as a separate organization pending unit/parent evidence. Unknown effective intervals remain uncertain. 58 additive UIDs, all prior 1,048 entries preserved; 1,106 proposed total. Existing live database remains at 456 projected rows until this reviewed batch is merged and imported.
 
 Full source import targets: the UNSD [ISIC Rev.5 source page](https://unstats.un.org/unsd/econstats/classifications/isic), including its structure CSV and latest explanatory-notes workbook (publisher reports update 3 November 2026); ILO [ISCO classification downloads](https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/); UNSD [COFOG 1999 registry](https://unstats.un.org/unsd/classifications/Family/Detail/4). Preserve leading zeros and exact edition identifiers. Do not use the December 2022 ISIC consultation draft as the definitive adopted lower-level structure. Record source file version, checksum, hierarchy counts and exact keys before materializing. Existing public reference tables remain unchanged by this proposal. COFOG revision is in progress, not a replacement of the 1999 edition.
+
+### 23.9 Full classification source staging (PHA-99)
+
+Use the official publisher's exact edition source, not manually invented lower-level codes or a draft revision. Source entry points:
+
+- ISIC Rev.5: https://unstats.un.org/unsd/econstats/classifications/isic (structure CSV; compare to UNSD registry https://unstats.un.org/unsd/classifications/Family/Detail/2095, 22/87/258/463 section/division/group/class).
+- ISCO-08: https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/ (10/43/131/436 major/sub-major/minor/unit groups; filter other editions out).
+- COFOG 1999: https://unstats.un.org/unsd/classifications/Family/Detail/4 (10/69/109 division/group/class, count corroboration https://www.dst.dk/en/Statistik/dokumentation/nomenklaturer/cofog).
+
+Preserve original publisher bytes and normalize in a separate UTF-8 CSV with header `code,label,level,parent_code`. Preserve leading zeros and dots; use the publisher's explicit section relationship for ISIC divisions, never infer it from the numeric prefix. Root rows use an empty parent. This normalization is an explicit source-review step; the staging tool does not claim a raw-file-format adapter or verify that normalized content was faithfully derived from the supplied original.
+
+Example operator command (after retrieving the raw official file and preparing normalized CSV):
+
+```bash
+python scripts/intelligence_assertions.py --stage-classification ISIC_REV5 /tmp/isic-normalized.csv \
+  --publisher-file /tmp/isic-publisher.csv \
+  --source-url 'https://unstats.un.org/unsd/econstats/classifications/isic' \
+  --verified-on 2026-12-25 --summary
+```
+
+Omit `--summary` to return the review candidate catalogue and complete hierarchy edges. The staging result fingerprints both files, requires exact level coverage and valid parent keys, reports missing previously registered codes and conflicting labels/levels, and keeps previous canonical code rows verbatim. It writes nothing. Counts are completeness checks, not evidence of factual accuracy. Review original-vs-normalized provenance, conflicts and the full parent hierarchy before copying candidate code rows into the canonical register and running `python scripts/validate_ids.py propose` and validation/CI. Preserve existing IDs; never automatically overwrite labels in the deployed append-only projection. Durable parent-edge register/projection and bulk materialization are subsequent increments. The catalogue's global coverage remains `selected_codes_only` until all required schemes and hierarchy relations are actually loaded.

@@ -262,3 +262,93 @@ class KnowledgeProjectionTests(unittest.TestCase):
         self.assertFalse(context["writes_performed"])
         self.assertEqual(knowledge_projection(ROOT), knowledge)
         self.assertEqual(context["plan_sha256"], knowledge["context_plan_sha256"])
+
+
+class ClassificationStagingTests(unittest.TestCase):
+    def test_preserves_leading_zeroes_and_hierarchy(self):
+        from scripts.intelligence_assertions import parse_classification_csv
+        rows = parse_classification_csv(
+            "code,label,level,parent_code\n01,General public services,division,\n"
+            "01.1,Executive affairs,group,01\n01.1.1,Executive organs,class,01.1\n",
+            "COFOG_1999")
+        self.assertEqual(["01", "01.1", "01.1.1"], [r["code"] for r in rows])
+        self.assertEqual("01.1", rows[-1]["parent_code"])
+
+    def test_rejects_orphans_duplicates_wrong_levels_and_wrong_prefixes(self):
+        from scripts.intelligence_assertions import parse_classification_csv
+        header = "code,label,level,parent_code\n"
+        root = "01,General public services,division,\n"
+        for text in (
+            root + "01.1,Executive affairs,group,02\n",
+            root + root,
+            root + "1.1,Executive affairs,group,01\n",
+            root + "01.1,Executive affairs,class,01\n",
+            root + "02,Defence,division,\n02.1,Military defence,group,01\n",
+        ):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                parse_classification_csv(header + text, "COFOG_1999")
+
+    def test_incomplete_publisher_dataset_is_not_staged(self):
+        from scripts.intelligence_assertions import stage_classification, ROOT
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            stage_classification(ROOT, "COFOG_1999",
+                b"code,label,level,parent_code\n01,General public services,division,\n",
+                b"raw fixture", "https://unstats.un.org/fixture", "2026-12-25")
+
+    def test_reconciliation_preserves_existing_records_and_reports_conflicts(self):
+        from scripts.intelligence_assertions import reconcile_classification_rows
+        existing = [{"id":"ISCO_08:1", "standard_code":"ISCO_08", "code":"1",
+                     "level":"major_group", "label":"Managers", "standard_uid":"std",
+                     "verified_on":"2026-12-24", "source_url":"https://example.org/old"}]
+        proposed = [
+            {"code":"1","label":"Managers (changed)","level":"major_group","parent_code":None},
+            {"code":"11","label":"Chief executives","level":"sub_major_group","parent_code":"1"}]
+        result = reconcile_classification_rows(existing, proposed, "ISCO_08", "std",
+                                                "https://example.org/new", "2026-12-25")
+        self.assertEqual(existing, result["codes"][:1])
+        self.assertEqual("11", result["codes"][1]["code"])
+        self.assertEqual("1", result["conflicts"][0]["code"])
+        self.assertEqual("Managers", result["conflicts"][0]["existing_label"])
+        self.assertEqual([], result["missing_existing_codes"])
+
+
+    def test_complete_synthetic_hierarchy_stages_without_writes(self):
+        import csv
+        import io
+        import hashlib
+        from scripts.intelligence_assertions import stage_classification, load_reference_codes, ROOT
+        refs = load_reference_codes(ROOT)
+        out = io.StringIO(newline="")
+        writer = csv.writer(out)
+        writer.writerow(["code", "label", "level", "parent_code"])
+        groups = []
+        def add(code, level, parent):
+            existing = refs.get(("COFOG_1999", code))
+            writer.writerow([code, existing["label"] if existing else "Synthetic " + code, level, parent])
+        for i in range(1, 11):
+            division = f"{i:02d}"
+            add(division, "division", "")
+            for j in range(1, 8 if i < 10 else 7):
+                group = f"{division}.{j}"
+                groups.append(group)
+                add(group, "group", division)
+        self.assertEqual(69, len(groups))
+        for i, group in enumerate(groups):
+            add(group + ".1", "class", group)
+            if i < 40 or group == "04.5":
+                # Ensure the pre-existing 04.5.2 is present, even if its rank
+                # moves in a future fixture change; group 04.5 is within first 40.
+                if i < 40:
+                    add(group + ".2", "class", group)
+        raw = b"synthetic publisher fixture, not real data"
+        normalized = out.getvalue().encode("utf-8")
+        result = stage_classification(ROOT, "COFOG_1999", normalized, raw,
+                                      "https://example.org/fixture.csv", "2026-12-25")
+        self.assertEqual({"division":10, "group":69, "class":109}, result["coverage"])
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), result["publisher_sha256"])
+        self.assertEqual(hashlib.sha256(normalized).hexdigest(), result["normalized_sha256"])
+        self.assertEqual([], result["missing_existing_codes"])
+        self.assertEqual([], result["conflicts"])
+        self.assertFalse(result["writes_performed"])
+        self.assertEqual(188, len(result["hierarchy"]))
+        self.assertEqual("review_required", result["status"])
