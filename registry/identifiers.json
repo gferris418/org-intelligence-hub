@@ -6806,6 +6806,22 @@
       ],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000738-FIL-GLB-SCRIPTS-TEST-SEMANTIC-PILOT-PY",
+      "locator": "file:scripts/test_semantic_pilot.py",
+      "parent_uid": "OIH-0000000034-FLD-GLB-SCRIPTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000739-TST-GLB-SCRIPTS-TEST-SEMANTIC-PILOT-PY",
+      "locator": "logical:scripts/test_semantic_pilot.py",
+      "parent_uid": "OIH-0000000738-FIL-GLB-SCRIPTS-TEST-SEMANTIC-PILOT-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }

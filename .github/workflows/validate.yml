@@ -42,6 +42,29 @@ jobs:
             python scripts/validate_ids.py check
           fi
 
+  semantic-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install isolated pilot dependencies
+        run: |
+          python -m venv /tmp/oih-semantic-pilot
+          /tmp/oih-semantic-pilot/bin/python -m pip install -r requirements-dev.txt linkml==1.12.2 pyshacl==0.40.2
+          /tmp/oih-semantic-pilot/bin/python -m pip check
+
+      - name: Run semantic compatibility pilot
+        run: /tmp/oih-semantic-pilot/bin/python -m unittest -v scripts/test_semantic_pilot.py
+
   validate-sql:
     runs-on: ubuntu-latest
     services:
