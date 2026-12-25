@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-25 (Asia/Dhaka)
-Updated by: ChatGPT (PHA-80 initial standards catalogue)
+Updated by: ChatGPT (PHA-82 free-first single-owner development)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -87,3 +87,9 @@ Owner requested corporate, business, enterprise and industry standards coverage.
 ## PHA-80 — initial catalogue proposal
 
 PR #50 merged at a0917aa; pre/post-merge CI passed. PHA-80 proposes 12 edition-specific references, seven screening profiles, schema and cross-reference validation, 26 additional proposed serial allocations, and CI integration. Focused local fixture tests: RED eight failures, GREEN nine passes; full checkout/allocator validation pending GitHub CI. No standards activated, taxonomy replaced, production writes, new dependencies or certification claims. Remaining work: wider verified inventory, issuer rights/amendments, actual applicability and controls/evidence, lifecycle and business workflow pilot.
+
+## PHA-82 — free-first single-owner development proposal
+
+PR #51 merged at 2a780e3. Owner directed free/current-tier platform routing, native platform authentication and proportionate assurance. Proposed capability routing for all eleven ports plus runtime sub-capabilities, no paid activation or new service. Core checks remain mandatory; SQL and semantic suites run for relevant changes or manual dispatch; dependency audit remains strict on explicit dispatch, not routine CI. Private development PRs and main pushes retain core validation. Existing RLS, credential pointers, confidentiality, approvals and production gates preserved. Workflow validation and owner review pending. No production writes, credential changes or service provisioning.
+
+PHA-82 local disposable Git fixture: six scope-selection scenarios passed (documentation, SQL, semantic, workflow, unknown baseline, manual dispatch). Reconciled stale Neon platform catalogue provisioning status with recorded main-only connectivity; no new service enabled. Full repository CI pending.

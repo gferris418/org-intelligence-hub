@@ -10,7 +10,7 @@ Cross-platform integrations that work on the free/current tier are mapped in `ca
 |---|---|---|---|
 | GitHub | Free | Policy hub, Markdown knowledge mirror, version history, GitHub Actions for scheduled batches and validation, GitHub Secrets for credentials | In use (this repository, private) |
 | Microsoft 365 Business Basic | Existing subscription | Outlook email sync (owner & staff), Power Automate included flows, SharePoint document archive, Teams notifications | Active subscription; automated sync scope_pending (mailbox scope not yet decided) |
-| Neon | Free tier | Chosen primary structured relational database for canonical entities, aliases, edges, opportunities, projects, intelligence notes, decisions, and telemetry; `pgvector` for embeddings | Selected; provisioning deferred until the owner is ready (see `db/README.md`) |
+| Neon | Free tier | Chosen primary structured relational database for canonical entities, aliases, edges, opportunities, projects, intelligence notes, decisions, and telemetry; `pgvector` for embeddings | Connected; existing project provisioned, v15 production cutover separately gated (see `db/README.md`) |
 | Cloudflare Workers | Free tier | Lightweight webhook receivers, scheduled web/RSS monitors, telemetry ingestion; possible future MCP server | Planned |
 | Linear | Free tier | Task assignments for employees, opportunity pursuit checklists, won-project milestone tracking | Connected |
 | Replit | Paid (Core); no free plan for new builders | Formerly considered for an interactive telemetry dashboard and internal utility views | Deprecated: replaced by Cloudflare Pages (`github-to-cloudflare-dashboard`) |
@@ -62,7 +62,7 @@ See `catalog/platform-integrations.yaml` for flows, constraints, and setup statu
 |---|---|---|---|---|
 | `m365-to-hub` | M365 Outlook → Power Automate (standard connectors) → SharePoint → GitHub Actions / Cloudflare Workers | Free/current | Optional | Normalize emails to Markdown intelligence notes linked to canonical IDs; raw files stay in SharePoint |
 | `github-to-cloudflare-dashboard` | GitHub (`main`) → Cloudflare Pages & Workers | Free/current | Optional | Auto-deployed telemetry dashboard; replaces the earlier Replit idea because Replit closed its free Starter plan to new builders |
-| `github-pr-to-neon-branch` | GitHub PRs ↔ Neon branches | Free/current | Deferred until Neon is provisioned | Isolated Postgres branch per schema PR to test `db/neon-schema.sql` before merge |
+| `github-pr-to-neon-branch` | GitHub PRs ↔ Neon branches | Free/current | Optional; isolated branch rehearsal verified, automatic PR provisioning not asserted | Isolated Postgres branch per schema PR to test `db/neon-schema.sql` before merge |
 | `github-to-linear-sync` | GitHub Actions & GitHub Apps ↔ Linear | Free/current | Optional | Webhook/API sync for `OPP-*`/`PRJ-*` records, PR status, and staff tasks |
 | `github-codespaces-dev` | GitHub Codespaces ↔ `scripts/validate.py` | Free/current | Ready on Free | Zero-setup browser dev environment for humans and contributors |
 | `grok-to-github` | Grok → GitHub (MCP) | Free/current | Active | Agent writes branches and PRs; owner merges |
@@ -70,7 +70,7 @@ See `catalog/platform-integrations.yaml` for flows, constraints, and setup statu
 | `grok-to-hubspot` | Grok → HubSpot (MCP) | Free/current | Active | Read-first CRM bridge |
 | `assistants-to-github` | Claude / Gemini / Cursor → GitHub | Free/current | Active | Portable assistants boot from and write back to the repository |
 | `github-to-cloudflare-workers-events` | GitHub → Cloudflare Workers | Free/current | Optional | Webhook or repository_dispatch event handling |
-| `compute-to-neon` | Cloudflare Workers & GitHub Actions → Neon | Free/current | Deferred until Neon is provisioned | Pooled Postgres with RLS tenant isolation |
+| `compute-to-neon` | Cloudflare Workers & GitHub Actions → Neon | Free/current | Main-only Actions connectivity verified; automated sync not activated | Pooled Postgres with RLS safeguards |
 | `infisical-to-github-actions` | Infisical → GitHub Actions | Free/current | Optional | One-way CI secret sync backup |
 | `cloudflare-to-alerts` | Cloudflare Workers → Teams / Telegram | Free/current | Optional | Alert delivery |
 
@@ -103,3 +103,42 @@ Each platform can be assessed with the on-demand framework `frameworks/platform-
 | Replit | `catalog/assessments/replit.md` | Complete (2026-12-24) |
 
 Initial platform assessment queue: complete (8 of 8 assessments).
+
+## Single-owner free/current-tier capability routing (PHA-82, 2026-12-25)
+
+Use the current connected tool first; do not provision a second service for the same role unless a real limit or failure is demonstrated. The table covers the eleven canonical ports plus runtime sub-capabilities. "Free" means within current published quotas and permitted use, not unlimited or guaranteed commercial eligibility. "Current" means already authorized entitlement, not a claim that a subscription is free. The primary machine-readable platform catalogue and port adapters remain authoritative; these are routing preferences and fallback candidates, not new configured adapters.
+
+| Capability | Preferred no-incremental-cost route | Fallback / when required |
+|---|---|---|
+| PORT-REPO | GitHub Free private repository | Local Git; GitLab Free candidate; no public conversion |
+| PORT-DB | Neon Free PostgreSQL + pgvector | Disposable local PostgreSQL/pgvector; Supabase/Aiven/Prisma Postgres candidates, check current plans before migration |
+| PORT-FILES | Existing M365 SharePoint/OneDrive; local owner storage for restricted files | Local encrypted storage; Neon Object Storage or Cloudflare R2 Standard for approved non-restricted objects only, verify region, quota and billing |
+| PORT-TASKS | Linear current/free for active work | GitHub Issues/Projects; preserve task links and native IDs |
+| PORT-CRM | Existing authorized HubSpot connector (verify entitlement) | Canonical Git/Neon records; HubSpot free CRM or existing catalogued alternatives only if needed |
+| PORT-EMAIL | Existing M365 Outlook/Exchange | Manual owner intake; existing standard Power Automate connector; no new paid mail service |
+| PORT-CHAT | Current ChatGPT/Grok sessions and existing Teams | Owner dashboard or approved Telegram bot for nonsensitive alerts |
+| PORT-WORKFLOW | Python scripts, GitHub Actions, existing M365 standard connectors | Cloudflare Workers/Cron for lightweight authorized jobs; n8n Community self-hosted candidate under its fair-code terms (hosting not inherently free) |
+| PORT-SECRETS | GitHub Secrets, platform-native credentials, existing local credential manager | Existing optional Infisical candidate; no second vault needed |
+| PORT-COMPUTE | Local Python/Node; GitHub standard Actions and Codespaces within allowances | InstaBox candidate only after current plan and commercial-use eligibility confirmed; no card, upgrade or runner migration in this PR |
+| PORT-VISUALIZE | Markdown, Mermaid, Obsidian/local browser | Local Streamlit or static HTML; Cloudflare Workers/Pages only for owner-approved private access or non-sensitive public output |
+| AI research and coding | Owner's existing ChatGPT, Grok and other authorized AI host sessions/connectors | Existing Gemini/Claude where available; manual handoff; do not assume subscriptions include API credits |
+| Automated model inference | Defer until a real workflow needs it; local Ollama or deterministic logic where sufficient | Provider free API only if approved data use, commercial terms and quotas fit; otherwise report paid dependency and obtain approval |
+| Search, embeddings and graph | PostgreSQL full-text search, pgvector, recursive SQL; existing RDFLib pilot | Local approved embedding model with licence/quality checks; no separate vector or graph service by default |
+| MCP/API runtime | Native connected platform MCP; local stdio adapter when needed | Cloudflare Workers Free for scoped lightweight remote endpoint after approval; no redundant identity service |
+| Document processing | Existing M365/local Python and open-source PDF/OCR tools | Local Tesseract or other approved OCR only for actual scanned content; no paid extraction service by default |
+| Monitoring, logs and scheduling | GitHub Actions logs, existing telemetry, Neon and platform-native dashboards | Local OpenTelemetry instrumentation if workload justifies it; Cloudflare Cron; no separate SaaS by default |
+| Development sandbox and tests | Local disposable fixtures and GitHub Actions standard Linux | Codespaces allowance; evaluate InstaBox if permitted; no GPU or persistent container by default |
+| Backups and recovery | Git version history plus owner-managed local exports; Neon native branch/restore within plan | Approved scoped storage and reproducible pg_dump; do not treat Git as raw document backup or assume unlimited Neon history |
+| Security and assurance | Native login, current approvals, secret-hygiene and focused regression checks | Existing manual dependency/SBOM workflow; production-scope audit when required; no paid security suite by default |
+
+### Official quota checks (2026-12-25)
+
+- [GitHub included usage](https://docs.github.com/en/billing/reference/product-usage-included): personal Free includes 120 Codespaces core-hours and 15 GB-month storage; private Actions has an included compute allowance. Stop idle Codespaces, avoid duplicate push/PR CI, and set owner-controlled stop-usage budgets before relying on billed overages.
+- [Neon plans](https://neon.com/docs/introduction/plans): Free publishes 100 projects, 10 branches per project, 100 CU-hours/project/month, 1 GB PostgreSQL storage/project (20 GB across projects), 5 GB public transfer/project/month. [Neon Object Storage](https://neon.com/docs/storage/overview) lists 5 GB/project on Free with region and feature limitations. Prefer the existing project; no artificial quota circumvention or new storage migration.
+- [Cloudflare Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/): Free publishes 100,000 requests/day and 10 ms CPU/invocation. [R2 pricing](https://developers.cloudflare.com/r2/pricing/) has Standard storage/operation allowances; overage can be charged. Use local processing for heavy CPU. No confidential data in public dashboards.
+- [Linear pricing](https://linear.app/pricing): Free lists 250 issues; verify actual workspace usage and entitlement. Prefer active issues and use GitHub Issues/Projects as an approved fallback rather than deleting history.
+- [InstaBox pricing announcement](https://instabox.sh/blog/instabox-pricing) and [current changelog](https://instabox.sh/changelog): free 4 vCPU/8 GiB machine; the five-machine promotion ended 2026-12-01, current free eligibility and commercial-use terms must be checked, and new free accounts may require a payment card. Do not assume unlimited free parallel CI or commercial entitlement. Keep GitHub Actions until owner-approved plan and actual runner eligibility are confirmed.
+- [OpenAI billing](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform): ChatGPT subscription and API usage are separate. Apply the same check to any AI provider rather than assuming user login grants unattended API access. [Ollama](https://docs.ollama.com/quickstart) supports local models; device capability and model licence still matter.
+- [n8n documentation](https://docs.n8n.io/): self-hostable fair-code option, not a guarantee of free hosting or unrestricted licensing.
+
+Treat quotas as planning evidence, not account balance verification. The owner controls actual plans, budgets and sign-ins. Do not add subscriptions or provision infrastructure for speculative features. If a quota is reached, pause nonessential work, use approved local/current-tier fallback, or seek owner approval for a specific paid requirement. Never rotate accounts or split work to evade vendor limits.
