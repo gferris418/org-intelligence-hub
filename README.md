@@ -167,7 +167,9 @@ org-intelligence-hub/
 │   ├── CODEOWNERS                # Owner review for governance, policy, company, db, schema paths
 │   ├── pull_request_template.md  # PR checklist
 │   └── workflows/
-│       └── validate.yml          # Deterministic CI: syntax, schemas, IDs, governance, skills, links, secrets
+│       └── validate.yml          # Manual GitHub Actions fallback for the same validation checks
+├── .circleci/
+│   └── config.yml                # Routine CI: syntax, schemas, IDs, governance, skills, links, secrets
 └── scripts/
     ├── validate.py               # Runs the same validation checks locally
     ├── normalize_source.py       # Canonical URL and content_hash (stdlib)
@@ -208,9 +210,9 @@ As of Dec 25, 2026: PRs #1–#53 are merged into `main`. Schema v15 is in the re
 
 Until then, governance rests on two free layers:
 1. **Policy-enforced branch + pull request workflow** for all humans and agents: after the initial bootstrap, never push directly to `main`; work on a branch (`feat/`, `policy/`, `registry/`, `ops/`) and open a pull request (see `CONTRIBUTING.md`).
-2. **Automated `Validate repository` CI** (`.github/workflows/validate.yml`) on every pull request and every push, including pushes to `main`.
+2. **Automated CircleCI `validate-repository` CI** (`.circleci/config.yml`) on every pull request and every push, including pushes to `main`. GitHub Actions `Validate repository` remains a manual fallback.
 
-**Turning on hard protection later (GitHub Pro or paid org):** in the repository settings, add a branch protection rule or ruleset for `main` that requires a pull request before merging, requires the `Validate repository` status check to pass, requires review from Code Owners, and blocks force pushes and deletions. Then update this section.
+**Turning on hard protection later (GitHub Pro or paid org):** in the repository settings, add a branch protection rule or ruleset for `main` that requires a pull request before merging, requires the CircleCI `validate-repository` status check to pass, requires review from Code Owners, and blocks force pushes and deletions. Then update this section.
 
 **Learning loop:** outcomes, evaluations, and lessons learned feed a quarterly review (plus ad-hoc reviews) described in `policies/learning-loop.md`; resulting changes ship as owner-approved pull requests and are logged as `DEC-*` decisions.
 

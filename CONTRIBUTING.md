@@ -26,7 +26,7 @@ Add a short, descriptive slug. Optionally include the agent or person name: `reg
 3. Make the change. If you touch `state/current.md`, keep it accurate.
 4. Run the validation checks locally (below).
 5. Open a PR into `main` and complete `.github/pull_request_template.md`.
-6. `Validate repository` CI must be green.
+6. CircleCI `validate-repository` CI must be green.
 7. Paths in `.github/CODEOWNERS` need review by the owner (`@gferris418`). On GitHub Free this review is requested by policy, not enforced by GitHub.
 8. Before merging, update the branch with the latest `main` and resolve conflicts deliberately; never overwrite another contributor's changes blindly.
 9. The owner merges. Agents do not merge their own PRs unless the owner explicitly says so.
@@ -49,12 +49,13 @@ Follow `policies/security-approvals.md`. In short:
 
 ## Validation checks
 
-CI runs `.github/workflows/validate.yml` on every push and PR. To run the same checks locally (requires Python 3 with `pyyaml` and `jsonschema`):
+Routine CI runs `.circleci/config.yml` on every push and pull request. `.github/workflows/validate.yml` remains available through manual `workflow_dispatch` only. To run the same core checks locally (requires Python 3 with `pyyaml`, `jsonschema`, and `rdflib`):
 
 ```bash
-pip install -r requirements-dev.txt   # pins pyyaml and jsonschema
+pip install -r requirements-dev.txt   # pins pyyaml, jsonschema, and rdflib
 python scripts/validate.py
-python -m unittest -v scripts/test_helpers.py
+python -m unittest -v scripts/test_helpers.py scripts/test_identifiers.py scripts/test_standards.py
+python scripts/validate_ids.py check
 ```
 
 The checks cover:
@@ -83,7 +84,7 @@ Change a schema and the files it validates together, in the same PR.
 
 Until then, governance rests on two free layers:
 1. **Policy-enforced branch + pull request workflow** for all humans and agents: after the initial bootstrap, never push directly to `main`; work on a branch (`feat/`, `policy/`, `registry/`, `ops/`) and open a pull request (see the workflow above).
-2. **Automated `Validate repository` CI** (`.github/workflows/validate.yml`) on every pull request and every push, including pushes to `main`.
+2. **Automated CircleCI `validate-repository` CI** (`.circleci/config.yml`) on every pull request and every push, including pushes to `main`. GitHub Actions `Validate repository` remains a manual fallback.
 
-**Turning on hard protection later (GitHub Pro or paid org):** in the repository settings, add a branch protection rule or ruleset for `main` that requires a pull request before merging, requires the `Validate repository` status check to pass, requires review from Code Owners, and blocks force pushes and deletions. Then update this section.
+**Turning on hard protection later (GitHub Pro or paid org):** in the repository settings, add a branch protection rule or ruleset for `main` that requires a pull request before merging, requires the CircleCI `validate-repository` status check to pass, requires review from Code Owners, and blocks force pushes and deletions. Then update this section.
 

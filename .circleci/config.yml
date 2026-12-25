@@ -1,0 +1,243 @@
+# Routine repository validation. Mirrors the checks in .github/workflows/validate.yml.
+# GitHub Actions remains available through workflow_dispatch for manual runs,
+# including the dependency-audit job.
+version: 2.1
+
+executors:
+  python312:
+    resource_class: small
+    docker:
+      - image: cimg/python:3.12
+  python313:
+    resource_class: small
+    docker:
+      - image: cimg/python:3.13
+  sql:
+    resource_class: small
+    docker:
+      - image: cimg/python:3.12
+      - image: pgvector/pgvector:pg17
+        environment:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: oih
+
+commands:
+  fetch-comparison-base:
+    description: Resolve a usable Git base ref for identity checks and change scoping.
+    steps:
+      - run:
+          name: Fetch comparison base
+          command: |
+            set -euo pipefail
+            git fetch --no-tags --prune origin main || true
+            if [ -f .git/shallow ]; then
+              git fetch --unshallow --no-tags origin || git fetch --deepen=200 --no-tags origin || true
+            fi
+            BASE_REF=""
+            if [ "${CIRCLE_BRANCH:-}" = "main" ]; then
+              if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+                BASE_REF="$(git rev-parse HEAD~1)"
+              fi
+            elif git rev-parse --verify origin/main >/dev/null 2>&1; then
+              BASE_REF="$(git merge-base HEAD origin/main || true)"
+            fi
+            if [ -n "$BASE_REF" ] && [ "$BASE_REF" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BASE_REF^{commit}" 2>/dev/null; then
+              echo "export OIH_BASE_REF=$BASE_REF" >> "$BASH_ENV"
+              echo "Using base ref $BASE_REF"
+            else
+              echo "export OIH_BASE_REF=" >> "$BASH_ENV"
+              echo "No valid base ref; identity check will run without --base-ref and specialized suites will run conservatively"
+            fi
+
+jobs:
+  validate:
+    executor: python312
+    environment:
+      PIP_BOOTSTRAP_REQUIREMENT: "pip==26.3.1 --hash=sha256:5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"
+    steps:
+      - checkout
+      - fetch-comparison-base
+      - run:
+          name: Install validators
+          command: |
+            set -euo pipefail
+            printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | python -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
+            python -m pip install -r requirements-dev.txt
+      - run:
+          name: Run validation checks
+          command: python scripts/validate.py
+      - run:
+          name: Run deterministic helper tests
+          command: python -m unittest -v scripts/test_helpers.py scripts/test_identifiers.py scripts/test_standards.py
+      - run:
+          name: Validate universal identity inventory
+          command: |
+            set -euo pipefail
+            if [ -n "${OIH_BASE_REF:-}" ]; then
+              python scripts/validate_ids.py check --base-ref "$OIH_BASE_REF"
+            else
+              python scripts/validate_ids.py check
+            fi
+
+  semantic-pilot:
+    executor: python313
+    environment:
+      PIP_BOOTSTRAP_REQUIREMENT: "pip==26.3.1 --hash=sha256:5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"
+    steps:
+      - checkout
+      - fetch-comparison-base
+      - run:
+          name: Scope semantic compatibility pilot
+          command: |
+            set -euo pipefail
+            if [ -z "${OIH_BASE_REF:-}" ]; then
+              echo "export RUN_SEMANTIC=true" >> "$BASH_ENV"
+              echo "No valid base ref; running the semantic pilot"
+            elif git diff --quiet "$OIH_BASE_REF" HEAD -- \
+              scripts/semantic_pilot.py \
+              scripts/test_semantic_pilot.py \
+              scripts/validate_ids.py \
+              scripts/test_identifiers.py \
+              schemas/identifier.schema.json \
+              requirements-dev.txt \
+              .github/workflows/validate.yml \
+              .circleci/config.yml; then
+              echo "export RUN_SEMANTIC=false" >> "$BASH_ENV"
+              echo "Semantic-relevant files unchanged; skipping the pilot"
+            else
+              echo "export RUN_SEMANTIC=true" >> "$BASH_ENV"
+              echo "Semantic-relevant files changed; running the pilot"
+            fi
+      - run:
+          name: Install isolated pilot dependencies
+          command: |
+            set -euo pipefail
+            if [ "${RUN_SEMANTIC:-true}" != "true" ]; then
+              echo "Skipping semantic dependency install"
+              exit 0
+            fi
+            python -m venv /tmp/oih-semantic-pilot
+            printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | /tmp/oih-semantic-pilot/bin/python -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
+            /tmp/oih-semantic-pilot/bin/python -m pip install -r requirements-dev.txt linkml==1.12.2 pyshacl==0.40.2 sphinx==9.2.0 docutils==0.23.2
+            /tmp/oih-semantic-pilot/bin/python -m pip check
+      - run:
+          name: Run semantic compatibility pilot
+          command: |
+            set -euo pipefail
+            if [ "${RUN_SEMANTIC:-true}" != "true" ]; then
+              echo "Skipping semantic compatibility pilot"
+              exit 0
+            fi
+            /tmp/oih-semantic-pilot/bin/python -m unittest -v scripts/test_semantic_pilot.py
+
+  validate-sql:
+    executor: sql
+    environment:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: oih
+    steps:
+      - checkout
+      - fetch-comparison-base
+      - run:
+          name: Scope SQL validation
+          command: |
+            set -euo pipefail
+            if [ -z "${OIH_BASE_REF:-}" ]; then
+              echo "export RUN_SQL=true" >> "$BASH_ENV"
+              echo "No valid base ref; running SQL validation"
+            elif git diff --quiet "$OIH_BASE_REF" HEAD -- db/ .github/workflows/validate.yml .circleci/config.yml; then
+              echo "export RUN_SQL=false" >> "$BASH_ENV"
+              echo "SQL-relevant files unchanged; skipping SQL validation"
+            else
+              echo "export RUN_SQL=true" >> "$BASH_ENV"
+              echo "SQL-relevant files changed; running SQL validation"
+            fi
+      - run:
+          name: Install PostgreSQL client and wait for pgvector
+          command: |
+            set -euo pipefail
+            if [ "${RUN_SQL:-true}" != "true" ]; then
+              echo "Skipping PostgreSQL client install"
+              exit 0
+            fi
+            sudo apt-get update
+            sudo apt-get install -y postgresql-client
+            for _ in $(seq 1 30); do
+              if pg_isready -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$PGDATABASE"; then
+                exit 0
+              fi
+              sleep 2
+            done
+            echo "PostgreSQL did not become ready"
+            exit 1
+      - run:
+          name: Load schema (fresh database)
+          command: |
+            set -euo pipefail
+            if [ "${RUN_SQL:-true}" != "true" ]; then
+              echo "Skipping schema load"
+              exit 0
+            fi
+            psql -v ON_ERROR_STOP=1 -f db/neon-schema.sql
+      - run:
+          name: Load schema again (idempotency check)
+          command: |
+            set -euo pipefail
+            if [ "${RUN_SQL:-true}" != "true" ]; then
+              echo "Skipping schema idempotency check"
+              exit 0
+            fi
+            psql -v ON_ERROR_STOP=1 -f db/neon-schema.sql
+      - run:
+          name: Confirm baseline columns, RLS, and security_invoker views
+          command: |
+            set -euo pipefail
+            if [ "${RUN_SQL:-true}" != "true" ]; then
+              echo "Skipping SQL baseline checks"
+              exit 0
+            fi
+            test "$(psql -Atc "select count(*) from pg_class where relname in ('opportunities','decisions','projects','intelligence_notes','temporal_events','indicators','forecasts','opportunity_awards') and relrowsecurity and relforcerowsecurity")" = "8"
+            test "$(psql -Atc "select count(*) from pg_policies where policyname = 'tenant_isolation'")" = "8"
+            test "$(psql -Atc "select count(*) from pg_class where relkind = 'v' and relname like 'v_%' and 'security_invoker=true' = any(reloptions)")" = "4"
+            test "$(psql -Atc "select count(*) from information_schema.columns where (table_name, column_name) in (('opportunity_awards','confidentiality_tier'),('opportunity_awards','retention_class'),('intelligence_notes','content_state'),('intelligence_notes','steward'),('opportunities','lots'),('opportunities','decision_ids'),('temporal_events','notes'),('indicators','notes'),('forecasts','notes'))")" = "9"
+            echo "SQL baseline checks passed"
+      - run:
+          name: Verify tenant identity regression
+          command: |
+            set -euo pipefail
+            if [ "${RUN_SQL:-true}" != "true" ]; then
+              echo "Skipping tenant isolation regression"
+              exit 0
+            fi
+            psql -v ON_ERROR_STOP=1 -f db/tests/tenant-isolation.sql
+      - run:
+          name: Exercise v13 upgrade migration and recheck isolation
+          command: |
+            set -euo pipefail
+            if [ "${RUN_SQL:-true}" != "true" ]; then
+              echo "Skipping v13 upgrade migration test"
+              exit 0
+            fi
+            git fetch --no-tags origin a15075632913207057236990fe068fc8954f45b6
+            mkdir -p .migration-baseline
+            git archive a15075632913207057236990fe068fc8954f45b6 db/neon-schema.sql | tar -x -C .migration-baseline
+            createdb oih_upgrade
+            export PGDATABASE=oih_upgrade
+            psql -v ON_ERROR_STOP=1 -f .migration-baseline/db/neon-schema.sql
+            psql -v ON_ERROR_STOP=1 -f db/migrations/014-authenticated-tenant-scope.sql
+            psql -v ON_ERROR_STOP=1 -f db/tests/tenant-isolation.sql
+
+workflows:
+  validate-repository:
+    jobs:
+      - validate
+      - semantic-pilot:
+          requires:
+            - validate
+      - validate-sql:
+          requires:
+            - validate

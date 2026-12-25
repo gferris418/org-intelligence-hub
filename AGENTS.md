@@ -56,9 +56,9 @@ Never commit, paste, or log raw secrets (passwords, tokens, API keys, connection
 
 - After the initial bootstrap, **never push directly to `main`**. Create a branch and open a pull request for every change.
 - Branch names: `feat/`, `policy/`, `registry/`, `ops/` (see `CONTRIBUTING.md`).
-- Fill in `.github/pull_request_template.md`. `Validate repository` CI must pass.
+- Fill in `.github/pull_request_template.md`. CircleCI `validate-repository` CI must pass.
 - Files listed in `.github/CODEOWNERS` require owner review.
-- This private repository is on GitHub Free, so GitHub does not enforce branch protection or blocking CODEOWNERS checks. Follow the branch + PR rule as policy, and make sure `Validate repository` CI passes. See `CONTRIBUTING.md`.
+- This private repository is on GitHub Free, so GitHub does not enforce branch protection or blocking CODEOWNERS checks. Follow the branch + PR rule as policy, and make sure CircleCI `validate-repository` CI passes. See `CONTRIBUTING.md`.
 
 ## 7. Handoff
 

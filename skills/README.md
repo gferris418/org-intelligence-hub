@@ -11,7 +11,7 @@ Skills are small, reusable, step-by-step procedures that let any assistant do a 
 - Optional frontmatter, kept under `metadata`: `version`, `lifecycle_stage`, `type`.
 - Optional supporting files (scripts, references) may live in the same folder.
 - No flat `skills/*.md` files other than this `README.md`.
-- CI (`.github/workflows/validate.yml`) checks these rules.
+- CI (`.circleci/config.yml`) checks these rules.
 
 Example:
 

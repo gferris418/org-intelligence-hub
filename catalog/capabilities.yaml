@@ -536,12 +536,12 @@ components:
   name: GitHub
   kind: platform
   status: connected
-  summary: Hosts this private policy and context hub, its version history, pull requests, and GitHub Actions (Validate repository
-    CI; scheduled batches possible).
+  summary: Hosts this private policy and context hub, its version history, pull requests, and GitHub Actions (manual Validate repository
+    fallback; scheduled batches possible). Routine validation runs on CircleCI.
   capabilities:
   - Store and version Markdown, YAML, JSON, and SQL
   - Branch and pull request review workflow
-  - Run CI validation on push and pull request
+  - Manual GitHub Actions validation fallback
   - Scheduled workflows for overnight batches
   - Hold credentials as GitHub Secrets
   limitations:
@@ -903,7 +903,7 @@ components:
   name: Repository validator
   kind: tool
   status: active
-  summary: scripts/validate.py runs the repository's deterministic checks locally and in GitHub Actions (Validate repository).
+  summary: scripts/validate.py runs the repository's deterministic checks locally and in CircleCI (validate-repository).
   capabilities:
   - Check YAML/JSON syntax and JSON Schemas
   - Check canonical IDs, registries, taxonomy, and relations

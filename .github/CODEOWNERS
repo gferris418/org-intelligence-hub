@@ -5,7 +5,7 @@
 # branch protection or blocking CODEOWNERS reviews on private repositories on
 # this plan (that requires GitHub Pro or a paid organization). CODEOWNERS here
 # records the intended reviewer; enforcement is by policy (branch + PR workflow)
-# plus the Validate repository CI check. See CONTRIBUTING.md.
+# plus the CircleCI validate-repository CI check. See CONTRIBUTING.md.
 
 /AGENTS.md                  @gferris418
 /policies/                  @gferris418
@@ -13,3 +13,4 @@
 /db/                        @gferris418
 /schemas/                   @gferris418
 /.github/                   @gferris418
+/.circleci/                 @gferris418

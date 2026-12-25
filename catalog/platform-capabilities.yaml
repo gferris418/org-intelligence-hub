@@ -77,7 +77,7 @@ platforms:
       - "Codespaces usage regularly reaches 120 core hours or 15 GB-month in a month"
       - "Secret scanning alerts are needed for the private repository"
     agent_guidance:
-      - "Use GitHub Actions for CI (Validate repository) and scheduled batches; keep workflows short and delete old artifacts to stay within included compute and 500 MB storage."
+      - "Use CircleCI for routine CI (validate-repository). Keep GitHub Actions for manual Validate repository dispatch, scheduled batches, and the Neon connectivity check; keep workflows short and delete old artifacts to stay within included compute and 500 MB storage."
       - "Use Codespaces for browser-based development and testing within the monthly free quota; stop idle codespaces."
       - "Use a GitHub App with the minimum fine-grained permissions when an automation needs scoped repository access, instead of broad personal tokens."
       - "Do not assume branch protection, rulesets, or required CODEOWNERS review are enforced on this private repository; follow the branch + PR policy."
@@ -104,6 +104,41 @@ platforms:
       - "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
       - "https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/use-the-github-mcp-server"
       - "https://blog.github.com/changelog/2026-07-30-github-models-is-now-retired/"
+
+  - id: PLAT-CIRCLECI
+    name: CircleCI
+    current_tier: "Free plan for private repositories"
+    status: active
+    free_or_current_capabilities:
+      - feature: Private-repository credits
+        limit: "30,000 credits per month for personal (non-open-source) usage; unused Free credits expire and do not roll over. When credits reach 0, private builds are blocked until the next monthly refill"
+      - feature: Build minutes
+        limit: "Pricing page lists up to 6,000 build minutes on the Free plan when using a small Docker resource class"
+      - feature: Users and concurrency
+        limit: "Up to 5 active users per month; 30x concurrency on Free"
+      - feature: Execution environments
+        limit: "Docker, Windows, Linux, Arm, macOS, and self-hosted runners"
+      - feature: Network and storage
+        limit: "1 GB network transfer and 2 GB-months storage included on Free; usage beyond those allotments draws from monthly credits"
+    paid_tier_unlocks:
+      - tier: Performance
+        features:
+          - "Starts at $15/month with 30,000 included credits plus 30,000 free credits/month"
+          - "Larger resources, 80x concurrency, and optional 8x5 support"
+    upgrade_triggers:
+      - "Routine validate-repository jobs regularly exhaust the 30,000 monthly Free credits"
+      - "A required job needs a larger resource class, higher concurrency, or more than 5 active users"
+    agent_guidance:
+      - "Use CircleCI for routine repository validation on pushes and pull requests."
+      - "Keep jobs on the small Docker resource class unless a job demonstrably needs more CPU or RAM."
+      - "Do not assume the CircleCI project is already followed; pipelines run only after the owner connects this private repository."
+      - "Keep GitHub Actions for manual Validate repository dispatch, the Neon connectivity check, and scheduled batches."
+    verified_at: "2026-12-25"
+    source_url:
+      - "https://circleci.com/pricing/"
+      - "https://circleci.com/docs/guides/plans-pricing/plan-overview/"
+      - "https://circleci.com/docs/guides/plans-pricing/credits/"
+      - "https://support.circleci.com/hc/en-us/articles/15091242-How-does-CircleCI-charge-credits-for-Private-and-Public-Repositories"
 
   - id: PLAT-M365
     name: Microsoft 365 Business Basic

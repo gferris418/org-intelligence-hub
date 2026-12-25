@@ -1,6 +1,6 @@
 # JSON Schemas
 
-Formal schemas used by `.github/workflows/validate.yml` through `scripts/validate.py` (and available to agents and tools) to check structured files deterministically.
+Formal schemas used by CircleCI `.circleci/config.yml` through `scripts/validate.py` (and available to agents and tools) to check structured files deterministically.
 
 | Schema | Validates |
 |---|---|

@@ -13,7 +13,7 @@ For each substantial change, record intent, spec, plan, test/eval results, revie
 ## Incremental work packages
 | Package | Proposed implementation surface | Acceptance evidence |
 |---|---|---|
-| Supply chain | .github/workflows/validate.yml, requirements-dev.txt | Verified immutable action and image references, dependency hashes, redacted full-history scan; no paid tooling assumed |
+| Supply chain | .circleci/config.yml, .github/workflows/validate.yml, requirements-dev.txt | Verified immutable action and image references, dependency hashes, redacted full-history scan; no paid tooling assumed |
 | Sync and ingestion | runtime/ingestion, runtime/adapters | Synthetic source revisions, idempotent replay, checkpoint after success, retry and quarantine, confidentiality preservation |
 | Hybrid retrieval | runtime/retrieval | Section-aware chunks with document/page/version references; lexical and vector ranking with existing RRF; reject incompatible embeddings, stale policy and unauthorized content; abstain on no evidence |
 | Graph retrieval | runtime/retrieval | Canonical entity and edge resolution, bounded recursive SQL traversal, cycle handling, effective dates, evidence per edge; no unauthorized paths |
