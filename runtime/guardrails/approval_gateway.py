@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Fail-closed approval gateway for sensitive actions (PHA-58 / AUD-008).
 
-Converts policies/security-approvals.md into an execution-boundary check.
-Native platform login remains the access boundary; this module does not
-implement a custom identity system.
+Evaluates policies/security-approvals.md for simulation only. Caller-supplied
+approvals are not authenticated. Never use an allow result as live authorization;
+external execution requires a separate, trusted approval boundary.
 
 Stdlib only. Injectable clock, consumed-approval store, and audit log.
 """
@@ -329,7 +329,8 @@ class ApprovalGateway:
         self.clock = clock or SystemClock()
         self.consumed_store = consumed_store or MemoryConsumedStore()
         self.audit_log = audit_log or MemoryAuditLog()
-        self.executor = executor or (lambda _action: "executed")
+        if executor is not None:
+            raise GatewayError("external executors are disabled; simulation only")
 
     def verify(self, action: Mapping[str, Any], approval: Optional[Mapping[str, Any]] = None) -> Decision:
         return self._decide(action, approval, consume=False, execute=False)
@@ -440,9 +441,7 @@ class ApprovalGateway:
         for key in SCOPE_KEYS:
             action_value = action_scope.get(key)
             approval_value = approval.get(key)
-            if action_value and approval_value and action_value != approval_value:
-                return "SCOPE_MISMATCH"
-            if action_value and not approval_value:
+            if action_value != approval_value:
                 return "SCOPE_MISMATCH"
         return None
 
@@ -458,10 +457,7 @@ class ApprovalGateway:
     ) -> Decision:
         outcome = "denied"
         if allowed and execute:
-            try:
-                outcome = self.executor(action) or "executed"
-            except Exception:
-                outcome = "failed"
+            outcome = "simulated"
         elif allowed:
             outcome = "verified"
         approval = approval if isinstance(approval, Mapping) else {}
