@@ -167,7 +167,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Agriculture
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -188,7 +188,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Finance
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -209,7 +209,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Health and Family Welfare
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -230,7 +230,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Public Administration
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -251,7 +251,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Planning
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -272,7 +272,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Education
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -293,7 +293,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Power, Energy and Mineral Resources
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -314,7 +314,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Local Government, Rural Development and Co-operatives
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -335,7 +335,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Industries
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -356,7 +356,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Commerce
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -377,7 +377,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Foreign Affairs
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -398,7 +398,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Environment, Forest and Climate Change
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -419,7 +419,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Water Resources
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -440,7 +440,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Road Transport and Bridges
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -461,7 +461,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Railways
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -482,7 +482,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Posts, Telecommunications and Information Technology
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -503,7 +503,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Youth and Sports
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -524,7 +524,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Women and Children Affairs
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -545,7 +545,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Social Welfare
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -566,7 +566,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Liberation War Affairs
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -587,7 +587,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Law, Justice and Parliamentary Affairs
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -608,7 +608,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Land
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -629,7 +629,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Labour and Employment
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -650,7 +650,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Expatriates’ Welfare and Overseas Employment
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -671,7 +671,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Chittagong Hill Tracts Affairs
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -692,7 +692,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Primary and Mass Education
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -713,7 +713,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Information and Broadcasting
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -734,7 +734,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Cultural Affairs
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -755,7 +755,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Religious Affairs
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -776,7 +776,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Science and Technology
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -797,7 +797,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Fisheries and Livestock
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -818,7 +818,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Food
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -839,7 +839,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Disaster Management and Relief
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -860,7 +860,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Civil Aviation and Tourism
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -881,7 +881,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Textiles and Jute
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -902,7 +902,7 @@ buyers:
   parent: null
   aliases:
   - Ministry of Housing and Public Works
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
@@ -920,7 +920,7 @@ buyers:
   parent: ENT-BUY-BD-MOA
   aliases:
   - Department of Agricultural Extension
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
@@ -938,7 +938,7 @@ buyers:
   parent: ENT-BUY-BD-MOF
   aliases:
   - Finance Division
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
@@ -956,7 +956,7 @@ buyers:
   parent: ENT-BUY-BD-MOHFW
   aliases:
   - Directorate General of Health Services
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
@@ -974,7 +974,7 @@ buyers:
   parent: ENT-BUY-BD-MOPTIT
   aliases:
   - ICT Division
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
@@ -992,7 +992,7 @@ buyers:
   parent: ENT-BUY-BD-MOLGRDC
   aliases:
   - Local Government Engineering Department
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
@@ -1010,7 +1010,7 @@ buyers:
   parent: ENT-BUY-BD-MOHPW
   aliases:
   - Public Works Department
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
@@ -1028,7 +1028,7 @@ buyers:
   parent: ENT-BUY-BD-MORTB
   aliases:
   - Roads and Highways Department
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
@@ -1046,7 +1046,7 @@ buyers:
   parent: ENT-BUY-BD-MOWR
   aliases:
   - Bangladesh Water Development Board
-  status: proposed
+  status: candidate
   version: 1
   steward: owner
   source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)

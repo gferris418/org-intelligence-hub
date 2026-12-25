@@ -40,13 +40,14 @@ It does **not** currently implement automated technical column-level or pipeline
 | **Apache Atlas** | Hadoop-era metadata framework | Lineage for Hive/Spark/Trino | Poor fit for modern Postgres/Neon-centric stack. | Not recommended. |
 | Commercial (Collibra, Atlan, etc.) | Enterprise platforms | Full governance + lineage | Overkill for current single-owner free-tier model. | Not recommended. |
 
-### 2026 landscape notes
+### 2026 capability review (official documentation checked 2026-12-25)
 
-- OpenLineage remains the dominant open standard for runtime lineage events. Many production deployments now emit OpenLineage and consume into OpenMetadata or DataHub rather than (or in addition to) Marquez.
-- OpenMetadata continues to show strong momentum as a lighter-weight catalog alternative to DataHub, with a simpler stack (Postgres/MySQL + Elasticsearch/OpenSearch) and built-in quality and glossary features.
-- DataHub Core remains mature and widely adopted, especially where Kafka-based eventing and broad connector coverage are already in place.
-- Marquez stays the reference OpenLineage backend and is still suitable for lightweight validation, though its release cadence has been slower than the catalogs.
-- Static SQL parsers (e.g. SQLLineage) remain the lowest-cost option for one-off or CI-based analysis of Neon schemas and queries.
+- [OpenLineage / Marquez](https://openlineage.io/getting-started/): OpenLineage supplies an interoperable event model; Marquez is its reference implementation. A runtime lineage backend remains optional.
+- [OpenMetadata](https://docs.open-metadata.org/v2.1.x/how-to-guides/data-lineage/openlineage) documents HTTP event ingestion and pipeline connector support for OpenLineage. Consider only when catalog and quality needs justify operating a service.
+- [DataHub](https://docs.datahub.com/integrations) documents OpenLineage integration. Evaluate operational footprint and applicable edition before use.
+- [SQLLineage](https://sqllineage.readthedocs.io/en/latest/) provides local static SQL lineage analysis, including source/target tables and column lineage. Results can be incomplete where SQL or schema metadata is ambiguous; test on representative queries before relying on them.
+
+These are capability observations, not adoption rankings, measured cost benchmarks, or release-cadence comparisons. No candidate has been installed or tested in the hub. Prefer static analysis for a concrete one-off SQL lineage requirement; introduce event collection only when a real pipeline needs it.
 
 ## Suggested adoption path (if needed)
 

@@ -8098,6 +8098,486 @@
       ],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000883-TAX-GLB-TAXONOMY-DOMAINS-AGRICULTURE",
+      "locator": "record:registry/taxonomy.yaml#domains/agriculture",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:agriculture"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000884-TAX-GLB-TAXONOMY-DOMAINS-CULTURE",
+      "locator": "record:registry/taxonomy.yaml#domains/culture",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:culture"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000885-TAX-GLB-TAXONOMY-DOMAINS-DIPLOMACY",
+      "locator": "record:registry/taxonomy.yaml#domains/diplomacy",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:diplomacy"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000886-TAX-GLB-TAXONOMY-DOMAINS-EDUCATION",
+      "locator": "record:registry/taxonomy.yaml#domains/education",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:education"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000887-TAX-GLB-TAXONOMY-DOMAINS-EMERGENCY",
+      "locator": "record:registry/taxonomy.yaml#domains/emergency",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:emergency"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000888-TAX-GLB-TAXONOMY-DOMAINS-ENERGY",
+      "locator": "record:registry/taxonomy.yaml#domains/energy",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:energy"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000889-TAX-GLB-TAXONOMY-DOMAINS-ENVIRONMENT",
+      "locator": "record:registry/taxonomy.yaml#domains/environment",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:environment"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000890-TAX-GLB-TAXONOMY-DOMAINS-FINANCE",
+      "locator": "record:registry/taxonomy.yaml#domains/finance",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:finance"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000891-TAX-GLB-TAXONOMY-DOMAINS-GOVERNMENT",
+      "locator": "record:registry/taxonomy.yaml#domains/government",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:government"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000892-TAX-GLB-TAXONOMY-DOMAINS-HEALTH",
+      "locator": "record:registry/taxonomy.yaml#domains/health",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:health"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000893-TAX-GLB-TAXONOMY-DOMAINS-INDUSTRY",
+      "locator": "record:registry/taxonomy.yaml#domains/industry",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:industry"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000894-TAX-GLB-TAXONOMY-DOMAINS-INFRASTRUCTURE",
+      "locator": "record:registry/taxonomy.yaml#domains/infrastructure",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:infrastructure"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000895-TAX-GLB-TAXONOMY-DOMAINS-LABOUR",
+      "locator": "record:registry/taxonomy.yaml#domains/labour",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:labour"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000896-TAX-GLB-TAXONOMY-DOMAINS-MEDIA",
+      "locator": "record:registry/taxonomy.yaml#domains/media",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:media"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000897-TAX-GLB-TAXONOMY-DOMAINS-SCIENCE",
+      "locator": "record:registry/taxonomy.yaml#domains/science",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:science"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000898-TAX-GLB-TAXONOMY-DOMAINS-SOCIAL",
+      "locator": "record:registry/taxonomy.yaml#domains/social",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:social"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000899-TAX-GLB-TAXONOMY-DOMAINS-TECHNOLOGY",
+      "locator": "record:registry/taxonomy.yaml#domains/technology",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:technology"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000900-TAX-GLB-TAXONOMY-DOMAINS-TRADE",
+      "locator": "record:registry/taxonomy.yaml#domains/trade",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:trade"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000901-TAX-GLB-TAXONOMY-DOMAINS-TRANSPORT",
+      "locator": "record:registry/taxonomy.yaml#domains/transport",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:domains:transport"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000902-TAX-GLB-TAXONOMY-SECTORS-AGRICULTURE",
+      "locator": "record:registry/taxonomy.yaml#sectors/agriculture",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:agriculture"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000903-TAX-GLB-TAXONOMY-SECTORS-COMMERCE",
+      "locator": "record:registry/taxonomy.yaml#sectors/commerce",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:commerce"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000904-TAX-GLB-TAXONOMY-SECTORS-CULTURE",
+      "locator": "record:registry/taxonomy.yaml#sectors/culture",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:culture"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000905-TAX-GLB-TAXONOMY-SECTORS-DISASTER",
+      "locator": "record:registry/taxonomy.yaml#sectors/disaster",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:disaster"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000906-TAX-GLB-TAXONOMY-SECTORS-EDUCATION",
+      "locator": "record:registry/taxonomy.yaml#sectors/education",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:education"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000907-TAX-GLB-TAXONOMY-SECTORS-ENERGY",
+      "locator": "record:registry/taxonomy.yaml#sectors/energy",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:energy"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000908-TAX-GLB-TAXONOMY-SECTORS-ENVIRONMENT",
+      "locator": "record:registry/taxonomy.yaml#sectors/environment",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:environment"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000909-TAX-GLB-TAXONOMY-SECTORS-FINANCE",
+      "locator": "record:registry/taxonomy.yaml#sectors/finance",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:finance"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000910-TAX-GLB-TAXONOMY-SECTORS-FOOD",
+      "locator": "record:registry/taxonomy.yaml#sectors/food",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:food"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000911-TAX-GLB-TAXONOMY-SECTORS-FOREIGN-AFFAIRS",
+      "locator": "record:registry/taxonomy.yaml#sectors/foreign-affairs",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:foreign-affairs"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000912-TAX-GLB-TAXONOMY-SECTORS-HEALTH",
+      "locator": "record:registry/taxonomy.yaml#sectors/health",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:health"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000913-TAX-GLB-TAXONOMY-SECTORS-ICT",
+      "locator": "record:registry/taxonomy.yaml#sectors/ict",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:ict"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000914-TAX-GLB-TAXONOMY-SECTORS-INDUSTRY",
+      "locator": "record:registry/taxonomy.yaml#sectors/industry",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:industry"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000915-TAX-GLB-TAXONOMY-SECTORS-INFRASTRUCTURE",
+      "locator": "record:registry/taxonomy.yaml#sectors/infrastructure",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:infrastructure"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000916-TAX-GLB-TAXONOMY-SECTORS-JUSTICE",
+      "locator": "record:registry/taxonomy.yaml#sectors/justice",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:justice"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000917-TAX-GLB-TAXONOMY-SECTORS-LABOUR",
+      "locator": "record:registry/taxonomy.yaml#sectors/labour",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:labour"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000918-TAX-GLB-TAXONOMY-SECTORS-LAND",
+      "locator": "record:registry/taxonomy.yaml#sectors/land",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:land"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000919-TAX-GLB-TAXONOMY-SECTORS-LOCAL-GOVERNMENT",
+      "locator": "record:registry/taxonomy.yaml#sectors/local-government",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:local-government"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000920-TAX-GLB-TAXONOMY-SECTORS-MEDIA",
+      "locator": "record:registry/taxonomy.yaml#sectors/media",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:media"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000921-TAX-GLB-TAXONOMY-SECTORS-PLANNING",
+      "locator": "record:registry/taxonomy.yaml#sectors/planning",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:planning"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000922-TAX-GLB-TAXONOMY-SECTORS-PUBLIC-ADMINISTRATION",
+      "locator": "record:registry/taxonomy.yaml#sectors/public-administration",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:public-administration"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000923-TAX-GLB-TAXONOMY-SECTORS-REGIONAL",
+      "locator": "record:registry/taxonomy.yaml#sectors/regional",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:regional"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000924-TAX-GLB-TAXONOMY-SECTORS-RELIGIOUS",
+      "locator": "record:registry/taxonomy.yaml#sectors/religious",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:religious"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000925-TAX-GLB-TAXONOMY-SECTORS-SCIENCE",
+      "locator": "record:registry/taxonomy.yaml#sectors/science",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:science"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000926-TAX-GLB-TAXONOMY-SECTORS-SOCIAL",
+      "locator": "record:registry/taxonomy.yaml#sectors/social",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:social"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000927-TAX-GLB-TAXONOMY-SECTORS-TOURISM",
+      "locator": "record:registry/taxonomy.yaml#sectors/tourism",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:tourism"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000928-TAX-GLB-TAXONOMY-SECTORS-TRANSPORT",
+      "locator": "record:registry/taxonomy.yaml#sectors/transport",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:transport"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000929-TAX-GLB-TAXONOMY-SECTORS-WATER",
+      "locator": "record:registry/taxonomy.yaml#sectors/water",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:water"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000930-TAX-GLB-TAXONOMY-SECTORS-YOUTH-SPORTS",
+      "locator": "record:registry/taxonomy.yaml#sectors/youth-sports",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:youth-sports"
+      ],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }
