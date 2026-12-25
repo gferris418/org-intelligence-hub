@@ -45,7 +45,7 @@ jobs:
               echo true
             fi
           }
-          echo "sql_changed=$(changed db/ .github/workflows/validate.yml .circleci/config.yml)" >> "$GITHUB_OUTPUT"
+          echo "sql_changed=$(changed db/ scripts/party_context.py catalog/contextual-parties.json catalog/capabilities.yaml registry/companies.yaml registry/buyers.yaml registry/suppliers.yaml registry/people.yaml registry/party-roles.yaml registry/identifiers.json .github/workflows/validate.yml .circleci/config.yml)" >> "$GITHUB_OUTPUT"
           echo "semantic_changed=$(changed scripts/semantic_pilot.py scripts/test_semantic_pilot.py scripts/validate_ids.py scripts/test_identifiers.py schemas/identifier.schema.json requirements-dev.txt requirements-dev.in requirements-semantic.txt requirements-semantic.in .github/workflows/validate.yml .circleci/config.yml)" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python
@@ -240,6 +240,18 @@ jobs:
           test "$(psql -Atc "SELECT count(*) FROM public.own_companies WHERE id='OWN-BD-CTX-UPGRADE'")" = "1"
           test "$(psql -Atc "SELECT count(*) FROM oih_context.nodes WHERE uid='OIH-9899999999-ORG-GLB-REPLAY'")" = "1"
           psql -v ON_ERROR_STOP=1 -f db/tests/contextual-parties.sql
+
+      - name: Rehearse actual Git contextual candidate plan
+        run: |
+          set -euo pipefail
+          python -m pip install --require-hashes -r requirements-dev.txt
+          createdb oih_context_rehearsal
+          export PGDATABASE=oih_context_rehearsal
+          psql -X -v ON_ERROR_STOP=1 -f db/neon-schema.sql
+          psql -X -v ON_ERROR_STOP=1 -f db/migrations/016-contextual-parties.sql
+          plan="$(python scripts/party_context.py --migration-plan)"
+          psql -X -v ON_ERROR_STOP=1 --set=plan="$plan" -f db/tests/contextual-materialization.sql
+          unset plan
 
       - name: Check out immutable v13 baseline
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

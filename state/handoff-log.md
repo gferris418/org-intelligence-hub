@@ -474,3 +474,5 @@ Format:
 - PHA-88: stacked on PHA-87; tests-first commit 3156fab validate-sql failed. Added isolated migration 016, scoped SQL query, typed/immutable identity and role records, legacy alias reference view, disposable preservation/idempotency tests, and additive SQL identity discovery. All earlier UIDs unchanged; proposed 976 total. Implementation CI pending. No production writes, new platform, or live permissions. PHA-89 handles reviewed source mapping and cutover rehearsal.
 
 - PHA-90: added read-only migration planner and regression tests; exact UID/locator matching, dependency ordering, role/revision preservation, review queues and digest. No changes to the ledger or live database. Full CI pending.
+
+- PHA-91: add disposable actual Git plan materialization and typed parity/rollback checks. One additive test-file UID, 977 total proposed; no live change. CI pending.

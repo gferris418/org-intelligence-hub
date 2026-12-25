@@ -263,7 +263,7 @@ jobs:
             if [ -z "${OIH_BASE_REF:-}" ]; then
               echo "export RUN_SQL=true" >> "$BASH_ENV"
               echo "No valid base ref; running SQL validation"
-            elif git diff --quiet "$OIH_BASE_REF" HEAD -- db/ .github/workflows/validate.yml .circleci/config.yml; then
+            elif git diff --quiet "$OIH_BASE_REF" HEAD -- db/ scripts/party_context.py catalog/contextual-parties.json catalog/capabilities.yaml registry/companies.yaml registry/buyers.yaml registry/suppliers.yaml registry/people.yaml registry/party-roles.yaml registry/identifiers.json .github/workflows/validate.yml .circleci/config.yml; then
               echo "export RUN_SQL=false" >> "$BASH_ENV"
               echo "SQL-relevant files unchanged; skipping SQL validation"
             else
@@ -342,6 +342,19 @@ jobs:
             test "$(psql -Atc "SELECT count(*) FROM public.own_companies WHERE id='OWN-BD-CTX-UPGRADE'")" = "1"
             test "$(psql -Atc "SELECT count(*) FROM oih_context.nodes WHERE uid='OIH-9899999999-ORG-GLB-REPLAY'")" = "1"
             psql -v ON_ERROR_STOP=1 -f db/tests/contextual-parties.sql
+      - run:
+          name: Rehearse actual Git contextual candidate plan
+          command: |
+            set -euo pipefail
+            if [ "${RUN_SQL:-true}" != "true" ]; then exit 0; fi
+            python -m pip install --require-hashes -r requirements-dev.txt
+            createdb oih_context_rehearsal
+            export PGDATABASE=oih_context_rehearsal
+            psql -X -v ON_ERROR_STOP=1 -f db/neon-schema.sql
+            psql -X -v ON_ERROR_STOP=1 -f db/migrations/016-contextual-parties.sql
+            plan="$(python scripts/party_context.py --migration-plan)"
+            psql -X -v ON_ERROR_STOP=1 --set=plan="$plan" -f db/tests/contextual-materialization.sql
+            unset plan
       - run:
           name: Exercise v13 upgrade migration and recheck isolation
           command: |

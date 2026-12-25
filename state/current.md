@@ -99,3 +99,7 @@ PHA-87 PR #72 six CircleCI checks passed; owner merge pending. PHA-88 stacked br
 ## PHA-90 — source reconciliation plan proposal
 
 PHA-87 and PHA-88 PRs #72/#73 all six checks passed. PHA-90 adds deterministic source/UID reconciliation and ordered candidate records, review queues and aggregate digest, wired to CI. No new IDs/files, factual role inference, SQL execution or live changes. Tests-first commit 9632844; implementation CI pending. PHA-89 remains open for disposable actual-source materialization and owner-approved cutover.
+
+## PHA-91 — actual-source-shaped materialization proposal
+
+PR #74 six CI checks passed; 82 candidate nodes from 52 legacy organization records, 3 agent definitions and 27 role/function concepts, 82 exact aliases; no actual assignments. Added local disposable SQL materialization, typed row parity and rollback verification to existing CI; one additional test-file UID (977 proposed). Full CI pending. Production v15 unchanged. No live role inference, grant or new service. PHA-89 actual-source review and cutover remain open.
