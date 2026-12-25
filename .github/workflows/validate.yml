@@ -46,7 +46,7 @@ jobs:
             fi
           }
           echo "sql_changed=$(changed db/ .github/workflows/validate.yml .circleci/config.yml)" >> "$GITHUB_OUTPUT"
-          echo "semantic_changed=$(changed scripts/semantic_pilot.py scripts/test_semantic_pilot.py scripts/validate_ids.py scripts/test_identifiers.py schemas/identifier.schema.json requirements-dev.txt .github/workflows/validate.yml .circleci/config.yml)" >> "$GITHUB_OUTPUT"
+          echo "semantic_changed=$(changed scripts/semantic_pilot.py scripts/test_semantic_pilot.py scripts/validate_ids.py scripts/test_identifiers.py schemas/identifier.schema.json requirements-dev.txt requirements-dev.in requirements-semantic.txt requirements-semantic.in .github/workflows/validate.yml .circleci/config.yml)" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -56,7 +56,7 @@ jobs:
       - name: Install validators
         run: |
           printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | python -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
-          python -m pip install -r requirements-dev.txt
+          python -m pip install --require-hashes -r requirements-dev.txt
 
       - name: Run validation checks
         run: python scripts/validate.py
@@ -94,7 +94,7 @@ jobs:
         run: |
           python -m venv /tmp/oih-semantic-pilot
           printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | /tmp/oih-semantic-pilot/bin/python -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
-          /tmp/oih-semantic-pilot/bin/python -m pip install -r requirements-dev.txt linkml==1.12.2 pyshacl==0.40.2 sphinx==9.2.0 docutils==0.23.2
+          /tmp/oih-semantic-pilot/bin/python -m pip install --require-hashes -r requirements-semantic.txt
           /tmp/oih-semantic-pilot/bin/python -m pip check
 
       - name: Run semantic compatibility pilot
@@ -132,9 +132,9 @@ jobs:
           target="$RUNNER_TEMP/oih-audit-target/bin/python"
           printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | "$target" -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
           if [ "$AUDIT_SCOPE" = semantic ]; then
-            "$target" -m pip install -r requirements-dev.txt linkml==1.12.2 pyshacl==0.40.2 sphinx==9.2.0 docutils==0.23.2
+            "$target" -m pip install --require-hashes -r requirements-semantic.txt
           else
-            "$target" -m pip install -r requirements-dev.txt
+            "$target" -m pip install --require-hashes -r requirements-dev.txt
           fi
           "$target" -m pip check
           mkdir -p "$RUNNER_TEMP/oih-audit-evidence"
@@ -147,7 +147,7 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/oih-audit-tool"
           printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | "$RUNNER_TEMP/oih-audit-tool/bin/python" -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
-          "$RUNNER_TEMP/oih-audit-tool/bin/python" -m pip install pip-audit==2.10.1
+          "$RUNNER_TEMP/oih-audit-tool/bin/python" -m pip install --require-hashes -r requirements-audit.txt
           "$RUNNER_TEMP/oih-audit-tool/bin/python" -m pip check
 
       - name: Audit installed packages and produce CycloneDX inventory
@@ -183,7 +183,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: pgvector/pgvector:pg17
+        image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres

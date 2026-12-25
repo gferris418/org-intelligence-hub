@@ -1,0 +1,4 @@
+# Direct development and CI dependencies. Compile with hashes into requirements-dev.txt.
+pyyaml==6.0.5
+jsonschema==4.26.0
+rdflib==7.6.0

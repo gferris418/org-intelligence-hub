@@ -84,7 +84,7 @@ Run in an isolated venv with the exact versions from the semantic-pilot CI job:
 
 ```sh
 python -m venv /tmp/oih-semantic-pilot
-/tmp/oih-semantic-pilot/bin/python -m pip install -r requirements-dev.txt linkml==1.12.2 pyshacl==0.40.2
+/tmp/oih-semantic-pilot/bin/python -m pip install --require-hashes -r requirements-semantic.txt
 /tmp/oih-semantic-pilot/bin/python -m pip check
 /tmp/oih-semantic-pilot/bin/python -m unittest -v scripts/test_semantic_pilot.py
 ```

@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 03:54 UTC / 2026-12-25 09:54 UTC+6
-Updated by: Grok (Step 1 cleanup and PHA-52 / AUD002 compatibility review)
+Last updated: 2026-12-25 04:10 UTC / 2026-12-25 10:10 UTC+6
+Updated by: Grok (SECURITY.md, PHA-61 / AUD011, PHA-62 / AUD012)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -18,17 +18,18 @@ PHA-56 / AUD006: repository evidence and live platform state are recorded separa
 - Frameworks: `frameworks/` (ecosystem-only context, intake, retrieval, analysis, output contracts; on-demand platform assessment).
 - Policies: `policies/`. Registry: `registry/`. Registers: `registers/` (including `registers/forecasts/`, the Git home for `FCST-*`).
 - Database: `db/neon-schema.sql`, `db/README.md`, `db/security-remediation.md`.
+- Security reporting: `SECURITY.md`.
 - Source-of-truth authority: `catalog/storage-routing.yaml` (`source_of_truth`) and `frameworks/context-and-memory.md` section 5.
 
 ## Repository evidence
 
-Source: `main` @ `ab3c3f1` (merge of PR #56), recorded 2026-12-25 03:54 UTC / 09:54 UTC+6.
+Source: `main` @ `1999cf9` (merge of PR #57), recorded 2026-12-25 04:10 UTC / 10:10 UTC+6.
 
 - `db/neon-schema.sql` defines schema v15. Existing v13 databases upgrade with `db/migrations/014-authenticated-tenant-scope.sql`.
-- CircleCI native `validate-repository` workflow (`validate`, `validate-sql`, `semantic-pilot`) passed on `main` (`ab3c3f1`, PR #56). GitHub check: CircleCI workflow `30c6dac3-6fca-48bf-aa4d-02a98c22c801`, completed 2026-12-25 03:31:42 UTC / 09:31:42 UTC+6.
 - Canonical own companies in `registry/companies.yaml`: `OWN-BD-ACCESS-ASIA`, `OWN-AE-ACCESS-ASIA-MENA`.
 - Git remains the source of truth for policies, registries, and registers. Git-to-Neon sync is not configured.
 - PHA-52 repository review is recorded in `db/security-remediation.md`. Schema v15 tenant restrictions were left unchanged.
+- This branch replaces the placeholder `SECURITY.md` and implements PHA-61 / AUD011 and PHA-62 / AUD012. Those controls are proposed on the pull request and are not yet on `main`.
 
 ## Live platform state
 
@@ -76,16 +77,18 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 - Render registered as a free-tier standby runtime (PR #53).
 - State and CI cleanup merged (PR #54). Routine validation moved to CircleCI (PR #55, `711369f`).
 - PHA-56 / AUD006 documentation reconciliation and verified Neon v15 cutover record merged (PR #56, `ab3c3f1`).
+- Step 1 cleanup and PHA-52 / AUD002 tenant-restriction review merged (PR #57, `1999cf9`).
 - Earlier changes (PRs #1–#25) are recorded in `state/handoff-log.md`.
 
 ## Active work
 
-- PRs #1–#56 are merged into main (tip `ab3c3f1`, merge of PR #56).
-- CircleCI native `validate-repository` is running on this private repository. Post-merge `main` workflow on `ab3c3f1` passed `validate`, `validate-sql`, and `semantic-pilot`.
+- PRs #1–#57 are merged into main (tip `1999cf9`, merge of PR #57).
+- CircleCI native `validate-repository` is the routine check on this private repository.
+- This branch proposes a real `SECURITY.md`, PHA-61 full-history Gitleaks scanning, and PHA-62 hash-pinned dependencies, digest-pinned CircleCI images, and automatic `pip-audit` with CycloneDX SBOM generation.
 - PHA-69 / PHA-70: production Neon is live at schema v15, with `oih_owner` registered and the two-company seed applied. Rehearsal branches and snapshot `snap-blue-hat-bix95ttn` remain pending owner cleanup decision.
 - PHA-56 / AUD006: this snapshot records repository evidence and live platform state separately.
-- PHA-52 / AUD-002: compatibility review found no redundant tenant restriction that can be removed without changing v15 behavior. Evidence is in `db/security-remediation.md`; disposable SQL tests cover the remaining tables and views. Owner merge is still required.
-- PHA-71–#78: permanent UID ledger is in place (771 UIDs after the CircleCI file, folder, and platform allocations). Semantic compatibility pilots and dependency audit landed in PRs #43–#49.
+- PHA-52 / AUD-002: compatibility review found no redundant tenant restriction that can be removed without changing v15 behavior. Evidence is in `db/security-remediation.md`.
+- PHA-71–#78: permanent UID ledger is in place. Semantic compatibility pilots and dependency audit landed in PRs #43–#49.
 - PHA-79 / PHA-80: enterprise standards reference matrix and proposed catalogue merged in PRs #50–#51. Standards are not activated.
 - PHA-82: free-first CI scoping merged in PR #52.
 - PHA-83: Render standby registration merged in PR #53. No Render resource was provisioned.
