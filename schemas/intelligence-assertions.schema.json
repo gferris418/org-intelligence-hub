@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical public-source intelligence assertions and revision register",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^SRC-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "source_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "date_kind": {
+            "enum": [
+              "published",
+              "updated",
+              "enacted",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "title",
+          "publisher",
+          "source_date",
+          "date_kind"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AST-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+          },
+          "subject_uid": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "predicate": {
+            "enum": [
+              "sector_participation",
+              "government_mandate",
+              "professional_function",
+              "appointment"
+            ]
+          },
+          "object_uid": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "qualifiers": {
+            "type": "object"
+          },
+          "jurisdiction_ref": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          }
+        },
+        "required": [
+          "id",
+          "subject_uid",
+          "predicate",
+          "object_uid",
+          "qualifiers",
+          "jurisdiction_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ARV-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+          },
+          "assertion_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "revision_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "end_state": {
+            "enum": [
+              "unknown",
+              "ongoing",
+              "ended"
+            ]
+          },
+          "ongoing_checked_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "recorded_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "confirmed",
+              "conflicting",
+              "retracted"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "captured_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "provenance_tier": {
+                  "enum": [
+                    "verified",
+                    "reported",
+                    "inferred"
+                  ]
+                }
+              },
+              "required": [
+                "source_ref",
+                "captured_at",
+                "provenance_tier"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "assertion_id",
+          "revision_no",
+          "valid_from",
+          "valid_to",
+          "end_state",
+          "recorded_at",
+          "status",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "sources",
+    "assertions",
+    "revisions"
+  ],
+  "additionalProperties": false
+}
