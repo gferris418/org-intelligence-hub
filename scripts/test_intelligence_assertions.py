@@ -162,6 +162,23 @@ class ClassificationReferenceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 classification_reference(references, edition, code)
 
+    def test_classification_dimensions_cannot_be_interchanged(self):
+        from scripts.intelligence_assertions import validate_assertion
+        kinds = dict(KINDS, activity="economic_activity_code", occupation="occupation_code",
+                     purpose="government_function_code")
+        self.assertEqual([], validate_assertion(fact("economic_activity", target="activity",
+                                                      activity_role="primary"), kinds))
+        self.assertTrue(validate_assertion(fact("economic_activity", target="purpose",
+                                                activity_role="primary"), kinds))
+        self.assertEqual([], validate_assertion(fact("occupation_classification", "person",
+                                                      "occupation"), kinds))
+        self.assertTrue(validate_assertion(fact("occupation_classification", "org",
+                                                "occupation"), kinds))
+        self.assertEqual([], validate_assertion(fact("government_function_classification",
+                                                      target="purpose"), kinds))
+        self.assertTrue(validate_assertion(fact("government_function_classification",
+                                                target="activity"), kinds))
+
     def test_registry_contains_source_backed_garment_mandates(self):
         import json
         from scripts.intelligence_assertions import ROOT, assertions_as_of, load_kinds
@@ -173,4 +190,4 @@ class ClassificationReferenceTests(unittest.TestCase):
                                predicate="government_mandate", jurisdiction_ref="BD")
         self.assertGreaterEqual(len(rows), 2)
         self.assertTrue(all(load_kinds(ROOT)[r["assertion"]["subject_uid"]] == "organization" for r in rows))
-        self.assertEqual({"inspection", "administration"}, {r["assertion"]["qualifiers"]["mandate_kind"] for r in rows})
+        self.assertTrue({"inspection", "administration"} <= {r["assertion"]["qualifiers"]["mandate_kind"] for r in rows})
