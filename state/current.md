@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-25 (Asia/Dhaka)
-Updated by: ChatGPT (PHA-100)
+Updated by: ChatGPT (PHA-99 / data collection priority)
 Paper definition version: v0.3
 
 This is the canonical current operational snapshot. Historical evidence lives in `state/handoff-log.md` and Git history; live task status lives in Linear. The repository revision below is an observed baseline, not a claim about the current HEAD of this file.
@@ -12,11 +12,11 @@ This is the canonical current operational snapshot. Historical evidence lives in
 
 ## Repository evidence
 
-Observed main baseline: `dec7e42f4a344f61604c3bad7eb413f7ffd1ccd4` (PR #83 merged). All six CircleCI contexts reported success: validate, validate-sql, semantic-pilot, ai-evals, dependency-audit and secret-scan. [Workflow evidence](https://app.circleci.com/workflow/5732c1e1-72d5-4833-a3a9-c477740f7788).
+Observed main baseline: `a6deaa61b5f68d1ac8d7753f7b998152819e1f9a` (PR #84 merged). All six CircleCI contexts reported success: validate, validate-sql, semantic-pilot, ai-evals, dependency-audit and secret-scan.
 
 - Git contains the role-neutral contextual catalogue, revision-aware role assignments, additive migration 016, deterministic source reconciliation and disposable materialization rehearsal (PRs #72–#75). Legacy identities and existing UIDs are preserved. Actual-source review and owner-approved production cutover remain separate.
 - The metadata application profile, ledger-linked intake checks and typed assertions for sector participation, government mandates and appointments are merged (PRs #76–#78). PHA-98 deterministic timestamp repair (PR #79) is merged.
-- The identifier ledger contains 989 entries at the observed baseline; `registry/identifiers.json` remains authoritative.
+- The identifier ledger contains 989 entries at the observed baseline; the PHA-99 proposal adds 17 entries (three neutral organizations, one function, four source records, three assertions, three revisions and three file/schema allocations), preserving every prior allocation. `registry/identifiers.json` remains authoritative.
 - PR #80 restricts the approval gateway to simulation, rejects asymmetric scope and external executors, and labels simulated outcomes. Caller-supplied approvals are not authenticated. No live execution authorization follows from an allow result.
 - Deterministic AI replay is implemented in CI; live-model evidence is not implied by an offline pass.
 
@@ -48,12 +48,11 @@ A further read-only query confirmed two own-company rows, 7,727 classification r
 
 ## Active work and next steps
 
-- Urgent: PHA-100 — signed-receipt verifier and transactional audit/replay prototype merged in PR #82. Bounded validity, explicit store initialization, audience binding and key rotation/revocation merged in PR #83. Disposable recovery tests and operator acceptance checklist proposed; actual owner key custody, native isolation, recovery acceptance and live authorization remain unverified. Keep external execution disabled.
-- Urgent: PHA-53 — verify enforceable branch protection or owner-controlled write credentials.
-- High: PHA-101 — canonical status and documentation reconciliation; review current issue and PR evidence in Linear.
-- High: PHA-102 — finish live catalog/access verification and record residual risks; no production synthetic writes.
-- High: PHA-103 — controlled live-model release evidence, with synthetic data and approved budget/provider.
-- PHA-86/89 — actual-source identity migration and owner-approved cutover; PHA-94/95/96/99 — assertion persistence, external reference validation, competency queries and pilot. Verify latest issue status in Linear rather than treating this work list as a status mirror.
+- Urgent: PHA-86/89 — canonical entity migration, reconciliation, source evidence and owner-approved production cutover.
+- Urgent: PHA-99 — public-source assertion persistence and edition-specific classification references. First data collection proposal adds three Bangladesh port authorities and their scoped legal mandates, four registered sources, versioned schema and a read-only query; Neon projection and classification code validation remain outstanding.
+- Urgent: PHA-95 — full temporal and evidence-grounded competency queries, including canonical post and appointment history; first assertion query proposed.
+- Urgent: PHA-96 — public-source Bangladesh maritime and garments intelligence pilot; first port authority batch proposed. Next extend to agency mandates, port positions and historical officeholders.
+- Deferred at owner direction: PHA-100/53/102/103 additional security and release-control work. Existing controls remain; focus on canonical data and knowledge collection. PHA-101 documentation reconciliation merged; inventory-drift improvements when relevant.
 - Continue PHA-81, PHA-63/PHA-65 and PHA-57 under existing security and source-of-truth rules.
 
 PHA-98: main and PR #80 report all six CI checks successful; the earlier failure is no longer active. Historical failure logs were not available. See Linear for task closure evidence.
