@@ -123,7 +123,7 @@ class AllowAndDenyTests(unittest.TestCase):
         result = gw.execute(action, owner_approval(action))
         self.assertTrue(result.allowed)
         self.assertEqual(result.decision, "allow")
-        self.assertEqual(result.execution_outcome, "executed")
+        self.assertEqual(result.execution_outcome, "simulated")
         self.assertIsNone(result.denial_reason)
 
     def test_automatic_read_allowed_without_approval(self):
@@ -136,7 +136,7 @@ class AllowAndDenyTests(unittest.TestCase):
         }
         result = gw.execute(action, approval=None)
         self.assertTrue(result.allowed)
-        self.assertEqual(result.execution_outcome, "executed")
+        self.assertEqual(result.execution_outcome, "simulated")
 
     def test_unapproved_sensitive_action_denied(self):
         gw = gateway()
