@@ -394,6 +394,13 @@
       "key": "id",
       "type": "REV",
       "alias": ""
+    },
+    {
+      "path": "catalog/classifications/reference-codes.json",
+      "collection": "codes",
+      "key": "id",
+      "type": "CLS",
+      "alias": "classification:reference:"
     }
   ],
   "component_equivalences": {
