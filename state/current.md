@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 05:09 UTC / 2026-12-25 11:09 UTC+6
-Updated by: Grok (Retrieval Protocol examination)
+Last updated: 2026-12-25 05:11 UTC / 2026-12-25 11:11 UTC+6
+Updated by: Grok (Neon hybrid search exploration)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -41,6 +41,7 @@ Source: `main` @ `1982085` (merge of PR #59), recorded 2026-12-25 04:35 UTC / 10
 - Git-to-Neon sync design approved by owner (2026-12-25). Dry-run is functional; production writes remain disabled pending an explicit DEC-*.
 - Portable Agent Runtime Kit (`frameworks/`) confirmed as implemented Markdown specifications with composition flow, five core frameworks, and four on-demand frameworks. Ecosystem-only / zero-vendor-memory invariant holds.
 - Retrieval Protocol (`frameworks/retrieval-protocol.md`) examined: fixed 5-step order (canonical lookup → repo knowledge → Neon hybrid + RRF → external gap → normalize/dedupe/grade). Embedding metadata discipline and provenance tiers (`verified`/`reported`/`inferred`) enforced. Complements agent-operations and information-science policies.
+- Neon hybrid search details (`db/README.md` section 8 + retrieval-protocol Step 3): GIN tsvector (simple config today), trigram, pgvector embeddings. RRF fusion (k=60) of separate FTS and vector lists. Language-aware FTS planned (english vs simple). Flat exact search up to ~20k rows; HNSW later. Embedding metadata discipline on entities/opportunities/intelligence_notes. Optional chunking deferred.
 
 ## Live platform state
 
