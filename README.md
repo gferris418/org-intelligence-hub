@@ -10,7 +10,7 @@ This repository is the **policy and context hub** for the AI Intelligence & Oppo
 
 The core is **multi-company, multi-country, multi-sector, and domain-neutral**. Country-, sector-, and domain-specific knowledge lives in pluggable packs under `knowledge/domains/`.
 
-Primary structured database: **Neon (Serverless Postgres + pgvector)**, chosen by the owner. Repository schema is v15 (`db/neon-schema.sql`) on `main` @ `621c7a1`. Live Neon production is independently verified at schema v15 on Postgres 17.12 as of 2026-12-25 03:54 UTC / 09:54 UTC+6. Keep those two records separate (PHA-56 / AUD006). See `db/README.md` and `db/neon-schema.sql`. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown/YAML/SQL.
+Primary structured database: **Neon (Serverless Postgres + pgvector)**, chosen by the owner. See `db/neon-schema.sql` and `db/README.md` for schema and migration details, and `state/current.md` for the separately observed repository and live deployment state (PHA-56 / AUD006). Storage routing lives in `catalog/storage-routing.yaml`; records use readable Markdown/YAML/JSON/SQL.
 
 ---
 
@@ -27,7 +27,7 @@ Any connected AI assistant starts a session by reading, in this order (or by fol
    - Data governance (on-demand): `policies/data-governance.md` — comprehensive DAMA-aligned operating model integrating authority, quality, lineage, security, and continuous improvement.
    - Workspace layout (on-demand): `policies/workspace-layout.md` — where Git/Obsidian/Graphify, SharePoint, Neon, and Linear files live, and the SharePoint folder blueprint.
    - Tool portability (on-demand): `policies/tool-portability.md` — ports-and-adapters design so any tool can be replaced; adapter switchboard `catalog/port-adapters.yaml`; swap procedure `skills/swap-tool/SKILL.md`.
-   - International classifications (on-demand): `catalog/classifications/standards-registry.yaml`, with ISIC Rev. 4 and WCO HS 2022 spines; full reference tables in Neon (`db/README.md`; tables introduced in schema v13, live production now schema v15).
+   - International classifications (on-demand): `catalog/classifications/standards-registry.yaml`, with ISIC Rev. 4 and WCO HS 2022 spines; full reference tables in Neon (`db/README.md`; tables introduced in schema v13; deployment evidence in `state/current.md`).
    - Human-AI orchestration (on-demand): `policies/human-ai-orchestration.md` — actor types, execution modes, and the Managing Director → AI-CEO → actor loop.
    - Personas index (on-demand): `personas/README.md`. Onboarding skill: `skills/onboard-employee/SKILL.md`. Workforce evaluation (on-demand): `frameworks/workforce-evaluation.md`.
 3. `policies/agent-operations.md` — model routing, context trimming, reranking, and output guardrails.
@@ -57,7 +57,7 @@ Before ending a session (or switching to another assistant):
 ## Core principles
 
 - **Policy hub, not execution monolith.** Rules live here; agents and automations execute them.
-- **Multi-dimensional and domain-neutral.** Every record carries `own_company_id`, `country_code`, `sector`, `domain`, and `industry` tags, so the same core works for multiple operating companies, countries, sectors, domains, and industries.
+- **Multi-dimensional and domain-neutral.** Use `own_company_id`, `country_code`, `sector`, `domain`, and `industry` dimensions where applicable under the record schema and metadata application profile (`policies/information-science.md` section 23); preserve unknowns, evidence and context without inventing tags, so the same core works for multiple operating companies, countries, sectors, domains, and industries.
 - **Modular.** Knowledge is organized as pluggable domain packs; skills are small and grouped by lifecycle stage.
 - **Hybrid and interoperable.** Cloud, Microsoft 365, and local storage coexist; plain Markdown, YAML, JSON, and SQL keep the hub usable by any assistant or tool.
 - **Self-contained agent enablement.** `knowledge/`, `skills/`, `policies/`, and `registry/` give agents the domain knowledge and procedures they need so they do not drift or rely on model memory.
@@ -158,7 +158,7 @@ org-intelligence-hub/
 ├── schemas/                      # JSON Schemas for registry files (incl. person, party-role, taxonomy), decision records, and approval gateway records
 ├── runtime/
 │   ├── guardrails/
-│   │   └── approval_gateway.py   # Fail-closed approval gateway (PHA-58 / AUD-008)
+│   │   └── approval_gateway.py   # Simulation-only approval gateway (PHA-58 / PHA-100)
 │   └── evals/                    # Deterministic evaluation replay (PHA-59 / AUD-009)
 ├── db/
 │   ├── README.md                 # Neon provisioning and usage guidelines
@@ -214,8 +214,4 @@ Country- and domain-specific scope lives in `knowledge/domains/`, indexed in `kn
 
 ## Status
 
-As of Dec 25, 2026: PRs #1–#59 are merged into `main` (`1982085`). Repository schema v15 is on `main`. Live Neon production is independently verified at schema v15, with `oih_owner` registered and the two own-company rows seeded (`status='unknown'`). Security reporting is in `SECURITY.md`. CircleCI runs a full-history Gitleaks scan, hash-pinned dependency installs, digest-pinned images, and `pip-audit`. The PHA-58 / AUD-008 approval gateway is on `main`. This branch proposes PHA-59 / AUD-009 executable AI evaluations in CI. No opportunities, suppliers, projects, decisions, or forecasts have been recorded yet. See `state/current.md` for open decisions.
-
-## Governance on GitHub Free (private repository)
-
-`org-intelligence-hub` is a private repository on GitHub Free. GitHub does not enforce branch protection or blocking CODEOWNERS checks. Follow the branch + PR rule as policy, and make sure CircleCI `validate-repository` CI passes. See `CONTRIBUTING.md`.
+See [current operational state](state/current.md) for the latest observed repository and platform evidence, [handoff history](state/handoff-log.md) for dated changes, and Linear for issue status. Security reporting is in `SECURITY.md`. Do not treat a merged migration or deterministic CI pass as proof of production deployment or live-model behavior.
