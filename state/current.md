@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 05:16 UTC / 2026-12-25 11:16 UTC+6
-Updated by: Grok (Linear tasks updated for hybrid RAG and agent contracts)
+Last updated: 2026-12-25 05:21 UTC / 2026-12-25 11:21 UTC+6
+Updated by: Grok (PR #62 opened)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -45,7 +45,7 @@ Source: `main` @ `1982085` (merge of PR #59), recorded 2026-12-25 04:35 UTC / 10
 - Reciprocal Rank Fusion math: score(d) = Σ 1/(k + rank_r(d)), k=60. Rank-only fusion that rewards multi-list strength and dampens top-rank dominance. Helper in scripts/score_forecast.py.
 - RRF hyperparameter k: default 60 (recommended start). Smaller k rewards single-list top ranks more; larger k flattens and rewards multi-list appearance more. Tune only with labelled evaluation data (nDCG/MRR etc.); record any change in state/current.md.
 - Learning-to-rank investigation: current pipeline uses rule-based reranker after RRF (exact ID → dimension → provenance → recency). LTR (pointwise/pairwise/listwise; LambdaMART most practical) is optional later if labelled eval data shows rules are insufficient. Requires owner DEC-* before activation. No LTR model exists yet.
-- Linear: PHA-63 (hybrid RAG) and PHA-65 (agent contracts) moved to In Progress with detailed comments reflecting the completed specification work. Current retrieval pipeline is ready for operational data; learned reranker deferred.
+- Linear: PHA-63 (hybrid RAG) and PHA-65 (agent contracts) moved to In Review. PR #62 opened for RRF/LTR/Linear progress notes.
 
 ## Live platform state
 
@@ -102,6 +102,7 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 ## Active work
 
 - PRs #1–#59 are merged into main (tip `1982085`, merge of PR #59).
+- PR #62 is open for RRF hyperparameter guidance, LTR investigation, and Linear progress notes.
 - CircleCI native `validate-repository` is the routine check on this private repository.
 - This branch proposes PHA-59 / AUD-009: executable deterministic evaluation replay for prompt injection, confidentiality/tenant isolation, groundedness, and regression thresholds. Offline CI reports `live_model_status: not_executed_in_offline_ci`. Live-model evaluation is opt-in and is not claimed by CI.
 - This branch proposes a comprehensive DAMA-aligned data governance policy that integrates authority, data-quality dimensions, lineage, security, architecture, and continuous improvement while preserving single-owner residual control. Includes explicit lineage approach and a supporting evaluation note.
@@ -114,7 +115,7 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 - PHA-82: free-first CI scoping merged in PR #52.
 - PHA-83: Render standby registration merged in PR #53. No Render resource was provisioned.
 - Platform-managed single-owner access remains authoritative.
-- Linear: PHA-63 and PHA-65 moved to In Progress with specification complete; learned reranker remains deferred.
+- Linear: PHA-63 and PHA-65 moved to In Review with PR #62 open.
 
 ## Open questions / next decisions
 
@@ -131,6 +132,6 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 ## Next steps
 
 1. Keep CircleCI `validate-repository` as the routine check on pushes and pull requests. Disable Codespaces prebuilds in repository settings if they are still enabled.
-2. Owner review of the PHA-59 evaluation-runner pull request. Live-model evaluation stays opt-in until an adapter is configured.
+2. Owner review of PR #62 (RRF/LTR/Linear progress) and the PHA-59 evaluation-runner pull request. Live-model evaluation stays opt-in until an adapter is configured.
 3. Owner review of the comprehensive data governance policy and lineage evaluation note on this branch.
 4. Focus on real operational value: verify the 6 seeded buyers and 4 products and record 3–5 real OPP-* pursuits and suppliers. Production Git-to-Neon writes only after an explicit DEC-*.
