@@ -27,6 +27,24 @@
       "organization_kind": "public_authority",
       "verified_at": "2026-12-25",
       "steward": "owner"
+    },
+    {
+      "id": "ORG-BD-DEPARTMENT-OF-TEXTILES",
+      "name": "Department of Textiles",
+      "evidence_ref": "OIH-0000001029-EVD-GLB-SRC-BD-TEXTILES-ACT-2018",
+      "country_code": "BD",
+      "organization_kind": "government_agency",
+      "verified_at": "2026-12-25",
+      "steward": "owner"
+    },
+    {
+      "id": "ORG-BD-DIFE",
+      "name": "Department of Inspection for Factories and Establishments",
+      "evidence_ref": "OIH-0000001027-EVD-GLB-SRC-BD-DIFE-LIMA",
+      "country_code": "BD",
+      "organization_kind": "government_agency",
+      "verified_at": "2026-12-25",
+      "steward": "owner"
     }
   ],
   "people": [],
@@ -89,6 +107,16 @@
       "id": "FUNC-PORT-ADMINISTRATION",
       "label": "Port administration",
       "description": "Administration, operation and development of a port within its defined institutional remit."
+    },
+    {
+      "id": "FUNC-TEXTILE-REGISTRATION",
+      "label": "Textile industry registration",
+      "description": "Registration administration for textile establishments under the applicable legal regime."
+    },
+    {
+      "id": "FUNC-LABOUR-INSPECTION",
+      "label": "Labour inspection",
+      "description": "Inspection of covered workplaces for compliance with applicable labour law."
     }
   ],
   "role_definitions": [
