@@ -336,6 +336,41 @@ platforms:
       - "https://docs.replit.com/cloud-services/deployments/about-deployments"
       - "https://docs.replit.com/cloud-services/storage-and-databases/sql-database"
 
+  - id: PLAT-RENDER
+    name: "Render (connected standby application runtime)"
+    current_tier: "Owner-confirmed workspace connected; published Free compute assessed; actual workspace billing and remaining quotas not independently inspected"
+    status: connected
+    free_or_current_capabilities:
+      - feature: Web services
+        limit: "Free plan: 0.1 CPU, 512 MB RAM; 750 running instance-hours per workspace per calendar month; sleeps after 15 minutes without inbound traffic and typically wakes in about one minute"
+      - feature: Static sites
+        limit: "Free hosting, subject to included bandwidth and build pipeline usage; publicly served content only unless appropriately protected"
+      - feature: Runtime and deployment
+        limit: "Git-backed Python, Node.js or Docker web services; managed TLS, custom domains, previews and rollbacks; ephemeral local filesystem; no persistent disk on Free"
+      - feature: Temporary datastores
+        limit: "Free Postgres expires after 30 days; Free Key Value available with limitations. Neither replaces existing Neon or canonical storage."
+      - feature: Native MCP
+        limit: "Owner-authorized Render connector; read-only workspace inventory verified on 2026-12-25; no services, Postgres, Key Value or projects found"
+    paid_tier_unlocks:
+      - tier: "Paid compute plans"
+        features:
+          - "Always-on web compute, larger capacity, private services, background workers, cron jobs and persistent disks"
+          - "Workflows and Sandboxes are usage-based; do not assume an ongoing free allowance"
+    upgrade_triggers:
+      - "A demonstrated workload cannot tolerate Free cold starts, CPU/RAM constraints or included usage limits and cannot use the existing local, GitHub Actions or Cloudflare routes"
+      - "A real production requirement warrants a separately reviewed paid or private runtime"
+    agent_guidance:
+      - "Use render_free as an optional PORT-COMPUTE standby candidate for a tested lightweight Python or Node HTTP application, not as active default compute."
+      - "Reuse existing GitHub and Neon; do not create duplicate databases, caches, paid jobs or services speculatively."
+      - "Prefer GitHub Actions or Cloudflare for scheduled work. Confirm permitted use, actual plan, bandwidth/build allowances and spend settings before deployment; overages may be billed with a payment method."
+      - "Render web endpoints and static sites can be public even with a private source repository. Use synthetic or explicitly public fixtures initially; protect actual private data with appropriate endpoint access before exposure. No duplicate IAM project."
+      - "Only prepare a free-plan render.yaml when a real runtime requirement exists; owner reviews the deployment plan and approves resource creation. Never commit credentials."
+    verified_at: "2026-12-25"
+    source_url:
+      - "https://render.com/docs/free"
+      - "https://render.com/docs/compute-plans"
+      - "https://render.com/pricing"
+
   - id: PLAT-VERCEL
     name: Vercel (assessed; not in use)
     current_tier: "Not in use; assessed against the free Hobby plan"

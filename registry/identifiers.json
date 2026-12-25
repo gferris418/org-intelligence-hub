@@ -7084,6 +7084,16 @@
       ],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000768-PLT-GLB-PLAT-RENDER",
+      "locator": "record:catalog/platform-capabilities.yaml#platforms/PLAT-RENDER",
+      "parent_uid": "OIH-0000000078-FIL-GLB-CATALOG-PLATFORM-CAPABILITIES-YAML",
+      "aliases": [
+        "PLAT-RENDER"
+      ],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }

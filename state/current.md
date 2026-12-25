@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-25 (Asia/Dhaka)
-Updated by: ChatGPT (PHA-82 free-first single-owner development)
+Updated by: ChatGPT (PHA-83 Render standby registration)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -93,3 +93,7 @@ PR #50 merged at a0917aa; pre/post-merge CI passed. PHA-80 proposes 12 edition-s
 PR #51 merged at 2a780e3. Owner directed free/current-tier platform routing, native platform authentication and proportionate assurance. Proposed capability routing for all eleven ports plus runtime sub-capabilities, no paid activation or new service. Core checks remain mandatory; SQL and semantic suites run for relevant changes or manual dispatch; dependency audit remains strict on explicit dispatch, not routine CI. Private development PRs and main pushes retain core validation. Existing RLS, credential pointers, confidentiality, approvals and production gates preserved. Workflow validation and owner review pending. No production writes, credential changes or service provisioning.
 
 PHA-82 local disposable Git fixture: six scope-selection scenarios passed (documentation, SQL, semantic, workflow, unknown baseline, manual dispatch). Reconciled stale Neon platform catalogue provisioning status with recorded main-only connectivity; no new service enabled. Full repository CI pending.
+
+## PHA-83 — Render standby runtime proposal
+
+PR #52 merged at f0aac56. Owner confirmed Render My Workspace; read-only inventory showed no services, databases, Key Value instances or projects. Proposed PLAT-RENDER with UID OIH-0000000768-PLT-GLB-PLAT-RENDER and render_free under PORT-COMPUTE standby adapters; existing active routes and 767 prior identifiers unchanged. Published Free limits checked on 2026-12-25; actual billing/remaining quotas unverified. No deployed runtime, new resource, secret, payment, production write or public exposure. Prepare free-plan deployment only for an actual scoped HTTP requirement. Canonical allocator/CI verification and owner review pending.

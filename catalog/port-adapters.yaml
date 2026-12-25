@@ -111,12 +111,12 @@ ports:
     capability: "Serverless or ephemeral compute, CI, and agent sandboxes"
     authority_role: execution_runtime
     active_adapter: cloudflare_workers_and_github_actions
-    standby_adapters: [instabox, gitlab_free, netlify_free]
+    standby_adapters: [instabox, gitlab_free, netlify_free, render_free]
     portability_format: "Source code and CI configuration in Git; container or standard runtime definitions"
     external_ref_namespace: "compute"
     max_cutover_rto: "4h"
     rollback_cooldown_days: 14
-    swap_notes: "Instabox is an optional standby sandbox (free plan: 1 machine, 4 vCPU / 8 GiB, 20 GiB disk; https://instabox.sh/docs/account/pricing, checked 2026-12-24)."
+    swap_notes: "Instabox is an optional standby sandbox (free plan: 1 machine, 4 vCPU / 8 GiB, 20 GiB disk; https://instabox.sh/docs/account/pricing, checked 2026-12-24). Render Free is a connected standby HTTP application runtime (PLAT-RENDER); no deployed service or active binding. See catalog/platform-capabilities.yaml."
 
   - port_id: PORT-VISUALIZE
     capability: "Local zero-runtime Markdown, graph, and diagram viewer"
