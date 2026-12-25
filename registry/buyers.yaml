@@ -1,189 +1,1054 @@
-# Canonical buyer / customer organization registry
-# ID format: ENT-BUY-<COUNTRY>-<SLUG>   (COUNTRY = ISO 3166-1 alpha-2)
-# Part of the Business Ontology. IDs are immutable once assigned. Add spelling
-# variants, abbreviations, and local-language names as aliases. Do not record
-# facts about a buyer here without a source; put sourced facts in
-# knowledge/domains/ packs or intelligence notes.
-#
-# Dimension tags on every entry:
-#   country_code     ISO 3166-1 alpha-2 of the buyer
-#   sector           buyer/market segment
-#   domain           broad subject area
-#   industry         commercial industry
-#   sector, domain, industry values are canonical slugs from registry/taxonomy.yaml
-#   (or 'unclassified'); never invent slugs during intake.
-#   own_company_ids  OWN-* IDs of our operating companies that pursue this buyer
-#                    (empty = not yet assigned to a specific company)
-# Organization structure (optional):
-#   org_type       corporation | government_ministry | armed_forces | hybrid_soe |
-#                  international_org | ngo | partnership | cooperative |
-#                  educational_institution | voluntary_association | committee
-#   parent_org_id  OWN-* or ENT-* ID of the parent organization, or null
-#                  (not equal to own id; no cycles). 'parent' is the older name
-#                  of the same relationship; keep them in sync.
-#   unit_type      legal_entity | ministry | directorate | department |
-#                  committee | branch | subsidiary
-#   Leave a field out or null when it is not clear; do not guess.
-#
-# Commented example of a nested unit (placeholder IDs, not a real body):
-#   - id: ENT-BUY-<COUNTRY>-<SLUG>-TEC
-#     name: "<Tender evaluation committee>"
-#     org_type: committee
-#     unit_type: committee
-#     parent_org_id: ENT-BUY-<COUNTRY>-<MINISTRY>   # the parent ministry
-#   - id: ENT-BUY-<COUNTRY>-<SLUG>-DIR
-#     name: "<Directorate>"
-#     unit_type: directorate
-#     parent_org_id: ENT-BUY-<COUNTRY>-<MINISTRY>
-#
-# Business Ontology object metadata on every entry:
-#   version, steward, source_of_record, verified_at
 schema_version: 2
-id_format: "ENT-BUY-<COUNTRY>-<SLUG>"
+id_format: ENT-BUY-<COUNTRY>-<SLUG>
 focus_domains:
-  - id: FOCUS-BD-MARITIME
-    name: Bangladesh Navy / Maritime
-  - id: FOCUS-BD-GOV
-    name: Bangladesh Government Ministries & Agencies
+- id: FOCUS-BD-MARITIME
+  name: Bangladesh Navy / Maritime
+- id: FOCUS-BD-GOV
+  name: Bangladesh Government Ministries & Agencies
 buyers:
-  - id: ENT-BUY-BD-NAVY
-    name: Bangladesh Navy
-    country_code: BD
-    sector: "defense"
-    domain: maritime
-    industry: defense
-    own_company_ids: []
-    type: armed_force
-    org_type: armed_forces
-    parent_org_id: ENT-BUY-BD-MOD
-    focus_domains: [FOCUS-BD-MARITIME]
-    parent: ENT-BUY-BD-MOD   # legacy alias of parent_org_id; keep both in sync
-    aliases:
-      - Bangladesh Navy
-      - BN
-      - Naval Headquarters
-      - NHQ
-      - বাংলাদেশ নৌবাহিনী
-    status: seeded
-    version: 1
-    steward: owner
-    source_of_record: "Owner selection (2026-12-24); names not yet verified against an official source"
-    verified_at: null
-    notes: "Seed entry from owner selection on 2026-12-24. Parent relationship reflects the commonly used English names only; verify organizational placement from an official source before relying on it."
-
-  - id: ENT-BUY-BD-BCG
-    name: Bangladesh Coast Guard
-    country_code: BD
-    sector: maritime-security
-    domain: maritime
-    industry: security
-    own_company_ids: []
-    type: maritime_law_enforcement
-    focus_domains: [FOCUS-BD-MARITIME]
-    parent: null
-    aliases:
-      - Bangladesh Coast Guard
-      - BCG
-      - Coast Guard Bangladesh
-      - বাংলাদেশ কোস্ট গার্ড
-    status: seeded
-    version: 1
-    steward: owner
-    source_of_record: "Owner selection (2026-12-24); names not yet verified against an official source"
-    verified_at: null
-    notes: "Seed entry from owner selection on 2026-12-24."
-
-  - id: ENT-BUY-BD-MOS
-    name: Ministry of Shipping
-    country_code: BD
-    sector: transport-and-shipping
-    domain: maritime
-    industry: government
-    own_company_ids: []
-    type: ministry
-    org_type: government_ministry
-    unit_type: ministry
-    focus_domains: [FOCUS-BD-MARITIME, FOCUS-BD-GOV]
-    parent: null
-    aliases:
-      - Ministry of Shipping
-      - MoS
-      - MOS Bangladesh
-      - নৌপরিবহন মন্ত্রণালয়
-    status: seeded
-    version: 1
-    steward: owner
-    source_of_record: "Owner selection (2026-12-24); names not yet verified against an official source"
-    verified_at: null
-    notes: "Seed entry from owner selection on 2026-12-24."
-
-  - id: ENT-BUY-BD-MOD
-    name: Ministry of Defence
-    country_code: BD
-    sector: "defense"
-    domain: defense
-    industry: government
-    own_company_ids: []
-    type: ministry
-    org_type: government_ministry
-    unit_type: ministry
-    focus_domains: [FOCUS-BD-GOV]
-    parent: null
-    aliases:
-      - Ministry of Defence
-      - Ministry of Defense
-      - MoD
-      - MOD Bangladesh
-      - প্রতিরক্ষা মন্ত্রণালয়
-    status: seeded
-    version: 1
-    steward: owner
-    source_of_record: "Owner selection (2026-12-24); names not yet verified against an official source"
-    verified_at: null
-    notes: "Seed entry from owner selection on 2026-12-24."
-
-  - id: ENT-BUY-BD-MHA
-    name: Ministry of Home Affairs
-    country_code: BD
-    sector: internal-security
-    domain: security
-    industry: government
-    own_company_ids: []
-    type: ministry
-    org_type: government_ministry
-    unit_type: ministry
-    focus_domains: [FOCUS-BD-GOV]
-    parent: null
-    aliases:
-      - Ministry of Home Affairs
-      - MoHA
-      - MHA Bangladesh
-      - স্বরাষ্ট্র মন্ত্রণালয়
-    status: seeded
-    version: 1
-    steward: owner
-    source_of_record: "Owner selection (2026-12-24); names not yet verified against an official source"
-    verified_at: null
-    notes: "Seed entry from owner selection on 2026-12-24."
-
-  - id: ENT-BUY-BD-DGDP
-    name: Directorate General of Defence Purchase
-    country_code: BD
-    sector: defense-procurement
-    domain: defense
-    industry: government
-    own_company_ids: []
-    type: procurement_agency
-    unit_type: directorate
-    focus_domains: [FOCUS-BD-GOV, FOCUS-BD-MARITIME]
-    parent: null
-    aliases:
-      - Directorate General of Defence Purchase
-      - Directorate General Defence Purchase
-      - DGDP
-    status: seeded
-    version: 1
-    steward: owner
-    source_of_record: "Owner selection (2026-12-24); names not yet verified against an official source"
-    verified_at: null
-    notes: "Seed entry from owner selection on 2026-12-24. Verify organizational placement from an official source before recording it."
+- id: ENT-BUY-BD-NAVY
+  name: Bangladesh Navy
+  country_code: BD
+  sector: defense
+  domain: maritime
+  industry: defense
+  own_company_ids: []
+  type: armed_force
+  org_type: armed_forces
+  parent_org_id: ENT-BUY-BD-MOD
+  focus_domains:
+  - FOCUS-BD-MARITIME
+  parent: ENT-BUY-BD-MOD
+  aliases:
+  - Bangladesh Navy
+  - BN
+  - Naval Headquarters
+  - NHQ
+  - বাংলাদেশ নৌবাহিনী
+  status: seeded
+  version: 1
+  steward: owner
+  source_of_record: Owner selection (2026-12-24); names not yet verified against an official source
+  verified_at: null
+  notes: Seed entry from owner selection on 2026-12-24. Parent relationship reflects the commonly used English names only;
+    verify organizational placement from an official source before relying on it.
+- id: ENT-BUY-BD-BCG
+  name: Bangladesh Coast Guard
+  country_code: BD
+  sector: maritime-security
+  domain: maritime
+  industry: security
+  own_company_ids: []
+  type: maritime_law_enforcement
+  focus_domains:
+  - FOCUS-BD-MARITIME
+  parent: null
+  aliases:
+  - Bangladesh Coast Guard
+  - BCG
+  - Coast Guard Bangladesh
+  - বাংলাদেশ কোস্ট গার্ড
+  status: seeded
+  version: 1
+  steward: owner
+  source_of_record: Owner selection (2026-12-24); names not yet verified against an official source
+  verified_at: null
+  notes: Seed entry from owner selection on 2026-12-24.
+- id: ENT-BUY-BD-MOS
+  name: Ministry of Shipping
+  country_code: BD
+  sector: transport-and-shipping
+  domain: maritime
+  industry: government
+  own_company_ids: []
+  type: ministry
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-MARITIME
+  - FOCUS-BD-GOV
+  parent: null
+  aliases:
+  - Ministry of Shipping
+  - MoS
+  - MOS Bangladesh
+  - নৌপরিবহন মন্ত্রণালয়
+  status: seeded
+  version: 1
+  steward: owner
+  source_of_record: Owner selection (2026-12-24); names not yet verified against an official source
+  verified_at: null
+  notes: Seed entry from owner selection on 2026-12-24.
+- id: ENT-BUY-BD-MOD
+  name: Ministry of Defence
+  country_code: BD
+  sector: defense
+  domain: defense
+  industry: government
+  own_company_ids: []
+  type: ministry
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent: null
+  aliases:
+  - Ministry of Defence
+  - Ministry of Defense
+  - MoD
+  - MOD Bangladesh
+  - প্রতিরক্ষা মন্ত্রণালয়
+  status: seeded
+  version: 1
+  steward: owner
+  source_of_record: Owner selection (2026-12-24); names not yet verified against an official source
+  verified_at: null
+  notes: Seed entry from owner selection on 2026-12-24.
+- id: ENT-BUY-BD-MHA
+  name: Ministry of Home Affairs
+  country_code: BD
+  sector: internal-security
+  domain: security
+  industry: government
+  own_company_ids: []
+  type: ministry
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent: null
+  aliases:
+  - Ministry of Home Affairs
+  - MoHA
+  - MHA Bangladesh
+  - স্বরাষ্ট্র মন্ত্রণালয়
+  status: seeded
+  version: 1
+  steward: owner
+  source_of_record: Owner selection (2026-12-24); names not yet verified against an official source
+  verified_at: null
+  notes: Seed entry from owner selection on 2026-12-24.
+- id: ENT-BUY-BD-DGDP
+  name: Directorate General of Defence Purchase
+  country_code: BD
+  sector: defense-procurement
+  domain: defense
+  industry: government
+  own_company_ids: []
+  type: procurement_agency
+  unit_type: directorate
+  focus_domains:
+  - FOCUS-BD-GOV
+  - FOCUS-BD-MARITIME
+  parent: null
+  aliases:
+  - Directorate General of Defence Purchase
+  - Directorate General Defence Purchase
+  - DGDP
+  status: seeded
+  version: 1
+  steward: owner
+  source_of_record: Owner selection (2026-12-24); names not yet verified against an official source
+  verified_at: null
+  notes: Seed entry from owner selection on 2026-12-24. Verify organizational placement from an official source before recording
+    it.
+- id: ENT-BUY-BD-MOA
+  name: Ministry of Agriculture
+  country_code: BD
+  sector: agriculture
+  domain: agriculture
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Agriculture
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOF
+  name: Ministry of Finance
+  country_code: BD
+  sector: finance
+  domain: finance
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Finance
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOHFW
+  name: Ministry of Health and Family Welfare
+  country_code: BD
+  sector: health
+  domain: health
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Health and Family Welfare
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOPA
+  name: Ministry of Public Administration
+  country_code: BD
+  sector: public-administration
+  domain: government
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Public Administration
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOP
+  name: Ministry of Planning
+  country_code: BD
+  sector: planning
+  domain: government
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Planning
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOE
+  name: Ministry of Education
+  country_code: BD
+  sector: education
+  domain: education
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Education
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOPEMR
+  name: Ministry of Power, Energy and Mineral Resources
+  country_code: BD
+  sector: energy
+  domain: energy
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Power, Energy and Mineral Resources
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOLGRDC
+  name: Ministry of Local Government, Rural Development and Co-operatives
+  country_code: BD
+  sector: local-government
+  domain: government
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Local Government, Rural Development and Co-operatives
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOI
+  name: Ministry of Industries
+  country_code: BD
+  sector: industry
+  domain: industry
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Industries
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOC
+  name: Ministry of Commerce
+  country_code: BD
+  sector: commerce
+  domain: trade
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Commerce
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOFA
+  name: Ministry of Foreign Affairs
+  country_code: BD
+  sector: foreign-affairs
+  domain: diplomacy
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Foreign Affairs
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOEFCC
+  name: Ministry of Environment, Forest and Climate Change
+  country_code: BD
+  sector: environment
+  domain: environment
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Environment, Forest and Climate Change
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOWR
+  name: Ministry of Water Resources
+  country_code: BD
+  sector: water
+  domain: infrastructure
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Water Resources
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MORTB
+  name: Ministry of Road Transport and Bridges
+  country_code: BD
+  sector: transport
+  domain: infrastructure
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Road Transport and Bridges
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOR
+  name: Ministry of Railways
+  country_code: BD
+  sector: transport
+  domain: infrastructure
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Railways
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOPTIT
+  name: Ministry of Posts, Telecommunications and Information Technology
+  country_code: BD
+  sector: ict
+  domain: technology
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Posts, Telecommunications and Information Technology
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOYS
+  name: Ministry of Youth and Sports
+  country_code: BD
+  sector: youth-sports
+  domain: social
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Youth and Sports
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOWCA
+  name: Ministry of Women and Children Affairs
+  country_code: BD
+  sector: social
+  domain: social
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Women and Children Affairs
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOSW
+  name: Ministry of Social Welfare
+  country_code: BD
+  sector: social
+  domain: social
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Social Welfare
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOLWA
+  name: Ministry of Liberation War Affairs
+  country_code: BD
+  sector: social
+  domain: government
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Liberation War Affairs
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOLJPA
+  name: Ministry of Law, Justice and Parliamentary Affairs
+  country_code: BD
+  sector: justice
+  domain: government
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Law, Justice and Parliamentary Affairs
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOL
+  name: Ministry of Land
+  country_code: BD
+  sector: land
+  domain: government
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Land
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOLE
+  name: Ministry of Labour and Employment
+  country_code: BD
+  sector: labour
+  domain: labour
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Labour and Employment
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOEWOE
+  name: Ministry of Expatriates’ Welfare and Overseas Employment
+  country_code: BD
+  sector: labour
+  domain: labour
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Expatriates’ Welfare and Overseas Employment
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOCHTA
+  name: Ministry of Chittagong Hill Tracts Affairs
+  country_code: BD
+  sector: regional
+  domain: government
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Chittagong Hill Tracts Affairs
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOPME
+  name: Ministry of Primary and Mass Education
+  country_code: BD
+  sector: education
+  domain: education
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Primary and Mass Education
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOIB
+  name: Ministry of Information and Broadcasting
+  country_code: BD
+  sector: media
+  domain: media
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Information and Broadcasting
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOCA
+  name: Ministry of Cultural Affairs
+  country_code: BD
+  sector: culture
+  domain: culture
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Cultural Affairs
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MORA
+  name: Ministry of Religious Affairs
+  country_code: BD
+  sector: religious
+  domain: social
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Religious Affairs
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOST
+  name: Ministry of Science and Technology
+  country_code: BD
+  sector: science
+  domain: science
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Science and Technology
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOFAL
+  name: Ministry of Fisheries and Livestock
+  country_code: BD
+  sector: agriculture
+  domain: agriculture
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Fisheries and Livestock
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOFOOD
+  name: Ministry of Food
+  country_code: BD
+  sector: food
+  domain: agriculture
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Food
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MODMR
+  name: Ministry of Disaster Management and Relief
+  country_code: BD
+  sector: disaster
+  domain: emergency
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Disaster Management and Relief
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOCAT
+  name: Ministry of Civil Aviation and Tourism
+  country_code: BD
+  sector: tourism
+  domain: transport
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Civil Aviation and Tourism
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOTJ
+  name: Ministry of Textiles and Jute
+  country_code: BD
+  sector: industry
+  domain: industry
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Textiles and Jute
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOHPW
+  name: Ministry of Housing and Public Works
+  country_code: BD
+  sector: infrastructure
+  domain: infrastructure
+  industry: government
+  own_company_ids: []
+  org_type: government_ministry
+  unit_type: ministry
+  focus_domains:
+  - FOCUS-BD-GOV
+  parent_org_id: null
+  parent: null
+  aliases:
+  - Ministry of Housing and Public Works
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed from official hierarchy overview. Confirm against current gazette before operational reliance.
+- id: ENT-BUY-BD-MOA-DAE
+  name: Department of Agricultural Extension
+  country_code: BD
+  sector: agriculture
+  domain: agriculture
+  industry: government
+  own_company_ids: []
+  unit_type: department
+  parent_org_id: ENT-BUY-BD-MOA
+  parent: ENT-BUY-BD-MOA
+  aliases:
+  - Department of Agricultural Extension
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed subordinate unit. Verify organizational placement from official source.
+- id: ENT-BUY-BD-MOF-FD
+  name: Finance Division
+  country_code: BD
+  sector: finance
+  domain: finance
+  industry: government
+  own_company_ids: []
+  unit_type: department
+  parent_org_id: ENT-BUY-BD-MOF
+  parent: ENT-BUY-BD-MOF
+  aliases:
+  - Finance Division
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed subordinate unit. Verify organizational placement from official source.
+- id: ENT-BUY-BD-MOHFW-DGHS
+  name: Directorate General of Health Services
+  country_code: BD
+  sector: health
+  domain: health
+  industry: government
+  own_company_ids: []
+  unit_type: department
+  parent_org_id: ENT-BUY-BD-MOHFW
+  parent: ENT-BUY-BD-MOHFW
+  aliases:
+  - Directorate General of Health Services
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed subordinate unit. Verify organizational placement from official source.
+- id: ENT-BUY-BD-MOPTIT-ICT
+  name: ICT Division
+  country_code: BD
+  sector: ict
+  domain: technology
+  industry: government
+  own_company_ids: []
+  unit_type: department
+  parent_org_id: ENT-BUY-BD-MOPTIT
+  parent: ENT-BUY-BD-MOPTIT
+  aliases:
+  - ICT Division
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed subordinate unit. Verify organizational placement from official source.
+- id: ENT-BUY-BD-MOLGRDC-LGED
+  name: Local Government Engineering Department
+  country_code: BD
+  sector: local-government
+  domain: infrastructure
+  industry: government
+  own_company_ids: []
+  unit_type: department
+  parent_org_id: ENT-BUY-BD-MOLGRDC
+  parent: ENT-BUY-BD-MOLGRDC
+  aliases:
+  - Local Government Engineering Department
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed subordinate unit. Verify organizational placement from official source.
+- id: ENT-BUY-BD-MOHPW-PWD
+  name: Public Works Department
+  country_code: BD
+  sector: infrastructure
+  domain: infrastructure
+  industry: government
+  own_company_ids: []
+  unit_type: department
+  parent_org_id: ENT-BUY-BD-MOHPW
+  parent: ENT-BUY-BD-MOHPW
+  aliases:
+  - Public Works Department
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed subordinate unit. Verify organizational placement from official source.
+- id: ENT-BUY-BD-MORTB-RHD
+  name: Roads and Highways Department
+  country_code: BD
+  sector: transport
+  domain: infrastructure
+  industry: government
+  own_company_ids: []
+  unit_type: department
+  parent_org_id: ENT-BUY-BD-MORTB
+  parent: ENT-BUY-BD-MORTB
+  aliases:
+  - Roads and Highways Department
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed subordinate unit. Verify organizational placement from official source.
+- id: ENT-BUY-BD-MOWR-BWDB
+  name: Bangladesh Water Development Board
+  country_code: BD
+  sector: water
+  domain: infrastructure
+  industry: government
+  own_company_ids: []
+  unit_type: department
+  parent_org_id: ENT-BUY-BD-MOWR
+  parent: ENT-BUY-BD-MOWR
+  aliases:
+  - Bangladesh Water Development Board
+  status: proposed
+  version: 1
+  steward: owner
+  source_of_record: Rules of Business Schedule I / e-procure (captured 2026-12-25)
+  verified_at: null
+  notes: Proposed subordinate unit. Verify organizational placement from official source.

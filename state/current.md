@@ -56,6 +56,10 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 - Products: `PRD-MAR-COASTAL-RADAR`, `PRD-MAR-VTS`, `PRD-SEC-BORDER-SURV`, `PRD-DEF-COMMS`
 - Own companies: `OWN-BD-ACCESS-ASIA`, `OWN-AE-ACCESS-ASIA-MENA`
 
+
+## Recent changes
+- Branch `registry/bd-gov-complete-list`: expanded `registry/buyers.yaml` with 36 ministries + 8 key departments/divisions (total 50 buyers). Status: proposed. Source: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25). Universal identities allocated. Domain pack updated with canonical ID table.
+
 ## Active work
 
 - Branch `knowledge/bd-government-hierarchy` proposes the Bangladesh government structure domain pack.
