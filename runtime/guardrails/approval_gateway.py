@@ -18,6 +18,7 @@ import re
 import sqlite3
 import subprocess
 import tempfile
+from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -301,7 +302,10 @@ def parse_utc(value: Any, field: str) -> datetime:
     if not isinstance(value, str) or not UTC_RE.match(value):
         raise GatewayError(f"{field} must be UTC ISO-8601")
     normalized = value.replace("Z", "+00:00")
-    parsed = datetime.fromisoformat(normalized)
+    try:
+        parsed = datetime.fromisoformat(normalized)
+    except ValueError as exc:
+        raise GatewayError(f"{field} must be a valid UTC timestamp") from exc
     if parsed.tzinfo is None:
         raise GatewayError(f"{field} must be timezone-aware UTC")
     return parsed.astimezone(timezone.utc)
@@ -568,7 +572,7 @@ class SignedApprovalGateway:
         self._audience = audience
         self._database = Path(database).resolve()
         try:
-            with sqlite3.connect(self._database, timeout=10) as conn:
+            with closing(sqlite3.connect(self._database, timeout=10)) as conn, conn:
                 conn.execute("CREATE TABLE IF NOT EXISTS consumed_receipts "
                              "(approval_id TEXT PRIMARY KEY NOT NULL, action_digest TEXT NOT NULL)")
                 conn.execute("CREATE TABLE IF NOT EXISTS receipt_audit "
@@ -602,6 +606,15 @@ class SignedApprovalGateway:
         # Snapshot both inputs before validation; reject malformed JSON values.
         try:
             receipt = json.loads(approval_receipt_bytes(approval, self._audience))["approval"]
+            if not isinstance(action, Mapping) or set(action) - {
+                "action_type", "target", "parameters", "scope", "target_version"
+            }:
+                raise GatewayError("receipt action has unsupported fields")
+            scope = action.get("scope", {})
+            if not isinstance(scope, Mapping) or set(scope) - set(SCOPE_KEYS):
+                raise GatewayError("receipt action has unsupported scope")
+            if not isinstance(action.get("parameters", {}), Mapping):
+                raise GatewayError("receipt action parameters must be an object")
             canonical = canonicalize_action(action)
             canonical = json.loads(json.dumps(canonical, allow_nan=False))
             digest = action_digest(canonical)
