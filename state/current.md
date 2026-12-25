@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 (Asia/Dhaka)
-Updated by: Grok (state and CI cleanup)
+Last updated: 2026-12-25 (UTC)
+Updated by: Grok (CircleCI routine validation)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -56,13 +56,16 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Active work
 
-- PRs #1–#53 are merged into main (tip 132f4b0, merge of PR #53).
+- PRs #1–#54 are merged into main (tip 7ac8348, merge of PR #54).
+- CircleCI routine validation is proposed on branch `cursor/circleci-validate-1796`. The CircleCI project for `gferris418/org-intelligence-hub` was not visible to the signed-in CircleCI user on 2026-12-25, so the owner still needs to follow the repository in CircleCI.
 - PHA-69 / PHA-70: isolated Neon v15 rehearsal passed. Production remains owner-reported v13. Production cutover, non-BYPASSRLS owner login, and the two-company seed are not authorized (PHA-70).
-- PHA-71–#78: permanent UID ledger is in place (768 UIDs). Semantic compatibility pilots and dependency audit landed in PRs #43–#49.
+- PHA-71–#78: permanent UID ledger is in place (771 UIDs after the CircleCI file, folder, and platform allocations). Semantic compatibility pilots and dependency audit landed in PRs #43–#49.
 - PHA-79 / PHA-80: enterprise standards reference matrix and proposed catalogue merged in PRs #50–#51. Standards are not activated.
-- PHA-82: free-first CI scoping merged in PR #52. Duplicate feature-branch push runs were already removed; main push, pull_request, and workflow_dispatch remain.
+- PHA-82: free-first CI scoping merged in PR #52. Duplicate feature-branch push runs were already removed.
+- Routine CI is moving to CircleCI because GitHub Actions private-repository quota is exhausted. `.github/workflows/validate.yml` is limited to `workflow_dispatch`.
 - PHA-83: Render standby registration merged in PR #53. No Render resource was provisioned.
 - PR #53 passed pull-request CI (run 51695947333) before merge. Post-merge main run 51697008773 and Codespaces prebuild 51697008174 both failed immediately, with no steps recorded. This is consistent with GitHub Free Actions/Codespaces quota exhaustion from Codespaces prebuilds.
+- Later Validate repository runs 51702268611 (PR #54) and 51702306890 (main after PR #54) also failed in a few seconds with no recorded steps.
 - Platform-managed single-owner access remains authoritative. Production v15 deployment is not authorized.
 
 ## Open questions / next decisions
@@ -78,6 +81,6 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Next steps
 
-1. Disable Codespaces prebuilds in repository settings and restore the GitHub Actions quota.
+1. Follow this private repository in CircleCI so `.circleci/config.yml` runs on pushes and pull requests. Disable Codespaces prebuilds in repository settings.
 2. Hard freeze further meta-architecture, UID expansion, standards catalogues, semantic pilots, and standby platform registrations.
 3. Focus on real operational value: either execute the owner-approved Neon v13 to v15 cutover (PHA-70: non-BYPASSRLS owner login and two-company seed), or verify the 6 seeded buyers and 4 products and record 3–5 real OPP-* pursuits and suppliers.

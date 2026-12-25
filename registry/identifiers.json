@@ -7094,6 +7094,32 @@
       ],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000769-FLD-GLB-CIRCLECI",
+      "locator": "dir:.circleci",
+      "parent_uid": "OIH-0000000001-FLD-GLB-ROOT",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000770-FIL-GLB-CIRCLECI-CONFIG-YML",
+      "locator": "file:.circleci/config.yml",
+      "parent_uid": "OIH-0000000769-FLD-GLB-CIRCLECI",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000771-PLT-GLB-PLAT-CIRCLECI",
+      "locator": "record:catalog/platform-capabilities.yaml#platforms/PLAT-CIRCLECI",
+      "parent_uid": "OIH-0000000078-FIL-GLB-CATALOG-PLATFORM-CAPABILITIES-YAML",
+      "aliases": [
+        "PLAT-CIRCLECI"
+      ],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }

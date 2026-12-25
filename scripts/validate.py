@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run all repository validation checks (same checks as .github/workflows/validate.yml).
+"""Run all repository validation checks (same checks as CircleCI and .github/workflows/validate.yml).
 
 Usage (from the repository root):
     pip install pyyaml jsonschema

@@ -8,7 +8,8 @@ Cross-platform integrations that work on the free/current tier are mapped in `ca
 
 | Platform | Tier | Primary role | Status |
 |---|---|---|---|
-| GitHub | Free | Policy hub, Markdown knowledge mirror, version history, GitHub Actions for scheduled batches and validation, GitHub Secrets for credentials | In use (this repository, private) |
+| GitHub | Free | Policy hub, Markdown knowledge mirror, version history, GitHub Actions for scheduled batches and manual validation fallback, GitHub Secrets for credentials | In use (this repository, private) |
+| CircleCI | Free | Routine repository validation (`validate-repository`) after GitHub Actions private-repo quota exhaustion | In use for CI (this repository, private) |
 | Microsoft 365 Business Basic | Existing subscription | Outlook email sync (owner & staff), Power Automate included flows, SharePoint document archive, Teams notifications | Active subscription; automated sync scope_pending (mailbox scope not yet decided) |
 | Neon | Free tier | Chosen primary structured relational database for canonical entities, aliases, edges, opportunities, projects, intelligence notes, decisions, and telemetry; `pgvector` for embeddings | Connected; existing project provisioned, v15 production cutover separately gated (see `db/README.md`) |
 | Cloudflare Workers | Free tier | Lightweight webhook receivers, scheduled web/RSS monitors, telemetry ingestion; possible future MCP server | Planned |
@@ -35,7 +36,8 @@ Limits change. Each figure was checked on 2026-12-24 against the official pages 
 ## Using underused free capabilities first
 
 - **GitHub Codespaces** — browser-based dev and testing environment with 120 free core hours per month on a personal Free account. Stop idle codespaces to save quota.
-- **GitHub Actions** — CI (`Validate repository`) and scheduled overnight batches. Keep jobs short, use standard Linux runners, and delete old artifacts (500 MB shared with Packages).
+- **CircleCI** — routine CI (`validate-repository`) on pushes and pull requests. Free plan includes 30,000 credits/month for private repositories.
+- **GitHub Actions** — manual `Validate repository` fallback, Neon connectivity check, and scheduled overnight batches. Keep jobs short, use standard Linux runners, and delete old artifacts (500 MB shared with Packages).
 - **GitHub Apps** — scoped automation with fine-grained permissions and short-lived tokens instead of broad personal access tokens.
 - **GitHub Issues & Projects, Dependabot** — included on Free for tracking and dependency alerts.
 - **Cloudflare Cron Triggers, Workers, R2, D1** — zero-cost pipelines for lightweight scheduled collection, webhooks, and object storage with free egress, within the free limits above.
@@ -83,7 +85,7 @@ See `catalog/platform-integrations.yaml` for flows, constraints, and setup statu
 ## Notes
 
 - Neon is the confirmed primary structured database. The storage layer stays interoperable in principle: `catalog/storage-routing.yaml` maps each data class to its location, and records are plain Markdown, YAML, JSON, and SQL.
-- GitHub Free, private repository: GitHub does not enforce branch protection rulesets or blocking CODEOWNERS checks for private repositories on this plan (requires GitHub Pro or a paid organization). Governance relies on the policy branch + PR workflow and the `Validate repository` CI check; see `CONTRIBUTING.md`.
+- GitHub Free, private repository: GitHub does not enforce branch protection rulesets or blocking CODEOWNERS checks for private repositories on this plan (requires GitHub Pro or a paid organization). Governance relies on the policy branch + PR workflow and the CircleCI `validate-repository` CI check; see `CONTRIBUTING.md`.
 - Free-tier limits and quotas change; check the provider's current terms before relying on a limit. Quota and rate-limit hits are tracked as a telemetry metric.
 - AI assistants (Grok, Gemini, Claude) are interchangeable clients of this hub; none of them is the system of record.
 
@@ -117,7 +119,7 @@ Use the current connected tool first; do not provision a second service for the 
 | PORT-CRM | Existing authorized HubSpot connector (verify entitlement) | Canonical Git/Neon records; HubSpot free CRM or existing catalogued alternatives only if needed |
 | PORT-EMAIL | Existing M365 Outlook/Exchange | Manual owner intake; existing standard Power Automate connector; no new paid mail service |
 | PORT-CHAT | Current ChatGPT/Grok sessions and existing Teams | Owner dashboard or approved Telegram bot for nonsensitive alerts |
-| PORT-WORKFLOW | Python scripts, GitHub Actions, existing M365 standard connectors | Cloudflare Workers/Cron for lightweight authorized jobs; n8n Community self-hosted candidate under its fair-code terms (hosting not inherently free) |
+| PORT-WORKFLOW | Python scripts, CircleCI, GitHub Actions, existing M365 standard connectors | Cloudflare Workers/Cron for lightweight authorized jobs; n8n Community self-hosted candidate under its fair-code terms (hosting not inherently free) |
 | PORT-SECRETS | GitHub Secrets, platform-native credentials, existing local credential manager | Existing optional Infisical candidate; no second vault needed |
 | PORT-COMPUTE | Local Python/Node; GitHub standard Actions and Codespaces within allowances | Connected Render Free for actual HTTP runtime needs; InstaBox candidate for sandbox/CI after eligibility confirmed |
 | PORT-VISUALIZE | Markdown, Mermaid, Obsidian/local browser | Local Streamlit or static HTML; Cloudflare Workers/Pages only for owner-approved private access or non-sensitive public output |
@@ -127,7 +129,7 @@ Use the current connected tool first; do not provision a second service for the 
 | MCP/API runtime | Native connected platform MCP; local stdio adapter when needed | Cloudflare Workers Free for scoped lightweight remote endpoint after approval; no redundant identity service |
 | Document processing | Existing M365/local Python and open-source PDF/OCR tools | Local Tesseract or other approved OCR only for actual scanned content; no paid extraction service by default |
 | Monitoring, logs and scheduling | GitHub Actions logs, existing telemetry, Neon and platform-native dashboards | Local OpenTelemetry instrumentation if workload justifies it; Cloudflare Cron; no separate SaaS by default |
-| Development sandbox and tests | Local disposable fixtures and GitHub Actions standard Linux | Codespaces allowance; evaluate InstaBox if permitted; no GPU or persistent container by default |
+| Development sandbox and tests | Local disposable fixtures and CircleCI Docker jobs | Codespaces allowance; GitHub Actions manual fallback; evaluate InstaBox if permitted; no GPU or persistent container by default |
 | Backups and recovery | Git version history plus owner-managed local exports; Neon native branch/restore within plan | Approved scoped storage and reproducible pg_dump; do not treat Git as raw document backup or assume unlimited Neon history |
 | Security and assurance | Native login, current approvals, secret-hygiene and focused regression checks | Existing manual dependency/SBOM workflow; production-scope audit when required; no paid security suite by default |
 

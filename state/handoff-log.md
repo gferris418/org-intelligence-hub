@@ -406,3 +406,10 @@ Format:
 - Files touched: state/current.md, README.md, state/handoff-log.md, .github/workflows/validate.yml.
 - Decisions: PR #52 had already limited push triggers to main. Superseded pull-request runs are cancelled; main-push and manual runs are not. Removed stale PHA-79/80/82/83 proposal blocks that still said CI or owner review was pending after PRs #50–#53 merged. No registry, UID, schema, or production changes.
 - Open items: Disable Codespaces prebuilds and restore Actions quota. Hard freeze on further meta-architecture. Next operational work is the owner-approved Neon v13 to v15 cutover (PHA-70) or verification of seeded buyers/products and 3–5 real OPP-* pursuits.
+
+## 2026-12-25 (UTC) — Grok
+
+- Summary: Moved routine repository validation to CircleCI because GitHub Actions private-repository quota is exhausted. Added `.circleci/config.yml` with validate, semantic-pilot, and validate-sql jobs. Limited `.github/workflows/validate.yml` to `workflow_dispatch`. Allocated UIDs for `.circleci/`, `.circleci/config.yml`, and `PLAT-CIRCLECI`. Updated CI docs, catalog guidance, policy trigger wording, and state.
+- Files touched: `.circleci/config.yml`, `.github/workflows/validate.yml`, `.github/CODEOWNERS`, `.github/pull_request_template.md`, `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `evals/README.md`, `skills/README.md`, `schemas/README.md`, `policies/security-approvals.md`, `scripts/validate.py`, `catalog/platform-capabilities.yaml`, `catalog/platforms.md`, `catalog/capabilities.yaml`, `catalog/ai-runtime-roadmap.md`, `registry/identifiers.json`, `state/current.md`, `state/handoff-log.md`.
+- Decisions: Keep GitHub Actions as a manual fallback, including the dependency-audit job. Scope CircleCI SQL and semantic jobs to relevant path changes when a base ref is available. CircleCI project `gh/gferris418/org-intelligence-hub` was not visible to the signed-in CircleCI user, so the owner still needs to follow the repository.
+- Open items: Follow the private repository in CircleCI. Disable Codespaces prebuilds. Owner review of the new UIDs and policy wording.

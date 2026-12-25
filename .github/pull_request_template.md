@@ -16,4 +16,4 @@
 - [ ] No raw secrets, tokens, or connection strings (pointers only)
 - [ ] `state/handoff-log.md` only appended to; `state/current.md` updated if state changed
 - [ ] Skills follow `skills/<slug>/SKILL.md` with `name` and `description`
-- [ ] `Validate repository` CI green
+- [ ] CircleCI `validate-repository` CI green
