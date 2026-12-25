@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 05:14 UTC / 2026-12-25 11:14 UTC+6
-Updated by: Grok (Learning-to-rank investigation)
+Last updated: 2026-12-25 05:16 UTC / 2026-12-25 11:16 UTC+6
+Updated by: Grok (Linear tasks updated for hybrid RAG and agent contracts)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -45,6 +45,7 @@ Source: `main` @ `1982085` (merge of PR #59), recorded 2026-12-25 04:35 UTC / 10
 - Reciprocal Rank Fusion math: score(d) = Σ 1/(k + rank_r(d)), k=60. Rank-only fusion that rewards multi-list strength and dampens top-rank dominance. Helper in scripts/score_forecast.py.
 - RRF hyperparameter k: default 60 (recommended start). Smaller k rewards single-list top ranks more; larger k flattens and rewards multi-list appearance more. Tune only with labelled evaluation data (nDCG/MRR etc.); record any change in state/current.md.
 - Learning-to-rank investigation: current pipeline uses rule-based reranker after RRF (exact ID → dimension → provenance → recency). LTR (pointwise/pairwise/listwise; LambdaMART most practical) is optional later if labelled eval data shows rules are insufficient. Requires owner DEC-* before activation. No LTR model exists yet.
+- Linear: PHA-63 (hybrid RAG) and PHA-65 (agent contracts) moved to In Progress with detailed comments reflecting the completed specification work. Current retrieval pipeline is ready for operational data; learned reranker deferred.
 
 ## Live platform state
 
@@ -113,6 +114,7 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 - PHA-82: free-first CI scoping merged in PR #52.
 - PHA-83: Render standby registration merged in PR #53. No Render resource was provisioned.
 - Platform-managed single-owner access remains authoritative.
+- Linear: PHA-63 and PHA-65 moved to In Progress with specification complete; learned reranker remains deferred.
 
 ## Open questions / next decisions
 
