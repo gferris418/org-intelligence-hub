@@ -107,3 +107,7 @@ PR #74 six CI checks passed; 82 candidate nodes from 52 legacy organization reco
 ## PHA-92/93 — metadata-driven intelligence requirements
 
 Owner clarified four competency questions on maritime participants, current port authority professionals, garments-industry public mandates and historical ministerial appointments. PHA-92 urgent; PHA-93/94/95 urgent, PHA-96 high. Proposed policy application profile and intake/retrieval acceptance criteria using existing UID/role/taxonomy architecture; no factual records, schema changes or production writes. PHA-93 machine-readable profile/validation, PHA-94 assertions, PHA-95 query tests and PHA-96 pilot remain open. Identity PRs #72–#75 verified green before this proposal; merge sequence remains owner-controlled.
+
+## PHA-97 — metadata intake validator proposal
+
+Main 7fd1526 includes PRs #72–76; six CI checks green, 977 existing UIDs. PHA-93 auto-closed on policy merge; PHA-97 explicitly tracks executable profile. Implemented transient JSON Schema v1 and read-only UID/taxonomy-linked intake validator, seven focused synthetic tests (local missing-validator failures then 7/7 passing on equivalent code). Six new physical/logical UIDs; 983 proposed, all prior allocations unchanged. Full CI pending. No production writes, factual backfill or additional dependency. PHA-94/95/96 remain outstanding.

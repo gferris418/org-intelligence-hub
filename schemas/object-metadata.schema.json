@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Object metadata intake profile v1 (PHA-97)",
+  "type": "object",
+  "required": [
+    "profile_version",
+    "object_uid",
+    "labels",
+    "facets",
+    "steward",
+    "confidentiality_tier"
+  ],
+  "properties": {
+    "profile_version": {
+      "const": 1
+    },
+    "object_uid": {
+      "type": "string",
+      "pattern": "^OIH-[0-9]{10}-[A-Z]+-[A-Z0-9]+-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "value",
+          "language",
+          "evidence"
+        ],
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "language": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "source_ref",
+                "captured_at",
+                "provenance_tier"
+              ],
+              "properties": {
+                "source_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "source_uid": {
+                  "type": "string",
+                  "pattern": "^OIH-[0-9]{10}-[A-Z]+-[A-Z0-9]+-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+                },
+                "captured_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "provenance_tier": {
+                  "enum": [
+                    "verified",
+                    "reported",
+                    "inferred"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "facets": {
+      "type": "object",
+      "required": [
+        "sector",
+        "domain",
+        "industry"
+      ],
+      "properties": {
+        "sector": {
+          "$ref": "#/$defs/facet"
+        },
+        "domain": {
+          "$ref": "#/$defs/facet"
+        },
+        "industry": {
+          "$ref": "#/$defs/facet"
+        }
+      },
+      "additionalProperties": false
+    },
+    "steward": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "confidentiality_tier": {
+      "enum": [
+        "Public",
+        "Internal",
+        "Confidential-NDA",
+        "Restricted"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "facet": {
+      "type": "object",
+      "required": [
+        "state",
+        "values"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "known",
+            "unknown",
+            "not_applicable",
+            "not_collected",
+            "conflicting"
+          ]
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "concept_uid",
+              "concept_version",
+              "evidence"
+            ],
+            "properties": {
+              "concept_uid": {
+                "type": "string",
+                "pattern": "^OIH-[0-9]{10}-[A-Z]+-[A-Z0-9]+-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+              },
+              "concept_version": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "source_ref",
+                    "captured_at",
+                    "provenance_tier"
+                  ],
+                  "properties": {
+                    "source_ref": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "source_uid": {
+                      "type": "string",
+                      "pattern": "^OIH-[0-9]{10}-[A-Z]+-[A-Z0-9]+-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+                    },
+                    "captured_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "provenance_tier": {
+                      "enum": [
+                        "verified",
+                        "reported",
+                        "inferred"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "values": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "conflicting"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "values": {
+                "minItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "unknown",
+                  "not_applicable",
+                  "not_collected"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ],
+            "properties": {
+              "values": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
