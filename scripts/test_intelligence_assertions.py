@@ -78,3 +78,70 @@ class IntelligenceTests(unittest.TestCase):
             self.assertTrue(self.validate(row))
             row = fact('government_mandate', target='garments', mandate_kind='regulation', legal_basis_ref='fixture law', function_uid=[])
             self.assertTrue(self.validate(row))
+
+
+class PersistentAssertionTests(unittest.TestCase):
+    def setUp(self):
+        from copy import deepcopy
+        self.deepcopy = deepcopy
+        self.sources = [dict(id="SRC-TEST", url="https://example.org/law", title="Synthetic law",
+                             publisher="Fixture", source_date=None, date_kind="unknown")]
+        row = fact(participation="operator")
+        row["jurisdiction_ref"] = "BD"
+        row["evidence"][0]["source_ref"] = "uid-source"
+        fields = ("subject_uid", "predicate", "object_uid", "qualifiers", "jurisdiction_ref")
+        self.data = dict(schema_version=1, sources=self.sources,
+            assertions=[dict(id="AST-TEST", **{k:row[k] for k in fields})],
+            revisions=[dict(id="ARV-TEST-1", assertion_id="AST-TEST", revision_no=1,
+                            **{k:v for k,v in row.items() if k not in fields})])
+        self.ledger = {"entries": [
+            dict(uid=uid, locator="record:catalog/intelligence-assertions.json#" + group + "/" + key,
+                 aliases=[key], status="active")
+            for group,key,uid in [("sources","SRC-TEST","uid-source"),
+                                  ("assertions","AST-TEST","uid-assertion"),
+                                  ("revisions","ARV-TEST-1","uid-revision")]]}
+
+    def validate(self, data=None, previous=None):
+        from scripts.intelligence_assertions import validate_assertion_registry
+        return validate_assertion_registry(self.data if data is None else data, self.ledger, KINDS, previous)
+
+    def test_registry_requires_exact_source_and_revision_uid(self):
+        self.assertEqual([], self.validate())
+        bad = self.deepcopy(self.data)
+        bad["revisions"][0]["evidence"][0]["source_ref"] = "https://unregistered.example"
+        self.assertTrue(self.validate(bad))
+        bad = self.deepcopy(self.data)
+        bad["revisions"][0]["id"] = "ARV-NOT-REGISTERED"
+        self.assertTrue(self.validate(bad))
+
+    def test_history_is_append_only_and_revisions_are_contiguous(self):
+        bad = self.deepcopy(self.data)
+        bad["assertions"][0]["object_uid"] = "garments"
+        self.assertTrue(self.validate(bad, self.data))
+        bad = self.deepcopy(self.data)
+        bad["revisions"][0]["revision_no"] = 2
+        self.assertTrue(self.validate(bad))
+        bad = self.deepcopy(self.data)
+        bad["revisions"][0]["status"] = "candidate"
+        self.assertTrue(self.validate(bad, self.data))
+
+    def test_known_at_selects_latest_revision_and_excludes_retraction(self):
+        from scripts.intelligence_assertions import assertions_as_of
+        newer = dict(self.data["revisions"][0], id="ARV-TEST-2", revision_no=2,
+                     status="retracted", recorded_at="2026-12-26T00:00:00Z")
+        self.data["revisions"].append(newer)
+        self.assertEqual(1, len(assertions_as_of(self.data, "2026-12-25T01:00:00Z")))
+        self.assertEqual([], assertions_as_of(self.data, "2026-12-27T00:00:00Z"))
+
+    def test_valid_on_preserves_unknown_without_claiming_current(self):
+        from scripts.intelligence_assertions import assertions_as_of
+        results = assertions_as_of(self.data, "2026-12-25T01:00:00Z", valid_on="2026-12-25",
+                                   object_uid="maritime")
+        self.assertEqual("uncertain", results[0]["temporal_status"])
+        self.assertEqual([], assertions_as_of(self.data, "2026-12-25T01:00:00Z", valid_on="2020-01-01"))
+
+    def test_appointment_is_not_duplicated_in_assertion_store(self):
+        bad = self.deepcopy(self.data)
+        bad["assertions"][0].update(predicate="appointment", subject_uid="person",
+                                    object_uid="post", qualifiers={"appointment_kind":"substantive"})
+        self.assertTrue(self.validate(bad))
