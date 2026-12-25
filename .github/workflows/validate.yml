@@ -60,13 +60,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
 
       - name: Install isolated pilot dependencies
         run: |
           python -m venv /tmp/oih-semantic-pilot
           printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | /tmp/oih-semantic-pilot/bin/python -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
-          /tmp/oih-semantic-pilot/bin/python -m pip install -r requirements-dev.txt linkml==1.12.2 pyshacl==0.40.2
+          /tmp/oih-semantic-pilot/bin/python -m pip install -r requirements-dev.txt linkml==1.12.2 pyshacl==0.40.2 sphinx==9.2.0 docutils==0.23.2
           /tmp/oih-semantic-pilot/bin/python -m pip check
 
       - name: Run semantic compatibility pilot
@@ -78,7 +78,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scope: [core, semantic]
+        include:
+          - scope: core
+            python: "3.12"
+          - scope: semantic
+            python: "3.13"
     env:
       AUDIT_SCOPE: ${{ matrix.scope }}
     steps:
@@ -90,7 +94,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
 
       - name: Resolve target dependencies in clean environment
         run: |
@@ -98,7 +102,7 @@ jobs:
           target="$RUNNER_TEMP/oih-audit-target/bin/python"
           printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | "$target" -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
           if [ "$AUDIT_SCOPE" = semantic ]; then
-            "$target" -m pip install -r requirements-dev.txt linkml==1.12.2 pyshacl==0.40.2
+            "$target" -m pip install -r requirements-dev.txt linkml==1.12.2 pyshacl==0.40.2 sphinx==9.2.0 docutils==0.23.2
           else
             "$target" -m pip install -r requirements-dev.txt
           fi

@@ -375,3 +375,7 @@ Format:
 ## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
 
 - PHA-78 initial core dependency audit 51692502172 found 12 advisory rows (six distinct PYSEC IDs) for bundled pip 25.0.1, with no skipped packages. Pinned pip 26.3.1 wheel hash from PyPI before installing dependencies in validation, semantic and audit environments; tightened separate audit exit checks. Files: `.github/workflows/validate.yml`, `frameworks/universal-identification.md`, `state/handoff-log.md`. Re-audit required; no waiver or ignored advisory.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- PHA-78 initial semantic audit 51692502172 identified Docutils 0.22.4 advisories CVE-2026-144963 and CVE-2026-144966 as well as pip. Moved only isolated semantic pilot and matching audit to Python 3.13 with Sphinx 9.2.0 and Docutils 0.23.2 pins; core unchanged. Corrected compatibility regression green (3 tests; 11/13 cases match, missing parent and duplicate alias still differ). Both audit environments retained license metadata and SBOM artifacts. Files: `.github/workflows/validate.yml`, `frameworks/universal-identification.md`, `state/handoff-log.md`. Fresh CI and security audit required before merge; no vulnerability waivers or production changes.
