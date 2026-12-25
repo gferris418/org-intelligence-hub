@@ -9678,6 +9678,14 @@
       "aliases": [],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001048-FIL-GLB-DB-MIGRATIONS-018-KNOWLEDGE-MATERIALIZATION-SQL",
+      "locator": "file:db/migrations/018-knowledge-materialization.sql",
+      "parent_uid": "OIH-0000000009-FLD-GLB-DB-MIGRATIONS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }
