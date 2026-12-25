@@ -6838,6 +6838,252 @@
       "aliases": [],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "locator": "file:catalog/enterprise-standards.json",
+      "parent_uid": "OIH-0000000005-FLD-GLB-CATALOG",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000743-FIL-GLB-SCHEMAS-ENTERPRISE-STANDARDS-SCHEMA-JSON",
+      "locator": "file:schemas/enterprise-standards.schema.json",
+      "parent_uid": "OIH-0000000033-FLD-GLB-SCHEMAS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000744-FIL-GLB-SCRIPTS-TEST-STANDARDS-PY",
+      "locator": "file:scripts/test_standards.py",
+      "parent_uid": "OIH-0000000034-FLD-GLB-SCRIPTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000745-FIL-GLB-SCRIPTS-VALIDATE-STANDARDS-PY",
+      "locator": "file:scripts/validate_standards.py",
+      "parent_uid": "OIH-0000000034-FLD-GLB-SCRIPTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000746-SCH-GLB-SCHEMAS-ENTERPRISE-STANDARDS-SCHEMA-JSON",
+      "locator": "logical:schemas/enterprise-standards.schema.json",
+      "parent_uid": "OIH-0000000743-FIL-GLB-SCHEMAS-ENTERPRISE-STANDARDS-SCHEMA-JSON",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000747-TST-GLB-SCRIPTS-TEST-STANDARDS-PY",
+      "locator": "logical:scripts/test_standards.py",
+      "parent_uid": "OIH-0000000744-FIL-GLB-SCRIPTS-TEST-STANDARDS-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000748-SCR-GLB-SCRIPTS-VALIDATE-STANDARDS-PY",
+      "locator": "logical:scripts/validate_standards.py",
+      "parent_uid": "OIH-0000000745-FIL-GLB-SCRIPTS-VALIDATE-STANDARDS-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000749-FRM-GLB-STANDARDS-PROFILE-AI-MANAGEMENT",
+      "locator": "record:catalog/enterprise-standards.json#profiles/ai-management",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standards-profile:ai-management"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000750-FRM-GLB-STANDARDS-PROFILE-CORPORATE-GOVERNANCE",
+      "locator": "record:catalog/enterprise-standards.json#profiles/corporate-governance",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standards-profile:corporate-governance"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000751-FRM-GLB-STANDARDS-PROFILE-INFORMATION-SECURITY",
+      "locator": "record:catalog/enterprise-standards.json#profiles/information-security",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standards-profile:information-security"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000752-FRM-GLB-STANDARDS-PROFILE-MARITIME-VTS",
+      "locator": "record:catalog/enterprise-standards.json#profiles/maritime-vts",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standards-profile:maritime-vts"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000753-FRM-GLB-STANDARDS-PROFILE-PROCUREMENT",
+      "locator": "record:catalog/enterprise-standards.json#profiles/procurement",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standards-profile:procurement"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000754-FRM-GLB-STANDARDS-PROFILE-QUALITY-MANAGEMENT",
+      "locator": "record:catalog/enterprise-standards.json#profiles/quality-management",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standards-profile:quality-management"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000755-FRM-GLB-STANDARDS-PROFILE-SEMANTIC-IDENTITY",
+      "locator": "record:catalog/enterprise-standards.json#profiles/semantic-identity",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standards-profile:semantic-identity"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000756-STD-GLB-STANDARD-IALA-S1040-2",
+      "locator": "record:catalog/enterprise-standards.json#standards/IALA_S1040_2",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standard:IALA_S1040_2"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000757-STD-GLB-STANDARD-IETF-RFC-9562",
+      "locator": "record:catalog/enterprise-standards.json#standards/IETF_RFC_9562",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standard:IETF_RFC_9562"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000758-STD-GLB-STANDARD-ISO-20400-2017",
+      "locator": "record:catalog/enterprise-standards.json#standards/ISO_20400_2017",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standard:ISO_20400_2017"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000759-STD-GLB-STANDARD-ISO-31000-2018",
+      "locator": "record:catalog/enterprise-standards.json#standards/ISO_31000_2018",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standard:ISO_31000_2018"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000760-STD-GLB-STANDARD-ISO-9001-2026",
+      "locator": "record:catalog/enterprise-standards.json#standards/ISO_9001_2026",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standard:ISO_9001_2026"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000761-STD-GLB-STANDARD-ISO-IEC-27001-2022",
+      "locator": "record:catalog/enterprise-standards.json#standards/ISO_IEC_27001_2022",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standard:ISO_IEC_27001_2022"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000762-STD-GLB-STANDARD-ISO-IEC-42001-2023",
+      "locator": "record:catalog/enterprise-standards.json#standards/ISO_IEC_42001_2023",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standard:ISO_IEC_42001_2023"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000763-STD-GLB-STANDARD-NIST-AI-RMF-1",
+      "locator": "record:catalog/enterprise-standards.json#standards/NIST_AI_RMF_1",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standard:NIST_AI_RMF_1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000764-STD-GLB-STANDARD-NIST-CSF-2",
+      "locator": "record:catalog/enterprise-standards.json#standards/NIST_CSF_2",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standard:NIST_CSF_2"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000765-STD-GLB-STANDARD-OCDS-1-1-5",
+      "locator": "record:catalog/enterprise-standards.json#standards/OCDS_1_1_5",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standard:OCDS_1_1_5"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000766-STD-GLB-STANDARD-OECD-CG-2023",
+      "locator": "record:catalog/enterprise-standards.json#standards/OECD_CG_2023",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standard:OECD_CG_2023"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000767-STD-GLB-STANDARD-W3C-JSON-LD-1-1",
+      "locator": "record:catalog/enterprise-standards.json#standards/W3C_JSON_LD_1_1",
+      "parent_uid": "OIH-0000000742-FIL-GLB-CATALOG-ENTERPRISE-STANDARDS-JSON",
+      "aliases": [
+        "standard:W3C_JSON_LD_1_1"
+      ],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }

@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-25 (Asia/Dhaka)
-Updated by: ChatGPT (PHA-79 proposed standards expansion)
+Updated by: ChatGPT (PHA-80 initial standards catalogue)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -83,3 +83,7 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 ## PHA-79 — enterprise standards expansion (proposed)
 
 Owner requested corporate, business, enterprise and industry standards coverage. Branch policy/pha-79-enterprise-standards extends the existing PHA-75 register with a classified reference matrix, applicability gates, issuer links and open-source candidate tools. No canonical IDs, taxonomy slugs, deployed controls, dependencies or production data changed. Exact edition/licence verification, machine-readable STD records with allocator coverage, controls/evidence mapping and pilot against real work remain tracked in PHA-79. Local validation unavailable in this connector session; PR CI and owner review required. No claim of compliance or certification.
+
+## PHA-80 — initial catalogue proposal
+
+PR #50 merged at a0917aa; pre/post-merge CI passed. PHA-80 proposes 12 edition-specific references, seven screening profiles, schema and cross-reference validation, 26 additional proposed serial allocations, and CI integration. Focused local fixture tests: RED eight failures, GREEN nine passes; full checkout/allocator validation pending GitHub CI. No standards activated, taxonomy replaced, production writes, new dependencies or certification claims. Remaining work: wider verified inventory, issuer rights/amendments, actual applicability and controls/evidence, lifecycle and business workflow pilot.
