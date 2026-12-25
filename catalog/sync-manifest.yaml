@@ -5,7 +5,7 @@
 
 schema_version: 1
 last_reviewed: 2026-12-25
-status: proposed  # not activated; requires owner-approved decision before use
+status: approved-skeleton  # design approved by owner 2026-12-25; production writes remain disabled
 
 principles:
   - "Git is the sole source of truth for the classes listed below."
@@ -70,11 +70,11 @@ runtime:
   recommended_login: "oih_owner (or dedicated sync service login registered in oih_security.owner_logins)"
   dry_run_default: true
   log_destination: "telemetry_runs or append-only decision record"
-  approval: "Owner-approved decision (DEC-*) required before any non-dry-run production execution."
+  approval: "Design approved 2026-12-25. Production writes still require an explicit DEC-* before implementation and execution."
 
 related:
   - catalog/storage-routing.yaml
   - policies/data-governance.md
   - policies/identifier-governance.md
   - db/README.md
-  - scripts/sync_git_to_neon.py (skeleton)
+  - scripts/sync_git_to_neon.py (dry-run functional; writes disabled)
