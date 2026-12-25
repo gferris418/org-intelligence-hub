@@ -7584,6 +7584,62 @@
       "aliases": [],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000830-FIL-GLB-CATALOG-SYNC-MANIFEST-YAML",
+      "locator": "file:catalog/sync-manifest.yaml",
+      "parent_uid": "OIH-0000000005-FLD-GLB-CATALOG",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000831-FIL-GLB-KNOWLEDGE-PATTERNS-DATA-LINEAGE-EVALUATION-MD",
+      "locator": "file:knowledge/patterns/data-lineage-evaluation.md",
+      "parent_uid": "OIH-0000000023-FLD-GLB-KNOWLEDGE-PATTERNS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000832-FIL-GLB-POLICIES-DATA-GOVERNANCE-MD",
+      "locator": "file:policies/data-governance.md",
+      "parent_uid": "OIH-0000000025-FLD-GLB-POLICIES",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000833-FIL-GLB-SCRIPTS-SYNC-GIT-TO-NEON-PY",
+      "locator": "file:scripts/sync_git_to_neon.py",
+      "parent_uid": "OIH-0000000034-FLD-GLB-SCRIPTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000834-KNW-GLB-KNOWLEDGE-PATTERNS-DATA-LINEAGE-EVALUATION-MD",
+      "locator": "logical:knowledge/patterns/data-lineage-evaluation.md",
+      "parent_uid": "OIH-0000000831-FIL-GLB-KNOWLEDGE-PATTERNS-DATA-LINEAGE-EVALUATION-MD",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000835-POL-GLB-POLICIES-DATA-GOVERNANCE-MD",
+      "locator": "logical:policies/data-governance.md",
+      "parent_uid": "OIH-0000000832-FIL-GLB-POLICIES-DATA-GOVERNANCE-MD",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000836-SCR-GLB-SCRIPTS-SYNC-GIT-TO-NEON-PY",
+      "locator": "logical:scripts/sync_git_to_neon.py",
+      "parent_uid": "OIH-0000000833-FIL-GLB-SCRIPTS-SYNC-GIT-TO-NEON-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }
