@@ -72,3 +72,21 @@ Record source, release/version, licence, maintenance, security and compatibility
 Connector instances (`INS`) and routing bindings (`BND`) use their existing explicit native IDs. A binding points to its instance, not a new provider identity; an instance belongs to its capability port or the catalogue for non-port AI routing. A configured identity does not imply an active connection, authorization or provisioned resource. Domain pack keys alias their existing logical UID. Tender lots (`LOT`), project deliverables (`DLV`) and decision evidence references (`EVD`) require stable scoped keys (`lot_id`, `deliverable_id`, `evidence_id`) in frontmatter. Use a non-sensitive key, never order, a title, URL, email or raw evidence. Resolve `lot:OPP-ID:key`, `deliverable:PRJ-ID:key`, `evidence:DEC-ID:key`. A project deliverables table is a presentation of the authoritative frontmatter entries, not an independently allocated second list. Preserve keys during reorder/edit; retire removed objects through reviewed ledger lifecycle changes. Other nested references/attributes do not automatically become identities.
 
 LinkML 1.12.2 (Apache-2.0, Python >=3.10, PyPI release 2026-12-18 with provenance) and pySHACL 0.40.2 (published PyPI release) are candidates for isolated schema/graph compatibility evaluation. The former needs explicit null/cardinality/unknown-field parity against JSON Schema; the latter must validate representative positive and tampered RDF graphs with no network, inference or external payload. Neither installed in this slice; keep current validators authoritative. See https://pypi.org/project/linkml/1.12.2/ and https://pypi.org/project/pyshacl/0.40.2/.
+
+
+## Isolated LinkML and SHACL compatibility pilot (PHA-77)
+
+LinkML 1.12.2 and pySHACL 0.40.2 are pinned **only in a separate CI job and virtual environment**, not the normal requirements or runtime. The pilot generates a candidate JSON Schema from a local in-memory LinkML model and records a canonical-versus-candidate acceptance matrix (including nullability, required arrays, duplicate/empty aliases, unknown fields, version and UID constraints). Deliberately do not repair generated output to hide discrepancies. Passing the pilot does not assert parity. Existing JSON Schema and allocator checks remain authoritative; no second production model is adopted.
+
+SHACL validates a locally generated graph against a bounded set of node shapes: required UID, type, status and derivation; valid identifier syntax, parent target class and cardinality, SKOS notation and scheme. Positive and tampered-graph tests use the current ledger. This is not proof of graph completeness, global uniqueness or lineage consistency; existing inventory and integration tests enforce those separately. No network graph, OWL imports, inference, JavaScript or external business payloads. No public graph or production write.
+
+Run in an isolated venv with the exact versions from the semantic-pilot CI job:
+
+```sh
+python -m venv /tmp/oih-semantic-pilot
+/tmp/oih-semantic-pilot/bin/python -m pip install -r requirements-dev.txt linkml==1.12.2 pyshacl==0.40.2
+/tmp/oih-semantic-pilot/bin/python -m pip check
+/tmp/oih-semantic-pilot/bin/python -m unittest -v scripts/test_semantic_pilot.py
+```
+
+Direct version pins and pip check verify resolution, not vulnerability-free or licence compatibility of every transitive package. Complete dependency lock/hashes, SBOM, licence and vulnerability review before permanent operational adoption. DCAT awaits a real catalogue metadata consumer and scoped inventory.
