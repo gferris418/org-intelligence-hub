@@ -1,6 +1,34 @@
 {
   "schema_version": 1,
-  "organizations": [],
+  "organizations": [
+    {
+      "id": "ORG-BD-CHITTAGONG-PORT-AUTHORITY",
+      "name": "Chittagong Port Authority",
+      "evidence_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+      "country_code": "BD",
+      "organization_kind": "public_authority",
+      "verified_at": "2026-12-25",
+      "steward": "owner"
+    },
+    {
+      "id": "ORG-BD-MONGLA-PORT-AUTHORITY",
+      "name": "Mongla Port Authority",
+      "evidence_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+      "country_code": "BD",
+      "organization_kind": "public_authority",
+      "verified_at": "2026-12-25",
+      "steward": "owner"
+    },
+    {
+      "id": "ORG-BD-PAYRA-PORT-AUTHORITY",
+      "name": "Payra Port Authority",
+      "evidence_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+      "country_code": "BD",
+      "organization_kind": "public_authority",
+      "verified_at": "2026-12-25",
+      "steward": "owner"
+    }
+  ],
   "people": [],
   "units": [],
   "positions": [],
@@ -56,6 +84,11 @@
       "id": "FUNC-OPERATIONS",
       "label": "Operations",
       "description": "Delivery and operation of goods or services."
+    },
+    {
+      "id": "FUNC-PORT-ADMINISTRATION",
+      "label": "Port administration",
+      "description": "Administration, operation and development of a port within its defined institutional remit."
     }
   ],
   "role_definitions": [
