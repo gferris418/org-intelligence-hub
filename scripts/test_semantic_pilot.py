@@ -25,6 +25,7 @@ class SemanticCompatibilityPilot(unittest.TestCase):
         report = pilot.compare_schemas(schema, candidate, load(ROOT, LEDGER))
         self.assertTrue(report["current_ledger"]["canonical"])
         self.assertTrue(report["valid_root"]["canonical"])
+        self.assertEqual({"canonical": True, "candidate": True}, report["valid_child"])
         for name in ("bad_uid", "bad_status", "unknown_entry_field"):
             self.assertFalse(report[name]["canonical"])
             self.assertFalse(report[name]["candidate"], name)

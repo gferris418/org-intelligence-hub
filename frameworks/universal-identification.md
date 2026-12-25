@@ -90,3 +90,9 @@ python -m venv /tmp/oih-semantic-pilot
 ```
 
 Direct version pins and pip check verify resolution, not vulnerability-free or licence compatibility of every transitive package. Complete dependency lock/hashes, SBOM, licence and vulnerability review before permanent operational adoption. DCAT awaits a real catalogue metadata consumer and scoped inventory.
+
+## PHA-78 — Review remediation and dependency assurance
+
+PR #48 passed CI and merged, but Codex identified a potential null-parent confound in compatibility probes. The root-nullability case is now separate from an explicitly validated non-null child fixture; each field mutation is isolated. A synthetic candidate that rejects null and omits UID/status constraints must expose both missing constraints. The previous 10/12 comparison is historical, not the corrected result.
+
+The dependency-audit matrix resolves core and semantic environments separately, runs pip check, inventories installed versions and declared license metadata, and audits each actual installed package set via separate PyPA pip-audit 2.10.1 (Apache-2.0). CycloneDX JSON SBOM, advisory report, resolved versions and license metadata are retained as private Actions artifacts (14 days). No business payload, private URLs, credentials, graph export or external writes. Public package names and versions are queried against the advisory service. Findings, skipped packages, scan failures or missing evidence must not be silently ignored. Do not auto-upgrade, suppress advisories, or claim licence clearance based on package metadata alone. A resolved-version snapshot is not a hash-locked reproducible build. Review package-specific license texts, advisory applicability, hashes, transitive pinning and toolchain supply chain before operational adoption. See https://pypi.org/project/pip-audit/2.10.1/ and https://pip.pypa.io/en/stable/reference/inspect-report/.
