@@ -324,7 +324,7 @@ components:
   limitations:
   - Stops and asks if intent, company, country, buyer, or product is ambiguous after one clarification round
   - Never sends email or contacts suppliers or buyers automatically
-  - No own companies are registered yet, so own_company_id may stay unset
+  - Resolve own_company_id from registry/companies.yaml (OWN-BD-ACCESS-ASIA, OWN-AE-ACCESS-ASIA-MENA); if the company is ambiguous, ask
   processing_model:
     execution_mode: interactive
     determinism: probabilistic

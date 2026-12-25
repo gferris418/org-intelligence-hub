@@ -28,7 +28,7 @@ Read, in order: `state/current.md`, `policies/security-approvals.md`, `policies/
 ### 0. Establish dimensions
 
 Identify, or ask:
-- Our operating company → `own_company_id` (`OWN-*`). If no own companies are registered yet, note that and continue with `own_company_id` unset.
+- Our operating company → `own_company_id` (`OWN-*`). Resolve against `registry/companies.yaml` (`OWN-BD-ACCESS-ASIA`, `OWN-AE-ACCESS-ASIA-MENA`). If the company is unclear, ask; do not invent an ID.
 - Country → `country_code` (ISO 3166-1 alpha-2).
 - Sector, domain, industry.
 
