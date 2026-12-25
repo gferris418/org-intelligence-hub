@@ -229,7 +229,14 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f db/tests/tenant-isolation.sql
 
       - name: Exercise contextual identity persistence
-        run: psql -v ON_ERROR_STOP=1 -f db/tests/contextual-parties.sql
+        run: |
+          psql -v ON_ERROR_STOP=1 -c "INSERT INTO public.own_companies(id,name) VALUES ('OWN-BD-CTX-UPGRADE','Synthetic pre-existing row')"
+          psql -v ON_ERROR_STOP=1 -f db/migrations/016-contextual-parties.sql
+          psql -v ON_ERROR_STOP=1 -c "INSERT INTO oih_context.nodes(uid,kind,source_ref) VALUES ('OIH-9899999999-ORG-GLB-REPLAY','organization','synthetic-replay')"
+          psql -v ON_ERROR_STOP=1 -f db/migrations/016-contextual-parties.sql
+          test "$(psql -Atc "SELECT count(*) FROM public.own_companies WHERE id='OWN-BD-CTX-UPGRADE'")" = "1"
+          test "$(psql -Atc "SELECT count(*) FROM oih_context.nodes WHERE uid='OIH-9899999999-ORG-GLB-REPLAY'")" = "1"
+          psql -v ON_ERROR_STOP=1 -f db/tests/contextual-parties.sql
 
       - name: Check out immutable v13 baseline
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

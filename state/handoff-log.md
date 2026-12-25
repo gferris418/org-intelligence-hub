@@ -468,3 +468,7 @@ Format:
 ## 2026-12-25 (Asia/Dhaka) — ChatGPT
 
 - PHA-87: prioritized Linear PHA-86/87/88/89; main 956d0aa green. Tests-first commit d7dd6e4 validate failed; exact log not accessible. Added neutral catalogue and schema, controlled 10 functions/17 roles, explicit references and append-only role revisions with as-of query and base comparison; no new business facts. 30 proposed IDs; all 934 prior allocations preserved. Full implementation CI pending; no production writes, paid services or new dependencies.
+
+## 2026-12-25 (Asia/Dhaka) — ChatGPT
+
+- PHA-88: stacked on PHA-87; tests-first commit 3156fab validate-sql failed. Added isolated migration 016, scoped SQL query, typed/immutable identity and role records, legacy alias reference view, disposable preservation/idempotency tests, and additive SQL identity discovery. All earlier UIDs unchanged; proposed 976 total. Implementation CI pending. No production writes, new platform, or live permissions. PHA-89 handles reviewed source mapping and cutover rehearsal.
