@@ -1,0 +1,80 @@
+# Git → Neon sync manifest
+# Defines the one-way, Git-authoritative classes eligible for mirroring into Neon.
+# Sync is never automatic; production runs require owner approval.
+# Aligns with catalog/storage-routing.yaml source_of_truth and policies/data-governance.md.
+
+schema_version: 1
+last_reviewed: 2026-12-25
+status: approved-skeleton  # design approved by owner 2026-12-25; production writes remain disabled
+
+principles:
+  - "Git is the sole source of truth for the classes listed below."
+  - "Sync is one-way only (Git → Neon). Neon never writes back to Git."
+  - "Idempotent upsert by canonical ID (or universal UID where applicable)."
+  - "Fail-closed on schema mismatch, missing required fields, or unresolved references."
+  - "Dry-run by default; production run requires explicit owner approval and is logged."
+  - "Uses the oih_owner (or dedicated service) login so RLS is respected."
+
+# Eligible classes (Git-authoritative). Neon-authoritative classes are excluded.
+sync_classes:
+  - class_id: own_companies
+    source: "registry/companies.yaml"
+    target_table: own_companies
+    key: id
+    notes: "Canonical OWN-* records. Already partially seeded."
+
+  - class_id: entities
+    source: "registry/*.yaml (buyers, suppliers, products, etc.)"
+    target_table: entities
+    key: id
+    notes: "Business Ontology objects; also populates entity_aliases."
+
+  - class_id: relations
+    source: "registry/relations.yaml"
+    target_table: entity_edges
+    key: "from_id + relation + to_id"
+    notes: "Controlled predicates only."
+
+  - class_id: decisions
+    source: "registers/decisions/DEC-*.md"
+    target_table: decisions
+    key: id
+    notes: "Frontmatter required; body stored as text or markdown."
+
+  - class_id: opportunities
+    source: "registers/opportunities/OPP-*.md"
+    target_table: opportunities
+    key: id
+    notes: "Frontmatter required."
+
+  - class_id: projects
+    source: "registers/projects/PRJ-*.md"
+    target_table: projects
+    key: id
+    notes: "Frontmatter required."
+
+  # Deferred until Git home is retired:
+  # - forecasts (registers/forecasts/FCST-*.md)
+  # - opportunity_awards (summaries inside OPP-*.md)
+
+excluded:
+  - "intelligence_notes (Neon sole authority)"
+  - "temporal_events (Neon sole authority)"
+  - "indicators (Neon sole authority)"
+  - "telemetry_runs (Neon sole authority)"
+  - "Raw M365 documents"
+  - "Credentials / secrets"
+
+runtime:
+  credential_pointer: "env:DB_PRIMARY_URL"
+  recommended_login: "oih_owner (or dedicated sync service login registered in oih_security.owner_logins)"
+  dry_run_default: true
+  log_destination: "telemetry_runs or append-only decision record"
+  approval: "Design approved 2026-12-25. Production writes still require an explicit DEC-* before implementation and execution."
+
+related:
+  - catalog/storage-routing.yaml
+  - policies/data-governance.md
+  - policies/identifier-governance.md
+  - db/README.md
+  - scripts/sync_git_to_neon.py (dry-run functional; writes disabled)
