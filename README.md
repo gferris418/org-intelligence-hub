@@ -200,7 +200,7 @@ Country- and domain-specific scope lives in `knowledge/domains/`, indexed in `kn
 
 ## Status
 
-As of Dec 25, 2026: PRs #1–#36 are merged into `main`. Schema v15 is in the repository and validated in CI but not deployed; live Neon runs schema v13 (owner-reported). Two own companies are registered; no opportunities, suppliers, projects, decisions, or forecasts have been recorded yet. See `state/current.md` for open decisions.
+As of Dec 25, 2026: PRs #1–#53 are merged into `main`. Schema v15 is in the repository and validated in CI but not deployed; live Neon runs schema v13 (owner-reported). Two own companies are registered; no opportunities, suppliers, projects, decisions, or forecasts have been recorded yet. See `state/current.md` for open decisions.
 
 ## Governance on GitHub Free (private repository)
 

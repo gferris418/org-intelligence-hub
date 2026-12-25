@@ -399,3 +399,10 @@ Format:
 ## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
 
 - PHA-83: owner-approved Render standby registration. Workspace inventory verified empty; official Free compute documentation reviewed. Proposed one new platform UID OIH-0000000768-PLT-GLB-PLAT-RENDER; all 767 prior entries preserved. Updated catalog/platform-capabilities.yaml, catalog/port-adapters.yaml, catalog/platforms.md, registry/identifiers.json, state/current.md and state/handoff-log.md. No active adapter changes, resource provisioning, new service, payment, credential or production change; full repository CI pending.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — Grok
+
+- Summary: State and CI cleanup on branch ops/state-and-ci-cleanup from main 132f4b0 (PR #53 merged). Refreshed state/current.md, updated the README status to PRs #1–#53, and added pull-request concurrency cancellation to .github/workflows/validate.yml.
+- Files touched: state/current.md, README.md, state/handoff-log.md, .github/workflows/validate.yml.
+- Decisions: PR #52 had already limited push triggers to main. Superseded pull-request runs are cancelled; main-push and manual runs are not. Removed stale PHA-79/80/82/83 proposal blocks that still said CI or owner review was pending after PRs #50–#53 merged. No registry, UID, schema, or production changes.
+- Open items: Disable Codespaces prebuilds and restore Actions quota. Hard freeze on further meta-architecture. Next operational work is the owner-approved Neon v13 to v15 cutover (PHA-70) or verification of seeded buyers/products and 3–5 real OPP-* pursuits.

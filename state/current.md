@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-25 (Asia/Dhaka)
-Updated by: ChatGPT (PHA-83 Render standby registration)
+Updated by: Grok (state and CI cleanup)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -46,22 +46,24 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 - P0 documentation cleanup merged (PR #33); two own-company records merged (PR #34), with SQL status compatibility flagged for follow-up.
 - PHA-55 owner-consolidated RLS and company status compatibility merged (PR #35, `3b40fe8`).
 - Flexible M:N `datastore_topology` added to `catalog/storage-routing.yaml` on branch `architecture/flexible-datastore-topology` (merged via PR #36, `84a644c`).
+- Topology safety review and offline validator merged (PR #37).
+- Neon verification and rehearsal: isolated Neon v15 rehearsal (PR #38), fail-closed non-main connectivity check (PR #39), and cutover preparation (PR #42).
+- Repository hygiene: issue templates (PR #40) and SECURITY.md (PR #41).
+- UID, semantic, and standards work: universal identifiers and follow-ups (PRs #43–#51), including nested identities, semantic pilots, and the enterprise standards catalogue.
+- Free-first CI scoping merged (PR #52): core checks stay required; SQL and semantic suites run only when relevant; dependency audit is manual.
+- Render registered as a free-tier standby runtime (PR #53).
 - Earlier changes (PRs #1–#25) are recorded in `state/handoff-log.md`.
 
 ## Active work
 
-- P0 documentation and state cleanup merged via PR #33; post-merge Validate repository succeeded at `ad3fa47`.
-- PHA-68: initial company registry entries merged in PR #34; operating status unknown, enrichment and seeded buyer/product verification still pending (Linear auto-marked Done on merge; broader onboarding acceptance remains open).
-- PHA-55: owner-wide native-login RLS and database status compatibility merged in PR #35 (`3b40fe8`). Live v15 deployment is not authorized.
-- PHA-60: topology safety review and offline validator merged in PRs #36–37; CI passed per owner report. Runtime gateway not implemented.
-- Flexible M:N topology and offline validator merged via PRs #36–37.
-- PRs #27–48 merged. Platform-managed single-owner access is authoritative. Production v15 deployment is not authorized; isolated rehearsal verified. Initial platform assessment queue complete (8 assessments).
-- Branch check (2026-12-25): `policy/cascade-hierarchy-learning` (`d9000d7`) is already merged into `main` via PR #11. Of the 33 non-`main` branches, 32 tips are in `main` history; `fix/audit-hardening` (`7a577b9`) holds only post-merge commits recovered by PR #30 or superseded by PRs #28–#29.
-
-- PHA-69: owner confirmed native GitHub integration and repository keys. Isolated Neon v15 migration and representative actual-login RLS tests passed; classification count preserved (7,727). PR #38 merged at bb7f003; post-merge CI passed (51678305877). PR #39 fixes false-green non-main dispatch; merged and post-merge CI passed. Actual main-only connectivity verified in Actions run 51684502239 (success, connectivity step executed). PHA-70 tracks separately approved production cutover, backup/restore rehearsal and least-privilege client grant plan. No production writes; production company table empty.
-- PHA-70: manual production recovery snapshot `snap-blue-hat-bix95ttn` restored into isolated `br-rough-hill-bifxt7jk`. Empty schema diff, exact counts across all 17 public tables, classification checksum parity (7,727 rows). All observed production login roles have BYPASSRLS; proposed non-bypass owner read access and separately approved two-company seed documented in db/README.md. Production cutover, seed, client grants, and fresh recovery point verification remain gated.
-
-- PHA-71: additive serial UIDs merged in PR #43 at `a168595`; PR CI 51686394790 and post-merge CI 51686510251 passed. All 688 allocations and native IDs preserved. PHA-72 merged PR #44 at `8ad5231`; PR CI 51687128809 and post-merge CI 51687272790 passed. PHA-73 first slice merged PR #45 at `8020ebc`; PR CI 51687685337 and post-merge CI 51688664568 passed. All 723 UIDs (35 workflow steps) preserved. PHA-75 PR #46 merged at `1452344`; PR CI 51689418297 and post-merge CI 51689682414 passed. PHA-76 merged PR #47 at `1bf98ed`; PR CI 51690257129 and post-merge CI 51690359410 passed (737 UIDs). PHA-77 merged PR #48 at `5462a04`; PR CI 51691891293 and post-merge CI 51692064856 passed; 741 UIDs. Codex P2 review finding on probe isolation remained unresolved at merge. PHA-78 corrects it and introduces isolated core/semantic dependency audit and SBOM evidence; RED CI 51692277752 exposed missing independent child probe. Latest CI/review pending. Canonical JSON Schema retained. No actual business records created. Remaining nested coverage and PHA-74 external adapters/graph retrieval remain open. No production keys or permissions changed.
+- PRs #1–#53 are merged into main (tip 132f4b0, merge of PR #53).
+- PHA-69 / PHA-70: isolated Neon v15 rehearsal passed. Production remains owner-reported v13. Production cutover, non-BYPASSRLS owner login, and the two-company seed are not authorized (PHA-70).
+- PHA-71–#78: permanent UID ledger is in place (768 UIDs). Semantic compatibility pilots and dependency audit landed in PRs #43–#49.
+- PHA-79 / PHA-80: enterprise standards reference matrix and proposed catalogue merged in PRs #50–#51. Standards are not activated.
+- PHA-82: free-first CI scoping merged in PR #52. Duplicate feature-branch push runs were already removed; main push, pull_request, and workflow_dispatch remain.
+- PHA-83: Render standby registration merged in PR #53. No Render resource was provisioned.
+- PR #53 passed pull-request CI (run 51695947333) before merge. Post-merge main run 51697008773 and Codespaces prebuild 51697008174 both failed immediately, with no steps recorded. This is consistent with GitHub Free Actions/Codespaces quota exhaustion from Codespaces prebuilds.
+- Platform-managed single-owner access remains authoritative. Production v15 deployment is not authorized.
 
 ## Open questions / next decisions
 
@@ -76,24 +78,6 @@ This file is a lean live snapshot. History lives in `state/handoff-log.md` and t
 
 ## Next steps
 
-- Freeze new policy, framework, persona, and assessment docs until real business work exposes a concrete gap.
-- Verify the 6 seeded buyers and 4 products; run 3–5 real `OPP-*` pursuits end-to-end before implementing `runtime/*` (PHA-63–67), custom sync (PHA-57), or approval gateway (PHA-58).
-- After PR review and green CI, owner may merge; Grok performs post-merge review. Maintain matching Linear issue and append-only handoff. See `catalog/operational-readiness.md`.
-
-## PHA-79 — enterprise standards expansion (proposed)
-
-Owner requested corporate, business, enterprise and industry standards coverage. Branch policy/pha-79-enterprise-standards extends the existing PHA-75 register with a classified reference matrix, applicability gates, issuer links and open-source candidate tools. No canonical IDs, taxonomy slugs, deployed controls, dependencies or production data changed. Exact edition/licence verification, machine-readable STD records with allocator coverage, controls/evidence mapping and pilot against real work remain tracked in PHA-79. Local validation unavailable in this connector session; PR CI and owner review required. No claim of compliance or certification.
-
-## PHA-80 — initial catalogue proposal
-
-PR #50 merged at a0917aa; pre/post-merge CI passed. PHA-80 proposes 12 edition-specific references, seven screening profiles, schema and cross-reference validation, 26 additional proposed serial allocations, and CI integration. Focused local fixture tests: RED eight failures, GREEN nine passes; full checkout/allocator validation pending GitHub CI. No standards activated, taxonomy replaced, production writes, new dependencies or certification claims. Remaining work: wider verified inventory, issuer rights/amendments, actual applicability and controls/evidence, lifecycle and business workflow pilot.
-
-## PHA-82 — free-first single-owner development proposal
-
-PR #51 merged at 2a780e3. Owner directed free/current-tier platform routing, native platform authentication and proportionate assurance. Proposed capability routing for all eleven ports plus runtime sub-capabilities, no paid activation or new service. Core checks remain mandatory; SQL and semantic suites run for relevant changes or manual dispatch; dependency audit remains strict on explicit dispatch, not routine CI. Private development PRs and main pushes retain core validation. Existing RLS, credential pointers, confidentiality, approvals and production gates preserved. Workflow validation and owner review pending. No production writes, credential changes or service provisioning.
-
-PHA-82 local disposable Git fixture: six scope-selection scenarios passed (documentation, SQL, semantic, workflow, unknown baseline, manual dispatch). Reconciled stale Neon platform catalogue provisioning status with recorded main-only connectivity; no new service enabled. Full repository CI pending.
-
-## PHA-83 — Render standby runtime proposal
-
-PR #52 merged at f0aac56. Owner confirmed Render My Workspace; read-only inventory showed no services, databases, Key Value instances or projects. Proposed PLAT-RENDER with UID OIH-0000000768-PLT-GLB-PLAT-RENDER and render_free under PORT-COMPUTE standby adapters; existing active routes and 767 prior identifiers unchanged. Published Free limits checked on 2026-12-25; actual billing/remaining quotas unverified. No deployed runtime, new resource, secret, payment, production write or public exposure. Prepare free-plan deployment only for an actual scoped HTTP requirement. Canonical allocator/CI verification and owner review pending.
+1. Disable Codespaces prebuilds in repository settings and restore the GitHub Actions quota.
+2. Hard freeze further meta-architecture, UID expansion, standards catalogues, semantic pilots, and standby platform registrations.
+3. Focus on real operational value: either execute the owner-approved Neon v13 to v15 cutover (PHA-70: non-BYPASSRLS owner login and two-company seed), or verify the 6 seeded buyers and 4 products and record 3–5 real OPP-* pursuits and suppliers.
