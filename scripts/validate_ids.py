@@ -226,9 +226,10 @@ def discover(root, spec, paths=None):
         if loc.startswith("record:registry/projects.yaml#projects/") and loc not in project_plans:
             raise ValueError(f"master project missing indexed plan: {loc}")
 
-    p = "db/neon-schema.sql"
-    if p in paths:
-        add("logical:" + p, "SCH", "file:" + p, mnemonic="NEON-SCHEMA")
+    for p in ("db/neon-schema.sql", "db/migrations/016-contextual-parties.sql"):
+        if p not in paths:
+            continue
+        add("logical:" + p, "SCH", "file:" + p, mnemonic="NEON-SCHEMA" if p == "db/neon-schema.sql" else p)
         sql = (root / p).read_text(encoding="utf-8")
         objects = set((k.upper(), n) for k,n in re.findall(
             r"(?im)^\s*CREATE\s+(?:OR\s+REPLACE\s+)?(TABLE|VIEW|SCHEMA)\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-z_][a-z0-9_.]*)", sql))

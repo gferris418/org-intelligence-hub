@@ -326,6 +326,20 @@ jobs:
             fi
             psql -v ON_ERROR_STOP=1 -f db/tests/tenant-isolation.sql
       - run:
+          name: Exercise contextual identity persistence
+          command: |
+            set -euo pipefail
+            if [ "${RUN_SQL:-true}" != "true" ]; then
+              exit 0
+            fi
+            psql -v ON_ERROR_STOP=1 -c "INSERT INTO public.own_companies(id,name) VALUES ('OWN-BD-CTX-UPGRADE','Synthetic pre-existing row')"
+            psql -v ON_ERROR_STOP=1 -f db/migrations/016-contextual-parties.sql
+            psql -v ON_ERROR_STOP=1 -c "INSERT INTO oih_context.nodes(uid,kind,source_ref) VALUES ('OIH-9899999999-ORG-GLB-REPLAY','organization','synthetic-replay')"
+            psql -v ON_ERROR_STOP=1 -f db/migrations/016-contextual-parties.sql
+            test "$(psql -Atc "SELECT count(*) FROM public.own_companies WHERE id='OWN-BD-CTX-UPGRADE'")" = "1"
+            test "$(psql -Atc "SELECT count(*) FROM oih_context.nodes WHERE uid='OIH-9899999999-ORG-GLB-REPLAY'")" = "1"
+            psql -v ON_ERROR_STOP=1 -f db/tests/contextual-parties.sql
+      - run:
           name: Exercise v13 upgrade migration and recheck isolation
           command: |
             set -euo pipefail

@@ -91,3 +91,7 @@ Main 09082e3 includes PRs #70, #68 and #69; 930 existing UIDs. Owner identified 
 ## PHA-87 — durable contextual registry proposal
 
 Main 956d0aa verified six green CircleCI checks; PHA-85 merged. PHA-86 In Progress; PHA-87/88/89 Urgent. Added JSON Schema and role-neutral catalogue, 10 function definitions, 17 role definitions, empty factual collections, revision-aware as-of query and historical record guard. Tests-first commit d7dd6e4 CircleCI validate failed; implementation CI pending. 30 proposed new UIDs; all 934 prior rows preserved (964 total). No production change, new dependency, inferred role or duplicate organization. Remaining: SQL persistence, real-source reconciliation, compatibility and migration rehearsal.
+
+## PHA-88 — additive PostgreSQL persistence proposal
+
+PHA-87 PR #72 six CircleCI checks passed; owner merge pending. PHA-88 stacked branch contains SQL tests-first commit 3156fab whose validate-sql check failed; exact log unavailable. Add migration 016, six relational tables, two views, private staging schema, typed references and revision-aware SQL query. Disposable CI tests reapply migration with synthetic existing records and roll back role fixture. 12 new physical/logical/SQL UIDs versus PHA-87 (976 total); existing 964 unchanged. Live Neon v15 untouched, no factual backfill or new grants. SQL green check pending. PHA-89 actual-source rehearsal and owner cutover decision outstanding.

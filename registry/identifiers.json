@@ -8904,6 +8904,102 @@
       ],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000965-FIL-GLB-DB-TESTS-CONTEXTUAL-PARTIES-SQL",
+      "locator": "file:db/tests/contextual-parties.sql",
+      "parent_uid": "OIH-0000000010-FLD-GLB-DB-TESTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000966-FIL-GLB-DB-MIGRATIONS-016-CONTEXTUAL-PARTIES-SQL",
+      "locator": "file:db/migrations/016-contextual-parties.sql",
+      "parent_uid": "OIH-0000000009-FLD-GLB-DB-MIGRATIONS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000967-SCH-GLB-DB-MIGRATIONS-016-CONTEXTUAL-PARTIES-SQL",
+      "locator": "logical:db/migrations/016-contextual-parties.sql",
+      "parent_uid": "OIH-0000000966-FIL-GLB-DB-MIGRATIONS-016-CONTEXTUAL-PARTIES-SQL",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000968-SCH-GLB-OIH-CONTEXT",
+      "locator": "sql:schema:oih_context",
+      "parent_uid": "OIH-0000000966-FIL-GLB-DB-MIGRATIONS-016-CONTEXTUAL-PARTIES-SQL",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000969-TBL-GLB-OIH-CONTEXT-ALIASES",
+      "locator": "sql:table:oih_context.aliases",
+      "parent_uid": "OIH-0000000966-FIL-GLB-DB-MIGRATIONS-016-CONTEXTUAL-PARTIES-SQL",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000970-TBL-GLB-OIH-CONTEXT-COMPANY-SCOPES",
+      "locator": "sql:table:oih_context.company_scopes",
+      "parent_uid": "OIH-0000000966-FIL-GLB-DB-MIGRATIONS-016-CONTEXTUAL-PARTIES-SQL",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000971-TBL-GLB-OIH-CONTEXT-NODES",
+      "locator": "sql:table:oih_context.nodes",
+      "parent_uid": "OIH-0000000966-FIL-GLB-DB-MIGRATIONS-016-CONTEXTUAL-PARTIES-SQL",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000972-TBL-GLB-OIH-CONTEXT-ROLE-ASSIGNMENTS",
+      "locator": "sql:table:oih_context.role_assignments",
+      "parent_uid": "OIH-0000000966-FIL-GLB-DB-MIGRATIONS-016-CONTEXTUAL-PARTIES-SQL",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000973-TBL-GLB-OIH-CONTEXT-ROLE-DEFINITIONS",
+      "locator": "sql:table:oih_context.role_definitions",
+      "parent_uid": "OIH-0000000966-FIL-GLB-DB-MIGRATIONS-016-CONTEXTUAL-PARTIES-SQL",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000974-TBL-GLB-OIH-CONTEXT-ROLE-REVISIONS",
+      "locator": "sql:table:oih_context.role_revisions",
+      "parent_uid": "OIH-0000000966-FIL-GLB-DB-MIGRATIONS-016-CONTEXTUAL-PARTIES-SQL",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000975-VW-GLB-OIH-CONTEXT-CURRENT-ROLES",
+      "locator": "sql:view:oih_context.current_roles",
+      "parent_uid": "OIH-0000000966-FIL-GLB-DB-MIGRATIONS-016-CONTEXTUAL-PARTIES-SQL",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000976-VW-GLB-OIH-CONTEXT-LEGACY-ORGANIZATION-REFS",
+      "locator": "sql:view:oih_context.legacy_organization_refs",
+      "parent_uid": "OIH-0000000966-FIL-GLB-DB-MIGRATIONS-016-CONTEXTUAL-PARTIES-SQL",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }
