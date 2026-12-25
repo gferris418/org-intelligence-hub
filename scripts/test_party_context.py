@@ -195,5 +195,62 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(['RLD-SUPPLIER'], [r['role_id'] for r in roles])
 
 
+class MigrationPlanTests(unittest.TestCase):
+    def test_migration_plan_contract(self):
+        self.assertTrue(callable(getattr(pc, 'migration_plan', None)),
+                        'missing read-only migration planner')
+
+    def sources(self):
+        return {
+            'registry/companies.yaml': {'companies': [
+                {'id': 'OWN-BD-B', 'name': 'Same Name', 'status': 'unknown'}]},
+            'registry/buyers.yaml': {'buyers': [
+                {'id': 'ENT-BUY-BD-A', 'name': 'Same Name', 'status': 'candidate',
+                 'unit_type': 'department', 'parent_org_id': 'OWN-BD-B'}]},
+            'registry/suppliers.yaml': {'suppliers': []},
+            'registry/people.yaml': {'people': []},
+            'catalog/capabilities.yaml': {'components': []},
+            'registry/party-roles.yaml': {'party_roles': []},
+        }
+
+    def test_exact_mapping_without_role_inference(self):
+        data, ledger = registry_fixture()
+        data['assignments'] = []
+        data['revisions'] = []
+        ledger['entries'] = [r for r in ledger['entries'] if not any(
+            x in r['locator'] for x in ('#assignments/', '#revisions/'))]
+        result = pc.migration_plan(data, ledger, self.sources())
+        self.assertEqual(2, result['counts']['legacy_organizations'])
+        self.assertEqual(0, result['counts']['role_assignments'])
+        self.assertEqual(1, result['counts']['company_scopes'])
+        self.assertEqual(2, result['counts']['units'])
+        self.assertEqual(1, len(result['reviews']['possible_name_collisions']))
+        self.assertEqual(1, len(result['reviews']['legacy_structure']))
+        self.assertEqual('review_required', result['status'])
+        self.assertEqual(result, pc.migration_plan(data, ledger, self.sources()))
+        self.assertFalse(result['writes_performed'])
+
+    def test_unmapped_legacy_record_fails(self):
+        data, ledger = registry_fixture()
+        sources = self.sources()
+        sources['registry/buyers.yaml']['buyers'][0]['id'] = 'ENT-BUY-BD-MISSING'
+        with self.assertRaises(ValueError):
+            pc.migration_plan(data, ledger, sources)
+
+    def test_roles_and_revisions_are_only_explicit_assertions(self):
+        data, ledger = registry_fixture()
+        result = pc.migration_plan(data, ledger, self.sources())
+        self.assertEqual(2, result['counts']['role_assignments'])
+        self.assertEqual(4, result['counts']['role_revisions'])
+        self.assertEqual(1, result['counts']['company_scopes'])
+        self.assertEqual(['nodes', 'aliases', 'company_scopes', 'role_definitions',
+                          'role_assignments', 'role_revisions'], result['insert_order'])
+        self.assertNotIn('name', result['records']['nodes'][0])
+        by_uid = {n['uid']: i for i, n in enumerate(result['records']['nodes'])}
+        for row in result['records']['nodes']:
+            if row.get('parent_uid'):
+                self.assertLess(by_uid[row['parent_uid']], by_uid[row['uid']])
+
+
 if __name__ == '__main__':
     unittest.main()
