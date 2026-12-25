@@ -123,6 +123,7 @@ jobs:
             if [ -n "${OIH_BASE_REF:-}" ]; then
               python scripts/validate_ids.py check --base-ref "$OIH_BASE_REF"
               python scripts/party_context.py --base-ref "$OIH_BASE_REF"
+              python scripts/intelligence_assertions.py --base-ref "$OIH_BASE_REF"
             else
               python scripts/validate_ids.py check
             fi
