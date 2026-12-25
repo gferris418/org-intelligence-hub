@@ -43,3 +43,7 @@ Outcome workflow steps carry an explicit immutable `step_id` scoped to their rou
 Opportunity, decision and forecast Markdown records and canonically named LL reviews under registers/ resolve by validated frontmatter ID and filename. A project master row and its required plan.md represent one project identity; the plan has its own physical file UID and the project can be resolved with `project-plan:<PRJ-ID>`. Missing, mismatched or orphaned project plans fail validation. No new business records are authorized by discovery or allocation.
 
 This slice covers explicit outcome steps and the existing register conventions. Nested lots, evidence items, external resources and other independently managed subobjects need reviewed stable keys and coverage before claiming full inventory. Do not turn arbitrary attributes, references, list positions or secret pointers into separate identities.
+
+## PHA-85 — contextual identity boundary
+
+Historical BUY/SUP/OWN type segments remain frozen compatibility metadata, not present roles or permanent organization kinds. Do not allocate a second identity for a changed role, or merge units by shared function/name. Future neutral identity type codes and migration rules require reviewed additive proposals; no rekeying. See master-entity-registry section 0 for contextual assignments and the executable synthetic pilot.

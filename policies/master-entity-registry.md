@@ -2,6 +2,45 @@
 
 Rules for canonical identities in `registry/` and for the roles those parties hold over time. Domain-neutral: applies to every operating company, country, sector, and domain.
 
+
+## 0. Contextual identity architecture (PHA-85, proposed transition)
+
+The permanent object is not its current role, relationship, title, sector, ownership or access rights. Existing OWN-, ENT-BUY-, ENT-SUP-, PER- native identifiers and their OIH UIDs are frozen historical identifiers, not type assertions about current behavior. Resolve existing parties before creating records; never create a supplier copy of an existing buyer or a new person for a job change. If the legacy schema cannot represent a neutral new identity or context, record the gap for migration review instead of inventing a role-specific duplicate. The legacy sections below describe current persisted compatibility structures, not the target conceptual model.
+
+| Layer | Stable object / changing assertion |
+|---|---|
+| Identity | Organization, person, organizational unit, actual software-agent instance; one stable UID per independently managed object. Organization record does not imply legal personality. |
+| Classification | Organization kind, industry, sector, function, skill, role definition; controlled concepts separate from their instances. |
+| Structure | Organization owns/contains a unit; post is a position within the unit; ownership, legal control, reporting and membership are different relations. Same name or shared function never proves identical unit. |
+| Context | Explicit transaction, tender/lot, contract, project, workflow, organization, unit or activity/run, and owning-company viewpoint where applicable. Context can have multiple participants. |
+| Assignment | Independent identified assertion: subject UID + role definition + scope/context UID + counterparty if relevant + valid interval + recorded time + evidence and assertion status. Several concurrent roles are allowed. |
+| AI | Model/provider/capability definition, persona/role definition, deployed/configured instance and execution run are separate. A definition is not an acting instance. Record the responsible human or organization and delegation context; no legal authority or permissions inferred. |
+| Authority | Business role, ability, actual delegation, and platform access are distinct. Owner approval and native platform permissions stay authoritative. |
+
+For example, the Finance function is a shared concept. Our Finance Department and a supplier's Finance Department are different unit UIDs linked to their respective parent organizations and the same function concept; a CFO post is not its incumbent. A person's employee, shareholder and committee memberships are separate scoped assertions. A company can be buyer on one contract and supplier on another on the same day, or change roles later without changing its identity. A merger or actual split requires evidence and reviewed succession/identity decisions, not automatic equivalence.
+
+### Standards and open-source design references (checked 2026-12-25)
+
+| Reference | Proposed application |
+|---|---|
+| [OMG Commons Ontology Library 1.3](https://www.omg.org/spec/Commons) | Organizations, PartiesAndSituations, RolesAndCompositions: reusable role/situation patterns. |
+| [W3C ORG](https://www.w3.org/TR/vocab-org/) | OrganizationalUnit, membership, role, post; map only supported meanings. |
+| [W3C PROV-O](https://www.w3.org/TR/prov-o/) | Person, Organization, SoftwareAgent; qualified association, role, activity, evidence and responsibility. |
+| [OWL-Time](https://www.w3.org/TR/owl-time/) and [SKOS](https://www.w3.org/TR/skos-reference/) | Temporal intervals and reusable role/function concept schemes; no name-based identity inference. |
+| [OCDS 1.1.5](https://standard.open-contracting.org/latest/en/guidance/map/organization_reference/) and [OASIS UBL 2.5](https://docs.oasis-open.org/ubl/UBL-2.5.html) | Procurement participants referenced once; contextual buyer, procuring entity, tenderer, supplier and other transaction roles. |
+| [ISO/IEC 11179-3:2023](https://www.iso.org/standard/78915.html) (amendment 2026 noted), [11179-6:2023](https://www.iso.org/standard/78916.html) | Metadata registry identification, definitions, registration and stewardship; reference only. |
+| [ISO 17442-1:2020](https://www.iso.org/standard/78829.html), [ISO 17442-3:2024](https://www.iso.org/standard/85628.html) | LEI and vLEI when actually assigned and applicable; do not mint or require LEIs for ordinary departments/persons. |
+| [ISO/IEC 22989:2022](https://www.iso.org/standard/74296.html) | AI concepts and terminology; not legal personhood or access control. |
+| [JSON Schema 2020-12](https://json-schema.org/draft/2020-12), [LinkML](https://linkml.io/linkml/), [RDFLib](https://pypi.org/project/rdflib/), [SHACL](https://www.w3.org/TR/shacl/) / pySHACL | Reuse current JSON Schema and tested semantic pilot; evaluate LinkML 1.12.1 and RDFLib 7.6.0 against existing pins before upgrades. SHACL 1.2 is still draft; stable Recommendation is baseline. |
+
+These are design references, not a clause-level compliance claim or instruction to install an ontology platform. FIBO may be evaluated for financial/legal relationships; ERPNext common-party linking illustrates why external system role-specific masters may need explicit crosswalks instead of replacing their native identifiers. Existing PHA-81 owns edition-specific standards catalogue registration.
+
+### Executable compatibility pilot and migration boundary
+
+`scripts/party_context.py` provides a read-only neutral index of legacy organization/person/component UIDs (not equivalence or factual role inference) and a small JSON Schema-based contextual assignment validator/query for synthetic fixtures. `scripts/test_party_context.py` covers simultaneous/changing commercial roles, two distinct Finance units, employee transfer, software-agent definition/instance separation, accountable party, references, hierarchy cycles, temporal cutoffs and duplicate IDs. Synthetic IDs are test-local, not allocated business objects. Pilot intervals are half-open [valid_from, valid_to), with separate recorded_at filtering; existing legacy end dates must be explicitly translated on migration. It is not a complete bitemporal revision/retraction system or authorization API.
+
+Next increment: design one neutral canonical organization/unit/person/agent identity authority using the existing UID ledger, and scoped role definitions/assignments and typed relationships; review actual duplicate/equivalence candidates, never assume names match. Reuse existing UIDs and legacy alias/locator history; new organizations must receive role-neutral type codes, not new BUY/SUP identities. Keep buyer/supplier/customer/employee lists as derived views, while preserving native ERP/accounting IDs and scoped attributes. Review distinct organizational ownership, containment, reporting and legal authority, and permit independently managed departments even when they do not sign contracts. Explicitly migrate legacy role-coded SQL and relation predicates, opportunity/project participation, sync and retrieval only after isolated fresh/upgrade tests. Implement append-only revision/supersession, effective/recorded time, evidence and scoped counterparty/company context before operational use. No production database change or new runtime from this pilot.
+
 ## 1. Canonical identities
 
 | Object | ID format | File |

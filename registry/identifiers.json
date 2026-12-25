@@ -8578,6 +8578,38 @@
       ],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000931-FIL-GLB-SCRIPTS-PARTY-CONTEXT-PY",
+      "locator": "file:scripts/party_context.py",
+      "parent_uid": "OIH-0000000034-FLD-GLB-SCRIPTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000932-FIL-GLB-SCRIPTS-TEST-PARTY-CONTEXT-PY",
+      "locator": "file:scripts/test_party_context.py",
+      "parent_uid": "OIH-0000000034-FLD-GLB-SCRIPTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000933-SCR-GLB-SCRIPTS-PARTY-CONTEXT-PY",
+      "locator": "logical:scripts/party_context.py",
+      "parent_uid": "OIH-0000000931-FIL-GLB-SCRIPTS-PARTY-CONTEXT-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000934-TST-GLB-SCRIPTS-TEST-PARTY-CONTEXT-PY",
+      "locator": "logical:scripts/test_party_context.py",
+      "parent_uid": "OIH-0000000932-FIL-GLB-SCRIPTS-TEST-PARTY-CONTEXT-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }

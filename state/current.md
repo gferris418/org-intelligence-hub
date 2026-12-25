@@ -83,3 +83,7 @@ ISO 8000-informed local workflow and traceability dimension retained; clarified 
 ## PR #69 — lineage evaluation proposal
 
 Preserves PHA-84 and PR #68 state; source-backed capability review of OpenLineage/Marquez, OpenMetadata, DataHub and SQLLineage. Removed unsupported market dominance/release cadence assertions. No adoption, new service or dependency. Merge order #70 → #68 → #69; owner review and green CI required.
+
+## PHA-85 — contextual party and organization architecture proposal
+
+Main 09082e3 includes PRs #70, #68 and #69; 930 existing UIDs. Owner identified role-coded identities, shared department names and AI role/instance conflation. Proposed neutral architecture in master-entity-registry section 0, with read-only compatibility index and synthetic contextual assignment pilot. Local focused tests: RED import failure before implementation, GREEN 10/10. Four additive physical/logical script UIDs (934 proposed), no business identity rekey, no actual department or role assertion, no production SQL, no new dependencies. Legacy registries/schema remain authoritative until reviewed migration. Full CI pending. Next: neutral identity authority and scoped bitemporal assignments, reviewed equivalence and SQL migration rehearsal.
