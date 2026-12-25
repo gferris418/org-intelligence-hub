@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-25 (Asia/Dhaka)
-Updated by: ChatGPT (PHA-101)
+Updated by: ChatGPT (PHA-100)
 Paper definition version: v0.3
 
 This is the canonical current operational snapshot. Historical evidence lives in `state/handoff-log.md` and Git history; live task status lives in Linear. The repository revision below is an observed baseline, not a claim about the current HEAD of this file.
@@ -12,7 +12,7 @@ This is the canonical current operational snapshot. Historical evidence lives in
 
 ## Repository evidence
 
-Observed main baseline: `0090ed7c63b10466569a6aa23039b67407caaaa8` (PR #80 merged). All six CircleCI contexts reported success: validate, validate-sql, semantic-pilot, ai-evals, dependency-audit and secret-scan. [Workflow evidence](https://app.circleci.com/workflow/418983db-cf29-4d25-9871-be33aea298f3).
+Observed main baseline: `6e9965a7f169b6567ee3240d36394117a08a1f08` (PR #81 merged). All six CircleCI contexts reported success: validate, validate-sql, semantic-pilot, ai-evals, dependency-audit and secret-scan. [Workflow evidence](https://app.circleci.com/workflow/5b434ab5-851d-450d-ac8a-b75e7ecc2c8e).
 
 - Git contains the role-neutral contextual catalogue, revision-aware role assignments, additive migration 016, deterministic source reconciliation and disposable materialization rehearsal (PRs #72–#75). Legacy identities and existing UIDs are preserved. Actual-source review and owner-approved production cutover remain separate.
 - The metadata application profile, ledger-linked intake checks and typed assertions for sector participation, government mandates and appointments are merged (PRs #76–#78). PHA-98 deterministic timestamp repair (PR #79) is merged.
@@ -26,7 +26,7 @@ Previously verified cutover: Neon production schema v15, 2026-12-25 03:54 UTC / 
 
 Read-only catalog reinspection on 2026-12-25 confirmed PostgreSQL 17.12, 12 forced-RLS tables, 12 public policies, four invoker views and five shared tables without RLS. The application owner login has no superuser, bypass-RLS, role-creation or database-creation privilege, no role memberships and no direct CRUD privileges on internal mapping tables. Broad public CRUD remains available to the owner login. Inspection used the administrative connection; actual service-client privilege segregation and scoped access remain unverified (PHA-102). No production writes were made.
 
-Migration 016 is present in Git but production cutover is not authorized by that fact. Git-to-Neon production synchronization remains disabled pending a separate owner decision.
+A further read-only query confirmed two own-company rows, 7,727 classification records, one registered owner-login mapping and no contextual identity schema. Migration 016 is present in Git but production cutover is not authorized by that fact. Git-to-Neon production synchronization remains disabled pending a separate owner decision.
 
 ## Where things are
 
@@ -48,7 +48,7 @@ Migration 016 is present in Git but production cutover is not authorized by that
 
 ## Active work and next steps
 
-- Urgent: PHA-100 — trusted approval issuer and verification, trusted time, atomic durable replay and audit; keep external execution disabled until verified.
+- Urgent: PHA-100 — signed-receipt verifier and transactional audit/replay prototype proposed; owner key custody, verifier isolation, revocation and real authorization remain unverified. Keep external execution disabled.
 - Urgent: PHA-53 — verify enforceable branch protection or owner-controlled write credentials.
 - High: PHA-101 — canonical status and documentation reconciliation; review current issue and PR evidence in Linear.
 - High: PHA-102 — finish live catalog/access verification and record residual risks; no production synthetic writes.
