@@ -9108,6 +9108,170 @@
       ],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "locator": "file:catalog/intelligence-assertions.json",
+      "parent_uid": "OIH-0000000005-FLD-GLB-CATALOG",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000991-FIL-GLB-SCHEMAS-INTELLIGENCE-ASSERTIONS-SCHEMA-JSON",
+      "locator": "file:schemas/intelligence-assertions.schema.json",
+      "parent_uid": "OIH-0000000033-FLD-GLB-SCHEMAS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000992-SCH-GLB-SCHEMAS-INTELLIGENCE-ASSERTIONS-SCHEMA-JSON",
+      "locator": "logical:schemas/intelligence-assertions.schema.json",
+      "parent_uid": "OIH-0000000991-FIL-GLB-SCHEMAS-INTELLIGENCE-ASSERTIONS-SCHEMA-JSON",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000993-FUNC-GLB-FUNC-PORT-ADMINISTRATION",
+      "locator": "record:catalog/contextual-parties.json#functions/FUNC-PORT-ADMINISTRATION",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "FUNC-PORT-ADMINISTRATION"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000994-ORG-GLB-ORG-BD-CHITTAGONG-PORT-AUTHORITY",
+      "locator": "record:catalog/contextual-parties.json#organizations/ORG-BD-CHITTAGONG-PORT-AUTHORITY",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ORG-BD-CHITTAGONG-PORT-AUTHORITY"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000995-ORG-GLB-ORG-BD-MONGLA-PORT-AUTHORITY",
+      "locator": "record:catalog/contextual-parties.json#organizations/ORG-BD-MONGLA-PORT-AUTHORITY",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ORG-BD-MONGLA-PORT-AUTHORITY"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000996-ORG-GLB-ORG-BD-PAYRA-PORT-AUTHORITY",
+      "locator": "record:catalog/contextual-parties.json#organizations/ORG-BD-PAYRA-PORT-AUTHORITY",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ORG-BD-PAYRA-PORT-AUTHORITY"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000997-INT-GLB-AST-BD-CPA-PORT-ADMINISTRATION",
+      "locator": "record:catalog/intelligence-assertions.json#assertions/AST-BD-CPA-PORT-ADMINISTRATION",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "AST-BD-CPA-PORT-ADMINISTRATION"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000998-INT-GLB-AST-BD-MPA-PORT-ADMINISTRATION",
+      "locator": "record:catalog/intelligence-assertions.json#assertions/AST-BD-MPA-PORT-ADMINISTRATION",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "AST-BD-MPA-PORT-ADMINISTRATION"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000999-INT-GLB-AST-BD-PPA-PORT-ADMINISTRATION",
+      "locator": "record:catalog/intelligence-assertions.json#assertions/AST-BD-PPA-PORT-ADMINISTRATION",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "AST-BD-PPA-PORT-ADMINISTRATION"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001000-REV-GLB-ARV-BD-CPA-PORT-ADMINISTRATION-1",
+      "locator": "record:catalog/intelligence-assertions.json#revisions/ARV-BD-CPA-PORT-ADMINISTRATION-1",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "ARV-BD-CPA-PORT-ADMINISTRATION-1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001001-REV-GLB-ARV-BD-MPA-PORT-ADMINISTRATION-1",
+      "locator": "record:catalog/intelligence-assertions.json#revisions/ARV-BD-MPA-PORT-ADMINISTRATION-1",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "ARV-BD-MPA-PORT-ADMINISTRATION-1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001002-REV-GLB-ARV-BD-PPA-PORT-ADMINISTRATION-1",
+      "locator": "record:catalog/intelligence-assertions.json#revisions/ARV-BD-PPA-PORT-ADMINISTRATION-1",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "ARV-BD-PPA-PORT-ADMINISTRATION-1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001003-EVD-GLB-SRC-BD-CPA-ACT-2022-S11",
+      "locator": "record:catalog/intelligence-assertions.json#sources/SRC-BD-CPA-ACT-2022-S11",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "SRC-BD-CPA-ACT-2022-S11"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+      "locator": "record:catalog/intelligence-assertions.json#sources/SRC-BD-MOS-AGENCIES",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "SRC-BD-MOS-AGENCIES"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001005-EVD-GLB-SRC-BD-MPA-ACT-2022-S10",
+      "locator": "record:catalog/intelligence-assertions.json#sources/SRC-BD-MPA-ACT-2022-S10",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "SRC-BD-MPA-ACT-2022-S10"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001006-EVD-GLB-SRC-BD-PPA-ACT-2013-S11",
+      "locator": "record:catalog/intelligence-assertions.json#sources/SRC-BD-PPA-ACT-2013-S11",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "SRC-BD-PPA-ACT-2013-S11"
+      ],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }
