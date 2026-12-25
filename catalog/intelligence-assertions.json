@@ -72,6 +72,30 @@
       "publisher": "Ministry of Home Affairs, Bangladesh",
       "source_date": "2026-06-17",
       "date_kind": "updated"
+    },
+    {
+      "id": "SRC-BD-DOS-REGULATORY-PROFILE",
+      "url": "https://inlandcrew.dos.gov.bd/notice/7",
+      "title": "Department of Shipping — maritime administration and regulatory functions",
+      "publisher": "Department of Shipping, Bangladesh",
+      "source_date": null,
+      "date_kind": "unknown"
+    },
+    {
+      "id": "SRC-BD-BSC-ISM-PROFILE",
+      "url": "https://sms.bsc.gov.bd/ism",
+      "title": "Bangladesh Shipping Corporation — fleet and safety management profile",
+      "publisher": "Bangladesh Shipping Corporation",
+      "source_date": null,
+      "date_kind": "unknown"
+    },
+    {
+      "id": "SRC-BD-BIWTA-PIWTT-SERVICES",
+      "url": "https://protocol.biwta.gov.bd/",
+      "title": "BIWTA inland water transit and trade protocol services",
+      "publisher": "Bangladesh Inland Water Transport Authority",
+      "source_date": null,
+      "date_kind": "unknown"
     }
   ],
   "assertions": [
@@ -137,6 +161,36 @@
         "legal_basis_ref": "OIH-0000001028-EVD-GLB-SRC-BD-LABOUR-ACT-2006-INSPECTION",
         "function_uid": "OIH-0000001019-FUNC-GLB-FUNC-LABOUR-INSPECTION",
         "mandate_scope": "Labour-law inspection and workplace compliance in covered garment factories; applicable jurisdiction and separate special-regime rules must be checked for individual establishments."
+      },
+      "jurisdiction_ref": "BD"
+    },
+    {
+      "id": "AST-BD-DOS-MARITIME-PARTICIPATION",
+      "subject_uid": "OIH-0000001094-ORG-GLB-ORG-BD-DEPARTMENT-OF-SHIPPING",
+      "predicate": "sector_participation",
+      "object_uid": "OIH-0000000989-TAX-GLB-TAXONOMY-SECTORS-MARITIME",
+      "qualifiers": {
+        "participation": "regulator"
+      },
+      "jurisdiction_ref": "BD"
+    },
+    {
+      "id": "AST-BD-BSC-MARITIME-PARTICIPATION",
+      "subject_uid": "OIH-0000001093-ORG-GLB-ORG-BD-BSC",
+      "predicate": "sector_participation",
+      "object_uid": "OIH-0000000989-TAX-GLB-TAXONOMY-SECTORS-MARITIME",
+      "qualifiers": {
+        "participation": "operator"
+      },
+      "jurisdiction_ref": "BD"
+    },
+    {
+      "id": "AST-BD-BIWTA-MARITIME-PARTICIPATION",
+      "subject_uid": "OIH-0000001090-ORG-GLB-ORG-BD-BIWTA",
+      "predicate": "sector_participation",
+      "object_uid": "OIH-0000000989-TAX-GLB-TAXONOMY-SECTORS-MARITIME",
+      "qualifiers": {
+        "participation": "service_provider"
       },
       "jurisdiction_ref": "BD"
     }
@@ -248,6 +302,57 @@
         {
           "source_ref": "OIH-0000001030-EVD-GLB-SRC-ILO-BD-RMG-INSPECTION-CHECKLIST",
           "captured_at": "2026-12-25T12:11:25Z",
+          "provenance_tier": "verified"
+        }
+      ]
+    },
+    {
+      "id": "ARV-BD-DOS-MARITIME-PARTICIPATION-1",
+      "assertion_id": "AST-BD-DOS-MARITIME-PARTICIPATION",
+      "revision_no": 1,
+      "valid_from": null,
+      "valid_to": null,
+      "end_state": "unknown",
+      "recorded_at": "2026-12-25T16:47:00Z",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "source_ref": "OIH-0000001106-EVD-GLB-SRC-BD-DOS-REGULATORY-PROFILE",
+          "captured_at": "2026-12-25T16:47:00Z",
+          "provenance_tier": "verified"
+        }
+      ]
+    },
+    {
+      "id": "ARV-BD-BSC-MARITIME-PARTICIPATION-1",
+      "assertion_id": "AST-BD-BSC-MARITIME-PARTICIPATION",
+      "revision_no": 1,
+      "valid_from": null,
+      "valid_to": null,
+      "end_state": "unknown",
+      "recorded_at": "2026-12-25T16:47:00Z",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "source_ref": "OIH-0000001105-EVD-GLB-SRC-BD-BSC-ISM-PROFILE",
+          "captured_at": "2026-12-25T16:47:00Z",
+          "provenance_tier": "verified"
+        }
+      ]
+    },
+    {
+      "id": "ARV-BD-BIWTA-MARITIME-PARTICIPATION-1",
+      "assertion_id": "AST-BD-BIWTA-MARITIME-PARTICIPATION",
+      "revision_no": 1,
+      "valid_from": null,
+      "valid_to": null,
+      "end_state": "unknown",
+      "recorded_at": "2026-12-25T16:47:00Z",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "source_ref": "OIH-0000001104-EVD-GLB-SRC-BD-BIWTA-PIWTT-SERVICES",
+          "captured_at": "2026-12-25T16:47:00Z",
           "provenance_tier": "verified"
         }
       ]
