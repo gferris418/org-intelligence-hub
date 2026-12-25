@@ -141,7 +141,7 @@ live_database:
   branch_id: br-wandering-silence-bik1qqw3
   database: neondb
   postgres_version: "17.12"
-  schema_version: v15 # Last verified live; migrations 016 and proposed 017 are separate Git artifacts. See state/current.md and db/README.md.
+  schema_version: v15 # Last verified live; 016/017 merged and 018 proposed in Git, not deployed. See state/current.md and db/README.md.
   tier: free
   status: live
   credential_pointer: "env:DB_PRIMARY_URL (GitHub Secrets or local .env)"

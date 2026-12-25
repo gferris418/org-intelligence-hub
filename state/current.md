@@ -12,11 +12,11 @@ This is the canonical current operational snapshot. Historical evidence lives in
 
 ## Repository evidence
 
-Observed main baseline: `13ec3cac27988e6be82d420c0868da8811f58307` (PR #87 merged). Core, SQL, semantic and AI evaluation checks passed at initial observation; remaining contexts checked separately. [Workflow evidence](https://app.circleci.com/workflow/be81a154-700c-4329-bab1-40b9672437ce).
+Observed main baseline: `17c3f0c00021702385d23ff7c7371061436cd602` (PR #88 merged). Core, SQL, semantic and AI evaluation checks passed. [Workflow evidence](https://app.circleci.com/workflow/90827103-81a2-4777-adc3-cf875b6f2b23).
 
 - Git contains the role-neutral contextual catalogue, revision-aware role assignments, additive migration 016, deterministic source reconciliation and disposable materialization rehearsal (PRs #72–#75). Legacy identities and existing UIDs are preserved. Actual-source review and owner-approved production cutover remain separate.
 - The metadata application profile, ledger-linked intake checks and typed assertions for sector participation, government mandates and appointments are merged (PRs #76–#78). PHA-98 deterministic timestamp repair (PR #79) is merged.
-- The identifier ledger contains 1,046 entries at the observed baseline; PHA-99 proposes one additional migration file UID (1,047 total), preserving earlier allocations.
+- The identifier ledger contains 1,047 entries at the observed baseline; PHA-89 proposes one additional migration file UID (1,048 total), preserving prior allocations.
 - PR #80 restricts the approval gateway to simulation, rejects asymmetric scope and external executors, and labels simulated outcomes. Caller-supplied approvals are not authenticated. No live execution authorization follows from an allow result.
 - Deterministic AI replay is implemented in CI; live-model evidence is not implied by an offline pass.
 
@@ -26,7 +26,7 @@ Previously verified cutover: Neon production schema v15, 2026-12-25 03:54 UTC / 
 
 Read-only catalog reinspection on 2026-12-25 confirmed PostgreSQL 17.12, 12 forced-RLS tables, 12 public policies, four invoker views and five shared tables without RLS. The application owner login has no superuser, bypass-RLS, role-creation or database-creation privilege, no role memberships and no direct CRUD privileges on internal mapping tables. Broad public CRUD remains available to the owner login. Inspection used the administrative connection; actual service-client privilege segregation and scoped access remain unverified (PHA-102). No production writes were made.
 
-A further read-only query confirmed two own-company rows, 7,727 classification records, one registered owner-login mapping and no contextual identity schema. Migration 016 is present in Git but production cutover is not authorized by that fact. Git-to-Neon production synchronization remains disabled pending a separate owner decision. A subsequent read-only information_schema query confirmed 17 public base tables and two oih_security base tables; no oih_context schema or tables (2026-12-25). Migration 016 remains unapplied.
+A further read-only query confirmed two own-company rows, 7,727 classification records, one registered owner-login mapping and no contextual identity schema. Migration 016 is present in Git but production cutover is not authorized by that fact. Git-to-Neon production synchronization remains disabled pending a separate owner decision. A subsequent read-only information_schema query confirmed 17 public base tables and two oih_security base tables; no oih_context schema or tables (2026-12-25). Migrations 016 and 017 remain unapplied; live company IDs exactly match Git (OWN-BD-ACCESS-ASIA and OWN-AE-ACCESS-ASIA-MENA). Migration 018 proposed. No production writes.
 
 ## Where things are
 
@@ -49,8 +49,8 @@ A further read-only query confirmed two own-company rows, 7,727 classification r
 ## Active work and next steps
 
 - Urgent: PHA-86/89 — canonical entity migration, reconciliation, source evidence and owner-approved production cutover.
-- Urgent: PHA-99 — public-source assertion persistence and edition-specific classification references. PR #85 merged the first three port authorities, three mandates and four evidence sources. PR #86 merged three edition references, eight selected code records, exact lookup and typed predicates; full reference hierarchies remain outstanding. Migration 017 and deterministic public knowledge export proposed; disposable SQL parity and competency query checks required before cutover.
-- Urgent: PHA-95 — full temporal and evidence-grounded competency queries, including canonical post and appointment history; assertion query merged; historical public officeholder query and five sourced appointment terms merged in PR #87; SQL projection proposed.
+- Urgent: PHA-99 — public-source assertion persistence and edition-specific classification references. PR #85 merged the first three port authorities, three mandates and four evidence sources. PR #86 merged three edition references, eight selected code records, exact lookup and typed predicates; full reference hierarchies remain outstanding. Migration 017 and deterministic public knowledge export merged in PR #88; disposable SQL parity and competency queries passed. PHA-89 proposes migration 018, a repeatable append-only importer with exact typed reconciliation and operator SQL export.
+- Urgent: PHA-95 — full temporal and evidence-grounded competency queries, including canonical post and appointment history; assertion query merged; historical public officeholder query and five sourced appointment terms merged in PR #87; SQL projection merged in PR #88.
 - Urgent: PHA-96 — public-source Bangladesh maritime and garments intelligence pilot; first port authority batch merged. PR #86 merged two garments agencies and scoped registration/inspection mandates; PHA-95 merged selected historical Home Affairs ministerial terms. Port positions and broader agency coverage remain next.
 - Deferred at owner direction: PHA-100/53/102/103 additional security and release-control work. Existing controls remain; focus on canonical data and knowledge collection. PHA-101 documentation reconciliation merged; inventory-drift improvements when relevant.
 - Continue PHA-81, PHA-63/PHA-65 and PHA-57 under existing security and source-of-truth rules.

@@ -165,3 +165,73 @@ BEGIN
  END IF;
 END $verify$;
 \echo Contextual candidate row parity and rollback verified.
+
+-- Rehearse the actual append-only importer independently of the reference loader.
+BEGIN;
+CREATE TEMP TABLE refresh_context_plan(payload jsonb NOT NULL);
+CREATE TEMP TABLE refresh_knowledge_plan(payload jsonb NOT NULL);
+INSERT INTO refresh_context_plan VALUES (:'plan'::jsonb);
+INSERT INTO refresh_knowledge_plan VALUES (:'knowledge'::jsonb);
+-- The disposable database supplies only the already-required company keys.
+INSERT INTO public.own_companies(id,name)
+SELECT native_id,'Disposable company fixture' FROM
+jsonb_to_recordset((SELECT payload->'records'->'company_scopes' FROM refresh_context_plan)) AS x(native_id text);
+DO $refresh$
+DECLARE
+ c jsonb := (SELECT payload FROM refresh_context_plan);
+ k jsonb := (SELECT payload FROM refresh_knowledge_plan);
+ result jsonb;
+ next_plan jsonb;
+ conflicting jsonb;
+ expected integer;
+BEGIN
+ SELECT sum(value::integer) INTO expected FROM jsonb_each_text(k->'counts');
+ result := oih_knowledge.materialize_snapshot(c,k);
+ IF (result->'inserted'->>'knowledge.sources')::integer <> (k->'counts'->>'sources')::integer
+ OR (result->'inserted'->>'context.nodes')::integer <> (c->'counts'->>'nodes')::integer THEN
+  RAISE EXCEPTION 'initial import count mismatch';
+ END IF;
+ result := oih_knowledge.materialize_snapshot(c,k);
+ IF EXISTS(SELECT 1 FROM jsonb_each_text(result->'inserted') WHERE value::integer<>0) THEN
+  RAISE EXCEPTION 'identical replay inserted duplicates';
+ END IF;
+ -- Add one independent synthetic source without touching existing identities.
+ next_plan := jsonb_set(k,'{records,sources}',(k->'records'->'sources') ||
+  jsonb_build_array(jsonb_build_object(
+    'source_uid','OIH-9899999998-EVD-GLB-REFRESH-FIXTURE','id','SRC-REFRESH-FIXTURE',
+    'url','https://example.org/refresh-fixture','title','Disposable fixture',
+    'publisher','Fixture','source_date',NULL,'date_kind','unknown')));
+ next_plan := jsonb_set(next_plan,'{counts,sources}',to_jsonb((k->'counts'->>'sources')::integer+1));
+ result := oih_knowledge.materialize_snapshot(c,next_plan);
+ IF (result->'inserted'->>'knowledge.sources')::integer <> 1 OR
+ EXISTS(SELECT 1 FROM jsonb_each_text(result->'inserted') WHERE key<>'knowledge.sources' AND value::integer<>0) THEN
+  RAISE EXCEPTION 'incremental import did not isolate the added source';
+ END IF;
+ BEGIN
+  PERFORM oih_knowledge.materialize_snapshot(c,k);
+  RAISE EXCEPTION 'stale plan was accepted';
+ EXCEPTION WHEN check_violation THEN NULL;
+ END;
+ conflicting := jsonb_set(next_plan,'{records,sources,0,title}','"Changed without revision"'::jsonb);
+ BEGIN
+  PERFORM oih_knowledge.materialize_snapshot(c,conflicting);
+  RAISE EXCEPTION 'conflicting plan was accepted';
+ EXCEPTION WHEN check_violation THEN NULL;
+ END;
+ IF (SELECT count(*) FROM oih_knowledge.sources) <> (next_plan->'counts'->>'sources')::integer THEN
+  RAISE EXCEPTION 'failed imports changed stored rows';
+ END IF;
+ result := oih_knowledge.materialize_snapshot(c,next_plan);
+ IF EXISTS(SELECT 1 FROM jsonb_each_text(result->'inserted') WHERE value::integer<>0) THEN
+  RAISE EXCEPTION 'post-conflict replay mismatch';
+ END IF;
+ RAISE NOTICE 'Initial, repeat, append, stale and conflicting import checks passed';
+END $refresh$;
+ROLLBACK;
+DO $refresh_verify$
+BEGIN
+ IF EXISTS (SELECT 1 FROM oih_context.nodes) OR EXISTS (SELECT 1 FROM oih_knowledge.sources)
+ OR EXISTS (SELECT 1 FROM public.own_companies) THEN
+  RAISE EXCEPTION 'incremental rehearsal rollback failed';
+ END IF;
+END $refresh_verify$;

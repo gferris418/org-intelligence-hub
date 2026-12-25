@@ -355,6 +355,8 @@ jobs:
             psql -X -v ON_ERROR_STOP=1 -f db/migrations/016-contextual-parties.sql
             psql -X -v ON_ERROR_STOP=1 -f db/migrations/017-knowledge-projection.sql
             psql -X -v ON_ERROR_STOP=1 -f db/migrations/017-knowledge-projection.sql
+            psql -X -v ON_ERROR_STOP=1 -f db/migrations/018-knowledge-materialization.sql
+            psql -X -v ON_ERROR_STOP=1 -f db/migrations/018-knowledge-materialization.sql
             plan="$(python scripts/party_context.py --migration-plan)"
             knowledge="$(python scripts/intelligence_assertions.py --knowledge-projection)"
             psql -X -v ON_ERROR_STOP=1 --set=plan="$plan" --set=knowledge="$knowledge" -f db/tests/contextual-materialization.sql

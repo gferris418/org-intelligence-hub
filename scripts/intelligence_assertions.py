@@ -365,10 +365,36 @@ def knowledge_projection(root):
                 counts={k: len(v) for k,v in records.items()}, records=records)
 
 
+
+def materialization_sql(root):
+    """Emit one SQL statement for explicit operator execution, no connection.
+
+    Base64 encodes the validated JSON plans so labels, URLs and source text
+    cannot alter SQL syntax. Use psql stdin or a reviewed file, not argv.
+    """
+    import base64
+    if __package__:
+        from . import party_context as pc
+    else:
+        import party_context as pc
+    parties = json.loads((root / pc.REGISTRY_PATH).read_text(encoding='utf-8'))
+    ledger = json.loads((root / 'registry/identifiers.json').read_text(encoding='utf-8'))
+    context = pc.migration_plan(parties, ledger, pc.load_legacy_sources(root))
+    knowledge = knowledge_projection(root)
+    if knowledge['context_plan_sha256'] != context['plan_sha256']:
+        raise ValueError('context and knowledge plans differ; use a stable checkout')
+    def literal(plan):
+        payload = base64.b64encode(json.dumps(plan, ensure_ascii=False,
+            sort_keys=True, separators=(',', ':')).encode('utf-8')).decode('ascii')
+        return "convert_from(decode('" + payload + "','base64'),'UTF8')::jsonb"
+    return "SELECT oih_knowledge.materialize_snapshot(" + literal(context) + "," + literal(knowledge) + ");"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path)
     parser.add_argument('--knowledge-projection', action='store_true', help='export reviewed candidate SQL rows, no writes')
+    parser.add_argument('--materialization-sql', action='store_true', help='emit reviewed import SQL without connecting to Neon')
     parser.add_argument('--summary', action='store_true', help='omit projected row data')
     parser.add_argument('--base-ref', help='verify append-only registry against this Git revision')
     parser.add_argument('--classification', nargs=2, metavar=('EDITION', 'CODE'), help='exact reviewed classification lookup')
@@ -382,6 +408,9 @@ def main():
     jsonschema.Draft202012Validator.check_schema(SCHEMA)
     for _, _, schema in RULES.values():
         jsonschema.Draft202012Validator.check_schema(schema)
+    if args.materialization_sql:
+        print(materialization_sql(ROOT))
+        return 0
     if args.knowledge_projection:
         plan = knowledge_projection(ROOT)
         if args.summary:

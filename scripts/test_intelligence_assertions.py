@@ -220,3 +220,20 @@ class KnowledgeProjectionTests(unittest.TestCase):
         self.assertTrue(all(r["label"] is None for r in rows["objects"]
                            if r["source_locator"].startswith("record:registry/people.yaml#")))
         self.assertEqual(len(objects), len(rows["objects"]))
+
+
+    def test_materialization_sql_encodes_exact_plans(self):
+        import base64
+        import json
+        import re
+        from scripts.intelligence_assertions import ROOT, materialization_sql, knowledge_projection
+        sql = materialization_sql(ROOT)
+        self.assertEqual(sql, materialization_sql(ROOT))
+        self.assertTrue(sql.startswith("SELECT oih_knowledge.materialize_snapshot("))
+        self.assertTrue(sql.endswith(");"))
+        parts = re.findall(r"decode\('([A-Za-z0-9+/=]+)','base64'\)", sql)
+        self.assertEqual(2, len(parts))
+        context, knowledge = [json.loads(base64.b64decode(x)) for x in parts]
+        self.assertFalse(context["writes_performed"])
+        self.assertEqual(knowledge_projection(ROOT), knowledge)
+        self.assertEqual(context["plan_sha256"], knowledge["context_plan_sha256"])
