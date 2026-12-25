@@ -64,6 +64,14 @@
       "publisher": "International Labour Organization",
       "source_date": null,
       "date_kind": "unknown"
+    },
+    {
+      "id": "SRC-BD-MHA-FORMER-MINISTERS",
+      "url": "https://moha.gov.bd/pages/static-pages/6940329735ce18e1c055ef5f",
+      "title": "Ministry of Home Affairs — former ministers list (rows 27–32)",
+      "publisher": "Ministry of Home Affairs, Bangladesh",
+      "source_date": "2026-06-17",
+      "date_kind": "updated"
     }
   ],
   "assertions": [

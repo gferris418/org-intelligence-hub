@@ -320,6 +320,102 @@ def registry_roles_as_of(data, ledger, subject_id, valid_on, known_at, *, own_co
 
 
 
+
+# PHA-95: public-office terms are assignments, not duplicate person identities.
+OFFICEHOLDER_ROLE = 'RLD-PUBLIC-OFFICEHOLDER'
+OFFICEHOLDER_SOURCE_PATH = 'catalog/intelligence-assertions.json'
+
+
+def officeholder_sources(ledger, sources):
+    active = {r['locator']: r['uid'] for r in ledger['entries'] if r['status'] == 'active'}
+    result = {}
+    for row in sources['sources']:
+        uid = active.get(f"record:{OFFICEHOLDER_SOURCE_PATH}#sources/{row['id']}")
+        if not uid or uid in result or not row.get('url', '').startswith('https://'):
+            raise ValueError('invalid registered officeholder source')
+        result[uid] = row
+    return result
+
+
+def validate_officeholder_evidence(data, ledger, sources):
+    aliases, kinds, _, errors = registry_index(data, ledger)
+    if errors:
+        return errors
+    role = aliases.get(OFFICEHOLDER_ROLE)
+    if role is None:
+        return []
+    definitions = [r for r in data['role_definitions'] if aliases[r['id']] == role]
+    if len(definitions) != 1 or set(definitions[0]['subject_kinds']) != {'person'} or set(definitions[0]['scope_kinds']) != {'position'}:
+        return ['public officeholder must be a person scoped to a position']
+    registered = officeholder_sources(ledger, sources)
+    assignments = {aliases[r['id']]: r for r in data['assignments'] if aliases[r['role_id']] == role}
+    people = {aliases[r['id']]: r for r in data['people']}
+    posts = {aliases[r['id']]: r for r in data['positions']}
+    for row in assignments.values():
+        for uid, collection in ((aliases[row['subject_id']], people), (aliases[row['scope_id']], posts)):
+            # Legacy people retain their own source-of-record; new-model people
+            # and posts require canonical evidence source references.
+            if uid in collection and collection[uid]['evidence_ref'] not in registered:
+                errors.append(f"{row['id']}: missing registered person/post evidence")
+        if row['counterparty_id'] is not None or row['own_company_id'] is not None:
+            errors.append(f"{row['id']}: public appointment is not a commercial relationship")
+    for r in data['revisions']:
+        if aliases[r['assignment_id']] in assignments and r['evidence_ref'] not in registered:
+            errors.append(f"{r['id']}: missing registered appointment evidence")
+    return sorted(set(errors))
+
+
+def officeholders_as_of(data, ledger, sources, post_id, valid_on, known_at):
+    """Return source-backed confirmed terms at two times, preserving uncertainty.
+
+    The date-only source's reported end date is conservatively exclusive.
+    No precise handover time or vacancy is inferred. Open ends are uncertain.
+    Concurrent terms are retained instead of silently selecting a winner.
+    """
+    errors = validate_registry(data, ledger)
+    if not errors:
+        errors = validate_officeholder_evidence(data, ledger, sources)
+    if errors:
+        raise ValueError('; '.join(errors))
+    aliases, kinds, _, _ = registry_index(data, ledger)
+    post = aliases.get(post_id)
+    if kinds.get(post) != 'position':
+        raise ValueError('unknown or non-position post')
+    day, known = date.fromisoformat(valid_on), timestamp(known_at)
+    registered = officeholder_sources(ledger, sources)
+    role = aliases.get(OFFICEHOLDER_ROLE)
+    people = {aliases[r['id']]: r['name'] for r in data['people']}
+    positions = {aliases[r['id']]: r for r in data['positions']}
+    latest = {}
+    for r in data['revisions']:
+        key = aliases[r['assignment_id']]
+        if timestamp(r['recorded_at']) <= known and (key not in latest or r['revision_no'] > latest[key]['revision_no']):
+            latest[key] = r
+    result = []
+    for a in data['assignments']:
+        if aliases[a['role_id']] != role or aliases[a['scope_id']] != post:
+            continue
+        key = aliases[a['id']]
+        r = latest.get(key)
+        if not r or r['status'] != 'confirmed':
+            continue
+        start = date.fromisoformat(r['valid_from'])
+        end = date.fromisoformat(r['valid_to']) if r['valid_to'] else None
+        if day < start or (end is not None and day >= end):
+            continue
+        subject = aliases[a['subject_id']]
+        result.append(dict(person_uid=subject, person_name=people.get(subject),
+                           post_uid=post, post_name=positions[post]['name'],
+                           organization_or_unit_uid=aliases[positions[post]['parent_id']],
+                           assignment_uid=key, revision=dict(r),
+                           source=registered[r['evidence_ref']],
+                           temporal_status='uncertain' if end is None or day == start else 'supported'))
+    if len(result) > 1:
+        for row in result:
+            row['temporal_status'] = 'uncertain'
+    return sorted(result, key=lambda r: r['assignment_uid'])
+
+
 # PHA-90: deterministic source reconciliation. No database connection, SQL, or writes.
 import hashlib
 import unicodedata
@@ -480,6 +576,9 @@ def load_legacy_sources(root=ROOT):
 def registry_main():
     parser = argparse.ArgumentParser(description='Validate contextual party catalogue')
     parser.add_argument('--base-ref')
+    parser.add_argument('--officeholders', metavar='POST_ID')
+    parser.add_argument('--valid-on')
+    parser.add_argument('--known-at')
     parser.add_argument('--migration-plan', action='store_true', help='print a read-only candidate plan')
     parser.add_argument('--summary', action='store_true', help='omit candidate row payload from migration plan')
     args = parser.parse_args()
@@ -494,6 +593,21 @@ def registry_main():
     if errors:
         print('\n'.join(errors))
         return 1
+    sources = json.loads((ROOT / OFFICEHOLDER_SOURCE_PATH).read_text(encoding='utf-8'))
+    errors = validate_officeholder_evidence(data, ledger, sources)
+    if errors:
+        print('\n'.join(errors))
+        return 1
+    if args.officeholders:
+        if not args.valid_on or not args.known_at:
+            parser.error('--officeholders requires --valid-on and --known-at')
+        try:
+            rows = officeholders_as_of(data, ledger, sources, args.officeholders, args.valid_on, args.known_at)
+        except ValueError as exc:
+            print(str(exc))
+            return 1
+        print(json.dumps(rows, ensure_ascii=False, indent=2))
+        return 0
     if args.migration_plan:
         try:
             plan = migration_plan(data, ledger, load_legacy_sources())

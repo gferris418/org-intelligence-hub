@@ -252,5 +252,51 @@ class MigrationPlanTests(unittest.TestCase):
                 self.assertLess(by_uid[row['parent_uid']], by_uid[row['uid']])
 
 
+
+class OfficeholderTests(unittest.TestCase):
+    def test_2021_home_minister_and_distinct_terms(self):
+        from json import loads
+        data = loads((pc.ROOT / pc.REGISTRY_PATH).read_text())
+        ledger = loads((pc.ROOT / "registry/identifiers.json").read_text())
+        sources = loads((pc.ROOT / "catalog/intelligence-assertions.json").read_text())
+        args = (data, ledger, sources, "POST-BD-MHA-MINISTER")
+        rows = pc.officeholders_as_of(*args, "2021-06-01", "2026-12-25T13:00:00Z")
+        self.assertEqual(1, len(rows))
+        self.assertEqual("Asaduzzaman Khan", rows[0]["person_name"])
+        self.assertTrue(rows[0]["source"]["url"].startswith("https://moha.gov.bd/"))
+        older = pc.officeholders_as_of(*args, "2016-06-01", "2026-12-25T13:00:00Z")
+        self.assertEqual(rows[0]["person_uid"], older[0]["person_uid"])
+        self.assertNotEqual(rows[0]["assignment_uid"], older[0]["assignment_uid"])
+        self.assertEqual([], pc.officeholders_as_of(*args, "2021-06-01", "2020-01-01T00:00:00Z"))
+        self.assertEqual([], pc.officeholders_as_of(*args, "2025-06-01", "2026-12-25T13:00:00Z"))
+
+    def test_missing_source_and_unknown_post_rejected(self):
+        from json import loads
+        data = loads((pc.ROOT / pc.REGISTRY_PATH).read_text())
+        ledger = loads((pc.ROOT / "registry/identifiers.json").read_text())
+        sources = loads((pc.ROOT / "catalog/intelligence-assertions.json").read_text())
+        with self.assertRaises(ValueError):
+            pc.officeholders_as_of(data, ledger, sources, "POST-NOT-REGISTERED",
+                                   "2021-06-01", "2026-12-25T13:00:00Z")
+        sources["sources"] = []
+        with self.assertRaises(ValueError):
+            pc.officeholders_as_of(data, ledger, sources, "POST-BD-MHA-MINISTER",
+                                   "2021-06-01", "2026-12-25T13:00:00Z")
+
+    def test_correction_and_uncertain_open_end(self):
+        from json import loads
+        data = loads((pc.ROOT / pc.REGISTRY_PATH).read_text())
+        ledger = loads((pc.ROOT / "registry/identifiers.json").read_text())
+        sources = loads((pc.ROOT / "catalog/intelligence-assertions.json").read_text())
+        revision = next(r for r in data["revisions"] if r["valid_from"] == "2019-01-07")
+        revision["valid_to"] = None
+        rows = pc.officeholders_as_of(data, ledger, sources, "POST-BD-MHA-MINISTER",
+                                      "2021-06-01", "2026-12-25T13:00:00Z")
+        self.assertEqual("uncertain", rows[0]["temporal_status"])
+        revision["status"] = "retracted"
+        self.assertEqual([], pc.officeholders_as_of(data, ledger, sources,
+                         "POST-BD-MHA-MINISTER", "2021-06-01", "2026-12-25T13:00:00Z"))
+
+
 if __name__ == '__main__':
     unittest.main()

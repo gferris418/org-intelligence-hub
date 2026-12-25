@@ -47,9 +47,32 @@
       "steward": "owner"
     }
   ],
-  "people": [],
+  "people": [
+    {
+      "id": "PERSON-BD-SAHARA-KHATUN",
+      "name": "Sahara Khatun",
+      "evidence_ref": "OIH-0000001046-EVD-GLB-SRC-BD-MHA-FORMER-MINISTERS"
+    },
+    {
+      "id": "PERSON-BD-MOHIUDDIN-KHAN-ALAMGIR",
+      "name": "Mohiuddin Khan Alamgir",
+      "evidence_ref": "OIH-0000001046-EVD-GLB-SRC-BD-MHA-FORMER-MINISTERS"
+    },
+    {
+      "id": "PERSON-BD-ASADUZZAMAN-KHAN",
+      "name": "Asaduzzaman Khan",
+      "evidence_ref": "OIH-0000001046-EVD-GLB-SRC-BD-MHA-FORMER-MINISTERS"
+    }
+  ],
   "units": [],
-  "positions": [],
+  "positions": [
+    {
+      "id": "POST-BD-MHA-MINISTER",
+      "name": "Minister of Home Affairs",
+      "parent_id": "OIH-0000000615-BUY-BD-ENT-BUY-BD-MHA",
+      "evidence_ref": "OIH-0000001046-EVD-GLB-SRC-BD-MHA-FORMER-MINISTERS"
+    }
+  ],
   "agent_instances": [],
   "contexts": [],
   "functions": [
@@ -346,8 +369,111 @@
         "unit",
         "organization"
       ]
+    },
+    {
+      "id": "RLD-PUBLIC-OFFICEHOLDER",
+      "label": "Public officeholder",
+      "description": "Person holding a defined public office within a specified term; distinct from employment or delegated responsibility.",
+      "subject_kinds": [
+        "person"
+      ],
+      "scope_kinds": [
+        "position"
+      ]
     }
   ],
-  "assignments": [],
-  "revisions": []
+  "assignments": [
+    {
+      "id": "ASG-BD-MHA-MINISTER-20090107",
+      "subject_id": "OIH-0000001038-PER-GLB-PERSON",
+      "role_id": "OIH-0000001045-RLD-GLB-RLD-PUBLIC-OFFICEHOLDER",
+      "scope_id": "OIH-0000001039-POST-GLB-POST-BD-MHA-MINISTER",
+      "counterparty_id": null,
+      "own_company_id": null
+    },
+    {
+      "id": "ASG-BD-MHA-MINISTER-20120918",
+      "subject_id": "OIH-0000001037-PER-GLB-PERSON",
+      "role_id": "OIH-0000001045-RLD-GLB-RLD-PUBLIC-OFFICEHOLDER",
+      "scope_id": "OIH-0000001039-POST-GLB-POST-BD-MHA-MINISTER",
+      "counterparty_id": null,
+      "own_company_id": null
+    },
+    {
+      "id": "ASG-BD-MHA-MINISTER-20150715",
+      "subject_id": "OIH-0000001036-PER-GLB-PERSON",
+      "role_id": "OIH-0000001045-RLD-GLB-RLD-PUBLIC-OFFICEHOLDER",
+      "scope_id": "OIH-0000001039-POST-GLB-POST-BD-MHA-MINISTER",
+      "counterparty_id": null,
+      "own_company_id": null
+    },
+    {
+      "id": "ASG-BD-MHA-MINISTER-20190107",
+      "subject_id": "OIH-0000001036-PER-GLB-PERSON",
+      "role_id": "OIH-0000001045-RLD-GLB-RLD-PUBLIC-OFFICEHOLDER",
+      "scope_id": "OIH-0000001039-POST-GLB-POST-BD-MHA-MINISTER",
+      "counterparty_id": null,
+      "own_company_id": null
+    },
+    {
+      "id": "ASG-BD-MHA-MINISTER-20240111",
+      "subject_id": "OIH-0000001036-PER-GLB-PERSON",
+      "role_id": "OIH-0000001045-RLD-GLB-RLD-PUBLIC-OFFICEHOLDER",
+      "scope_id": "OIH-0000001039-POST-GLB-POST-BD-MHA-MINISTER",
+      "counterparty_id": null,
+      "own_company_id": null
+    }
+  ],
+  "revisions": [
+    {
+      "id": "REV-BD-MHA-MINISTER-20090107-1",
+      "assignment_id": "OIH-0000001031-ROLE-GLB-ASG-BD-MHA-MINISTER-20090107",
+      "revision_no": 1,
+      "valid_from": "2009-01-07",
+      "valid_to": "2012-09-17",
+      "recorded_at": "2026-12-25T12:45:00Z",
+      "status": "confirmed",
+      "evidence_ref": "OIH-0000001046-EVD-GLB-SRC-BD-MHA-FORMER-MINISTERS"
+    },
+    {
+      "id": "REV-BD-MHA-MINISTER-20120918-1",
+      "assignment_id": "OIH-0000001032-ROLE-GLB-ASG-BD-MHA-MINISTER-20120918",
+      "revision_no": 1,
+      "valid_from": "2012-09-18",
+      "valid_to": "2013-11-21",
+      "recorded_at": "2026-12-25T12:45:00Z",
+      "status": "confirmed",
+      "evidence_ref": "OIH-0000001046-EVD-GLB-SRC-BD-MHA-FORMER-MINISTERS"
+    },
+    {
+      "id": "REV-BD-MHA-MINISTER-20150715-1",
+      "assignment_id": "OIH-0000001033-ROLE-GLB-ASG-BD-MHA-MINISTER-20150715",
+      "revision_no": 1,
+      "valid_from": "2015-07-15",
+      "valid_to": "2019-01-07",
+      "recorded_at": "2026-12-25T12:45:00Z",
+      "status": "confirmed",
+      "evidence_ref": "OIH-0000001046-EVD-GLB-SRC-BD-MHA-FORMER-MINISTERS"
+    },
+    {
+      "id": "REV-BD-MHA-MINISTER-20190107-1",
+      "assignment_id": "OIH-0000001034-ROLE-GLB-ASG-BD-MHA-MINISTER-20190107",
+      "revision_no": 1,
+      "valid_from": "2019-01-07",
+      "valid_to": "2024-01-10",
+      "recorded_at": "2026-12-25T12:45:00Z",
+      "status": "confirmed",
+      "evidence_ref": "OIH-0000001046-EVD-GLB-SRC-BD-MHA-FORMER-MINISTERS"
+    },
+    {
+      "id": "REV-BD-MHA-MINISTER-20240111-1",
+      "assignment_id": "OIH-0000001035-ROLE-GLB-ASG-BD-MHA-MINISTER-20240111",
+      "revision_no": 1,
+      "valid_from": "2024-01-11",
+      "valid_to": "2024-08-06",
+      "recorded_at": "2026-12-25T12:45:00Z",
+      "status": "confirmed",
+      "evidence_ref": "OIH-0000001046-EVD-GLB-SRC-BD-MHA-FORMER-MINISTERS"
+    }
+  ]
 }
