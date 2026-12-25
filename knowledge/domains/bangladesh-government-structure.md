@@ -6,7 +6,7 @@ Pack ID: `bd-government-structure` · Status: starter notes (hierarchy overview)
 
 The core of this repository (policies, skills, templates, schema) is **domain-neutral**. Country-, sector-, and domain-specific knowledge lives in modular packs under `knowledge/domains/`. This pack provides a hierarchical overview of the Government of Bangladesh for use in opportunity identification, buyer resolution, and context loading.
 
-Dimensions of this pack: `country_code: BD` · domains: government, public-administration, procurement · `own_company_ids`: not yet assigned (applicable to OWN-BD-* companies).
+Dimensions of this pack: `country_code: BD` · domain: government; related subject areas: public administration and procurement (descriptive) · `own_company_ids`: not yet assigned (applicable to OWN-BD-* companies).
 
 ## Provenance
 
@@ -192,7 +192,7 @@ Dimensions of this pack: `country_code: BD` · domains: government, public-admin
 
 ## Canonical buyer IDs (registry)
 
-The following `ENT-BUY-BD-*` entries have been proposed in `registry/buyers.yaml` (status: proposed, source: Rules of Business / e-procure as of 2026-12-25). Resolve names to these IDs. Full list includes the original 6 seeded buyers plus the ministries and key units below.
+The following `ENT-BUY-BD-*` entries have been proposed in `registry/buyers.yaml` (status: candidate (unverified), source: Rules of Business / e-procure as of 2026-12-25). Resolve names to these IDs. Full list includes the original 6 seeded buyers plus the ministries and key units below.
 
 | ID | Name | Unit |
 |----|------|------|
