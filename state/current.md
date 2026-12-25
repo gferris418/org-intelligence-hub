@@ -50,7 +50,7 @@ Migration 016 is present in Git but production cutover is not authorized by that
 
 - Urgent: PHA-100 — trusted approval issuer and verification, trusted time, atomic durable replay and audit; keep external execution disabled until verified.
 - Urgent: PHA-53 — verify enforceable branch protection or owner-controlled write credentials.
-- High: PHA-101 — canonical status and documentation reconciliation (this proposal; full CI and owner review required).
+- High: PHA-101 — canonical status and documentation reconciliation; review current issue and PR evidence in Linear.
 - High: PHA-102 — finish live catalog/access verification and record residual risks; no production synthetic writes.
 - High: PHA-103 — controlled live-model release evidence, with synthetic data and approved budget/provider.
 - PHA-86/89 — actual-source identity migration and owner-approved cutover; PHA-94/95/96/99 — assertion persistence, external reference validation, competency queries and pilot. Verify latest issue status in Linear rather than treating this work list as a status mirror.
