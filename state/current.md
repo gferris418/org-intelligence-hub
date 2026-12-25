@@ -103,3 +103,7 @@ PHA-87 and PHA-88 PRs #72/#73 all six checks passed. PHA-90 adds deterministic s
 ## PHA-91 — actual-source-shaped materialization proposal
 
 PR #74 six CI checks passed; 82 candidate nodes from 52 legacy organization records, 3 agent definitions and 27 role/function concepts, 82 exact aliases; no actual assignments. Added local disposable SQL materialization, typed row parity and rollback verification to existing CI; one additional test-file UID (977 proposed). Full CI pending. Production v15 unchanged. No live role inference, grant or new service. PHA-89 actual-source review and cutover remain open.
+
+## PHA-92/93 — metadata-driven intelligence requirements
+
+Owner clarified four competency questions on maritime participants, current port authority professionals, garments-industry public mandates and historical ministerial appointments. PHA-92 urgent; PHA-93/94/95 urgent, PHA-96 high. Proposed policy application profile and intake/retrieval acceptance criteria using existing UID/role/taxonomy architecture; no factual records, schema changes or production writes. PHA-93 machine-readable profile/validation, PHA-94 assertions, PHA-95 query tests and PHA-96 pilot remain open. Identity PRs #72–#75 verified green before this proposal; merge sequence remains owner-controlled.

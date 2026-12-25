@@ -39,3 +39,7 @@ Fixed order for finding and grading evidence. Domain-neutral. Complements `polic
 - Link duplicates with `duplicate_of`; link updates, corrections, and retractions with `supersedes_note_id`. Deduplication is scoped per `own_company_id`.
 - Grade each fact with a provenance tier: `verified`, `reported`, or `inferred`. Record `rights_status` and `confidentiality_tier`.
 - Log zero-hit queries for the retrieval improvement loop (`evals/README.md`).
+
+## Contextual competency queries (PHA-92)
+
+Use the four acceptance questions in information-science section 23.5. Resolve identity and concept scope, then retrieve structured typed assertions and revisions before text evidence. Filter jurisdiction, subject kind, actual post/mandate/function, valid date or interval and recorded-time cutoff; verify cited source and report freshness, ambiguity, conflicts and coverage. Text or vector relevance retrieves evidence, not proof of authority/current employment. Do not treat absent matches as negative facts. Until PHA-94/95 implements the typed query layer, explicitly report the missing relationship/evidence rather than simulate results from flat tags.
