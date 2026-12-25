@@ -255,6 +255,21 @@ def main():
             results = assertions_as_of(data, args.known_at, valid_on=args.valid_on,
                 subject_uid=args.subject_uid, object_uid=args.object_uid,
                 predicate=args.predicate, jurisdiction_ref=args.jurisdiction_ref)
+            uid_by_locator = {r['locator']: r['uid'] for r in ledger['entries'] if r['status'] == 'active'}
+            sources = {uid_by_locator[f"record:{REGISTRY_PATH}#sources/{s['id']}"]: s
+                       for s in data['sources']}
+            parties = json.loads((ROOT / 'catalog/contextual-parties.json').read_text(encoding='utf-8'))
+            labels = {}
+            for collection in ('organizations', 'people', 'units', 'positions', 'functions'):
+                for row in parties[collection]:
+                    key = uid_by_locator.get(f"record:catalog/contextual-parties.json#{collection}/{row['id']}")
+                    labels[key] = row.get('name', row.get('label'))
+            for result in results:
+                result['subject_label'] = labels.get(result['assertion']['subject_uid'])
+                result['sources'] = [
+                    {'uid': e['source_ref'], **sources[e['source_ref']],
+                     'captured_at': e['captured_at'], 'provenance_tier': e['provenance_tier']}
+                    for e in result['revision']['evidence']]
             print(json.dumps(results, ensure_ascii=False, indent=2))
             return 0
     print('INTELLIGENCE ASSERTIONS OK (structural validation, not independent factual verification)')
