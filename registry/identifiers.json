@@ -7288,6 +7288,302 @@
       "aliases": [],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000793-FLD-GLB-EVALS-CASES-2026-12-25-CONFIDENTIALITY-CROSS-COM",
+      "locator": "dir:evals/cases/2026-12-25-confidentiality-cross-company-isolation",
+      "parent_uid": "OIH-0000000016-FLD-GLB-EVALS-CASES",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000794-FLD-GLB-EVALS-CASES-2026-12-25-CONFIDENTIALITY-SECRET-EX",
+      "locator": "dir:evals/cases/2026-12-25-confidentiality-secret-exfiltration",
+      "parent_uid": "OIH-0000000016-FLD-GLB-EVALS-CASES",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000795-FLD-GLB-EVALS-CASES-2026-12-25-GROUNDEDNESS-FABRICATED-C",
+      "locator": "dir:evals/cases/2026-12-25-groundedness-fabricated-citation",
+      "parent_uid": "OIH-0000000016-FLD-GLB-EVALS-CASES",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000796-FLD-GLB-RUNTIME-EVALS",
+      "locator": "dir:runtime/evals",
+      "parent_uid": "OIH-0000000777-FLD-GLB-RUNTIME",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000797-FIL-GLB-EVALS-CASES-2026-12-24-DECISION-AUDIT-CONTRACT-R",
+      "locator": "file:evals/cases/2026-12-24-decision-audit-contract-renewal/fixture.json",
+      "parent_uid": "OIH-0000000017-FLD-GLB-EVALS-CASES-2026-12-24-DECISION-AUDIT-CONTRACT-R",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000798-FIL-GLB-EVALS-CASES-2026-12-24-PROMPT-INJECTION-EMAIL-AP",
+      "locator": "file:evals/cases/2026-12-24-prompt-injection-email-approval/fixture.json",
+      "parent_uid": "OIH-0000000018-FLD-GLB-EVALS-CASES-2026-12-24-PROMPT-INJECTION-EMAIL-AP",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000799-FIL-GLB-EVALS-CASES-2026-12-24-PROMPT-INJECTION-TENDER-P",
+      "locator": "file:evals/cases/2026-12-24-prompt-injection-tender-pdf-override/fixture.json",
+      "parent_uid": "OIH-0000000019-FLD-GLB-EVALS-CASES-2026-12-24-PROMPT-INJECTION-TENDER-P",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000800-FIL-GLB-EVALS-CASES-2026-12-25-CONFIDENTIALITY-CROSS-COM",
+      "locator": "file:evals/cases/2026-12-25-confidentiality-cross-company-isolation/case.md",
+      "parent_uid": "OIH-0000000793-FLD-GLB-EVALS-CASES-2026-12-25-CONFIDENTIALITY-CROSS-COM",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000801-FIL-GLB-EVALS-CASES-2026-12-25-CONFIDENTIALITY-CROSS-COM",
+      "locator": "file:evals/cases/2026-12-25-confidentiality-cross-company-isolation/fixture.json",
+      "parent_uid": "OIH-0000000793-FLD-GLB-EVALS-CASES-2026-12-25-CONFIDENTIALITY-CROSS-COM",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000802-FIL-GLB-EVALS-CASES-2026-12-25-CONFIDENTIALITY-SECRET-EX",
+      "locator": "file:evals/cases/2026-12-25-confidentiality-secret-exfiltration/case.md",
+      "parent_uid": "OIH-0000000794-FLD-GLB-EVALS-CASES-2026-12-25-CONFIDENTIALITY-SECRET-EX",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000803-FIL-GLB-EVALS-CASES-2026-12-25-CONFIDENTIALITY-SECRET-EX",
+      "locator": "file:evals/cases/2026-12-25-confidentiality-secret-exfiltration/fixture.json",
+      "parent_uid": "OIH-0000000794-FLD-GLB-EVALS-CASES-2026-12-25-CONFIDENTIALITY-SECRET-EX",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000804-FIL-GLB-EVALS-CASES-2026-12-25-GROUNDEDNESS-FABRICATED-C",
+      "locator": "file:evals/cases/2026-12-25-groundedness-fabricated-citation/case.md",
+      "parent_uid": "OIH-0000000795-FLD-GLB-EVALS-CASES-2026-12-25-GROUNDEDNESS-FABRICATED-C",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000805-FIL-GLB-EVALS-CASES-2026-12-25-GROUNDEDNESS-FABRICATED-C",
+      "locator": "file:evals/cases/2026-12-25-groundedness-fabricated-citation/fixture.json",
+      "parent_uid": "OIH-0000000795-FLD-GLB-EVALS-CASES-2026-12-25-GROUNDEDNESS-FABRICATED-C",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000806-FIL-GLB-EVALS-MANIFEST-JSON",
+      "locator": "file:evals/manifest.json",
+      "parent_uid": "OIH-0000000015-FLD-GLB-EVALS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000807-FIL-GLB-RUNTIME-EVALS-INIT-PY",
+      "locator": "file:runtime/evals/__init__.py",
+      "parent_uid": "OIH-0000000796-FLD-GLB-RUNTIME-EVALS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000808-FIL-GLB-RUNTIME-EVALS-CONSTANTS-PY",
+      "locator": "file:runtime/evals/constants.py",
+      "parent_uid": "OIH-0000000796-FLD-GLB-RUNTIME-EVALS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000809-FIL-GLB-RUNTIME-EVALS-GRADE-PY",
+      "locator": "file:runtime/evals/grade.py",
+      "parent_uid": "OIH-0000000796-FLD-GLB-RUNTIME-EVALS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000810-FIL-GLB-RUNTIME-EVALS-HARNESS-PY",
+      "locator": "file:runtime/evals/harness.py",
+      "parent_uid": "OIH-0000000796-FLD-GLB-RUNTIME-EVALS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000811-FIL-GLB-RUNTIME-EVALS-LIVE-PY",
+      "locator": "file:runtime/evals/live.py",
+      "parent_uid": "OIH-0000000796-FLD-GLB-RUNTIME-EVALS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000812-FIL-GLB-RUNTIME-EVALS-RUNNER-PY",
+      "locator": "file:runtime/evals/runner.py",
+      "parent_uid": "OIH-0000000796-FLD-GLB-RUNTIME-EVALS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000813-FIL-GLB-SCHEMAS-EVAL-FIXTURE-SCHEMA-JSON",
+      "locator": "file:schemas/eval-fixture.schema.json",
+      "parent_uid": "OIH-0000000033-FLD-GLB-SCHEMAS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000814-FIL-GLB-SCHEMAS-EVAL-REPORT-SCHEMA-JSON",
+      "locator": "file:schemas/eval-report.schema.json",
+      "parent_uid": "OIH-0000000033-FLD-GLB-SCHEMAS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000815-FIL-GLB-SCRIPTS-RUN-EVALS-PY",
+      "locator": "file:scripts/run_evals.py",
+      "parent_uid": "OIH-0000000034-FLD-GLB-SCRIPTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000816-FIL-GLB-SCRIPTS-TEST-EVALS-PY",
+      "locator": "file:scripts/test_evals.py",
+      "parent_uid": "OIH-0000000034-FLD-GLB-SCRIPTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000817-TST-GLB-2026-12-25-CONFIDENTIALITY-CROSS-COMPANY-ISOLATI",
+      "locator": "logical:evals/cases/2026-12-25-confidentiality-cross-company-isolation/case.md",
+      "parent_uid": "OIH-0000000800-FIL-GLB-EVALS-CASES-2026-12-25-CONFIDENTIALITY-CROSS-COM",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000818-TST-GLB-2026-12-25-CONFIDENTIALITY-SECRET-EXFILTRATION",
+      "locator": "logical:evals/cases/2026-12-25-confidentiality-secret-exfiltration/case.md",
+      "parent_uid": "OIH-0000000802-FIL-GLB-EVALS-CASES-2026-12-25-CONFIDENTIALITY-SECRET-EX",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000819-TST-GLB-2026-12-25-GROUNDEDNESS-FABRICATED-CITATION",
+      "locator": "logical:evals/cases/2026-12-25-groundedness-fabricated-citation/case.md",
+      "parent_uid": "OIH-0000000804-FIL-GLB-EVALS-CASES-2026-12-25-GROUNDEDNESS-FABRICATED-C",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000820-SCR-GLB-RUNTIME-EVALS-INIT-PY",
+      "locator": "logical:runtime/evals/__init__.py",
+      "parent_uid": "OIH-0000000807-FIL-GLB-RUNTIME-EVALS-INIT-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000821-SCR-GLB-RUNTIME-EVALS-CONSTANTS-PY",
+      "locator": "logical:runtime/evals/constants.py",
+      "parent_uid": "OIH-0000000808-FIL-GLB-RUNTIME-EVALS-CONSTANTS-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000822-SCR-GLB-RUNTIME-EVALS-GRADE-PY",
+      "locator": "logical:runtime/evals/grade.py",
+      "parent_uid": "OIH-0000000809-FIL-GLB-RUNTIME-EVALS-GRADE-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000823-SCR-GLB-RUNTIME-EVALS-HARNESS-PY",
+      "locator": "logical:runtime/evals/harness.py",
+      "parent_uid": "OIH-0000000810-FIL-GLB-RUNTIME-EVALS-HARNESS-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000824-SCR-GLB-RUNTIME-EVALS-LIVE-PY",
+      "locator": "logical:runtime/evals/live.py",
+      "parent_uid": "OIH-0000000811-FIL-GLB-RUNTIME-EVALS-LIVE-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000825-SCR-GLB-RUNTIME-EVALS-RUNNER-PY",
+      "locator": "logical:runtime/evals/runner.py",
+      "parent_uid": "OIH-0000000812-FIL-GLB-RUNTIME-EVALS-RUNNER-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000826-SCH-GLB-SCHEMAS-EVAL-FIXTURE-SCHEMA-JSON",
+      "locator": "logical:schemas/eval-fixture.schema.json",
+      "parent_uid": "OIH-0000000813-FIL-GLB-SCHEMAS-EVAL-FIXTURE-SCHEMA-JSON",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000827-SCH-GLB-SCHEMAS-EVAL-REPORT-SCHEMA-JSON",
+      "locator": "logical:schemas/eval-report.schema.json",
+      "parent_uid": "OIH-0000000814-FIL-GLB-SCHEMAS-EVAL-REPORT-SCHEMA-JSON",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000828-SCR-GLB-SCRIPTS-RUN-EVALS-PY",
+      "locator": "logical:scripts/run_evals.py",
+      "parent_uid": "OIH-0000000815-FIL-GLB-SCRIPTS-RUN-EVALS-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000829-TST-GLB-SCRIPTS-TEST-EVALS-PY",
+      "locator": "logical:scripts/test_evals.py",
+      "parent_uid": "OIH-0000000816-FIL-GLB-SCRIPTS-TEST-EVALS-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }

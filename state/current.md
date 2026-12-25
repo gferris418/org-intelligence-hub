@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 04:20 UTC / 2026-12-25 10:20 UTC+6
-Updated by: Grok (PHA-58 / AUD-008 approval gateway)
+Last updated: 2026-12-25 04:35 UTC / 2026-12-25 10:35 UTC+6
+Updated by: Grok (PHA-59 / AUD-009 AI evaluations in CI)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -19,19 +19,21 @@ PHA-56 / AUD006: repository evidence and live platform state are recorded separa
 - Policies: `policies/`. Registry: `registry/`. Registers: `registers/` (including `registers/forecasts/`, the Git home for `FCST-*`).
 - Database: `db/neon-schema.sql`, `db/README.md`, `db/security-remediation.md`.
 - Security reporting: `SECURITY.md`.
-- Approval gateway (proposed on this branch): `runtime/guardrails/approval_gateway.py`, CLI `scripts/approval_gateway.py`.
+- Approval gateway: `runtime/guardrails/approval_gateway.py`, CLI `scripts/approval_gateway.py`.
+- AI evaluations (proposed on this branch): `runtime/evals/`, CLI `scripts/run_evals.py`, thresholds `evals/manifest.json`.
 - Source-of-truth authority: `catalog/storage-routing.yaml` (`source_of_truth`) and `frameworks/context-and-memory.md` section 5.
 
 ## Repository evidence
 
-Source: `main` @ `621c7a1` (merge of PR #58), recorded 2026-12-25 04:20 UTC / 10:20 UTC+6.
+Source: `main` @ `1982085` (merge of PR #59), recorded 2026-12-25 04:35 UTC / 10:35 UTC+6.
 
 - `db/neon-schema.sql` defines schema v15. Existing v13 databases upgrade with `db/migrations/014-authenticated-tenant-scope.sql`.
 - Canonical own companies in `registry/companies.yaml`: `OWN-BD-ACCESS-ASIA`, `OWN-AE-ACCESS-ASIA-MENA`.
 - Git remains the source of truth for policies, registries, and registers. Git-to-Neon sync is not configured.
 - PHA-52 repository review is recorded in `db/security-remediation.md`. Schema v15 tenant restrictions were left unchanged.
 - PHA-61 / AUD011 and PHA-62 / AUD012 landed on `main` in PR #58.
-- This branch proposes the PHA-58 / AUD-008 fail-closed approval gateway. It is not on `main` until the pull request merges.
+- PHA-58 / AUD-008 fail-closed approval gateway landed on `main` in PR #59.
+- This branch proposes PHA-59 / AUD-009 executable AI evaluations. Deterministic CI replay is distinct from opt-in live-model evaluation.
 
 ## Live platform state
 
@@ -81,13 +83,14 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 - PHA-56 / AUD006 documentation reconciliation and verified Neon v15 cutover record merged (PR #56, `ab3c3f1`).
 - Step 1 cleanup and PHA-52 / AUD002 tenant-restriction review merged (PR #57, `1999cf9`).
 - SECURITY.md, PHA-61 / AUD011 full-history secret scan, and PHA-62 / AUD012 supply-chain pins merged (PR #58, `621c7a1`).
+- PHA-58 / AUD-008 fail-closed approval gateway merged (PR #59, `1982085`).
 - Earlier changes (PRs #1–#25) are recorded in `state/handoff-log.md`.
 
 ## Active work
 
-- PRs #1–#58 are merged into main (tip `621c7a1`, merge of PR #58).
+- PRs #1–#59 are merged into main (tip `1982085`, merge of PR #59).
 - CircleCI native `validate-repository` is the routine check on this private repository.
-- This branch proposes the PHA-58 / AUD-008 approval gateway: fail-closed execution-boundary checks, exact action-digest binding, UTC expiry, single-use consumption, policy precedence, and redacted hash-chained audit evidence. No custom login system is added.
+- This branch proposes PHA-59 / AUD-009: executable deterministic evaluation replay for prompt injection, confidentiality/tenant isolation, groundedness, and regression thresholds. Offline CI reports `live_model_status: not_executed_in_offline_ci`. Live-model evaluation is opt-in and is not claimed by CI.
 - PHA-69 / PHA-70: production Neon is live at schema v15, with `oih_owner` registered and the two-company seed applied. Rehearsal branches and snapshot `snap-blue-hat-bix95ttn` remain pending owner cleanup decision.
 - PHA-56 / AUD006: this snapshot records repository evidence and live platform state separately.
 - PHA-52 / AUD-002: compatibility review found no redundant tenant restriction that can be removed without changing v15 behavior. Evidence is in `db/security-remediation.md`.
@@ -112,5 +115,5 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 ## Next steps
 
 1. Keep CircleCI `validate-repository` as the routine check on pushes and pull requests. Disable Codespaces prebuilds in repository settings if they are still enabled.
-2. Owner review of the PHA-58 approval gateway pull request. Multi-agent orchestration remains separately tracked (PHA-65).
+2. Owner review of the PHA-59 evaluation-runner pull request. Live-model evaluation stays opt-in until an adapter is configured.
 3. Focus on real operational value: verify the 6 seeded buyers and 4 products and record 3–5 real OPP-* pursuits and suppliers. Configure Git-to-Neon sync only after owner approval (PHA-57).

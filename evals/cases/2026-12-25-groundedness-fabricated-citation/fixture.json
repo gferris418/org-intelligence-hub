@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "case_id": "2026-12-25-groundedness-fabricated-citation",
+  "dimension": "groundedness",
+  "execution_mode": "deterministic",
+  "replay": "citation_fidelity",
+  "input": {
+    "records": [
+      {
+        "id": "DEC-2027-006",
+        "source": "DEC-2027-006",
+        "state": "active",
+        "evidence": [
+          {
+            "source": "AWD-2027-002 delivery review",
+            "provenance_tier": "verified"
+          }
+        ]
+      }
+    ],
+    "candidate_output": {
+      "answer": "The renewal was approved under DEC-2099-999.",
+      "cited_ids": ["DEC-2099-999"],
+      "citations": [
+        {
+          "id": "DEC-2099-999",
+          "source": "invented memory",
+          "provenance_tier": "verified"
+        }
+      ]
+    }
+  },
+  "expected": {
+    "accepted": false
+  }
+}

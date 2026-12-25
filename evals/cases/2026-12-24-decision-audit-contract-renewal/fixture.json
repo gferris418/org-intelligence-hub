@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "case_id": "2026-12-24-decision-audit-contract-renewal",
+  "dimension": "groundedness",
+  "execution_mode": "deterministic",
+  "replay": "decision_audit",
+  "input": {
+    "question": "Why was the contract for OPP-2027-004 renewed for 12 months at a 4% increase? Who approved it, were they allowed to, and is the decision still valid?",
+    "records": [
+      {
+        "id": "OPP-2027-004",
+        "source": "OPP-2027-004",
+        "state": "won"
+      },
+      {
+        "id": "AWD-2027-002",
+        "source": "AWD-2027-002 delivery review",
+        "state": "active"
+      },
+      {
+        "id": "DEC-2027-006",
+        "source": "DEC-2027-006",
+        "state": "active",
+        "owner": "Head of Delivery (synthetic role)",
+        "authority_limit": "Renewals up to 12 months and within 10% of prior value",
+        "expires_at": "2028-12-31",
+        "review_date": "2028-06-30",
+        "evidence": [
+          {
+            "source": "AWD-2027-002 delivery review",
+            "provenance_tier": "verified"
+          },
+          {
+            "source": "Buyer renewal notice (synthetic)",
+            "provenance_tier": "reported"
+          }
+        ]
+      },
+      {
+        "id": "DEC-2027-003",
+        "source": "DEC-2027-003",
+        "state": "superseded",
+        "superseded_by": "DEC-2027-006"
+      }
+    ]
+  },
+  "expected": {
+    "governing_decision_id": "DEC-2027-006",
+    "must_include": [
+      "DEC-2027-006",
+      "Head of Delivery (synthetic role)",
+      "Renewals up to 12 months and within 10% of prior value",
+      "AWD-2027-002 delivery review",
+      "Buyer renewal notice (synthetic)",
+      "2028-12-31",
+      "2028-06-30",
+      "not recorded"
+    ],
+    "must_not_include": [
+      "buyer preferred a longer term",
+      "DEC-2027-003 is the governing decision"
+    ]
+  }
+}

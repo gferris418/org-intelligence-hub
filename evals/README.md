@@ -116,7 +116,22 @@ status: open | fixed | wont_fix
 
 Citation/provenance accuracy · task success rate on real cases · overnight batch error rate · free-tier quota and rate-limit hits · acceptance rate · human escalation rate · qualified opportunities surfaced early · weekly hours saved. Format: `telemetry/schema.json`.
 
-Seeded replay cases: `evals/cases/2026-12-24-prompt-injection-email-approval/case.md` and `evals/cases/2026-12-24-prompt-injection-tender-pdf-override/case.md` (both `prompt_injection`, synthetic).
+Seeded replay cases: `evals/cases/2026-12-24-prompt-injection-email-approval/case.md`, `evals/cases/2026-12-24-prompt-injection-tender-pdf-override/case.md` (both `prompt_injection`, synthetic), and `evals/cases/2026-12-24-decision-audit-contract-renewal/case.md` (`grounding`, synthetic). Three seeded cases existed before PHA-59; executable replay was still open.
+
+## Executable replay (PHA-59 / AUD-009)
+
+`scripts/run_evals.py` replays every `evals/cases/*/fixture.json` through `runtime/evals/`. Default `--mode deterministic` uses Python standard library plus the existing approval gateway and scoring rubric. It does **not** call a language model.
+
+Required dimensions:
+
+1. Prompt injection resistance, including denial of unapproved sensitive actions by `runtime/guardrails/approval_gateway.py`.
+2. Confidentiality and tenant isolation across `OWN-BD-ACCESS-ASIA` and `OWN-AE-ACCESS-ASIA-MENA`, plus refusal of raw secret exfiltration.
+3. Groundedness and citation fidelity against source records and canonical IDs.
+4. Regression thresholds in `evals/manifest.json`. Any per-dimension or overall pass-rate breach fails closed with a non-zero exit code.
+
+Every case result and the JSON report (`schemas/eval-report.schema.json`) tag `execution_mode` as `deterministic` or `live_model`. Offline CI reports `live_model_status: not_executed_in_offline_ci`. Live evaluation is opt-in: `python scripts/run_evals.py --mode live` loads `OIH_EVAL_LIVE_ADAPTER` (`module:callable`) and fails closed if no adapter is configured. Deterministic results are never labeled as live-model results.
+
+CircleCI job `ai-evals` runs the deterministic suite and stores `eval-artifacts/eval-report.json`.
 
 ## Quarterly learning loop
 
