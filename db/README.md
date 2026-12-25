@@ -2,7 +2,7 @@
 
 Neon is the primary structured database. The repository (Markdown/YAML) stays the human-readable source of truth for policies and registry definitions; Neon holds structured, queryable records for search, scoring, relationships, and telemetry.
 
-Neon was chosen by the owner as the primary structured database. It is now **live**: project `org-intelligence-hub` (`dawn-paper-29377443`), region Singapore (`aws-ap-southeast-1`), PostgreSQL 17.12, database `neondb`, running schema v13 including the `ref_classification_codes` reference table (owner-reported). The repository schema (`db/neon-schema.sql`) is **v15**, which is not deployed; see section 15. The connection string is a secret and is never stored in this repository. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown, YAML, JSON, and SQL.
+Neon was chosen by the owner as the primary structured database. It is now **live**: project `org-intelligence-hub` (`dawn-paper-29377443`), region Singapore (`aws-ap-southeast-1`), PostgreSQL 17.12, database `neondb`. Repository evidence: `db/neon-schema.sql` is schema **v15** on `main` @ `711369f`. Live platform state: production is independently verified at schema **v15** as of 2026-12-25 ~02:50 UTC / 08:50 UTC+6, including the `ref_classification_codes` reference table. Keep those two records separate (PHA-56 / AUD006); see sections 15 and 18. The connection string is a secret and is never stored in this repository. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown, YAML, JSON, and SQL.
 
 ## 1. Create the Neon project (free tier)
 
@@ -136,14 +136,14 @@ RLS is enabled and forced on the eight sensitive business tables and four additi
 - Views use `security_invoker = true`, preserving RLS. `BYPASSRLS` and superuser roles always bypass policies and must not be application identities.
 - Assign a distinct owner-authorized database login for consolidated access. Do not equate the default database/schema owner with a mapped application login or change production grants without separate review.
 
-The repository schema reflects the approved design; no production login has been registered or granted by this PR.
+The repository schema reflects the approved design. Live production login `oih_owner` is registered in `oih_security.owner_logins` as of 2026-12-25 ~02:50 UTC / 08:50 UTC+6; see section 18.
 
 ### Source-of-truth authority
 
 Each data class has exactly one authority; sync is one way, from the authority to any mirror.
 
 - **Git is the sole source of truth** (one-way sync Git → Neon when Neon is live): `policies/`, `frameworks/`, `skills/`, `schemas/`, `catalog/`, `registry/*.yaml`, `knowledge/`, `registers/decisions/DEC-*.md`, `registers/opportunities/OPP-*.md`, `registers/projects/PRJ-*.md`. Pre-Neon, also `registers/forecasts/FCST-*.md`, `AWD-*` summaries in the Post-award section of the linked `OPP-*.md`, and `LL-*` records beside the linked `OPP-*` or `PRJ-*`.
-- **Neon is the sole source of truth** (live, owner-reported schema v13): `intelligence_notes` (large/overnight ingested corpus and vectors), `temporal_events` (`TEV-*`), `indicators` (`OBS-*`), `telemetry_runs`. In repository metadata these classes keep the label `neon_only_deferred`, meaning they have no Git home.
+- **Neon is the sole source of truth** (live, independently verified schema v15 as of 2026-12-25 ~02:50 UTC / 08:50 UTC+6): `intelligence_notes` (large/overnight ingested corpus and vectors), `temporal_events` (`TEV-*`), `indicators` (`OBS-*`), `telemetry_runs`. In repository metadata these classes keep the label `neon_only_deferred`, meaning they have no Git home.
 
 ## 13. Schema v12: embedding metadata and decision exception logging
 
@@ -162,13 +162,13 @@ All changes are additive and safe to re-run.
 - `ref_classification_crosswalks`: mappings between codes of different standards, with `mapping_type` (`exact`, `approximate`, `broader`, `narrower`, `split`, `merge`) and foreign keys to `ref_classification_codes`.
 - Seeded standards: full WCO HS 2022 (21 sections, chapters including reserved 77, headings, 6-digit subheadings) and full UN ISIC Rev. 4 (sections, divisions, groups, classes). Git spines: `catalog/classifications/`.
 
-## 15. Schema v15: owner-consolidated access and company status compatibility (in repository, not deployed)
+## 15. Schema v15: owner-consolidated access and company status compatibility
 
-- `db/neon-schema.sql` defines schema v15 for fresh databases. Existing owner-reported v13 databases use `db/migrations/014-authenticated-tenant-scope.sql` as a reviewed v13 → v15 compatibility upgrade; the migration filename is retained to preserve established CI references.
+- `db/neon-schema.sql` defines schema v15 for fresh databases. Existing v13 databases use `db/migrations/014-authenticated-tenant-scope.sql` as a reviewed v13 → v15 compatibility upgrade; the migration filename is retained to preserve established CI references.
 - `oih_security.owner_logins` explicitly designates native PostgreSQL logins entitled to consolidated access. `oih_security.login_scope` retains strict single-company access for service logins. Neither trusts an arbitrary tenant GUC.
 - Company status now accepts `unknown` to match `schemas/company.schema.json` and `registry/companies.yaml`. Existing status values are retained. The legacy migration also replaces the earlier status check without deleting records.
-- SQL CI exercises the fresh schema twice, authenticates owner/scoped/unmapped role fixtures, and upgrades the immutable v13 baseline. A successful CI run is necessary before merge; it does not establish live Neon rollout readiness.
-- **Rollout gate:** live Neon is reported at v13; this PR does not execute a deployment. Before applying to production, obtain owner approval, inspect actual deployed schema and grants, choose an owner database login, back up data, stage/review login mapping and least-privilege grants, and test in a disposable copy. Never attach confidential documents or credentials to Git.
+- SQL CI exercises the fresh schema twice, authenticates owner/scoped/unmapped role fixtures, and upgrades the immutable v13 baseline. A successful CI run is necessary before merge; it does not by itself prove live Neon state (PHA-56 / AUD006).
+- **Repository evidence:** schema v15 is on `main` @ `711369f`. **Live platform state:** production cutover is recorded in section 18. Later production changes still need owner approval, a recovery point, and disposable-copy testing. Never attach confidential documents or credentials to Git.
 
 ## 16. Datastore topology (flexible M:N)
 
@@ -220,4 +220,22 @@ GitHub Free private repositories cannot enforce environment required-reviewer ap
 
 ### Connectivity gate evidence (2026-12-25)
 
-PHA-69 owner screenshot and independently verified [Actions run 51684502239](https://github.com/gferris418/org-intelligence-hub/actions/runs/51684502239) confirm the actual main-only read-only check succeeded on `e71cdf9`; PR #42 merged and validation passed. PHA-70 production approval and remaining client/grant checks are still required. PHA-71 adds an independent identity layer; no production SQL key change or deployment is authorized.
+PHA-69 owner screenshot and independently verified [Actions run 51684502239](https://github.com/gferris418/org-intelligence-hub/actions/runs/51684502239) confirm the actual main-only read-only check succeeded on `e71cdf9`; PR #42 merged and validation passed. PHA-71 adds an independent identity layer. Historical pre-cutover notes above remain as dated evidence. Current live production state is in section 18.
+
+## 18. Live production cutover (PHA-70) and documentation reconciliation (PHA-56 / AUD006)
+
+Recorded 2026-12-25 03:00 UTC / 09:00 UTC+6. Cutover facts match the verified observation window of 2026-12-25 ~02:50 UTC / 08:50 UTC+6, source `main` @ `711369f`. Post-cutover verification was read-only; no synthetic write fixtures were run on production.
+
+### Repository evidence
+
+- `main` @ `711369f` contains schema v15 and `db/migrations/014-authenticated-tenant-scope.sql`.
+- CircleCI native `validate-repository` (`validate`, `validate-sql`, `semantic-pilot`) passed on `main` (`711369f`, PR #55).
+
+### Live platform state
+
+- Neon production (`org-intelligence-hub`, project `dawn-paper-29377443`, `aws-ap-southeast-1`, Postgres 17.12, branch `main` / `br-wandering-silence-bik1qqw3`, database `neondb`) was upgraded from v13 to **v15** by applying `db/migrations/014-authenticated-tenant-scope.sql` (48 statements in a single transaction).
+- Pre-cutover recovery point: reused existing manual snapshot `snap-blue-hat-bix95ttn` (`pha-70-precutover-rehearsal-20261225`, LSN `0/2F15B70`, `2026-12-24 23:08:52 UTC` / `2026-12-25 05:08:52 UTC+6`), which remains intact. Rehearsal branches (`v15-rehearsal-20261225`, `pha-70-restore-rehearsal-20261225`) remain intact pending owner cleanup decision.
+- Post-cutover verification: 12/12 forced-RLS tables, 12/12 active `session_user` policies (8 `tenant_isolation` + 4 `tenant_scope`), 4/4 `security_invoker=true` views, `own_companies_status_check` allows `('active', 'inactive', 'planned', 'unknown')` with default `'unknown'`.
+- Owner login (`oih_owner`): created in SQL (`NOSUPERUSER`, `NOBYPASSRLS`, `NOCREATEROLE`, `NOCREATEDB`, no `neon_superuser` membership), least-privilege `public` grants (21 relations + 2 sequences), zero grants on `oih_security.login_scope` or `oih_security.owner_logins`, registered in `oih_security.owner_logins`.
+- Two-company seed inserted and reconciled against `registry/companies.yaml`: `OWN-BD-ACCESS-ASIA` (Access Asia Limited, `BD`, `status='unknown'`) and `OWN-AE-ACCESS-ASIA-MENA` (AccessAsia MENA FZCO, `AE`, `status='unknown'`). Row counts: `ref_classification_codes` = 7,727, `own_companies` = 2, all other 15 tables = 0.
+- Remaining open item: review redundant tenant restrictions through tested compatibility changes (`PHA-52`).

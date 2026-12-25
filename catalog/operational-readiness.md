@@ -10,7 +10,7 @@ Defined: documented requirements. Implemented: code or configuration exists. Val
 | Capability | Authority / executor | Evidence / maturity |
 |---|---|---|
 | Policy and registry | GitHub / owner-approved PR | Validated: main b240d9a CI 51648140199 |
-| SQL schema v15 | GitHub / disposable PostgreSQL CI | Validated; live v13 owner-reported, v15 deployment unconfirmed |
+| SQL schema v15 | GitHub / disposable PostgreSQL CI; live Neon production | Repository: validated on `main` @ `711369f`. Live: independently verified schema v15 on 2026-12-25 ~02:50 UTC / 08:50 UTC+6. Record the two separately (PHA-56 / AUD006). |
 | Raw documents | SharePoint / owner-authorized flow | Defined; mailbox scope pending |
 | Work tracking | Linear / native connector or owner-authorized agent | Operational for issue updates; native automatic sync not established |
 | CRM | HubSpot / authorized connector | Defined; workflow execution not demonstrated |

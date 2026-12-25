@@ -238,7 +238,7 @@ platforms:
     agent_guidance:
       - "Design for the Free plan: keep embeddings and records compact, batch writes, and let compute scale to zero between jobs."
       - "Use branches for testing schema changes instead of touching production data."
-      - "Reuse the existing provisioned project. Production v15 migration, new projects, credentials and optional storage/functions are separately approved; use disposable fixtures or existing approved branches for development."
+      - "Reuse the existing provisioned project. Live production is schema v15 as of 2026-12-25 ~02:50 UTC / 08:50 UTC+6. New projects, credentials, later production changes, and optional storage/functions remain separately approved; use disposable fixtures or existing approved branches for development."
     verified_at: "2026-12-24"
     source_url:
       - "https://neon.com/pricing"

@@ -296,7 +296,7 @@ integrations:
   primary_action_owner: The scheduled GitHub Actions batch for bulk ingestion; Workers for small event-driven writes. Each data class has one writer job.
   loop_guard: Use idempotent upserts keyed by canonical ID or content hash, so retries and overlapping schedules do not create duplicate rows. Only one writer job per data class.
   constraints:
-  - Neon is live (owner-reported schema v13); this integration awaits configuration.
+  - Neon is live (independently verified schema v15 as of 2026-12-25 ~02:50 UTC / 08:50 UTC+6); this integration awaits configuration.
   - Connection strings are secrets referenced by pointer, for example env:DB_PRIMARY_URL.
   - 'Free: 100 CU-hours and 1 GB per project.'
   agent_guidance:
