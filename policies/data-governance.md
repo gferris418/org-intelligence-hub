@@ -1,95 +1,115 @@
-# Policy: Data Governance (DAMA-aligned)
+# Policy: Data Governance (Comprehensive DAMA-aligned)
 
-Lightweight data governance operating model aligned with DAMA-DMBOK principles. Domain-neutral: applies to every operating company, country, sector, and domain. This policy does not replace existing policies; it makes their governance intent explicit and adds measurable data-quality expectations.
+Holistic data governance operating model aligned with DAMA-DMBOK. Domain-neutral: applies to every operating company, country, sector, and domain. This policy integrates authority, accountability, quality, security, architecture, lineage, and continuous improvement into a single coherent system. It does not replace existing policies; it provides the overarching governance frame that binds them.
 
-Owner: Managing Director. Agents propose; the owner approves policy changes and exceptions via pull request and Decision Ontology records.
+Owner: Managing Director. Agents propose improvements and flag issues; the owner retains residual control through approval gates and the Decision Ontology.
 
-## 1. Purpose and scope
+## 1. Purpose and principles
 
-Treat data as a managed asset. Establish clear authority, accountability, quality expectations, and improvement loops for the Business Ontology, Decision Ontology, operational registers, and related metadata.
+Treat all managed data as a strategic asset whose value depends on trustworthiness, usability, and fitness for purpose. Governance is continuous, embedded in operations, and measured.
 
-Scope covers:
-- Canonical registry objects (`registry/`)
-- Decision, opportunity, project, forecast, and lessons-learned records (`registers/`)
-- Classification and taxonomy
-- Metadata, provenance, and identifiers
-- Storage routing and source-of-truth boundaries
+Core principles:
+- **Accountability**: every asset has a named steward and a clear source of record.
+- **Transparency**: provenance, lineage, and decision history are explicit and auditable.
+- **Quality by design**: dimensions of quality are defined, validated where possible, and improved through feedback loops.
+- **Security and privacy by design**: classification, isolation, and approval gates are first-class.
+- **Holistic consistency**: Business Ontology, Decision Ontology, operational records, classification, and storage routing are governed together, not in isolation.
+- **Continuous improvement**: outcomes, calibration, and quality signals feed the learning loop.
 
-## 2. Governance operating model (single-owner residual control)
+## 2. Scope
 
-| Role | Responsibility |
-|------|----------------|
-| Managing Director (Owner) | Final authority on policy, exceptions, canonical ID changes, and high-stakes decisions |
-| Data Steward (assigned per object) | Keeps a registry or register object accurate; recorded in the `steward` field |
-| AI agents | Draft, classify, score, propose; never finalise active decisions or change policies without approval |
+- Business Ontology (canonical parties, products, projects, roles, taxonomy, relations)
+- Decision Ontology and operational registers (opportunities, projects, forecasts, lessons learned, awards)
+- Metadata, identifiers, provenance, and classification
+- Storage routing, source-of-truth boundaries, and hybrid architecture
+- Quality measurement, issue handling, and remediation
 
-Decision rights follow `policies/security-approvals.md` and the Decision Ontology. No new multi-user roles are created; stewardship is assigned on existing objects.
+## 3. Governance operating model
 
-## 3. Mapping to DAMA knowledge areas
+| Role | Responsibility | Enforcement |
+|------|----------------|-------------|
+| Managing Director (Owner) | Final authority on policy, exceptions, canonical changes, and high-stakes decisions | Approval gates, Decision Ontology activation |
+| Data Steward (per object) | Accuracy and completeness of assigned objects relative to source of record | `steward` field; review in learning loop |
+| AI agents | Draft, classify, score, propose quality issues; never activate decisions or change policy unilaterally | `policies/security-approvals.md`, agent instructions |
 
-| DAMA area | How it is implemented here | Primary location |
-|-----------|----------------------------|------------------|
-| Data Governance | This policy + single-owner model + Decision Ontology | `policies/data-governance.md`, `policies/security-approvals.md` |
-| Reference & Master Data | Immutable canonical IDs, Party-Role separation, aliases | `registry/`, `policies/master-entity-registry.md` |
-| Data Modelling & Design | Entity schemas, relations, bitemporal events | `schemas/`, `db/neon-schema.sql` |
-| Data Security | Confidentiality tiers, RLS, cross-company isolation, approval gates | `policies/security-approvals.md` |
-| Metadata | Stewardship fields, provenance tiers, dimension tags, universal UIDs | `policies/information-science.md`, `policies/identifier-governance.md` |
-| Data Quality | Structural validation + data-quality dimensions (section 4) | `scripts/validate.py`, this policy |
-| Data Architecture | Hybrid Git + Neon + M365 with clear source-of-truth | `catalog/storage-routing.yaml` |
-| Document & Content Management | Retention classes, M365 as source of truth for raw confidential bodies | `policies/information-science.md` |
-| Data Integration | One-way Git → Neon, classification crosswalks | `catalog/storage-routing.yaml`, `catalog/classifications/` |
+No separate data-governance committee is created. Residual control remains with the owner. Stewardship is assigned on existing objects.
 
-## 4. Data quality dimensions
+## 4. Comprehensive mapping to DAMA knowledge areas
 
-Every managed object is expected to meet these dimensions. Current enforcement is primarily structural (schemas + CI). Measurement and improvement are added below.
+| DAMA area | Holistic implementation | Key artefacts and controls |
+|-----------|-------------------------|----------------------------|
+| Data Governance | Overarching authority, decision rights, policy change process | This policy, Decision Ontology, security-approvals |
+| Reference & Master Data | Immutable canonical identities, Party-Role separation, controlled aliases, no silent duplicates | `registry/`, master-entity-registry policy, validation |
+| Data Modelling & Design | Consistent entity models, controlled relations, bitemporal history, faceted classification | Schemas, relations.yaml, neon-schema.sql |
+| Data Storage & Operations | Clear source-of-truth per data class; hybrid topology; retention classes | storage-routing.yaml, information-science retention |
+| Data Security | Confidentiality tiers, cross-company isolation, RLS, approval gateway, untrusted-content rules | security-approvals.md |
+| Data Integration & Interoperability | One-way sync from Git authority; classification crosswalks; pluggable storage routing | storage-routing, classifications/ |
+| Document & Content Management | Raw confidential bodies stay in M365; sanitized pointers and summaries in Git; retention and disposition | information-science.md, workspace-layout |
+| Metadata | Stewardship metadata, provenance tiers, dimension tags, universal serial UIDs, bitemporal axes | information-science, identifier-governance |
+| Data Quality | Defined dimensions, structural validation, issue flagging, outcome-based improvement | Section 5, validate.py, learning-loop |
+| Data Warehousing & BI | Telemetry metric tree, commercial performance, forecast calibration | learning-loop, forecasting-and-calibration |
 
-| Dimension | Definition | Current enforcement | Measurement / improvement |
-|-----------|------------|---------------------|---------------------------|
-| Uniqueness | One canonical identity; no silent duplicates | ID format + uniqueness checks in `scripts/validate.py` | Alias review; mark superseded rather than delete |
-| Validity | Values conform to controlled vocabularies and schemas | JSON Schema + taxonomy checks | Flag `unclassified` and `proposed_tags` for owner review |
-| Completeness | Required stewardship and dimension fields present | Schema required fields | Track null `steward`, `source_of_record`, `verified_at` |
-| Consistency | Cross-references resolve; no broken parents or cycles | Reference and cycle checks | Parent-org and role-history audits |
-| Accuracy | Facts match their source of record | Provenance tier + `verified_at` | Raise tier or re-verify on review |
-| Timeliness | Records reflect current state; history is append-only | Bitemporal rules; status lifecycle | Review date / expiry on decisions; learning loop |
+## 5. Data quality framework
 
-### Data quality issue handling
+Quality is multi-dimensional and managed end-to-end.
 
-- Agents flag quality issues (missing steward, unresolved entity, low-confidence classification, stale verification) in the relevant record notes or as a proposed decision.
-- Recurring or systemic issues are raised in the quarterly learning loop (`policies/learning-loop.md`).
-- No silent correction of historical facts; use supersession or new version.
+| Dimension | Definition | Enforcement today | Holistic measurement and remediation |
+|-----------|------------|-------------------|--------------------------------------|
+| Uniqueness | Single canonical identity; duplicates resolved by supersession | ID uniqueness and format checks | Periodic alias and duplicate review; supersession process |
+| Validity | Conformance to schemas, controlled vocabularies, and classification standards | JSON Schema, taxonomy, HS/ISIC checks | `unclassified` + `proposed_tags` queue; owner-approved term promotion |
+| Completeness | Required stewardship, dimension, and evidence fields present | Schema required fields | Track and reduce null stewards, unverified records, missing provenance |
+| Consistency | Referential integrity, no cycles, coherent role history | Reference and cycle validation | Parent-org and role-history audits; cross-ontology consistency checks |
+| Accuracy | Alignment with source of record | Provenance tier + `verified_at` | Re-verification cadence; raise tier when evidence improves |
+| Timeliness | Current state reflected; history append-only and bias-free | Status lifecycle, bitemporal rules, review/expiry dates | Learning-loop and calibration reviews; decision expiry monitoring |
+| Relevance | Fitness for the dimension slice and use case | Focus lists, dimension tagging | Outcome feedback (win/loss, calibration) drives relevance adjustments |
 
-## 5. Stewardship and accountability
+### Quality issue lifecycle
 
-- Every registry object must carry `version`, `steward`, `source_of_record`, and `verified_at` (null allowed until assigned).
-- The steward is accountable for correctness within the recorded source of record.
-- Changes to canonical IDs, taxonomy, or relation predicates require owner approval.
-- Decisions bind an owner and authority limit once active.
+1. Detection: agent or validation flags an issue (missing steward, unresolved entity, low confidence, stale verification, broken reference).
+2. Recording: note on the object or proposed decision; systemic issues enter the learning loop.
+3. Remediation: owner-approved correction via supersession, new version, or policy change. Historical facts are never silently overwritten.
+4. Closure: verification update or decision outcome recorded.
 
-## 6. Lineage and provenance
+## 6. Stewardship, lineage, and provenance (integrated)
 
-- Every fact records source and provenance tier (`verified`, `reported`, `inferred`).
-- Universal identifiers (`OIH-…`) provide a durable joining key across files and logical objects.
-- Bitemporal history (valid time vs recorded time) prevents hindsight bias.
-- Raw confidential bodies remain in their source system (M365); only sanitized pointers and summaries enter Git.
+- Every registry object carries `version`, `steward`, `source_of_record`, `verified_at`.
+- Every fact carries source and provenance tier.
+- Universal UIDs provide durable cross-system identity without replacing native canonical IDs.
+- Bitemporal modelling (valid time vs recorded time) on events and indicators ensures reconstructible history.
+- Lineage is explicit: Git is sole authority for policies and registry; Neon for operational/temporal data; M365 for raw confidential bodies. Sync is one-way from the authority.
+- Conflict-of-interest and principal-agent checks (master-entity-registry) are part of data-quality assurance for role and decision data.
 
-## 7. Compliance and measurement
+## 7. Architecture and security integration
 
-- Structural compliance is enforced by `scripts/validate.py` and CircleCI on every PR.
-- Policy compliance (approvals, conflict-of-interest surfacing, confidentiality) is agent instruction + owner review.
-- Outcome feedback (scoring vs results, forecast calibration, learning loop) provides the improvement mechanism.
-- Telemetry may later record simple data-quality counts (e.g., objects with null steward, unresolved entities).
+Governance is enforced through the hybrid architecture:
+- Source-of-truth boundaries prevent dual-write ambiguity.
+- Confidentiality tiers and cross-company isolation are applied uniformly.
+- Approval gateway (when active) binds high-stakes actions to exact digests and owner approval.
+- Untrusted-content checklist treats ingested material as data, not instructions.
 
-## 8. Exceptions and changes
+## 8. Measurement, compliance, and continuous improvement
 
-- Exceptions require an explicit decision (`decision_type: exception`) with reason and expiry.
-- Policy changes ship as owner-approved pull requests and are logged as `DEC-*` records with `decision_type: policy_change`.
-- This policy may be refined as operational data accumulates; it does not require a separate data-governance committee.
+- Structural compliance: `scripts/validate.py` + CircleCI on every change.
+- Policy compliance: agent instructions + owner review of approval packets and decisions.
+- Outcome measurement: scoring vs results, forecast calibration (Brier, MAE, factor attribution), commercial performance metric tree.
+- Improvement: quarterly (and ad-hoc) learning loop proposes single-loop (weight/threshold) or double-loop (criteria/model) changes; all changes are owner-approved PRs logged as decisions.
+- Future telemetry may include quality counters (null stewards, unresolved entities, classification confidence distribution).
 
-## 9. Related policies
+## 9. Exceptions and change control
 
-- `policies/master-entity-registry.md` — canonical identities and Party-Role
-- `policies/information-science.md` — classification, provenance, retention
-- `policies/identifier-governance.md` — universal identifiers
-- `policies/security-approvals.md` — approval gates and residual control
-- `policies/learning-loop.md` — continuous improvement
-- `policies/forecasting-and-calibration.md` — outcome measurement
+- Exceptions require `decision_type: exception` with reason, evidence, and expiry.
+- Policy or taxonomy changes require owner-approved pull request and `DEC-*` record with `decision_type: policy_change`.
+- No automatic re-keying or mass changes; additive approaches preferred (see identifier governance).
+
+## 10. Related policies and artefacts
+
+This policy is the integrating frame. Detailed rules remain in:
+- `policies/master-entity-registry.md` (identities, Party-Role, organisation structure)
+- `policies/information-science.md` (classification, provenance, retention, metadata)
+- `policies/identifier-governance.md` (universal identifiers)
+- `policies/security-approvals.md` (residual control, approvals, isolation)
+- `policies/learning-loop.md` and `policies/forecasting-and-calibration.md` (improvement and measurement)
+- `catalog/storage-routing.yaml` (architecture and authority boundaries)
+- `scripts/validate.py` and related validators (structural enforcement)
+
+Agents must apply this policy together with the referenced policies rather than in isolation.
