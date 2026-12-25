@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 05:13 UTC / 2026-12-25 11:13 UTC+6
-Updated by: Grok (RRF hyperparameter tuning guidance)
+Last updated: 2026-12-25 05:14 UTC / 2026-12-25 11:14 UTC+6
+Updated by: Grok (Learning-to-rank investigation)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -44,6 +44,7 @@ Source: `main` @ `1982085` (merge of PR #59), recorded 2026-12-25 04:35 UTC / 10
 - Neon hybrid search details (`db/README.md` section 8 + retrieval-protocol Step 3): GIN tsvector (simple config today), trigram, pgvector embeddings. RRF fusion (k=60) of separate FTS and vector lists. Language-aware FTS planned (english vs simple). Flat exact search up to ~20k rows; HNSW later. Embedding metadata discipline on entities/opportunities/intelligence_notes. Optional chunking deferred.
 - Reciprocal Rank Fusion math: score(d) = Σ 1/(k + rank_r(d)), k=60. Rank-only fusion that rewards multi-list strength and dampens top-rank dominance. Helper in scripts/score_forecast.py.
 - RRF hyperparameter k: default 60 (recommended start). Smaller k rewards single-list top ranks more; larger k flattens and rewards multi-list appearance more. Tune only with labelled evaluation data (nDCG/MRR etc.); record any change in state/current.md.
+- Learning-to-rank investigation: current pipeline uses rule-based reranker after RRF (exact ID → dimension → provenance → recency). LTR (pointwise/pairwise/listwise; LambdaMART most practical) is optional later if labelled eval data shows rules are insufficient. Requires owner DEC-* before activation. No LTR model exists yet.
 
 ## Live platform state
 
