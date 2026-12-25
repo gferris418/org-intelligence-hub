@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+# Verified PyPI wheel hash for the CI installer; not a full dependency lock.
+env:
+  PIP_BOOTSTRAP_REQUIREMENT: "pip==26.3.1 --hash=sha256:5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -24,7 +28,9 @@ jobs:
           python-version: "3.12"
 
       - name: Install validators
-        run: pip install -r requirements-dev.txt
+        run: |
+          printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | python -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
+          python -m pip install -r requirements-dev.txt
 
       - name: Run validation checks
         run: python scripts/validate.py
@@ -59,6 +65,7 @@ jobs:
       - name: Install isolated pilot dependencies
         run: |
           python -m venv /tmp/oih-semantic-pilot
+          printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | /tmp/oih-semantic-pilot/bin/python -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
           /tmp/oih-semantic-pilot/bin/python -m pip install -r requirements-dev.txt linkml==1.12.2 pyshacl==0.40.2
           /tmp/oih-semantic-pilot/bin/python -m pip check
 
@@ -89,6 +96,7 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/oih-audit-target"
           target="$RUNNER_TEMP/oih-audit-target/bin/python"
+          printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | "$target" -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
           if [ "$AUDIT_SCOPE" = semantic ]; then
             "$target" -m pip install -r requirements-dev.txt linkml==1.12.2 pyshacl==0.40.2
           else
@@ -104,6 +112,7 @@ jobs:
       - name: Install separate audit tool
         run: |
           python -m venv "$RUNNER_TEMP/oih-audit-tool"
+          printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | "$RUNNER_TEMP/oih-audit-tool/bin/python" -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
           "$RUNNER_TEMP/oih-audit-tool/bin/python" -m pip install pip-audit==2.10.1
           "$RUNNER_TEMP/oih-audit-tool/bin/python" -m pip check
 
@@ -121,7 +130,8 @@ jobs:
           # Report advisories and skips without exposing package descriptions.
           jq -c '{audited:([.dependencies[]|select(has("vulns"))]|length), skipped:[.dependencies[]|select(has("skip_reason"))|{name,skip_reason}], findings:[.dependencies[]|select((.vulns//[])|length>0)|{name,version,vulns:[.vulns[]|{id,fix_versions}]}]}' "$evidence/vulnerabilities.json"
           jq -e '.bomFormat == "CycloneDX" and (.components|length)>0' "$evidence/sbom.cdx.json" >/dev/null
-          test "$rc" = 0 && test "$sbom_rc" = 0
+          test "$rc" = 0
+          test "$sbom_rc" = 0
           jq -e 'all(.dependencies[]; has("vulns") and (.vulns|length)==0)' "$evidence/vulnerabilities.json" >/dev/null
 
       - name: Retain audit evidence

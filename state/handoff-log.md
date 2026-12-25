@@ -371,3 +371,7 @@ Format:
 ## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
 
 - PHA-77 PR #48 merged `5462a04`; PR/post-merge CI passed, but Codex P2 raised null-parent probe isolation issue. PHA-78 adds independent valid-child baseline, synthetic regression, separately scoped dependency audits (pip-audit 2.10.1), declared license metadata, resolved versions and CycloneDX SBOM artifacts; RED run 51692277752 exposed missing child case. Files: `scripts/semantic_pilot.py`, `scripts/test_semantic_pilot.py`, `.github/workflows/validate.yml`, `frameworks/universal-identification.md`, `state/current.md`, `state/handoff-log.md`. No new files, UID changes, package runtime changes, production or external writes. Full license clearance, vulnerability remediation (if findings), hash lock and operational adoption still require evidence/review.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- PHA-78 initial core dependency audit 51692502172 found 12 advisory rows (six distinct PYSEC IDs) for bundled pip 25.0.1, with no skipped packages. Pinned pip 26.3.1 wheel hash from PyPI before installing dependencies in validation, semantic and audit environments; tightened separate audit exit checks. Files: `.github/workflows/validate.yml`, `frameworks/universal-identification.md`, `state/handoff-log.md`. Re-audit required; no waiver or ignored advisory.
