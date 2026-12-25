@@ -9056,6 +9056,58 @@
       "aliases": [],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000984-FIL-GLB-SCRIPTS-INTELLIGENCE-ASSERTIONS-PY",
+      "locator": "file:scripts/intelligence_assertions.py",
+      "parent_uid": "OIH-0000000034-FLD-GLB-SCRIPTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000985-FIL-GLB-SCRIPTS-TEST-INTELLIGENCE-ASSERTIONS-PY",
+      "locator": "file:scripts/test_intelligence_assertions.py",
+      "parent_uid": "OIH-0000000034-FLD-GLB-SCRIPTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000986-SCR-GLB-SCRIPTS-INTELLIGENCE-ASSERTIONS-PY",
+      "locator": "logical:scripts/intelligence_assertions.py",
+      "parent_uid": "OIH-0000000984-FIL-GLB-SCRIPTS-INTELLIGENCE-ASSERTIONS-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000987-TST-GLB-SCRIPTS-TEST-INTELLIGENCE-ASSERTIONS-PY",
+      "locator": "logical:scripts/test_intelligence_assertions.py",
+      "parent_uid": "OIH-0000000985-FIL-GLB-SCRIPTS-TEST-INTELLIGENCE-ASSERTIONS-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000988-TAX-GLB-TAXONOMY-INDUSTRIES-GARMENT-MANUFACTURING",
+      "locator": "record:registry/taxonomy.yaml#industries/garment-manufacturing",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:industries:garment-manufacturing"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000989-TAX-GLB-TAXONOMY-SECTORS-MARITIME",
+      "locator": "record:registry/taxonomy.yaml#sectors/maritime",
+      "parent_uid": "OIH-0000000152-FIL-GLB-REGISTRY-TAXONOMY-YAML",
+      "aliases": [
+        "taxonomy:sectors:maritime"
+      ],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }
