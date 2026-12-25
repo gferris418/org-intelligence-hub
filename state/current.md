@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 05:04 UTC / 2026-12-25 11:04 UTC+6
-Updated by: Grok (Git-to-Neon sync design approved; dry-run functional)
+Last updated: 2026-12-25 05:07 UTC / 2026-12-25 11:07 UTC+6
+Updated by: Grok (Portable Agent Runtime Kit exploration)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -15,7 +15,7 @@ PHA-56 / AUD006: repository evidence and live platform state are recorded separa
 ## Where things are
 
 - Startup contract: `AGENTS.md`; universal boot prompt: `prompts/bootstrap.md`.
-- Frameworks: `frameworks/` (ecosystem-only context, intake, retrieval, analysis, output contracts; on-demand platform assessment).
+- Frameworks: `frameworks/` (Portable Agent Runtime Kit — five core + four on-demand; ecosystem-only, zero-vendor-memory).
 - Policies: `policies/` (including comprehensive `policies/data-governance.md` on this branch). Registry: `registry/`. Registers: `registers/` (including `registers/forecasts/`, the Git home for `FCST-*`).
 - Knowledge patterns: `knowledge/patterns/data-lineage-evaluation.md` (lightweight tool comparison, on-demand).
 - Database: `db/neon-schema.sql`, `db/README.md`, `db/security-remediation.md`.
@@ -39,6 +39,7 @@ Source: `main` @ `1982085` (merge of PR #59), recorded 2026-12-25 04:35 UTC / 10
 - This branch proposes a comprehensive DAMA-aligned data governance policy (`policies/data-governance.md`) that integrates authority, quality dimensions, lineage, security, and continuous improvement under the single-owner model. It includes an explicit lineage approach distinguishing governance lineage from future technical lineage.
 - Lightweight data lineage tools evaluation note added at `knowledge/patterns/data-lineage-evaluation.md`.
 - Git-to-Neon sync design approved by owner (2026-12-25). Dry-run is functional; production writes remain disabled pending an explicit DEC-*.
+- Portable Agent Runtime Kit (`frameworks/`) confirmed as implemented Markdown specifications with composition flow, five core frameworks, and four on-demand frameworks. Ecosystem-only / zero-vendor-memory invariant holds.
 
 ## Live platform state
 
