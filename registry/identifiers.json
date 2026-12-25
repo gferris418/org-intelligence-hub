@@ -10282,6 +10282,84 @@
       "aliases": [],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001109-FLD-GLB-SKILLS-IMPROVE-CODEBASE",
+      "locator": "dir:skills/improve-codebase",
+      "parent_uid": "OIH-0000000035-FLD-GLB-SKILLS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001110-FLD-GLB-SKILLS-PR-REVIEWER",
+      "locator": "dir:skills/pr-reviewer",
+      "parent_uid": "OIH-0000000035-FLD-GLB-SKILLS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001111-FLD-GLB-SKILLS-SECRET-SCAN-AND-ROTATION",
+      "locator": "dir:skills/secret-scan-and-rotation",
+      "parent_uid": "OIH-0000000035-FLD-GLB-SKILLS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001112-FIL-GLB-SKILLS-IMPROVE-CODEBASE-SKILL-MD",
+      "locator": "file:skills/improve-codebase/SKILL.md",
+      "parent_uid": "OIH-0000001109-FLD-GLB-SKILLS-IMPROVE-CODEBASE",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001113-FIL-GLB-SKILLS-PR-REVIEWER-SKILL-MD",
+      "locator": "file:skills/pr-reviewer/SKILL.md",
+      "parent_uid": "OIH-0000001110-FLD-GLB-SKILLS-PR-REVIEWER",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001114-FIL-GLB-SKILLS-SECRET-SCAN-AND-ROTATION-SKILL-MD",
+      "locator": "file:skills/secret-scan-and-rotation/SKILL.md",
+      "parent_uid": "OIH-0000001111-FLD-GLB-SKILLS-SECRET-SCAN-AND-ROTATION",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001115-SKL-GLB-IMPROVE-CODEBASE",
+      "locator": "logical:skills/improve-codebase/SKILL.md",
+      "parent_uid": "OIH-0000001112-FIL-GLB-SKILLS-IMPROVE-CODEBASE-SKILL-MD",
+      "aliases": [
+        "skill-improve-codebase"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001116-SKL-GLB-PR-REVIEWER",
+      "locator": "logical:skills/pr-reviewer/SKILL.md",
+      "parent_uid": "OIH-0000001113-FIL-GLB-SKILLS-PR-REVIEWER-SKILL-MD",
+      "aliases": [
+        "skill-pr-reviewer"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001117-SKL-GLB-SECRET-SCAN-AND-ROTATION",
+      "locator": "logical:skills/secret-scan-and-rotation/SKILL.md",
+      "parent_uid": "OIH-0000001114-FIL-GLB-SKILLS-SECRET-SCAN-AND-ROTATION-SKILL-MD",
+      "aliases": [
+        "skill-secret-scan-and-rotation"
+      ],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }
