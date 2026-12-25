@@ -24,6 +24,7 @@ Any connected AI assistant starts a session by reading, in this order (or by fol
 
 1. `state/current.md` — active work, recent decisions, open questions.
 2. `policies/security-approvals.md` — what you may do automatically vs. what needs human approval.
+   - Data governance (on-demand): `policies/data-governance.md` — comprehensive DAMA-aligned operating model integrating authority, quality, lineage, security, and continuous improvement.
    - Workspace layout (on-demand): `policies/workspace-layout.md` — where Git/Obsidian/Graphify, SharePoint, Neon, and Linear files live, and the SharePoint folder blueprint.
    - Tool portability (on-demand): `policies/tool-portability.md` — ports-and-adapters design so any tool can be replaced; adapter switchboard `catalog/port-adapters.yaml`; swap procedure `skills/swap-tool/SKILL.md`.
    - International classifications (on-demand): `catalog/classifications/standards-registry.yaml`, with ISIC Rev. 4 and WCO HS 2022 spines; full reference tables in Neon (`db/README.md`; tables introduced in schema v13, live production now schema v15).
@@ -63,6 +64,7 @@ Before ending a session (or switching to another assistant):
 - **Model-agnostic continuity.** `state/current.md` lets work resume cleanly across Grok, Gemini, and Claude.
 - **Two ontologies.** The **Business Ontology** (`registry/`, `entities`) says what exists; the **Decision Ontology** (`registers/decisions/`) says what was decided, about which object, by whom, on what evidence, and until when.
 - **Information science discipline.** Every email, tender, product note, and web update is classified by domain, industry, sector, and format, stored as readable Markdown alongside structured records.
+- **Comprehensive data governance.** A DAMA-aligned operating model (`policies/data-governance.md`) integrates authority, stewardship, quality dimensions, lineage, security, and continuous improvement under single-owner residual control.
 - **From data lake to decision engine.** Collection feeds opportunity scoring, demand forecasting, and win/loss feedback loops.
 - **Lean Data Fabric (no rip-and-replace).** `catalog/storage-routing.yaml` and `registry/` connect data where it already lives (M365 SharePoint/Outlook, Linear, Neon, local desktop) instead of migrating it into one store.
 - **One clean tool per tier.** Microsoft 365 Business Basic plus free tiers on GitHub, Cloudflare, Linear, and Neon; memory and state stay decoupled from any single model.
@@ -148,7 +150,7 @@ org-intelligence-hub/
 ├── prompts/
 │   └── bootstrap.md              # Universal boot prompt for any AI assistant
 ├── skills/                       # Agent Skills: skills/<slug>/SKILL.md (see skills/README.md)
-├── policies/                     # Information science, intake, scoring, security & approvals, agent operations, master entity registry, learning loop, forecasting & calibration
+├── policies/                     # Information science, intake, scoring, security & approvals, agent operations, master entity registry, data governance (DAMA-aligned), learning loop, forecasting & calibration
 ├── personas/                     # CEO advisor, researcher, project coordinator
 ├── catalog/                      # Platforms (platform-capabilities.yaml: free/current vs paid tiers; platform-integrations.yaml: cross-platform integrations), connectors/skills, storage routing, subscriptions
 │                                 # operational-readiness.md: capability maturity and evidence; ai-runtime-roadmap.md: runtime work packages
@@ -216,20 +218,4 @@ As of Dec 25, 2026: PRs #1–#59 are merged into `main` (`1982085`). Repository 
 
 ## Governance on GitHub Free (private repository)
 
-`org-intelligence-hub` is a **private repository on GitHub Free**. On this plan, GitHub does **not** enforce branch protection rules, rulesets, or blocking CODEOWNERS reviews for private repositories; that requires GitHub Pro (personal account) or a paid organization plan. `.github/CODEOWNERS` therefore records who should review which paths, but GitHub does not block a merge without that review.
-
-Until then, governance rests on two free layers:
-1. **Policy-enforced branch + pull request workflow** for all humans and agents: after the initial bootstrap, never push directly to `main`; work on a branch (`feat/`, `policy/`, `registry/`, `ops/`) and open a pull request (see `CONTRIBUTING.md`).
-2. **Automated CircleCI `validate-repository` CI** (`.circleci/config.yml`) on every pull request and every push, including pushes to `main`. GitHub Actions `Validate repository` remains a manual fallback.
-
-**Turning on hard protection later (GitHub Pro or paid org):** in the repository settings, add a branch protection rule or ruleset for `main` that requires a pull request before merging, requires the CircleCI `validate-repository` status check to pass, requires review from Code Owners, and blocks force pushes and deletions. Then update this section.
-
-**Learning loop:** outcomes, evaluations, and lessons learned feed a quarterly review (plus ad-hoc reviews) described in `policies/learning-loop.md`; resulting changes ship as owner-approved pull requests and are logged as `DEC-*` decisions.
-
-**Forecasting and calibration:** bitemporal history, multi-scale indicators, first-class forecasts (`FCST-*`, `templates/forecast.md`), and shadow-tested recalibration are described in `policies/forecasting-and-calibration.md`.
-
-**Capability & Outcome Registry:** `catalog/capabilities.yaml` (schema `schemas/capabilities.schema.json`) is the machine-readable source of truth for what each AI agent, skill, persona, platform, application, connector/plugin, and tool can do, its limits, integrations, approval gates, and fallbacks, and for the end-to-end `outcome_routes`. Human-readable companion: `catalog/connectors-skills.md`.
-
-**360° commercial intelligence:** across public, private, and institutional markets, the hub tracks the full commercial cycle for every operating company and country: upstream pre-solicitation signals and hypotheses (`signal`, `hypothesis`, `pre_solicitation`), formal opportunities, competitors and partnerability, post-award outcomes for won, lost, and no-bid opportunities (`AWD-*`, `opportunity_awards`, `v_upcoming_renewals`), and commercial-performance metrics feeding the learning loop.
-
-**Portable Agent Runtime Kit:** `frameworks/` holds five model-agnostic specs, and `prompts/bootstrap.md` boots any assistant from the repository alone. The rule is zero reliance on vendor assistant memory: durable facts live in the repository, Neon, SharePoint/Microsoft 365, or the secret vault.
+`org-intelligence-hub` is a private repository on GitHub Free. GitHub does not enforce branch protection or blocking CODEOWNERS checks. Follow the branch + PR rule as policy, and make sure CircleCI `validate-repository` CI passes. See `CONTRIBUTING.md`.
