@@ -20,7 +20,6 @@ Skills follow the open Agent Skills convention: `skills/<slug>/SKILL.md` with `n
 | `skills/allocate-identifier/SKILL.md` | Propose serial UID allocation | Resolve first; run identifier proposal | Owner-reviewed PR; preserve prior allocations |
 | `skills/audit-identifiers/SKILL.md` | Check identity coverage and allocation lineage | Read-only validation and tests | Report discrepancies; no silent rekeying |
 | `skills/resolve-identifier/SKILL.md` | Resolve an exact UID, alias or locator | Read-only lookup | Stop on ambiguity; native access controls apply |
-
 | `skills/secret-scan-and-rotation/SKILL.md` | Redacted secret-hygiene review and owner-approved rotation-first remediation planning. | Read and draft within authorized scope | Owner approval for publication, writes, or external action as applicable |
 | `skills/improve-codebase/SKILL.md` | Read-only code audit and self-contained implementation handoff planning. | Read and draft within authorized scope | Owner approval for publication, writes, or external action as applicable |
 | `skills/pr-reviewer/SKILL.md` | Evidence-grounded PR review separate from implementation and merge authorization. | Read and draft within authorized scope | Owner approval for publication, writes, or external action as applicable |
