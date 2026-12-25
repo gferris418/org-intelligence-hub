@@ -7640,6 +7640,24 @@
       "aliases": [],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000837-FIL-GLB-KNOWLEDGE-DOMAINS-BANGLADESH-GOVERNMENT-STRUCTUR",
+      "locator": "file:knowledge/domains/bangladesh-government-structure.md",
+      "parent_uid": "OIH-0000000022-FLD-GLB-KNOWLEDGE-DOMAINS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000838-KNW-GLB-KNOWLEDGE-DOMAINS-BANGLADESH-GOVERNMENT-STRUCTUR",
+      "locator": "logical:knowledge/domains/bangladesh-government-structure.md",
+      "parent_uid": "OIH-0000000837-FIL-GLB-KNOWLEDGE-DOMAINS-BANGLADESH-GOVERNMENT-STRUCTUR",
+      "aliases": [
+        "domain-pack:bd-government-structure"
+      ],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }
