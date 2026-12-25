@@ -9,10 +9,16 @@ Stdlib only. Injectable clock, consumed-approval store, and audit log.
 """
 from __future__ import annotations
 
+import base64
+import binascii
 import hashlib
 import json
 import os
 import re
+import sqlite3
+import subprocess
+import tempfile
+from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -296,7 +302,10 @@ def parse_utc(value: Any, field: str) -> datetime:
     if not isinstance(value, str) or not UTC_RE.match(value):
         raise GatewayError(f"{field} must be UTC ISO-8601")
     normalized = value.replace("Z", "+00:00")
-    parsed = datetime.fromisoformat(normalized)
+    try:
+        parsed = datetime.fromisoformat(normalized)
+    except ValueError as exc:
+        raise GatewayError(f"{field} must be a valid UTC timestamp") from exc
     if parsed.tzinfo is None:
         raise GatewayError(f"{field} must be timezone-aware UTC")
     return parsed.astimezone(timezone.utc)
@@ -492,6 +501,159 @@ class ApprovalGateway:
             execution_outcome=outcome,
             audit_record=sealed,
         )
+
+
+
+def approval_receipt_bytes(approval: Mapping[str, Any], audience: str) -> bytes:
+    """Versioned, deterministic UTF-8 signed envelope, not RFC 8785 JCS."""
+    if not isinstance(approval, Mapping) or not isinstance(audience, str) or not audience.strip():
+        raise GatewayError("receipt requires an approval object and deployment audience")
+    try:
+        return json.dumps({
+            "protocol": "oih-approval-receipt-v1",
+            "audience": audience,
+            "approval": dict(approval),
+        }, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+    except (TypeError, ValueError, UnicodeError) as exc:
+        raise GatewayError("invalid receipt payload") from exc
+
+
+class _ReceiptTransaction:
+    """Replay and audit adapters sharing one SQLite transaction."""
+
+    def __init__(self, conn: sqlite3.Connection):
+        self.conn = conn
+
+    def is_consumed(self, approval_id: str) -> bool:
+        return self.conn.execute(
+            "SELECT 1 FROM consumed_receipts WHERE approval_id = ?", (approval_id,)
+        ).fetchone() is not None
+
+    def consume(self, approval_id: str, action_digest: str) -> bool:
+        result = self.conn.execute(
+            "INSERT INTO consumed_receipts(approval_id, action_digest) VALUES (?, ?) "
+            "ON CONFLICT(approval_id) DO NOTHING", (approval_id, action_digest)
+        )
+        return result.rowcount == 1
+
+    def append(self, record: Mapping[str, Any]) -> dict:
+        last = self.conn.execute(
+            "SELECT record FROM receipt_audit ORDER BY seq DESC LIMIT 1"
+        ).fetchone()
+        prev = json.loads(last[0])["record_hash"] if last else "0" * 64
+        sealed = _seal_audit_record(record, prev)
+        self.conn.execute("INSERT INTO receipt_audit(record) VALUES (?)",
+                          (json.dumps(sealed, sort_keys=True, allow_nan=False),))
+        return sealed
+
+
+class SignedApprovalGateway:
+    """Owner-configured signed-receipt verifier; simulation only.
+
+    The public key, audience, SQLite path and process environment must be
+    configured outside agent control. No live executor or signing API exists.
+    Uses the system OpenSSL Ed25519 implementation; no private key is loaded.
+    """
+
+    def __init__(self, public_key_pem: bytes, audience: str, database: os.PathLike | str):
+        # Accept only RFC 8410 Ed25519 SubjectPublicKeyInfo, not other algorithms.
+        try:
+            lines = public_key_pem.decode("ascii").strip().splitlines()
+            if lines[0] != "-----BEGIN PUBLIC KEY-----" or lines[-1] != "-----END PUBLIC KEY-----":
+                raise ValueError("not public key PEM")
+            der = base64.b64decode("".join(lines[1:-1]), validate=True)
+            if len(der) != 44 or not der.startswith(bytes.fromhex("302a300506032b6570032100")):
+                raise ValueError("not Ed25519")
+        except (AttributeError, UnicodeError, IndexError, ValueError, binascii.Error) as exc:
+            raise GatewayError("trusted Ed25519 public key required") from exc
+        if not isinstance(audience, str) or not audience.strip():
+            raise GatewayError("trusted deployment audience required")
+        self._public_key = public_key_pem
+        self._audience = audience
+        self._database = Path(database).resolve()
+        try:
+            with closing(sqlite3.connect(self._database, timeout=10)) as conn, conn:
+                conn.execute("CREATE TABLE IF NOT EXISTS consumed_receipts "
+                             "(approval_id TEXT PRIMARY KEY NOT NULL, action_digest TEXT NOT NULL)")
+                conn.execute("CREATE TABLE IF NOT EXISTS receipt_audit "
+                             "(seq INTEGER PRIMARY KEY, record TEXT NOT NULL)")
+        except sqlite3.Error as exc:
+            raise GatewayError("receipt store unavailable") from exc
+
+    def _authentic(self, approval: Mapping[str, Any], signature: bytes) -> bool:
+        if not isinstance(signature, bytes) or len(signature) != 64:
+            return False
+        try:
+            payload = approval_receipt_bytes(approval, self._audience)
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                key, message, sig = root / "pub.pem", root / "message", root / "sig"
+                key.write_bytes(self._public_key)
+                message.write_bytes(payload)
+                sig.write_bytes(signature)
+                result = subprocess.run(
+                    ["/usr/bin/openssl", "pkeyutl", "-verify", "-pubin",
+                     "-inkey", str(key), "-rawin", "-in", str(message), "-sigfile", str(sig)],
+                    stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                    timeout=10, check=False,
+                )
+                return result.returncode == 0
+        except (GatewayError, OSError, subprocess.SubprocessError):
+            return False
+
+    def execute(self, action: Mapping[str, Any], approval: Mapping[str, Any],
+                signature: bytes) -> Decision:
+        # Snapshot both inputs before validation; reject malformed JSON values.
+        try:
+            receipt = json.loads(approval_receipt_bytes(approval, self._audience))["approval"]
+            if not isinstance(action, Mapping) or set(action) - {
+                "action_type", "target", "parameters", "scope", "target_version"
+            }:
+                raise GatewayError("receipt action has unsupported fields")
+            scope = action.get("scope", {})
+            if not isinstance(scope, Mapping) or set(scope) - set(SCOPE_KEYS):
+                raise GatewayError("receipt action has unsupported scope")
+            if not isinstance(action.get("parameters", {}), Mapping):
+                raise GatewayError("receipt action parameters must be an object")
+            canonical = canonicalize_action(action)
+            canonical = json.loads(json.dumps(canonical, allow_nan=False))
+            digest = action_digest(canonical)
+        except (GatewayError, TypeError, ValueError, UnicodeError):
+            receipt, canonical, digest = {}, {}, ""
+        authentic = bool(digest) and self._authentic(receipt, signature)
+        conn = None
+        try:
+            conn = sqlite3.connect(self._database, timeout=10, isolation_level=None)
+            conn.execute("PRAGMA synchronous = FULL")
+            conn.execute("BEGIN IMMEDIATE")
+            store = _ReceiptTransaction(conn)
+            gateway = ApprovalGateway(consumed_store=store, audit_log=store)
+            reason = None
+            if not digest:
+                reason = "MALFORMED_ACTION_OR_RECEIPT"
+            elif not authentic:
+                reason = "UNAUTHENTICATED_APPROVAL"
+            elif classify_action(canonical["action_type"]) not in {"owner_approval", "always_human"}:
+                reason = "UNSUPPORTED_RECEIPT_ACTION"
+            elif receipt.get("target_id") != canonical["target"]:
+                reason = "ACTION_MISMATCH"
+            elif not isinstance(receipt.get("owner"), str) or not receipt["owner"].strip():
+                reason = "MALFORMED_APPROVAL"
+            if reason:
+                result = gateway._finish(False, reason, digest, None, canonical,
+                                         _format_utc(SystemClock().now()), False)
+            else:
+                # Validate and consume using the normal policy engine and system clock.
+                result = gateway.execute(canonical, receipt)
+            conn.commit()
+            return result
+        except (sqlite3.Error, ValueError, TypeError, KeyError, OSError) as exc:
+            if conn is not None:
+                conn.rollback()
+            raise GatewayError("receipt decision failed closed; no committed authorization") from exc
+        finally:
+            if conn is not None:
+                conn.close()
 
 
 def _authority_covers(limit: str, action: Mapping[str, Any]) -> bool:

@@ -305,6 +305,132 @@ class ContainmentTests(unittest.TestCase):
             ApprovalGateway(executor=lambda action: "executed")
 
 
+class SignedReceiptTests(unittest.TestCase):
+    """Ephemeral signing keys; never load an owner or production credential."""
+
+    def setUp(self):
+        from datetime import timedelta
+        from runtime.guardrails.approval_gateway import SignedApprovalGateway, approval_receipt_bytes
+        self.gateway_type = SignedApprovalGateway
+        self.receipt_bytes = approval_receipt_bytes
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.key = self.root / "fixture.key"
+        self.pub = self.root / "fixture.pub"
+        subprocess.run(["/usr/bin/openssl", "genpkey", "-algorithm", "Ed25519", "-out", str(self.key)],
+                       check=True, capture_output=True)
+        subprocess.run(["/usr/bin/openssl", "pkey", "-in", str(self.key), "-pubout", "-out", str(self.pub)],
+                       check=True, capture_output=True)
+        self.action = send_action()
+        now = datetime.now(timezone.utc)
+        self.approval = owner_approval(self.action,
+            expires_at=(now + timedelta(hours=1)).isoformat(),
+            not_before=(now - timedelta(minutes=1)).isoformat())
+        self.db = self.root / "receipts.sqlite"
+
+    def sign(self, approval, audience="fixture"):
+        payload = self.root / "payload"
+        signature = self.root / "signature"
+        payload.write_bytes(self.receipt_bytes(approval, audience))
+        subprocess.run(["/usr/bin/openssl", "pkeyutl", "-sign", "-rawin",
+                        "-inkey", str(self.key), "-in", str(payload), "-out", str(signature)],
+                       check=True, capture_output=True)
+        return signature.read_bytes()
+
+    def verifier(self, audience="fixture"):
+        return self.gateway_type(self.pub.read_bytes(), audience, self.db)
+
+    def test_valid_signature_is_simulated_and_persistently_single_use(self):
+        signature = self.sign(self.approval)
+        first = self.verifier().execute(self.action, self.approval, signature)
+        second = self.verifier().execute(self.action, self.approval, signature)
+        self.assertTrue(first.allowed)
+        self.assertEqual(first.execution_outcome, "simulated")
+        self.assertFalse(second.allowed)
+        self.assertEqual(second.denial_reason, "REPLAY")
+
+    def test_unsigned_and_tampered_approvals_are_denied(self):
+        signature = self.sign(self.approval)
+        forged = dict(self.approval, approval_id="different")
+        gw = self.verifier()
+        self.assertEqual(gw.execute(self.action, self.approval, b"").denial_reason,
+                         "UNAUTHENTICATED_APPROVAL")
+        self.assertEqual(gw.execute(self.action, forged, signature).denial_reason,
+                         "UNAUTHENTICATED_APPROVAL")
+        self.assertTrue(gw.execute(self.action, self.approval, signature).allowed)
+
+    def test_receipt_signed_by_untrusted_key_is_denied(self):
+        other_key = self.root / "other.key"
+        subprocess.run(["/usr/bin/openssl", "genpkey", "-algorithm", "Ed25519",
+                        "-out", str(other_key)], check=True, capture_output=True)
+        self.key = other_key
+        signature = self.sign(self.approval)
+        self.assertEqual(self.verifier().execute(self.action, self.approval, signature).denial_reason,
+                         "UNAUTHENTICATED_APPROVAL")
+
+    def test_unbound_scope_dimension_is_denied(self):
+        signature = self.sign(self.approval)
+        changed = send_action()
+        changed["scope"]["industry"] = "unexpected"
+        self.assertFalse(self.verifier().execute(changed, self.approval, signature).allowed)
+
+    def test_signed_audit_chain_survives_process_restart(self):
+        import sqlite3
+        from runtime.guardrails.approval_gateway import _verify_chain
+        signature = self.sign(self.approval)
+        self.verifier().execute(self.action, self.approval, signature)
+        self.verifier().execute(self.action, self.approval, signature)
+        with sqlite3.connect(self.db) as conn:
+            records = [json.loads(row[0]) for row in
+                       conn.execute("SELECT record FROM receipt_audit ORDER BY seq")]
+        self.assertEqual(len(records), 2)
+        self.assertTrue(_verify_chain(records))
+        self.assertEqual(records[0]["execution_outcome"], "simulated")
+        self.assertEqual(records[1]["denial_reason"], "REPLAY")
+
+    def test_signature_cannot_cross_deployment_audience(self):
+        signature = self.sign(self.approval, "other")
+        self.assertEqual(self.verifier().execute(self.action, self.approval, signature).denial_reason,
+                         "UNAUTHENTICATED_APPROVAL")
+
+    def test_valid_signature_does_not_override_action_binding_or_expiry(self):
+        signature = self.sign(self.approval)
+        changed = send_action(target="different")
+        self.assertEqual(self.verifier().execute(changed, self.approval, signature).denial_reason,
+                         "ACTION_MISMATCH")
+        from datetime import timedelta
+        expired = dict(self.approval, expires_at=(datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat(), not_before=None)
+        self.assertEqual(self.verifier().execute(self.action, expired, self.sign(expired)).denial_reason,
+                         "EXPIRED")
+
+    def test_consumption_and_audit_rollback_together(self):
+        import sqlite3
+        gw = self.verifier()
+        signature = self.sign(self.approval)
+        with sqlite3.connect(self.db) as conn:
+            conn.execute("CREATE TRIGGER fail_audit BEFORE INSERT ON receipt_audit "
+                         "BEGIN SELECT RAISE(ABORT, 'fixture failure'); END")
+        from runtime.guardrails.approval_gateway import GatewayError
+        with self.assertRaises(GatewayError):
+            gw.execute(self.action, self.approval, signature)
+        with sqlite3.connect(self.db) as conn:
+            self.assertEqual(conn.execute("SELECT count(*) FROM consumed_receipts").fetchone()[0], 0)
+            conn.execute("DROP TRIGGER fail_audit")
+        self.assertTrue(gw.execute(self.action, self.approval, signature).allowed)
+        with sqlite3.connect(self.db) as conn:
+            self.assertEqual(conn.execute("SELECT count(*) FROM receipt_audit").fetchone()[0], 1)
+
+    def test_concurrent_consumption_has_one_winner(self):
+        from concurrent.futures import ThreadPoolExecutor
+        signature = self.sign(self.approval)
+        gateways = [self.verifier(), self.verifier()]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(lambda gw: gw.execute(self.action, self.approval, signature), gateways))
+        self.assertEqual(sum(r.allowed for r in results), 1)
+        self.assertIn("REPLAY", [r.denial_reason for r in results])
+
+
 class AuditLogTests(unittest.TestCase):
     def test_audit_records_allow_and_deny_without_secrets(self):
         audit = MemoryAuditLog()
