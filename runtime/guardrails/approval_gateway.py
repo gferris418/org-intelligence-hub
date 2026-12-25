@@ -20,7 +20,7 @@ import subprocess
 import tempfile
 from contextlib import closing
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Optional
 
@@ -555,8 +555,11 @@ class SignedApprovalGateway:
     Uses the system OpenSSL Ed25519 implementation; no private key is loaded.
     """
 
-    def __init__(self, public_key_pem: bytes, audience: str, database: os.PathLike | str):
-        # Accept only RFC 8410 Ed25519 SubjectPublicKeyInfo, not other algorithms.
+    MAX_RECEIPT_WINDOW = timedelta(hours=24)
+
+    @staticmethod
+    def _key_fingerprint(public_key_pem: bytes) -> str:
+        # Accept only RFC 8410 Ed25519 SubjectPublicKeyInfo.
         try:
             lines = public_key_pem.decode("ascii").strip().splitlines()
             if lines[0] != "-----BEGIN PUBLIC KEY-----" or lines[-1] != "-----END PUBLIC KEY-----":
@@ -564,21 +567,98 @@ class SignedApprovalGateway:
             der = base64.b64decode("".join(lines[1:-1]), validate=True)
             if len(der) != 44 or not der.startswith(bytes.fromhex("302a300506032b6570032100")):
                 raise ValueError("not Ed25519")
+            return hashlib.sha256(der).hexdigest()
         except (AttributeError, UnicodeError, IndexError, ValueError, binascii.Error) as exc:
             raise GatewayError("trusted Ed25519 public key required") from exc
+
+    def __init__(self, public_key_pem: bytes, audience: str, database: os.PathLike | str,
+                 *, initialize: bool = False):
+        self._fingerprint = self._key_fingerprint(public_key_pem)
         if not isinstance(audience, str) or not audience.strip():
             raise GatewayError("trusted deployment audience required")
         self._public_key = public_key_pem
         self._audience = audience
-        self._database = Path(database).resolve()
+        self._database = Path(database).absolute()
         try:
-            with closing(sqlite3.connect(self._database, timeout=10)) as conn, conn:
-                conn.execute("CREATE TABLE IF NOT EXISTS consumed_receipts "
-                             "(approval_id TEXT PRIMARY KEY NOT NULL, action_digest TEXT NOT NULL)")
-                conn.execute("CREATE TABLE IF NOT EXISTS receipt_audit "
-                             "(seq INTEGER PRIMARY KEY, record TEXT NOT NULL)")
-        except sqlite3.Error as exc:
-            raise GatewayError("receipt store unavailable") from exc
+            if initialize:
+                # Explicit first initialization only; never overwrite a store or
+                # implicitly create one after loss. Operator protects the directory.
+                fd = os.open(self._database, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+                os.close(fd)
+                with closing(self._connect()) as conn:
+                    conn.execute("BEGIN IMMEDIATE")
+                    conn.execute("CREATE TABLE consumed_receipts "
+                                 "(approval_id TEXT PRIMARY KEY NOT NULL, action_digest TEXT NOT NULL)")
+                    conn.execute("CREATE TABLE receipt_audit "
+                                 "(seq INTEGER PRIMARY KEY, record TEXT NOT NULL)")
+                    conn.execute("CREATE TABLE receipt_keys "
+                                 "(fingerprint TEXT PRIMARY KEY NOT NULL, activated_at TEXT NOT NULL, "
+                                 "revoked_at TEXT)")
+                    conn.execute("CREATE TABLE receipt_config "
+                                 "(id INTEGER PRIMARY KEY CHECK(id=1), audience TEXT NOT NULL, "
+                                 "active_key TEXT REFERENCES receipt_keys(fingerprint))")
+                    conn.execute("INSERT INTO receipt_keys VALUES (?, ?, NULL)",
+                                 (self._fingerprint, _format_utc(SystemClock().now())))
+                    conn.execute("INSERT INTO receipt_config VALUES (1, ?, ?)",
+                                 (self._audience, self._fingerprint))
+                    conn.commit()
+            with closing(self._connect()) as conn:
+                self._require_active_key(conn)
+        except (sqlite3.Error, OSError) as exc:
+            raise GatewayError("receipt store unavailable or not initialized") from exc
+
+    def _connect(self) -> sqlite3.Connection:
+        conn = sqlite3.connect(self._database.as_uri() + "?mode=rw", uri=True,
+                               timeout=10, isolation_level=None)
+        try:
+            conn.execute("PRAGMA synchronous = FULL")
+            conn.execute("PRAGMA foreign_keys = ON")
+            return conn
+        except sqlite3.Error:
+            conn.close()
+            raise
+
+    def _require_active_key(self, conn: sqlite3.Connection) -> None:
+        row = conn.execute(
+            "SELECT c.audience, c.active_key, k.revoked_at FROM receipt_config c "
+            "JOIN receipt_keys k ON k.fingerprint = c.active_key WHERE c.id = 1"
+        ).fetchone()
+        if row != (self._audience, self._fingerprint, None):
+            raise GatewayError("receipt store audience or active key mismatch")
+
+    def rotate_key(self, new_public_key_pem: bytes) -> None:
+        """Trusted operator only: retire the current key and activate an unused key."""
+        self._change_key(self._key_fingerprint(new_public_key_pem))
+
+    def revoke_key(self) -> None:
+        """Trusted operator only: disable receipt decisions; no implicit reactivation."""
+        self._change_key(None)
+
+    def _change_key(self, replacement: Optional[str]) -> None:
+        try:
+            with closing(self._connect()) as conn:
+                conn.execute("BEGIN IMMEDIATE")
+                self._require_active_key(conn)
+                now = _format_utc(SystemClock().now())
+                if replacement is not None:
+                    if conn.execute("SELECT 1 FROM receipt_keys WHERE fingerprint = ?",
+                                    (replacement,)).fetchone():
+                        raise GatewayError("cannot reuse an active or revoked key")
+                    conn.execute("INSERT INTO receipt_keys VALUES (?, ?, NULL)", (replacement, now))
+                conn.execute("UPDATE receipt_keys SET revoked_at = ? WHERE fingerprint = ?",
+                             (now, self._fingerprint))
+                conn.execute("UPDATE receipt_config SET active_key = ? WHERE id = 1", (replacement,))
+                conn.commit()
+        except (sqlite3.Error, OSError) as exc:
+            raise GatewayError("key lifecycle update failed closed") from exc
+
+    def _valid_window(self, receipt: Mapping[str, Any]) -> bool:
+        try:
+            start = parse_utc(receipt.get("not_before"), "not_before")
+            end = parse_utc(receipt.get("expires_at"), "expires_at")
+            return timedelta(0) < end - start <= self.MAX_RECEIPT_WINDOW
+        except GatewayError:
+            return False
 
     def _authentic(self, approval: Mapping[str, Any], signature: bytes) -> bool:
         if not isinstance(signature, bytes) or len(signature) != 64:
@@ -623,9 +703,9 @@ class SignedApprovalGateway:
         authentic = bool(digest) and self._authentic(receipt, signature)
         conn = None
         try:
-            conn = sqlite3.connect(self._database, timeout=10, isolation_level=None)
-            conn.execute("PRAGMA synchronous = FULL")
+            conn = self._connect()
             conn.execute("BEGIN IMMEDIATE")
+            self._require_active_key(conn)
             store = _ReceiptTransaction(conn)
             gateway = ApprovalGateway(consumed_store=store, audit_log=store)
             reason = None
@@ -633,6 +713,8 @@ class SignedApprovalGateway:
                 reason = "MALFORMED_ACTION_OR_RECEIPT"
             elif not authentic:
                 reason = "UNAUTHENTICATED_APPROVAL"
+            elif not self._valid_window(receipt):
+                reason = "INVALID_RECEIPT_WINDOW"
             elif classify_action(canonical["action_type"]) not in {"owner_approval", "always_human"}:
                 reason = "UNSUPPORTED_RECEIPT_ACTION"
             elif receipt.get("target_id") != canonical["target"]:

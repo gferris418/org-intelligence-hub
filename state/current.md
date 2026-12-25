@@ -12,7 +12,7 @@ This is the canonical current operational snapshot. Historical evidence lives in
 
 ## Repository evidence
 
-Observed main baseline: `6e9965a7f169b6567ee3240d36394117a08a1f08` (PR #81 merged). All six CircleCI contexts reported success: validate, validate-sql, semantic-pilot, ai-evals, dependency-audit and secret-scan. [Workflow evidence](https://app.circleci.com/workflow/5b434ab5-851d-450d-ac8a-b75e7ecc2c8e).
+Observed main baseline: `c00abb9410a5a7791864ee5ac777b6cd45ded387` (PR #82 merged). All six CircleCI contexts reported success: validate, validate-sql, semantic-pilot, ai-evals, dependency-audit and secret-scan. [Workflow evidence](https://app.circleci.com/workflow/91798f83-23e1-434a-ab03-e37b07b9d458).
 
 - Git contains the role-neutral contextual catalogue, revision-aware role assignments, additive migration 016, deterministic source reconciliation and disposable materialization rehearsal (PRs #72–#75). Legacy identities and existing UIDs are preserved. Actual-source review and owner-approved production cutover remain separate.
 - The metadata application profile, ledger-linked intake checks and typed assertions for sector participation, government mandates and appointments are merged (PRs #76–#78). PHA-98 deterministic timestamp repair (PR #79) is merged.
@@ -48,7 +48,7 @@ A further read-only query confirmed two own-company rows, 7,727 classification r
 
 ## Active work and next steps
 
-- Urgent: PHA-100 — signed-receipt verifier and transactional audit/replay prototype proposed; owner key custody, verifier isolation, revocation and real authorization remain unverified. Keep external execution disabled.
+- Urgent: PHA-100 — signed-receipt verifier and transactional audit/replay prototype merged in PR #82. Bounded validity, explicit store initialization, audience binding and key rotation/revocation prototype proposed; owner key custody, deployment isolation, recovery and real authorization remain unverified. Keep external execution disabled.
 - Urgent: PHA-53 — verify enforceable branch protection or owner-controlled write credentials.
 - High: PHA-101 — canonical status and documentation reconciliation; review current issue and PR evidence in Linear.
 - High: PHA-102 — finish live catalog/access verification and record residual risks; no production synthetic writes.

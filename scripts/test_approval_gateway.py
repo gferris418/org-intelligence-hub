@@ -328,6 +328,7 @@ class SignedReceiptTests(unittest.TestCase):
             expires_at=(now + timedelta(hours=1)).isoformat(),
             not_before=(now - timedelta(minutes=1)).isoformat())
         self.db = self.root / "receipts.sqlite"
+        self.gateway_type(self.pub.read_bytes(), "fixture", self.db, initialize=True)
 
     def sign(self, approval, audience="fixture"):
         payload = self.root / "payload"
@@ -400,7 +401,9 @@ class SignedReceiptTests(unittest.TestCase):
         self.assertEqual(self.verifier().execute(changed, self.approval, signature).denial_reason,
                          "ACTION_MISMATCH")
         from datetime import timedelta
-        expired = dict(self.approval, expires_at=(datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat(), not_before=None)
+        now = datetime.now(timezone.utc)
+        expired = dict(self.approval, expires_at=(now - timedelta(minutes=1)).isoformat(),
+                       not_before=(now - timedelta(hours=1)).isoformat())
         self.assertEqual(self.verifier().execute(self.action, expired, self.sign(expired)).denial_reason,
                          "EXPIRED")
 
@@ -420,6 +423,73 @@ class SignedReceiptTests(unittest.TestCase):
         self.assertTrue(gw.execute(self.action, self.approval, signature).allowed)
         with sqlite3.connect(self.db) as conn:
             self.assertEqual(conn.execute("SELECT count(*) FROM receipt_audit").fetchone()[0], 1)
+
+    def test_receipt_requires_bounded_validity_window(self):
+        from datetime import timedelta
+        gw = self.verifier()
+        for receipt in (
+            dict(self.approval, not_before=None),
+            dict(self.approval, expires_at=(datetime.now(timezone.utc) + timedelta(days=2)).isoformat()),
+        ):
+            self.assertEqual(gw.execute(self.action, receipt, self.sign(receipt)).denial_reason,
+                             "INVALID_RECEIPT_WINDOW")
+
+    def test_store_cannot_be_silently_recreated(self):
+        from runtime.guardrails.approval_gateway import GatewayError
+        self.verifier()
+        self.db.rename(self.root / "saved.sqlite")
+        with self.assertRaises(GatewayError):
+            self.gateway_type(self.pub.read_bytes(), "fixture", self.db)
+        self.assertFalse(self.db.exists())
+
+    def test_initialization_cannot_overwrite_existing_store(self):
+        from runtime.guardrails.approval_gateway import GatewayError
+        gw = self.verifier()
+        signature = self.sign(self.approval)
+        self.assertTrue(gw.execute(self.action, self.approval, signature).allowed)
+        with self.assertRaises(GatewayError):
+            self.gateway_type(self.pub.read_bytes(), "fixture", self.db, initialize=True)
+        self.assertEqual(self.verifier().execute(self.action, self.approval, signature).denial_reason,
+                         "REPLAY")
+
+    def test_store_is_bound_to_deployment_audience(self):
+        from runtime.guardrails.approval_gateway import GatewayError
+        self.verifier()
+        with self.assertRaises(GatewayError):
+            self.verifier("other")
+
+    def test_rotation_preserves_replay_and_disables_old_instances(self):
+        from runtime.guardrails.approval_gateway import GatewayError
+        old = self.verifier()
+        signature = self.sign(self.approval)
+        self.assertTrue(old.execute(self.action, self.approval, signature).allowed)
+        other_key = self.root / "rotated.key"
+        other_pub = self.root / "rotated.pub"
+        subprocess.run(["/usr/bin/openssl", "genpkey", "-algorithm", "Ed25519",
+                        "-out", str(other_key)], check=True, capture_output=True)
+        subprocess.run(["/usr/bin/openssl", "pkey", "-in", str(other_key), "-pubout",
+                        "-out", str(other_pub)], check=True, capture_output=True)
+        with self.assertRaises(GatewayError):
+            self.gateway_type(other_pub.read_bytes(), "fixture", self.db)
+        old.rotate_key(other_pub.read_bytes())
+        with self.assertRaises(GatewayError):
+            old.execute(self.action, self.approval, signature)
+        current = self.gateway_type(other_pub.read_bytes(), "fixture", self.db)
+        self.key = other_key
+        self.assertEqual(current.execute(self.action, self.approval, self.sign(self.approval)).denial_reason,
+                         "REPLAY")
+        with self.assertRaises(GatewayError):
+            current.rotate_key(self.pub.read_bytes())
+
+    def test_revocation_stops_all_receipt_decisions(self):
+        from runtime.guardrails.approval_gateway import GatewayError
+        gw = self.verifier()
+        signature = self.sign(self.approval)
+        gw.revoke_key()
+        with self.assertRaises(GatewayError):
+            gw.execute(self.action, self.approval, signature)
+        with self.assertRaises(GatewayError):
+            self.verifier()
 
     def test_concurrent_consumption_has_one_winner(self):
         from concurrent.futures import ThreadPoolExecutor
