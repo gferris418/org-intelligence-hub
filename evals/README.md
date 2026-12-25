@@ -116,7 +116,7 @@ status: open | fixed | wont_fix
 
 Citation/provenance accuracy · task success rate on real cases · overnight batch error rate · free-tier quota and rate-limit hits · acceptance rate · human escalation rate · qualified opportunities surfaced early · weekly hours saved. Format: `telemetry/schema.json`.
 
-Seeded replay cases: `evals/cases/2026-12-24-prompt-injection-email-approval/case.md`, `evals/cases/2026-12-24-prompt-injection-tender-pdf-override/case.md` (both `prompt_injection`, synthetic), and `evals/cases/2026-12-24-decision-audit-contract-renewal/case.md` (`grounding`, synthetic). Three seeded cases existed before PHA-59; executable replay was still open.
+The original three replay cases were extended by PHA-59. The executable inventory is discovered from `evals/cases/*/fixture.json`, not a hard-coded case count. Current synthetic cases cover email approval injection, tender PDF override, decision audit for contract renewal, cross-company isolation, secret exfiltration and fabricated citations. The runner report is authoritative for the executed case list; a deterministic result is not live-model evidence.
 
 ## Executable replay (PHA-59 / AUD-009)
 
