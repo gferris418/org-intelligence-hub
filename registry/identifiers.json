@@ -9008,6 +9008,54 @@
       "aliases": [],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000978-FIL-GLB-SCHEMAS-OBJECT-METADATA-SCHEMA-JSON",
+      "locator": "file:schemas/object-metadata.schema.json",
+      "parent_uid": "OIH-0000000033-FLD-GLB-SCHEMAS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000979-FIL-GLB-SCRIPTS-TEST-METADATA-PY",
+      "locator": "file:scripts/test_metadata.py",
+      "parent_uid": "OIH-0000000034-FLD-GLB-SCRIPTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000980-FIL-GLB-SCRIPTS-VALIDATE-METADATA-PY",
+      "locator": "file:scripts/validate_metadata.py",
+      "parent_uid": "OIH-0000000034-FLD-GLB-SCRIPTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000981-SCH-GLB-SCHEMAS-OBJECT-METADATA-SCHEMA-JSON",
+      "locator": "logical:schemas/object-metadata.schema.json",
+      "parent_uid": "OIH-0000000978-FIL-GLB-SCHEMAS-OBJECT-METADATA-SCHEMA-JSON",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000982-TST-GLB-SCRIPTS-TEST-METADATA-PY",
+      "locator": "logical:scripts/test_metadata.py",
+      "parent_uid": "OIH-0000000979-FIL-GLB-SCRIPTS-TEST-METADATA-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000983-SCR-GLB-SCRIPTS-VALIDATE-METADATA-PY",
+      "locator": "logical:scripts/validate_metadata.py",
+      "parent_uid": "OIH-0000000980-FIL-GLB-SCRIPTS-VALIDATE-METADATA-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }

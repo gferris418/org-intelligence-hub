@@ -478,3 +478,5 @@ Format:
 - PHA-91: add disposable actual Git plan materialization and typed parity/rollback checks. One additive test-file UID, 977 total proposed; no live change. CI pending.
 
 - PHA-92/93: owner clarified metadata-driven questions; added proposed application-profile, intake and retrieval competency contracts in existing docs; registered PHA-92–96 in Linear. No new IDs/files, dependencies, actual public-person facts or production changes; policy CI pending. Machine-readable schema and assertion/query implementation outstanding.
+
+- PHA-97: live main green; added metadata schema, read-only validation and seven regression tests, wired to current CI. Six additive file/logical UIDs; prior 977 preserved. Policy scope and limits documented. Full CI pending; no production or data changes.
