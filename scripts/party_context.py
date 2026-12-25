@@ -319,9 +319,169 @@ def registry_roles_as_of(data, ledger, subject_id, valid_on, known_at, *, own_co
     return sorted(result, key=lambda r: r['assignment_uid'])
 
 
+
+# PHA-90: deterministic source reconciliation. No database connection, SQL, or writes.
+import hashlib
+import unicodedata
+import yaml
+
+LEGACY_SOURCES = {
+    'registry/companies.yaml': ('companies', 'organization'),
+    'registry/buyers.yaml': ('buyers', 'organization'),
+    'registry/suppliers.yaml': ('suppliers', 'organization'),
+    'registry/people.yaml': ('people', 'person'),
+    'catalog/capabilities.yaml': ('components', 'agent_definition'),
+}
+MIGRATION_ORDER = ['nodes', 'aliases', 'company_scopes', 'role_definitions',
+                   'role_assignments', 'role_revisions']
+
+
+def migration_plan(data, ledger, sources):
+    """Candidate rows only. Git is authoritative; no equivalence or role inference.
+
+    Names and notes from legacy records are deliberately omitted from the export.
+    A legacy organization record is a reference, not a legal-entity assertion.
+    Legacy hierarchy and source-verification decisions require human review.
+    """
+    errors = validate_registry(data, ledger)
+    if errors:
+        raise ValueError('; '.join(errors))
+    aliases, kinds, _, _ = registry_index(data, ledger)
+    active = {r['locator']: r for r in ledger['entries'] if r['status'] == 'active'}
+    records = {name: [] for name in MIGRATION_ORDER}
+    reviews = {'unverified_sources': [], 'legacy_structure': [],
+               'possible_name_collisions': [], 'legacy_role_rows': []}
+    names, legacy_seen, pending = {}, set(), {}
+
+    def exact(locator, native):
+        row = active.get(locator)
+        if not row or native not in row['aliases'] or aliases.get(native) != row['uid']:
+            raise ValueError(f'unresolved source identity: {locator}')
+        return row['uid']
+
+    def add_node(uid, kind, source, **fields):
+        if uid in pending:
+            raise ValueError(f'duplicate source identity: {uid}')
+        pending[uid] = dict(uid=uid, kind=kind, source_ref=source, **fields)
+
+    def ref(value):
+        if value is None:
+            return None
+        if value not in aliases:
+            raise ValueError(f'unresolved reference: {value}')
+        return aliases[value]
+
+    def add_aliases(uid, locator):
+        # The ledger's exact aliases are the only accepted identity aliases.
+        for key in active[locator]['aliases']:
+            if key.startswith('OIH-'):
+                raise ValueError(f'alias collides with reserved UID namespace: {locator}')
+            records['aliases'].append(dict(alias=key, node_uid=uid))
+
+    for path, (collection, kind) in LEGACY_SOURCES.items():
+        rows = sources[path][collection]
+        if not isinstance(rows, list):
+            raise ValueError(f'invalid source collection: {path}')
+        for row in rows:
+            native = row['id']
+            if kind == 'agent_definition' and not native.startswith('agent-'):
+                continue
+            if kind == 'agent_definition' and row.get('kind') != 'ai_agent':
+                raise ValueError(f'agent component kind mismatch: {native}')
+            locator = f'record:{path}#{collection}/{native}'
+            uid = exact(locator, native)
+            if kinds.get(uid) != kind:
+                raise ValueError(f'legacy identity kind mismatch: {locator}')
+            legacy_seen.add(uid)
+            add_node(uid, kind, locator)
+            add_aliases(uid, locator)
+            if path == 'registry/companies.yaml':
+                records['company_scopes'].append(dict(company_uid=uid, native_id=native))
+            if kind != 'agent_definition' and (not row.get('verified_at') or row.get('status') in ('candidate','seeded','unknown','unverified')):
+                reviews['unverified_sources'].append(uid)
+            if kind == 'organization':
+                name = row.get('name')
+                if name:
+                    norm = ' '.join(unicodedata.normalize('NFKC', name).casefold().split())
+                    names.setdefault(norm, []).append(uid)
+                parent = row.get('parent_org_id') or row.get('parent_own_company_id') or row.get('parent')
+                unit_type = row.get('unit_type')
+                if parent or unit_type not in (None, 'legal_entity'):
+                    reviews['legacy_structure'].append(dict(uid=uid, parent_native_id=parent, unit_type=unit_type))
+    if legacy_seen != set(legacy_index(ledger)):
+        raise ValueError('legacy ledger and source inventory differ')
+    reviews['possible_name_collisions'] = sorted(sorted(set(group)) for group in names.values() if len(set(group)) > 1)
+    for row in sources['registry/party-roles.yaml']['party_roles']:
+        native = row['id']
+        uid = exact(f'record:registry/party-roles.yaml#party_roles/{native}', native)
+        reviews['legacy_role_rows'].append(uid)
+
+    for collection, kind in COLLECTION_KINDS.items():
+        for row in data[collection]:
+            key = row['id']
+            locator = f'record:{REGISTRY_PATH}#{collection}/{key}'
+            uid = exact(locator, key)
+            fields = {}
+            for field in ('parent_id','function_id','definition_id','accountable_party_id'):
+                if field in row:
+                    fields[field.replace('_id','_uid')] = ref(row[field])
+            if 'context_kind' in row:
+                fields['context_kind'] = row['context_kind']
+            # Shared vocabulary labels are non-sensitive; other names remain in source.
+            if collection in ('functions','role_definitions'):
+                fields['name'] = row['label']
+            add_node(uid, kind, locator, **fields)
+            add_aliases(uid, locator)
+            if collection == 'role_definitions':
+                records['role_definitions'].append(dict(role_uid=uid, role_code=key,
+                    subject_kinds=row['subject_kinds'], scope_kinds=row['scope_kinds']))
+            elif collection == 'assignments':
+                records['role_assignments'].append(dict(assignment_uid=uid,
+                    **{f.replace('_id','_uid'): ref(row[f]) for f in
+                    ('subject_id','role_id','scope_id','counterparty_id','own_company_id')}))
+            elif collection == 'revisions':
+                records['role_revisions'].append(dict(revision_uid=uid,
+                    assignment_uid=ref(row['assignment_id']),
+                    **{f: row[f] for f in ('revision_no','valid_from','valid_to','recorded_at','status','evidence_ref')}))
+    emitted = set()
+    while pending:
+        ready = [uid for uid, row in pending.items()
+                 if all(row.get(field) is None or row[field] in emitted for field in
+                        ('parent_uid','function_uid','definition_uid','accountable_party_uid'))]
+        if not ready:
+            raise ValueError('unresolved or cyclic dependency in node materialization')
+        for uid in sorted(ready):
+            records['nodes'].append(pending.pop(uid))
+            emitted.add(uid)
+    for table, field in [('aliases','alias'),('company_scopes','company_uid'),
+                         ('role_definitions','role_uid'),('role_assignments','assignment_uid')]:
+        records[table].sort(key=lambda row: row[field])
+    records['role_revisions'].sort(key=lambda row: (row['assignment_uid'],row['revision_no']))
+    reviews['unverified_sources'].sort()
+    reviews['legacy_structure'].sort(key=lambda row: row['uid'])
+    reviews['legacy_role_rows'].sort()
+    counts = {table: len(rows) for table, rows in records.items()}
+    counts.update(legacy_organizations=sum(kinds[uid]=='organization' for uid in legacy_seen),
+                  legacy_people=sum(kinds[uid]=='person' for uid in legacy_seen),
+                  agent_definitions=sum(kinds[uid]=='agent_definition' for uid in legacy_seen),
+                  units=len(data['units']), functions=len(data['functions']))
+    digest = hashlib.sha256(json.dumps({'records':records,'reviews':reviews},
+        sort_keys=True, ensure_ascii=False, separators=(',',':')).encode('utf-8')).hexdigest()
+    return dict(status='review_required', writes_performed=False,
+                insert_order=MIGRATION_ORDER[:], counts=counts,
+                reviews=reviews, records=records, plan_sha256=digest)
+
+
+def load_legacy_sources(root=ROOT):
+    return {path: yaml.safe_load((root/path).read_text(encoding='utf-8'))
+            for path in [*LEGACY_SOURCES, 'registry/party-roles.yaml']}
+
+
 def registry_main():
     parser = argparse.ArgumentParser(description='Validate contextual party catalogue')
     parser.add_argument('--base-ref')
+    parser.add_argument('--migration-plan', action='store_true', help='print a read-only candidate plan')
+    parser.add_argument('--summary', action='store_true', help='omit candidate row payload from migration plan')
     args = parser.parse_args()
     data = json.loads((ROOT / REGISTRY_PATH).read_text(encoding='utf-8'))
     ledger = json.loads((ROOT / 'registry/identifiers.json').read_text(encoding='utf-8'))
@@ -334,6 +494,16 @@ def registry_main():
     if errors:
         print('\n'.join(errors))
         return 1
+    if args.migration_plan:
+        try:
+            plan = migration_plan(data, ledger, load_legacy_sources())
+        except (ValueError, KeyError, TypeError) as exc:
+            print(f'MIGRATION PLAN ERROR: {exc}')
+            return 1
+        if args.summary:
+            plan = {k: v for k, v in plan.items() if k not in ('records','reviews')}
+        print(json.dumps(plan, sort_keys=True, indent=2))
+        return 0
     print('CONTEXTUAL REGISTRY OK (identity references and role history; no access grant)')
     return 0
 

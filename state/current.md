@@ -95,3 +95,7 @@ Main 956d0aa verified six green CircleCI checks; PHA-85 merged. PHA-86 In Progre
 ## PHA-88 — additive PostgreSQL persistence proposal
 
 PHA-87 PR #72 six CircleCI checks passed; owner merge pending. PHA-88 stacked branch contains SQL tests-first commit 3156fab whose validate-sql check failed; exact log unavailable. Add migration 016, six relational tables, two views, private staging schema, typed references and revision-aware SQL query. Disposable CI tests reapply migration with synthetic existing records and roll back role fixture. 12 new physical/logical/SQL UIDs versus PHA-87 (976 total); existing 964 unchanged. Live Neon v15 untouched, no factual backfill or new grants. SQL green check pending. PHA-89 actual-source rehearsal and owner cutover decision outstanding.
+
+## PHA-90 — source reconciliation plan proposal
+
+PHA-87 and PHA-88 PRs #72/#73 all six checks passed. PHA-90 adds deterministic source/UID reconciliation and ordered candidate records, review queues and aggregate digest, wired to CI. No new IDs/files, factual role inference, SQL execution or live changes. Tests-first commit 9632844; implementation CI pending. PHA-89 remains open for disposable actual-source materialization and owner-approved cutover.
