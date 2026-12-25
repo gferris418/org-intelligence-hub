@@ -1,6 +1,6 @@
 # Policy: Data Governance (Comprehensive DAMA-aligned)
 
-Holistic data governance operating model aligned with DAMA-DMBOK and ISO 8000 data-quality principles. Domain-neutral: applies to every operating company, country, sector, and domain. This policy integrates authority, accountability, quality, security, architecture, lineage, and continuous improvement into a single coherent system. It does not replace existing policies; it provides the overarching governance frame that binds them.
+Holistic data governance operating model aligned with DAMA-DMBOK and informed by ISO 8000 data-quality principles. Domain-neutral: applies to every operating company, country, sector, and domain. This policy integrates authority, accountability, quality, security, architecture, lineage, and continuous improvement into a single coherent system. It does not replace existing policies; it provides the overarching governance frame that binds them.
 
 Owner: Managing Director. Agents propose improvements and flag issues; the owner retains residual control through approval gates and the Decision Ontology.
 
@@ -49,9 +49,9 @@ No separate data-governance committee is created. Residual control remains with 
 | Data Quality | Defined dimensions, structural validation, issue flagging, outcome-based improvement | Section 5, validate.py, learning-loop |
 | Data Warehousing & BI | Telemetry metric tree, commercial performance, forecast calibration | learning-loop, forecasting-and-calibration |
 
-## 5. Data quality framework (ISO 8000 aligned)
+## 5. Data quality framework (ISO 8000-informed)
 
-Quality is multi-dimensional and managed end-to-end. The dimensions below map to ISO 8000 data-quality characteristics.
+Quality is multi-dimensional and managed end-to-end. The dimensions below are local operational measures informed by ISO 8000; no clause-by-clause mapping or conformity assessment is asserted.
 
 | Dimension | Definition | Enforcement today | Holistic measurement and remediation |
 |-----------|------------|-------------------|--------------------------------------|
@@ -64,7 +64,9 @@ Quality is multi-dimensional and managed end-to-end. The dimensions below map to
 | Relevance | Fitness for the dimension slice and use case | Focus lists, dimension tagging | Outcome feedback (win/loss, calibration) drives relevance adjustments |
 | Traceability | Origin and transformation history are known | Provenance tier, source_of_record, universal UIDs, Decision Ontology | Governance lineage; technical lineage deferred |
 
-### ISO 8000 verification steps (lightweight application)
+### Local verification workflow (informed by ISO 8000)
+
+Reference metadata reviewed 2026-12-25: [ISO 8000-8:2015](https://www.iso.org/standard/60805.html) covers concepts and measurement, [ISO 8000-61:2016](https://www.iso.org/standard/63086.html) covers data-quality management processes, and [ISO 8000-63:2019](https://www.iso.org/standard/65344.html) covers process measurement. The following eight steps are our own lightweight implementation, not a transcription of normative clauses or a certification claim. Structural validation and factual accuracy are distinct.
 
 1. **Define requirements and scope** — Identify the asset class (registry object, decision, opportunity, forecast) and the dimensions that matter for its use.
 2. **Establish measurement criteria** — Use schema constraints, provenance tier, `verified_at`, steward presence, and controlled-vocabulary membership as measurable rules.
@@ -73,7 +75,7 @@ Quality is multi-dimensional and managed end-to-end. The dimensions below map to
 5. **Record findings** — Note defects on the object or as a proposed decision; systemic issues enter the learning loop.
 6. **Analyse root causes** — Distinguish input-process gaps, missing stewardship, stale verification, or taxonomy gaps.
 7. **Remediate and re-verify** — Correct via supersession or new version (never silent overwrite of history); re-run validation.
-8. **Report and monitor** — Structural compliance is continuous via CI; outcome-based quality is reviewed in the learning loop once operational data exists.
+8. **Report and monitor** — Structural checks are continuous via CI; outcome-based quality is reviewed in the learning loop once operational data exists.
 
 ### Quality issue lifecycle
 
