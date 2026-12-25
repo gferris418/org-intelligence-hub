@@ -290,6 +290,21 @@ class PolicyPrecedenceTests(unittest.TestCase):
         self.assertEqual(result.denial_reason, "SCOPE_MISMATCH")
 
 
+class ContainmentTests(unittest.TestCase):
+    def test_approval_scope_cannot_be_broader_than_request(self):
+        scoped = send_action()
+        action = send_action(scope={})
+        approval = owner_approval(scoped, action_digest=action_digest(action))
+        result = gateway().execute(action, approval)
+        self.assertFalse(result.allowed)
+        self.assertEqual(result.denial_reason, "SCOPE_MISMATCH")
+
+    def test_untrusted_gateway_cannot_accept_external_executor(self):
+        from runtime.guardrails.approval_gateway import GatewayError
+        with self.assertRaises(GatewayError):
+            ApprovalGateway(executor=lambda action: "executed")
+
+
 class AuditLogTests(unittest.TestCase):
     def test_audit_records_allow_and_deny_without_secrets(self):
         audit = MemoryAuditLog()
