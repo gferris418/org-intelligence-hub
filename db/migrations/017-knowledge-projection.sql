@@ -93,4 +93,29 @@ LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog AS $fn$
   ((r.valid_from IS NULL OR r.valid_from<=p_valid_on) AND (r.valid_to IS NULL OR p_valid_on<r.valid_to)))
  ORDER BY a.assertion_uid
 $fn$;
+
+CREATE OR REPLACE FUNCTION oih_knowledge.officeholders_as_of(p_post_uid text,p_valid_on date,p_known_at timestamptz)
+RETURNS TABLE(person_uid text,person_name text,post_uid text,post_name text,
+ organization_or_unit_uid text,assignment_uid text,revision_uid text,valid_from date,valid_to date,
+ recorded_at timestamptz,temporal_status text,source_url text)
+LANGUAGE sql STABLE SECURITY INVOKER SET search_path=pg_catalog AS $fn$
+ WITH matches AS (
+  SELECT r.*, p.label AS person_label, post.label AS post_label, n.parent_uid, src.url
+  FROM oih_context.roles_as_of(NULL::text,p_valid_on,p_known_at,NULL::text) r
+  JOIN oih_context.role_definitions d ON d.role_uid=r.role_uid
+  JOIN oih_knowledge.objects p ON p.uid=r.subject_uid
+  JOIN oih_knowledge.objects post ON post.uid=r.scope_uid
+  JOIN oih_context.nodes n ON n.uid=r.scope_uid
+  JOIN oih_knowledge.sources src ON src.source_uid=r.evidence_ref
+  WHERE d.role_code='RLD-PUBLIC-OFFICEHOLDER' AND r.scope_uid=p_post_uid
+ )
+ SELECT m.subject_uid,m.person_label,m.scope_uid,m.post_label,m.parent_uid,
+ m.assignment_uid,m.revision_uid,m.valid_from,m.valid_to,m.recorded_at,
+ CASE WHEN m.valid_to IS NULL OR m.valid_from=p_valid_on OR count(*) OVER()>1
+      THEN 'uncertain' ELSE 'supported' END,m.url
+ FROM matches m ORDER BY m.assignment_uid
+$fn$;
+-- The projection uses the existing private schema access pattern; no grants.
+REVOKE ALL ON ALL TABLES IN SCHEMA oih_knowledge FROM PUBLIC;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA oih_knowledge FROM PUBLIC;
 COMMIT;
