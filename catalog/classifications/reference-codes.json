@@ -81,6 +81,416 @@
       "source_url": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/4/04_5_2",
       "verified_on": "2026-12-25",
       "standard_uid": "OIH-0000001016-STD-GLB-STANDARD-COFOG-1999"
+    },
+    {
+      "id": "ISIC_REV5:A",
+      "standard_code": "ISIC_REV5",
+      "code": "A",
+      "label": "Agriculture, forestry and fishing",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:B",
+      "standard_code": "ISIC_REV5",
+      "code": "B",
+      "label": "Mining and quarrying",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:C",
+      "standard_code": "ISIC_REV5",
+      "code": "C",
+      "label": "Manufacturing",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:D",
+      "standard_code": "ISIC_REV5",
+      "code": "D",
+      "label": "Electricity, gas, steam and air conditioning supply",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:E",
+      "standard_code": "ISIC_REV5",
+      "code": "E",
+      "label": "Water supply; sewerage, waste management and remediation activities",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:F",
+      "standard_code": "ISIC_REV5",
+      "code": "F",
+      "label": "Construction",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:G",
+      "standard_code": "ISIC_REV5",
+      "code": "G",
+      "label": "Wholesale and retail trade",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:H",
+      "standard_code": "ISIC_REV5",
+      "code": "H",
+      "label": "Transportation and storage",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:I",
+      "standard_code": "ISIC_REV5",
+      "code": "I",
+      "label": "Accommodation and food service activities",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:J",
+      "standard_code": "ISIC_REV5",
+      "code": "J",
+      "label": "Publishing, broadcasting, and content production and distribution activities",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:K",
+      "standard_code": "ISIC_REV5",
+      "code": "K",
+      "label": "Telecommunications, computer programming, consultancy, computing infrastructure, and other information service activities",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:L",
+      "standard_code": "ISIC_REV5",
+      "code": "L",
+      "label": "Financial and insurance activities",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:M",
+      "standard_code": "ISIC_REV5",
+      "code": "M",
+      "label": "Real estate activities",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:N",
+      "standard_code": "ISIC_REV5",
+      "code": "N",
+      "label": "Professional, scientific and technical activities",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:O",
+      "standard_code": "ISIC_REV5",
+      "code": "O",
+      "label": "Administrative and support service activities",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:P",
+      "standard_code": "ISIC_REV5",
+      "code": "P",
+      "label": "Public administration and defence; compulsory social security",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:Q",
+      "standard_code": "ISIC_REV5",
+      "code": "Q",
+      "label": "Education",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:R",
+      "standard_code": "ISIC_REV5",
+      "code": "R",
+      "label": "Human health and social work activities",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:S",
+      "standard_code": "ISIC_REV5",
+      "code": "S",
+      "label": "Arts, sports and recreation",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:T",
+      "standard_code": "ISIC_REV5",
+      "code": "T",
+      "label": "Other service activities",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:U",
+      "standard_code": "ISIC_REV5",
+      "code": "U",
+      "label": "Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:V",
+      "standard_code": "ISIC_REV5",
+      "code": "V",
+      "label": "Activities of extraterritorial organizations and bodies",
+      "level": "section",
+      "source_url": "https://unstats.un.org/unsd/classifications/Workshops/Santiago2025/Session2.1_UNSD_Intro_to_ISIC_Rev5_rev1.pdf#page=8",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISCO_08:0",
+      "standard_code": "ISCO_08",
+      "code": "0",
+      "label": "Armed Forces Occupations",
+      "level": "major_group",
+      "source_url": "https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001017-STD-GLB-STANDARD-ISCO-08"
+    },
+    {
+      "id": "ISCO_08:1",
+      "standard_code": "ISCO_08",
+      "code": "1",
+      "label": "Managers",
+      "level": "major_group",
+      "source_url": "https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001017-STD-GLB-STANDARD-ISCO-08"
+    },
+    {
+      "id": "ISCO_08:2",
+      "standard_code": "ISCO_08",
+      "code": "2",
+      "label": "Professionals",
+      "level": "major_group",
+      "source_url": "https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001017-STD-GLB-STANDARD-ISCO-08"
+    },
+    {
+      "id": "ISCO_08:3",
+      "standard_code": "ISCO_08",
+      "code": "3",
+      "label": "Technicians and Associate Professionals",
+      "level": "major_group",
+      "source_url": "https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001017-STD-GLB-STANDARD-ISCO-08"
+    },
+    {
+      "id": "ISCO_08:4",
+      "standard_code": "ISCO_08",
+      "code": "4",
+      "label": "Clerical Support Workers",
+      "level": "major_group",
+      "source_url": "https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001017-STD-GLB-STANDARD-ISCO-08"
+    },
+    {
+      "id": "ISCO_08:5",
+      "standard_code": "ISCO_08",
+      "code": "5",
+      "label": "Service and Sales Workers",
+      "level": "major_group",
+      "source_url": "https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001017-STD-GLB-STANDARD-ISCO-08"
+    },
+    {
+      "id": "ISCO_08:6",
+      "standard_code": "ISCO_08",
+      "code": "6",
+      "label": "Skilled Agricultural, Forestry and Fishery Workers",
+      "level": "major_group",
+      "source_url": "https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001017-STD-GLB-STANDARD-ISCO-08"
+    },
+    {
+      "id": "ISCO_08:7",
+      "standard_code": "ISCO_08",
+      "code": "7",
+      "label": "Craft and Related Trades Workers",
+      "level": "major_group",
+      "source_url": "https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001017-STD-GLB-STANDARD-ISCO-08"
+    },
+    {
+      "id": "ISCO_08:8",
+      "standard_code": "ISCO_08",
+      "code": "8",
+      "label": "Plant and Machine Operators, and Assemblers",
+      "level": "major_group",
+      "source_url": "https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001017-STD-GLB-STANDARD-ISCO-08"
+    },
+    {
+      "id": "ISCO_08:9",
+      "standard_code": "ISCO_08",
+      "code": "9",
+      "label": "Elementary Occupations",
+      "level": "major_group",
+      "source_url": "https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001017-STD-GLB-STANDARD-ISCO-08"
+    },
+    {
+      "id": "COFOG_1999:01",
+      "standard_code": "COFOG_1999",
+      "code": "01",
+      "label": "General public services",
+      "level": "division",
+      "source_url": "https://unstats.un.org/unsd/econstats/classifications/cofog/revision",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001016-STD-GLB-STANDARD-COFOG-1999"
+    },
+    {
+      "id": "COFOG_1999:02",
+      "standard_code": "COFOG_1999",
+      "code": "02",
+      "label": "Defence",
+      "level": "division",
+      "source_url": "https://unstats.un.org/unsd/econstats/classifications/cofog/revision",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001016-STD-GLB-STANDARD-COFOG-1999"
+    },
+    {
+      "id": "COFOG_1999:03",
+      "standard_code": "COFOG_1999",
+      "code": "03",
+      "label": "Public order and safety",
+      "level": "division",
+      "source_url": "https://unstats.un.org/unsd/econstats/classifications/cofog/revision",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001016-STD-GLB-STANDARD-COFOG-1999"
+    },
+    {
+      "id": "COFOG_1999:05",
+      "standard_code": "COFOG_1999",
+      "code": "05",
+      "label": "Environmental protection",
+      "level": "division",
+      "source_url": "https://unstats.un.org/unsd/econstats/classifications/cofog/revision",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001016-STD-GLB-STANDARD-COFOG-1999"
+    },
+    {
+      "id": "COFOG_1999:06",
+      "standard_code": "COFOG_1999",
+      "code": "06",
+      "label": "Housing and community amenities",
+      "level": "division",
+      "source_url": "https://unstats.un.org/unsd/econstats/classifications/cofog/revision",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001016-STD-GLB-STANDARD-COFOG-1999"
+    },
+    {
+      "id": "COFOG_1999:07",
+      "standard_code": "COFOG_1999",
+      "code": "07",
+      "label": "Health",
+      "level": "division",
+      "source_url": "https://unstats.un.org/unsd/econstats/classifications/cofog/revision",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001016-STD-GLB-STANDARD-COFOG-1999"
+    },
+    {
+      "id": "COFOG_1999:08",
+      "standard_code": "COFOG_1999",
+      "code": "08",
+      "label": "Recreation, culture and religion",
+      "level": "division",
+      "source_url": "https://unstats.un.org/unsd/econstats/classifications/cofog/revision",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001016-STD-GLB-STANDARD-COFOG-1999"
+    },
+    {
+      "id": "COFOG_1999:09",
+      "standard_code": "COFOG_1999",
+      "code": "09",
+      "label": "Education",
+      "level": "division",
+      "source_url": "https://unstats.un.org/unsd/econstats/classifications/cofog/revision",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001016-STD-GLB-STANDARD-COFOG-1999"
+    },
+    {
+      "id": "COFOG_1999:10",
+      "standard_code": "COFOG_1999",
+      "code": "10",
+      "label": "Social protection",
+      "level": "division",
+      "source_url": "https://unstats.un.org/unsd/econstats/classifications/cofog/revision",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001016-STD-GLB-STANDARD-COFOG-1999"
     }
   ]
 }
