@@ -391,3 +391,7 @@ Format:
 ## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
 
 - PHA-82: owner-directed free-first single-owner development; proposed updates to policies/security-approvals.md, catalog/platforms.md, catalog/ai-runtime-roadmap.md, .github/workflows/validate.yml, state/current.md and state/handoff-log.md. Native login/permissions remain authoritative. Core CI retained, SQL/semantic suites change-scoped, full dependency audit manually dispatched, duplicate feature-branch push runs removed. Existing security and production boundaries retained. Free-tier quota sources recorded; actual account balances, commercial eligibility and CI execution pending. No new assets/UIDs, paid subscriptions, production or external writes.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- PHA-82 follow-up: local disposable Git fixture passed all six CI scope-selection scenarios. Updated catalog/platform-capabilities.yaml and catalog/platforms.md to reconcile Neon connection status and add optional object storage reference; updated state. No actual account balance, new service, production data or permission change. Full CI pending.

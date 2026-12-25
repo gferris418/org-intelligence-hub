@@ -91,3 +91,5 @@ PR #50 merged at a0917aa; pre/post-merge CI passed. PHA-80 proposes 12 edition-s
 ## PHA-82 — free-first single-owner development proposal
 
 PR #51 merged at 2a780e3. Owner directed free/current-tier platform routing, native platform authentication and proportionate assurance. Proposed capability routing for all eleven ports plus runtime sub-capabilities, no paid activation or new service. Core checks remain mandatory; SQL and semantic suites run for relevant changes or manual dispatch; dependency audit remains strict on explicit dispatch, not routine CI. Private development PRs and main pushes retain core validation. Existing RLS, credential pointers, confidentiality, approvals and production gates preserved. Workflow validation and owner review pending. No production writes, credential changes or service provisioning.
+
+PHA-82 local disposable Git fixture: six scope-selection scenarios passed (documentation, SQL, semantic, workflow, unknown baseline, manual dispatch). Reconciled stale Neon platform catalogue provisioning status with recorded main-only connectivity; no new service enabled. Full repository CI pending.

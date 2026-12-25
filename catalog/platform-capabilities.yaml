@@ -156,8 +156,8 @@ platforms:
 
   - id: PLAT-NEON
     name: Neon (Serverless Postgres + pgvector)
-    current_tier: "Free plan (chosen primary database; provisioning deferred until the owner is ready)"
-    status: deferred
+    current_tier: "Free plan selected; existing provisioned project and main-only connectivity recorded in state/current.md; actual plan balance not independently inspected"
+    status: connected
     free_or_current_capabilities:
       - feature: Projects
         limit: "100 projects"
@@ -167,8 +167,10 @@ platforms:
         limit: "Compute scales to zero after 5 minutes inactive"
       - feature: Storage
         limit: "1 GB per project"
+      - feature: Object storage (optional; not activated)
+        limit: "Free documentation lists 5 GB per project, subject to supported regions and service constraints; verify billing and data handling before adoption"
       - feature: Egress
-        limit: "5 GB per project"
+        limit: "5 GB per project per month"
       - feature: Branches
         limit: "10 branches per project included"
       - feature: History / instant restore
@@ -201,11 +203,13 @@ platforms:
     agent_guidance:
       - "Design for the Free plan: keep embeddings and records compact, batch writes, and let compute scale to zero between jobs."
       - "Use branches for testing schema changes instead of touching production data."
-      - "Provisioning is deferred; do not create a Neon project or apply db/neon-schema.sql until the owner is ready (db/README.md)."
+      - "Reuse the existing provisioned project. Production v15 migration, new projects, credentials and optional storage/functions are separately approved; use disposable fixtures or existing approved branches for development."
     verified_at: "2026-12-24"
     source_url:
       - "https://neon.com/pricing"
       - "https://neon.com/docs/connect/connection-pooling"
+      - "https://neon.com/docs/introduction/plans"
+      - "https://neon.com/docs/storage/overview"
 
   - id: PLAT-CLOUDFLARE
     name: Cloudflare (Workers, Cron Triggers, Pages, KV, D1, R2, Tunnel)

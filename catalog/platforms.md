@@ -10,7 +10,7 @@ Cross-platform integrations that work on the free/current tier are mapped in `ca
 |---|---|---|---|
 | GitHub | Free | Policy hub, Markdown knowledge mirror, version history, GitHub Actions for scheduled batches and validation, GitHub Secrets for credentials | In use (this repository, private) |
 | Microsoft 365 Business Basic | Existing subscription | Outlook email sync (owner & staff), Power Automate included flows, SharePoint document archive, Teams notifications | Active subscription; automated sync scope_pending (mailbox scope not yet decided) |
-| Neon | Free tier | Chosen primary structured relational database for canonical entities, aliases, edges, opportunities, projects, intelligence notes, decisions, and telemetry; `pgvector` for embeddings | Selected; provisioning deferred until the owner is ready (see `db/README.md`) |
+| Neon | Free tier | Chosen primary structured relational database for canonical entities, aliases, edges, opportunities, projects, intelligence notes, decisions, and telemetry; `pgvector` for embeddings | Connected; existing project provisioned, v15 production cutover separately gated (see `db/README.md`) |
 | Cloudflare Workers | Free tier | Lightweight webhook receivers, scheduled web/RSS monitors, telemetry ingestion; possible future MCP server | Planned |
 | Linear | Free tier | Task assignments for employees, opportunity pursuit checklists, won-project milestone tracking | Connected |
 | Replit | Paid (Core); no free plan for new builders | Formerly considered for an interactive telemetry dashboard and internal utility views | Deprecated: replaced by Cloudflare Pages (`github-to-cloudflare-dashboard`) |
@@ -62,7 +62,7 @@ See `catalog/platform-integrations.yaml` for flows, constraints, and setup statu
 |---|---|---|---|---|
 | `m365-to-hub` | M365 Outlook → Power Automate (standard connectors) → SharePoint → GitHub Actions / Cloudflare Workers | Free/current | Optional | Normalize emails to Markdown intelligence notes linked to canonical IDs; raw files stay in SharePoint |
 | `github-to-cloudflare-dashboard` | GitHub (`main`) → Cloudflare Pages & Workers | Free/current | Optional | Auto-deployed telemetry dashboard; replaces the earlier Replit idea because Replit closed its free Starter plan to new builders |
-| `github-pr-to-neon-branch` | GitHub PRs ↔ Neon branches | Free/current | Deferred until Neon is provisioned | Isolated Postgres branch per schema PR to test `db/neon-schema.sql` before merge |
+| `github-pr-to-neon-branch` | GitHub PRs ↔ Neon branches | Free/current | Optional; isolated branch rehearsal verified, automatic PR provisioning not asserted | Isolated Postgres branch per schema PR to test `db/neon-schema.sql` before merge |
 | `github-to-linear-sync` | GitHub Actions & GitHub Apps ↔ Linear | Free/current | Optional | Webhook/API sync for `OPP-*`/`PRJ-*` records, PR status, and staff tasks |
 | `github-codespaces-dev` | GitHub Codespaces ↔ `scripts/validate.py` | Free/current | Ready on Free | Zero-setup browser dev environment for humans and contributors |
 | `grok-to-github` | Grok → GitHub (MCP) | Free/current | Active | Agent writes branches and PRs; owner merges |
@@ -70,7 +70,7 @@ See `catalog/platform-integrations.yaml` for flows, constraints, and setup statu
 | `grok-to-hubspot` | Grok → HubSpot (MCP) | Free/current | Active | Read-first CRM bridge |
 | `assistants-to-github` | Claude / Gemini / Cursor → GitHub | Free/current | Active | Portable assistants boot from and write back to the repository |
 | `github-to-cloudflare-workers-events` | GitHub → Cloudflare Workers | Free/current | Optional | Webhook or repository_dispatch event handling |
-| `compute-to-neon` | Cloudflare Workers & GitHub Actions → Neon | Free/current | Deferred until Neon is provisioned | Pooled Postgres with RLS tenant isolation |
+| `compute-to-neon` | Cloudflare Workers & GitHub Actions → Neon | Free/current | Main-only Actions connectivity verified; automated sync not activated | Pooled Postgres with RLS safeguards |
 | `infisical-to-github-actions` | Infisical → GitHub Actions | Free/current | Optional | One-way CI secret sync backup |
 | `cloudflare-to-alerts` | Cloudflare Workers → Teams / Telegram | Free/current | Optional | Alert delivery |
 
