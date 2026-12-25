@@ -189,6 +189,62 @@ Dimensions of this pack: `country_code: BD` · domains: government, public-admin
 - Bangladesh Public Service Commission (BPSC)
 - Supreme Court and subordinate judiciary
 
+
+## Canonical buyer IDs (registry)
+
+The following `ENT-BUY-BD-*` entries have been proposed in `registry/buyers.yaml` (status: proposed, source: Rules of Business / e-procure as of 2026-12-25). Resolve names to these IDs. Full list includes the original 6 seeded buyers plus the ministries and key units below.
+
+| ID | Name | Unit |
+|----|------|------|
+| ENT-BUY-BD-MOA | Ministry of Agriculture | ministry |
+| ENT-BUY-BD-MOA-DAE | Department of Agricultural Extension | department |
+| ENT-BUY-BD-MOF | Ministry of Finance | ministry |
+| ENT-BUY-BD-MOF-FD | Finance Division | division |
+| ENT-BUY-BD-MOHFW | Ministry of Health and Family Welfare | ministry |
+| ENT-BUY-BD-MOHFW-DGHS | Directorate General of Health Services | department |
+| ENT-BUY-BD-MOPA | Ministry of Public Administration | ministry |
+| ENT-BUY-BD-MOP | Ministry of Planning | ministry |
+| ENT-BUY-BD-MOE | Ministry of Education | ministry |
+| ENT-BUY-BD-MOPEMR | Ministry of Power, Energy and Mineral Resources | ministry |
+| ENT-BUY-BD-MOLGRDC | Ministry of Local Government, Rural Development and Co-operatives | ministry |
+| ENT-BUY-BD-MOLGRDC-LGED | Local Government Engineering Department | department |
+| ENT-BUY-BD-MOI | Ministry of Industries | ministry |
+| ENT-BUY-BD-MOC | Ministry of Commerce | ministry |
+| ENT-BUY-BD-MOFA | Ministry of Foreign Affairs | ministry |
+| ENT-BUY-BD-MOEFCC | Ministry of Environment, Forest and Climate Change | ministry |
+| ENT-BUY-BD-MOWR | Ministry of Water Resources | ministry |
+| ENT-BUY-BD-MOWR-BWDB | Bangladesh Water Development Board | department |
+| ENT-BUY-BD-MORTB | Ministry of Road Transport and Bridges | ministry |
+| ENT-BUY-BD-MORTB-RHD | Roads and Highways Department | department |
+| ENT-BUY-BD-MOR | Ministry of Railways | ministry |
+| ENT-BUY-BD-MOPTIT | Ministry of Posts, Telecommunications and Information Technology | ministry |
+| ENT-BUY-BD-MOPTIT-ICT | ICT Division | division |
+| ENT-BUY-BD-MOYS | Ministry of Youth and Sports | ministry |
+| ENT-BUY-BD-MOWCA | Ministry of Women and Children Affairs | ministry |
+| ENT-BUY-BD-MOSW | Ministry of Social Welfare | ministry |
+| ENT-BUY-BD-MOLWA | Ministry of Liberation War Affairs | ministry |
+| ENT-BUY-BD-MOLJPA | Ministry of Law, Justice and Parliamentary Affairs | ministry |
+| ENT-BUY-BD-MOL | Ministry of Land | ministry |
+| ENT-BUY-BD-MOLE | Ministry of Labour and Employment | ministry |
+| ENT-BUY-BD-MOEWOE | Ministry of Expatriates’ Welfare and Overseas Employment | ministry |
+| ENT-BUY-BD-MOCHTA | Ministry of Chittagong Hill Tracts Affairs | ministry |
+| ENT-BUY-BD-MOPME | Ministry of Primary and Mass Education | ministry |
+| ENT-BUY-BD-MOIB | Ministry of Information and Broadcasting | ministry |
+| ENT-BUY-BD-MOCA | Ministry of Cultural Affairs | ministry |
+| ENT-BUY-BD-MORA | Ministry of Religious Affairs | ministry |
+| ENT-BUY-BD-MOST | Ministry of Science and Technology | ministry |
+| ENT-BUY-BD-MOFAL | Ministry of Fisheries and Livestock | ministry |
+| ENT-BUY-BD-MOFOOD | Ministry of Food | ministry |
+| ENT-BUY-BD-MODMR | Ministry of Disaster Management and Relief | ministry |
+| ENT-BUY-BD-MOCAT | Ministry of Civil Aviation and Tourism | ministry |
+| ENT-BUY-BD-MOTJ | Ministry of Textiles and Jute | ministry |
+| ENT-BUY-BD-MOHPW | Ministry of Housing and Public Works | ministry |
+| ENT-BUY-BD-MOHPW-PWD | Public Works Department | department |
+
+(Original seeded: ENT-BUY-BD-NAVY, ENT-BUY-BD-BCG, ENT-BUY-BD-MOS, ENT-BUY-BD-MOD, ENT-BUY-BD-MHA, ENT-BUY-BD-DGDP.)
+
+All proposed entries carry `status: proposed`, `verified_at: null`, and source_of_record pointing to Rules of Business / e-procure (2026-12-25). Leadership is not stored; update effective_date when gazetted.
+
 ## Notes for use
 - Resolve buyer names to canonical `ENT-BUY-BD-*` IDs when they exist (see existing maritime pack and registry).
 - Propose new registry entries for additional ministries/agencies via pull request; do not invent IDs.
