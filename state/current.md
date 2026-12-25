@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 03:00 UTC / 2026-12-25 09:00 UTC+6
-Updated by: Grok (PHA-56 / AUD006 documentation reconciliation)
+Last updated: 2026-12-25 03:54 UTC / 2026-12-25 09:54 UTC+6
+Updated by: Grok (Step 1 cleanup and PHA-52 / AUD002 compatibility review)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -22,20 +22,21 @@ PHA-56 / AUD006: repository evidence and live platform state are recorded separa
 
 ## Repository evidence
 
-Source: `main` @ `711369f` (merge of PR #55), recorded 2026-12-25 03:00 UTC / 09:00 UTC+6.
+Source: `main` @ `ab3c3f1` (merge of PR #56), recorded 2026-12-25 03:54 UTC / 09:54 UTC+6.
 
 - `db/neon-schema.sql` defines schema v15. Existing v13 databases upgrade with `db/migrations/014-authenticated-tenant-scope.sql`.
-- CircleCI native `validate-repository` workflow (`validate`, `validate-sql`, `semantic-pilot`) passed on `main` (`711369f`, PR #55). GitHub check: CircleCI workflow `4fecf6e7-537c-4708-b579-a0104eefc4b3`, completed 2026-12-25 02:39:13 UTC / 08:39:13 UTC+6.
+- CircleCI native `validate-repository` workflow (`validate`, `validate-sql`, `semantic-pilot`) passed on `main` (`ab3c3f1`, PR #56). GitHub check: CircleCI workflow `30c6dac3-6fca-48bf-aa4d-02a98c22c801`, completed 2026-12-25 03:31:42 UTC / 09:31:42 UTC+6.
 - Canonical own companies in `registry/companies.yaml`: `OWN-BD-ACCESS-ASIA`, `OWN-AE-ACCESS-ASIA-MENA`.
 - Git remains the source of truth for policies, registries, and registers. Git-to-Neon sync is not configured.
+- PHA-52 repository review is recorded in `db/security-remediation.md`. Schema v15 tenant restrictions were left unchanged.
 
 ## Live platform state
 
-Independently re-checked read-only on 2026-12-25 03:00 UTC / 09:00 UTC+6 against Neon project `org-intelligence-hub` (`dawn-paper-29377443`). Cutover facts below match the verified observation window of 2026-12-25 ~02:50 UTC / 08:50 UTC+6, source `main` @ `711369f`. No synthetic write fixtures were run on production.
+Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against Neon project `org-intelligence-hub` (`dawn-paper-29377443`). Cutover facts below match the verified observation window of 2026-12-25 ~02:50 UTC / 08:50 UTC+6. No synthetic write fixtures were run on production.
 
 - **Neon production:** region `aws-ap-southeast-1`, Postgres 17.12, branch `main` / `br-wandering-silence-bik1qqw3`, database `neondb`. Upgraded from v13 to **v15** by applying `db/migrations/014-authenticated-tenant-scope.sql` (48 statements in a single transaction).
 - **Pre-cutover recovery point:** manual snapshot `snap-blue-hat-bix95ttn` (`pha-70-precutover-rehearsal-20261225`, LSN `0/2F15B70`, `2026-12-24 23:08:52 UTC` / `2026-12-25 05:08:52 UTC+6`) remains intact. Rehearsal branches `v15-rehearsal-20261225` and `pha-70-restore-rehearsal-20261225` remain intact pending owner cleanup decision.
-- **Post-cutover verification:** 12/12 forced-RLS tables, 12/12 active `session_user` policies (8 `tenant_isolation` + 4 `tenant_scope`), 4/4 `security_invoker=true` views, `own_companies_status_check` allows `('active', 'inactive', 'planned', 'unknown')` with default `'unknown'`.
+- **Post-cutover verification:** 12/12 forced-RLS tables, 12/12 active `session_user` policies (8 `tenant_isolation` + 4 `tenant_scope`), 4/4 `security_invoker=true` views, `own_companies_status_check` allows `('active', 'inactive', 'planned', 'unknown')` with default `'unknown'`. Shared/reference tables remain without RLS.
 - **Owner login (`oih_owner`):** `NOSUPERUSER`, `NOBYPASSRLS`, `NOCREATEROLE`, `NOCREATEDB`, no `neon_superuser` membership; least-privilege `public` grants (21 relations + 2 sequences); zero grants on `oih_security.login_scope` or `oih_security.owner_logins`; registered in `oih_security.owner_logins`. Role created 2026-12-25 02:49:07 UTC / 08:49:07 UTC+6.
 - **Two-company seed:** `OWN-BD-ACCESS-ASIA` (Access Asia Limited, `BD`, `status='unknown'`) and `OWN-AE-ACCESS-ASIA-MENA` (AccessAsia MENA FZCO, `AE`, `status='unknown'`), reconciled against `registry/companies.yaml`. Row counts: `ref_classification_codes` = 7,727, `own_companies` = 2, all other 15 public tables = 0.
 
@@ -74,15 +75,16 @@ Independently re-checked read-only on 2026-12-25 03:00 UTC / 09:00 UTC+6 against
 - Free-first CI scoping merged (PR #52): core checks stay required; SQL and semantic suites run only when relevant; dependency audit is manual.
 - Render registered as a free-tier standby runtime (PR #53).
 - State and CI cleanup merged (PR #54). Routine validation moved to CircleCI (PR #55, `711369f`).
+- PHA-56 / AUD006 documentation reconciliation and verified Neon v15 cutover record merged (PR #56, `ab3c3f1`).
 - Earlier changes (PRs #1–#25) are recorded in `state/handoff-log.md`.
 
 ## Active work
 
-- PRs #1–#55 are merged into main (tip `711369f`, merge of PR #55).
-- CircleCI native `validate-repository` is running on this private repository. Post-merge `main` workflow on `711369f` passed `validate`, `validate-sql`, and `semantic-pilot`.
+- PRs #1–#56 are merged into main (tip `ab3c3f1`, merge of PR #56).
+- CircleCI native `validate-repository` is running on this private repository. Post-merge `main` workflow on `ab3c3f1` passed `validate`, `validate-sql`, and `semantic-pilot`.
 - PHA-69 / PHA-70: production Neon is live at schema v15, with `oih_owner` registered and the two-company seed applied. Rehearsal branches and snapshot `snap-blue-hat-bix95ttn` remain pending owner cleanup decision.
 - PHA-56 / AUD006: this snapshot records repository evidence and live platform state separately.
-- PHA-52 remains open: review redundant tenant restrictions through tested compatibility changes.
+- PHA-52 / AUD-002: compatibility review found no redundant tenant restriction that can be removed without changing v15 behavior. Evidence is in `db/security-remediation.md`; disposable SQL tests cover the remaining tables and views. Owner merge is still required.
 - PHA-71–#78: permanent UID ledger is in place (771 UIDs after the CircleCI file, folder, and platform allocations). Semantic compatibility pilots and dependency audit landed in PRs #43–#49.
 - PHA-79 / PHA-80: enterprise standards reference matrix and proposed catalogue merged in PRs #50–#51. Standards are not activated.
 - PHA-82: free-first CI scoping merged in PR #52.
@@ -94,13 +96,12 @@ Independently re-checked read-only on 2026-12-25 03:00 UTC / 09:00 UTC+6 against
 1. Enrich the two own-company entries when updated evidence arrives; verify current standing, activities, ownership and operating territories before activating domain packs. Verify seeded buyers and products next.
 2. Owner manages Neon credentials natively; never store credentials in Git. Git-to-Neon sync remains unconfigured (PHA-57).
 3. Owner decision on cleanup of rehearsal branches `v15-rehearsal-20261225` and `pha-70-restore-rehearsal-20261225`, and retention of snapshot `snap-blue-hat-bix95ttn`.
-4. PHA-52: review redundant tenant restrictions through tested compatibility changes.
-5. Define which Microsoft 365 mailboxes participate in automated email sync.
-6. Confirm the AI CEO advisor's top 3 priorities and risk boundaries (`personas/ceo-advisor.md`).
-7. Confirm or adjust the provisional scoring weights (`policies/scoring-rubric.md`).
-8. Choose initial overnight subscription sources (`catalog/subscriptions.yaml`).
-9. Decide whether and when to deploy an MCP server.
-10. Optional: GitHub Pro for hard branch protection on `main`.
+4. Define which Microsoft 365 mailboxes participate in automated email sync.
+5. Confirm the AI CEO advisor's top 3 priorities and risk boundaries (`personas/ceo-advisor.md`).
+6. Confirm or adjust the provisional scoring weights (`policies/scoring-rubric.md`).
+7. Choose initial overnight subscription sources (`catalog/subscriptions.yaml`).
+8. Decide whether and when to deploy an MCP server.
+9. Optional: GitHub Pro for hard branch protection on `main`.
 
 ## Next steps
 
