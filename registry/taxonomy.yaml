@@ -139,6 +139,296 @@ sectors:
     steward: owner
     source_of_record: "Sentinel term required by classification governance"
     verified_at: "2026-12-24"
+  - slug: agriculture
+    label: "Agriculture"
+    description: "Crop production, agricultural services, fisheries and livestock within the relevant buyer or subject scope."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: commerce
+    label: "Commerce"
+    description: "Trade, commerce and market development."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: culture
+    label: "Culture"
+    description: "Cultural heritage, arts and cultural affairs."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: disaster
+    label: "Disaster"
+    description: "Disaster risk management, relief and emergency response."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: education
+    label: "Education"
+    description: "Education, training, schools, institutions and educational administration."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: energy
+    label: "Energy"
+    description: "Power generation, electricity, fuels and energy resource management."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: environment
+    label: "Environment"
+    description: "Environmental management, forests, conservation and climate-related activities."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: finance
+    label: "Finance"
+    description: "Public and commercial finance, fiscal management, banking and financial services within the relevant scope."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: food
+    label: "Food"
+    description: "Food supply, food security, food storage and distribution."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: foreign-affairs
+    label: "Foreign Affairs"
+    description: "International relations, foreign affairs and diplomatic services."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: health
+    label: "Health"
+    description: "Healthcare, public health, medical services and health administration."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: ict
+    label: "ICT"
+    description: "Information and communication technology, telecommunications and digital services."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: industry
+    label: "Industry"
+    description: "Industrial development, manufacturing policy and industrial operations; not a substitute for an economic activity code."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: infrastructure
+    label: "Infrastructure"
+    description: "Built environment, public works and physical infrastructure."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: justice
+    label: "Justice"
+    description: "Legal affairs, justice administration and judicial services."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: labour
+    label: "Labour"
+    description: "Employment, workforce and labour relations."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: land
+    label: "Land"
+    description: "Land management, land records and land administration."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: local-government
+    label: "Local Government"
+    description: "Local authorities, municipalities, rural development and local public services."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: media
+    label: "Media"
+    description: "Broadcasting, journalism, media and public information services."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: planning
+    label: "Planning"
+    description: "Development planning, public investment planning and programme coordination."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: public-administration
+    label: "Public Administration"
+    description: "Civil service, central government administration and public institutional management."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: regional
+    label: "Regional"
+    description: "Regional development and geographically targeted public programmes."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: religious
+    label: "Religious"
+    description: "Religious affairs and related public or community services."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: science
+    label: "Science"
+    description: "Scientific research, innovation and scientific institutions."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: social
+    label: "Social"
+    description: "Social welfare, inclusion, community and family support services."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: tourism
+    label: "Tourism"
+    description: "Tourism, hospitality and visitor economy services."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: transport
+    label: "Transport"
+    description: "Land, rail, air and multimodal transport; use established maritime-specific segments when more precise."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: water
+    label: "Water"
+    description: "Water resource management, water infrastructure and associated services."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: youth-sports
+    label: "Youth Sports"
+    description: "Youth development, sport and recreation services."
+    scope_note: "Buyer/market segment; not the organization’s industry or a product classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
 domains:
   - slug: maritime
     label: "Maritime"
@@ -190,6 +480,196 @@ domains:
     steward: owner
     source_of_record: "Sentinel term required by classification governance"
     verified_at: "2026-12-24"
+  - slug: agriculture
+    label: "Agriculture"
+    description: "Crop production, agricultural services, fisheries and livestock within the relevant buyer or subject scope."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: culture
+    label: "Culture"
+    description: "Cultural heritage, arts and cultural affairs."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: diplomacy
+    label: "Diplomacy"
+    description: "International relations, diplomatic affairs and foreign policy."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: education
+    label: "Education"
+    description: "Education, training, schools, institutions and educational administration."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: emergency
+    label: "Emergency"
+    description: "Emergency preparedness, response and recovery."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: energy
+    label: "Energy"
+    description: "Power generation, electricity, fuels and energy resource management."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: environment
+    label: "Environment"
+    description: "Environmental management, forests, conservation and climate-related activities."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: finance
+    label: "Finance"
+    description: "Public and commercial finance, fiscal management, banking and financial services within the relevant scope."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: government
+    label: "Government"
+    description: "Government organization, public administration and public institutions."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: health
+    label: "Health"
+    description: "Healthcare, public health, medical services and health administration."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: industry
+    label: "Industry"
+    description: "Industrial development, manufacturing policy and industrial operations; not a substitute for an economic activity code."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: infrastructure
+    label: "Infrastructure"
+    description: "Built environment, public works and physical infrastructure."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: labour
+    label: "Labour"
+    description: "Employment, workforce and labour relations."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: media
+    label: "Media"
+    description: "Broadcasting, journalism, media and public information services."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: science
+    label: "Science"
+    description: "Scientific research, innovation and scientific institutions."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: social
+    label: "Social"
+    description: "Social welfare, inclusion, community and family support services."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: technology
+    label: "Technology"
+    description: "Technology, digital systems, telecommunications and applied technical knowledge."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: trade
+    label: "Trade"
+    description: "Domestic and international commercial exchange and trade policy."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
+  - slug: transport
+    label: "Transport"
+    description: "Land, rail, air and multimodal transport; use established maritime-specific segments when more precise."
+    scope_note: "Subject area; not a buyer segment or economic activity classification."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
+    verified_at: null
 industries:
   - slug: defense
     label: "Defense"

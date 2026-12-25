@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 05:37 UTC / 2026-12-25 11:37 UTC+6
-Updated by: Grok (Bangladesh government hierarchy pack)
+Last updated: 2026-12-25 (Asia/Dhaka)
+Updated by: ChatGPT (PHA-84 repository validation repair)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -27,12 +27,12 @@ PHA-56 / AUD006: repository evidence and live platform state are recorded separa
 
 ## Repository evidence
 
-Source: branch `knowledge/bd-government-hierarchy` (from `main` @ `d722379`).
+Source: main @ `0bf6f76`, PRs #66 and #67 merged; PHA-84 repair proposed separately.
 
 - New domain pack `knowledge/domains/bangladesh-government-structure.md` (Pack ID: `bd-government-structure`) added with hierarchical overview of Bangladesh ministries, divisions, and key agencies (sourced from Rules of Business / official portals as of 2026-12-25). Indexed in `knowledge/domains/README.md`.
-- Existing maritime pack unchanged. Canonical buyer IDs remain limited to the seeded set; new ministries should be proposed via PR if needed for opportunity tracking.
+- Existing maritime pack unchanged. Canonical buyer registry now contains 50 entries (6 seeded, 44 unverified candidates on this repair branch).
 - Git remains the source of truth for knowledge packs. Neon production writes remain disabled.
-- Identifier ledger will need an update for the new file before merge (CI will enforce).
+- Existing 882 UIDs retained; PHA-84 proposes 48 additional TAX UIDs.
 
 ## Live platform state
 
@@ -58,16 +58,20 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 
 
 ## Recent changes
-- Branch `registry/bd-gov-complete-list`: expanded `registry/buyers.yaml` with 36 ministries + 8 key departments/divisions (total 50 buyers). Status: proposed. Source: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25). Universal identities allocated. Domain pack updated with canonical ID table.
+- Branch `registry/bd-gov-complete-list`: expanded `registry/buyers.yaml` with 36 ministries + 8 key departments/divisions (total 50 buyers). Status: candidate (unverified) on repair branch. Source: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25). Universal identities allocated. Domain pack updated with canonical ID table.
 
 ## Active work
 
-- Branch `knowledge/bd-government-hierarchy` proposes the Bangladesh government structure domain pack.
+- PRs #66 and #67 merged. PHA-84 repairs invalid candidate status and missing taxonomy slugs. PRs #68/#69 remain open with failing validate checks.
 - CircleCI `validate-repository` is the routine check.
 - Git-to-Neon production writes remain disabled pending an explicit DEC-*.
 
 ## Next steps
 
-1. Open PR for the domain pack; update identifier ledger if CI requires it.
-2. Owner review and activation decision for the pack.
-3. Propose additional `ENT-BUY-BD-*` entries for priority ministries if operational tracking is needed.
+1. Review PHA-84 repair and verify full CircleCI before merge; then rebase/revalidate PRs #68 and #69.
+2. Verify candidate buyer records against authoritative sources and review provisional taxonomy terms before operational reliance.
+3. Continue PHA-81, PHA-63/PHA-65, and PHA-57 with evidence-backed implementation; no automatic production writes.
+
+## PHA-84 validation repair
+
+Live main and both open PRs reported CircleCI validate failure. Record comparison reproduced 132 invalid field values (44 unsupported statuses; 88 missing controlled tags); after repair, focused field comparison returns zero. Added 29 sector and 19 domain concepts as provisional, no external crosswalk assertion; no existing IDs changed. Full CircleCI and allocator validation pending; exact failed job logs not available through connector. No buyer promoted to verified; no production changes.
