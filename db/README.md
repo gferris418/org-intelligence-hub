@@ -287,3 +287,19 @@ FROM oih_knowledge.officeholders_as_of(
 ```
 
 The SQL query follows latest-known revision before effective-date/status filtering; unknown effective intervals remain uncertain. This is an initial projection, not an independently editable database master or automatic synchronization service. Still required: actual-source review queues, production reconciliation and separately approved cutover, incremental idempotent refresh, full classification import and text/semantic retrieval. No production migration was applied by this change.
+
+### Migration 018 — initial and incremental canonical materialization (PHA-89)
+
+After 016 and 017, `db/migrations/018-knowledge-materialization.sql` provides `oih_knowledge.materialize_snapshot(context_plan,knowledge_plan)`. The importer consumes both validated candidate plans from the same reviewed Git checkout. In one transaction it checks that existing rows are an exact typed subset of the supplied snapshot, inserts only missing primary keys in dependency order, checks full bidirectional row parity, and returns per-table insertion counts and final totals. Existing row changes or removals fail the entire import; do not silently overwrite, remove, or recreate identities. Append history through Git revisions. Renames, vocabulary retirement or metadata corrections requiring existing row changes need an explicitly reviewed projection change. The two digest strings bind the supplied plan envelopes; SQL does not independently recompute Python's digest, so execute only output from the reviewed generator.
+
+Read-only preparation:
+
+```bash
+python scripts/party_context.py --migration-plan --summary
+python scripts/intelligence_assertions.py --knowledge-projection --summary
+python scripts/intelligence_assertions.py --materialization-sql > /tmp/oih-reviewed-import.sql
+```
+
+The generated statement contains the two deterministic plans encoded as base64 JSON (not encryption). Protect it as repository data. No connection or write occurs during export. After approval of the exact target and merged commit, verify the two existing company IDs, take a recovery point in the existing Neon service, and apply 016, 017 and 018 in that order with `psql -X -v ON_ERROR_STOP=1` to the intended database. Run the reviewed generated statement with the same explicit connection (e.g. `psql -X -v ON_ERROR_STOP=1 -f /tmp/oih-reviewed-import.sql`). Use the normal PostgreSQL connection environment, not a secret on the command line. The second identical import must report zero inserts in every table. Check both SQL competency functions and record final counts/digests in Linear. The existing company rows are required foreign-key targets; production import does not create fixture companies. The live read-only preflight on 2026-12-25 confirmed both company IDs match Git. No production migration or write was performed in this proposal.
+
+The disposable SQL rehearsal tests first load, repeat load, a one-record addition, stale and changed snapshots, and rollback. The SQL emitter has a deterministic payload regression. This is an explicit operator-driven import, not an unattended scheduler or automatic reconciliation of legacy identity collisions.
