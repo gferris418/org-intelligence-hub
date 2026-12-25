@@ -464,3 +464,7 @@ Format:
 ## 2026-12-25 (Asia/Dhaka) — ChatGPT
 
 - PHA-85: owner identified identity vs contextual role and unit/function issue. Reviewed existing master registry, relations, SQL, Party-Role and UID rules; sourced OMG Commons 1.3, W3C ORG/PROV-O/OWL-Time, OCDS, UBL 2.5 and ISO reference metadata. Added read-only synthetic pilot and tests, policy/agent guidance, CI test inclusion, four proposed script UIDs. Local 10 tests passed; full CI pending. No new dependency, production change, role inference or rekeying. Further schema migration remains open.
+
+## 2026-12-25 (Asia/Dhaka) — ChatGPT
+
+- PHA-87: prioritized Linear PHA-86/87/88/89; main 956d0aa green. Tests-first commit d7dd6e4 validate failed; exact log not accessible. Added neutral catalogue and schema, controlled 10 functions/17 roles, explicit references and append-only role revisions with as-of query and base comparison; no new business facts. 30 proposed IDs; all 934 prior allocations preserved. Full implementation CI pending; no production writes, paid services or new dependencies.

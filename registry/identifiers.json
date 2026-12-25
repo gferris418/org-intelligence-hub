@@ -8610,6 +8610,300 @@
       "aliases": [],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "locator": "file:catalog/contextual-parties.json",
+      "parent_uid": "OIH-0000000005-FLD-GLB-CATALOG",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000936-FIL-GLB-SCHEMAS-CONTEXTUAL-PARTIES-SCHEMA-JSON",
+      "locator": "file:schemas/contextual-parties.schema.json",
+      "parent_uid": "OIH-0000000033-FLD-GLB-SCHEMAS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000937-SCH-GLB-SCHEMAS-CONTEXTUAL-PARTIES-SCHEMA-JSON",
+      "locator": "logical:schemas/contextual-parties.schema.json",
+      "parent_uid": "OIH-0000000936-FIL-GLB-SCHEMAS-CONTEXTUAL-PARTIES-SCHEMA-JSON",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000938-FUNC-GLB-FUNC-ADMINISTRATION",
+      "locator": "record:catalog/contextual-parties.json#functions/FUNC-ADMINISTRATION",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "FUNC-ADMINISTRATION"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000939-FUNC-GLB-FUNC-ENGINEERING",
+      "locator": "record:catalog/contextual-parties.json#functions/FUNC-ENGINEERING",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "FUNC-ENGINEERING"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000940-FUNC-GLB-FUNC-FINANCE",
+      "locator": "record:catalog/contextual-parties.json#functions/FUNC-FINANCE",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "FUNC-FINANCE"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000941-FUNC-GLB-FUNC-HR",
+      "locator": "record:catalog/contextual-parties.json#functions/FUNC-HR",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "FUNC-HR"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000942-FUNC-GLB-FUNC-IT",
+      "locator": "record:catalog/contextual-parties.json#functions/FUNC-IT",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "FUNC-IT"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000943-FUNC-GLB-FUNC-LEGAL",
+      "locator": "record:catalog/contextual-parties.json#functions/FUNC-LEGAL",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "FUNC-LEGAL"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000944-FUNC-GLB-FUNC-LOGISTICS",
+      "locator": "record:catalog/contextual-parties.json#functions/FUNC-LOGISTICS",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "FUNC-LOGISTICS"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000945-FUNC-GLB-FUNC-OPERATIONS",
+      "locator": "record:catalog/contextual-parties.json#functions/FUNC-OPERATIONS",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "FUNC-OPERATIONS"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000946-FUNC-GLB-FUNC-PROCUREMENT",
+      "locator": "record:catalog/contextual-parties.json#functions/FUNC-PROCUREMENT",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "FUNC-PROCUREMENT"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000947-FUNC-GLB-FUNC-SALES",
+      "locator": "record:catalog/contextual-parties.json#functions/FUNC-SALES",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "FUNC-SALES"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000948-RLD-GLB-RLD-BUYER",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-BUYER",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-BUYER"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000949-RLD-GLB-RLD-COMPETITOR",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-COMPETITOR",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-COMPETITOR"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000950-RLD-GLB-RLD-CUSTOMER",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-CUSTOMER",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-CUSTOMER"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000951-RLD-GLB-RLD-DIRECTOR",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-DIRECTOR",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-DIRECTOR"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000952-RLD-GLB-RLD-DISTRIBUTOR",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-DISTRIBUTOR",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-DISTRIBUTOR"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000953-RLD-GLB-RLD-EMPLOYEE",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-EMPLOYEE",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-EMPLOYEE"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000954-RLD-GLB-RLD-EXECUTOR",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-EXECUTOR",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-EXECUTOR"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000955-RLD-GLB-RLD-LOCAL-AGENT",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-LOCAL-AGENT",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-LOCAL-AGENT"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000956-RLD-GLB-RLD-MANUFACTURER",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-MANUFACTURER",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-MANUFACTURER"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000957-RLD-GLB-RLD-MEMBER",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-MEMBER",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-MEMBER"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000958-RLD-GLB-RLD-PARTNER",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-PARTNER",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-PARTNER"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000959-RLD-GLB-RLD-PLANNER",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-PLANNER",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-PLANNER"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000960-RLD-GLB-RLD-RESEARCHER",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-RESEARCHER",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-RESEARCHER"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000961-RLD-GLB-RLD-REVIEWER",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-REVIEWER",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-REVIEWER"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000962-RLD-GLB-RLD-SHAREHOLDER",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-SHAREHOLDER",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-SHAREHOLDER"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000963-RLD-GLB-RLD-SUPPLIER",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-SUPPLIER",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-SUPPLIER"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000964-RLD-GLB-RLD-TENDERER",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-TENDERER",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-TENDERER"
+      ],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }

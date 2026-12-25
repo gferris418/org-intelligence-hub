@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "organizations": [],
+  "people": [],
+  "units": [],
+  "positions": [],
+  "agent_instances": [],
+  "contexts": [],
+  "functions": [
+    {
+      "id": "FUNC-FINANCE",
+      "label": "Finance",
+      "description": "Financial accounting, reporting, budgeting and treasury."
+    },
+    {
+      "id": "FUNC-PROCUREMENT",
+      "label": "Procurement",
+      "description": "Sourcing and purchasing goods and services."
+    },
+    {
+      "id": "FUNC-SALES",
+      "label": "Sales",
+      "description": "Commercial development and customer engagement."
+    },
+    {
+      "id": "FUNC-HR",
+      "label": "Human resources",
+      "description": "Workforce management and employee services."
+    },
+    {
+      "id": "FUNC-ENGINEERING",
+      "label": "Engineering",
+      "description": "Technical design and engineering work."
+    },
+    {
+      "id": "FUNC-LEGAL",
+      "label": "Legal",
+      "description": "Legal and contractual advisory work."
+    },
+    {
+      "id": "FUNC-IT",
+      "label": "Information technology",
+      "description": "Information systems and technology operations."
+    },
+    {
+      "id": "FUNC-LOGISTICS",
+      "label": "Logistics",
+      "description": "Movement, storage and coordination of goods."
+    },
+    {
+      "id": "FUNC-ADMINISTRATION",
+      "label": "Administration",
+      "description": "Organizational administration and support."
+    },
+    {
+      "id": "FUNC-OPERATIONS",
+      "label": "Operations",
+      "description": "Delivery and operation of goods or services."
+    }
+  ],
+  "role_definitions": [
+    {
+      "id": "RLD-BUYER",
+      "label": "Buyer",
+      "description": "Commercial participant purchasing in a specific context.",
+      "subject_kinds": [
+        "organization",
+        "unit",
+        "person"
+      ],
+      "scope_kinds": [
+        "context"
+      ]
+    },
+    {
+      "id": "RLD-SUPPLIER",
+      "label": "Supplier",
+      "description": "Commercial participant providing goods or services in a specific context.",
+      "subject_kinds": [
+        "organization",
+        "unit",
+        "person"
+      ],
+      "scope_kinds": [
+        "context"
+      ]
+    },
+    {
+      "id": "RLD-CUSTOMER",
+      "label": "Customer",
+      "description": "Recipient of a product or service in a specific relationship.",
+      "subject_kinds": [
+        "organization",
+        "unit",
+        "person"
+      ],
+      "scope_kinds": [
+        "context"
+      ]
+    },
+    {
+      "id": "RLD-PARTNER",
+      "label": "Partner",
+      "description": "Participant collaborating in a defined business context.",
+      "subject_kinds": [
+        "organization",
+        "unit",
+        "person"
+      ],
+      "scope_kinds": [
+        "context"
+      ]
+    },
+    {
+      "id": "RLD-COMPETITOR",
+      "label": "Competitor",
+      "description": "Participant competing in a defined market or opportunity context.",
+      "subject_kinds": [
+        "organization",
+        "unit",
+        "person"
+      ],
+      "scope_kinds": [
+        "context"
+      ]
+    },
+    {
+      "id": "RLD-MANUFACTURER",
+      "label": "Manufacturer",
+      "description": "Participant responsible for manufacturing in a defined product or contract context.",
+      "subject_kinds": [
+        "organization",
+        "unit",
+        "person"
+      ],
+      "scope_kinds": [
+        "context"
+      ]
+    },
+    {
+      "id": "RLD-DISTRIBUTOR",
+      "label": "Distributor",
+      "description": "Participant distributing goods in a defined context.",
+      "subject_kinds": [
+        "organization",
+        "unit",
+        "person"
+      ],
+      "scope_kinds": [
+        "context"
+      ]
+    },
+    {
+      "id": "RLD-TENDERER",
+      "label": "Tenderer",
+      "description": "Participant submitting a tender in a defined opportunity context.",
+      "subject_kinds": [
+        "organization",
+        "unit",
+        "person"
+      ],
+      "scope_kinds": [
+        "context"
+      ]
+    },
+    {
+      "id": "RLD-LOCAL-AGENT",
+      "label": "Local commercial agent",
+      "description": "Participant representing another party in a defined commercial context.",
+      "subject_kinds": [
+        "organization",
+        "unit",
+        "person"
+      ],
+      "scope_kinds": [
+        "context"
+      ]
+    },
+    {
+      "id": "RLD-EMPLOYEE",
+      "label": "Employee",
+      "description": "Person employed by an organization; unit or post gives membership context.",
+      "subject_kinds": [
+        "person"
+      ],
+      "scope_kinds": [
+        "organization",
+        "unit",
+        "position"
+      ]
+    },
+    {
+      "id": "RLD-DIRECTOR",
+      "label": "Director",
+      "description": "Person holding a director role in a defined organizational context.",
+      "subject_kinds": [
+        "person"
+      ],
+      "scope_kinds": [
+        "organization",
+        "unit",
+        "position"
+      ]
+    },
+    {
+      "id": "RLD-MEMBER",
+      "label": "Member",
+      "description": "Person or organization participating in a defined unit or organization.",
+      "subject_kinds": [
+        "person",
+        "organization"
+      ],
+      "scope_kinds": [
+        "organization",
+        "unit",
+        "position"
+      ]
+    },
+    {
+      "id": "RLD-SHAREHOLDER",
+      "label": "Shareholder",
+      "description": "Person or organization holding shares; no ownership percentage inferred.",
+      "subject_kinds": [
+        "person",
+        "organization"
+      ],
+      "scope_kinds": [
+        "organization",
+        "unit",
+        "position"
+      ]
+    },
+    {
+      "id": "RLD-RESEARCHER",
+      "label": "Researcher",
+      "description": "Performs research in a scoped activity.",
+      "subject_kinds": [
+        "person",
+        "software_agent"
+      ],
+      "scope_kinds": [
+        "context",
+        "unit",
+        "organization"
+      ]
+    },
+    {
+      "id": "RLD-REVIEWER",
+      "label": "Reviewer",
+      "description": "Reviews a scoped work product or activity.",
+      "subject_kinds": [
+        "person",
+        "software_agent"
+      ],
+      "scope_kinds": [
+        "context",
+        "unit",
+        "organization"
+      ]
+    },
+    {
+      "id": "RLD-PLANNER",
+      "label": "Planner",
+      "description": "Plans a scoped activity or workflow.",
+      "subject_kinds": [
+        "person",
+        "software_agent"
+      ],
+      "scope_kinds": [
+        "context",
+        "unit",
+        "organization"
+      ]
+    },
+    {
+      "id": "RLD-EXECUTOR",
+      "label": "Executor",
+      "description": "Executes a scoped activity, subject to separate approval.",
+      "subject_kinds": [
+        "person",
+        "software_agent"
+      ],
+      "scope_kinds": [
+        "context",
+        "unit",
+        "organization"
+      ]
+    }
+  ],
+  "assignments": [],
+  "revisions": []
+}

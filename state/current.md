@@ -1,7 +1,7 @@
 # Current State
 
 Last updated: 2026-12-25 (Asia/Dhaka)
-Updated by: ChatGPT (PHA-84 repository validation repair)
+Updated by: ChatGPT (PHA-87 contextual registry proposal)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -27,7 +27,7 @@ PHA-56 / AUD006: repository evidence and live platform state are recorded separa
 
 ## Repository evidence
 
-Source: main @ `0bf6f76`, PRs #66 and #67 merged; PHA-84 repair proposed separately.
+Source: main @ `956d0aa`; PRs #66–#71 merged, PHA-84 repaired and PHA-85 pilot merged.
 
 - New domain pack `knowledge/domains/bangladesh-government-structure.md` (Pack ID: `bd-government-structure`) added with hierarchical overview of Bangladesh ministries, divisions, and key agencies (sourced from Rules of Business / official portals as of 2026-12-25). Indexed in `knowledge/domains/README.md`.
 - Existing maritime pack unchanged. Canonical buyer registry now contains 50 entries (6 seeded, 44 unverified candidates on this repair branch).
@@ -87,3 +87,7 @@ Preserves PHA-84 and PR #68 state; source-backed capability review of OpenLineag
 ## PHA-85 — contextual party and organization architecture proposal
 
 Main 09082e3 includes PRs #70, #68 and #69; 930 existing UIDs. Owner identified role-coded identities, shared department names and AI role/instance conflation. Proposed neutral architecture in master-entity-registry section 0, with read-only compatibility index and synthetic contextual assignment pilot. Local focused tests: RED import failure before implementation, GREEN 10/10. Four additive physical/logical script UIDs (934 proposed), no business identity rekey, no actual department or role assertion, no production SQL, no new dependencies. Legacy registries/schema remain authoritative until reviewed migration. Full CI pending. Next: neutral identity authority and scoped bitemporal assignments, reviewed equivalence and SQL migration rehearsal.
+
+## PHA-87 — durable contextual registry proposal
+
+Main 956d0aa verified six green CircleCI checks; PHA-85 merged. PHA-86 In Progress; PHA-87/88/89 Urgent. Added JSON Schema and role-neutral catalogue, 10 function definitions, 17 role definitions, empty factual collections, revision-aware as-of query and historical record guard. Tests-first commit d7dd6e4 CircleCI validate failed; implementation CI pending. 30 proposed new UIDs; all 934 prior rows preserved (964 total). No production change, new dependency, inferred role or duplicate organization. Remaining: SQL persistence, real-source reconciliation, compatibility and migration rehearsal.

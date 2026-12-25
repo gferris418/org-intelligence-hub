@@ -56,7 +56,13 @@
     "LL",
     "INS",
     "LOT",
-    "DLV"
+    "DLV",
+    "UNIT",
+    "POST",
+    "FUNC",
+    "CTX",
+    "RLD",
+    "REV"
   ],
   "scopes": [
     "GLB",
@@ -297,6 +303,76 @@
       "key": "id",
       "type": "FRM",
       "alias": "standards-profile:"
+    },
+    {
+      "path": "catalog/contextual-parties.json",
+      "collection": "organizations",
+      "key": "id",
+      "type": "ORG",
+      "alias": ""
+    },
+    {
+      "path": "catalog/contextual-parties.json",
+      "collection": "people",
+      "key": "id",
+      "type": "PER",
+      "alias": ""
+    },
+    {
+      "path": "catalog/contextual-parties.json",
+      "collection": "units",
+      "key": "id",
+      "type": "UNIT",
+      "alias": ""
+    },
+    {
+      "path": "catalog/contextual-parties.json",
+      "collection": "positions",
+      "key": "id",
+      "type": "POST",
+      "alias": ""
+    },
+    {
+      "path": "catalog/contextual-parties.json",
+      "collection": "agent_instances",
+      "key": "id",
+      "type": "INS",
+      "alias": ""
+    },
+    {
+      "path": "catalog/contextual-parties.json",
+      "collection": "contexts",
+      "key": "id",
+      "type": "CTX",
+      "alias": ""
+    },
+    {
+      "path": "catalog/contextual-parties.json",
+      "collection": "functions",
+      "key": "id",
+      "type": "FUNC",
+      "alias": ""
+    },
+    {
+      "path": "catalog/contextual-parties.json",
+      "collection": "role_definitions",
+      "key": "id",
+      "type": "RLD",
+      "alias": ""
+    },
+    {
+      "path": "catalog/contextual-parties.json",
+      "collection": "assignments",
+      "key": "id",
+      "type": "ROLE",
+      "alias": ""
+    },
+    {
+      "path": "catalog/contextual-parties.json",
+      "collection": "revisions",
+      "key": "id",
+      "type": "REV",
+      "alias": ""
     }
   ],
   "component_equivalences": {
