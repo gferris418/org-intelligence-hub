@@ -1,0 +1,66 @@
+name: Repowise coverage
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+permissions:
+  contents: read
+  id-token: write   # lets the upload prove it comes from this repository
+jobs:
+  coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Install hash-locked core dependencies and coverage tool
+        run: |
+          python -m pip install --require-hashes -r requirements-dev.txt
+          # PyPI universal wheel, hash verified against the published release.
+          printf '%s\n' 'coverage @ https://files.pythonhosted.org/packages/ec/16/114df1c291c22cac3b0c127a73e0af5c12ed7bbb6558d310429a0ae24023/coverage-7.10.7-py3-none-any.whl --hash=sha256:f7941f6f2fe6dd6807a1208737b8a0cbcf1cc6d7b07d24998ad2d63590868260' | python -m pip install --require-hashes --only-binary=:all: -r /dev/stdin
+          python -m pip check
+      - name: Run core tests with coverage
+        env:
+          COVERAGE_RCFILE: ${{ runner.temp }}/repowise.coveragerc
+        run: |
+          # Match the core unittest suite in CircleCI and Validate repository.
+          # The semantic pilot remains isolated on Python 3.13 with its own lock.
+          cat > "$COVERAGE_RCFILE" <<'EOF'
+          [run]
+          source = runtime, scripts
+          omit = */test_*.py, */semantic_pilot.py
+          dynamic_context = test_function
+          relative_files = True
+          EOF
+          python -m coverage run -m unittest -v scripts/test_helpers.py scripts/test_identifiers.py scripts/test_standards.py scripts/test_approval_gateway.py scripts/test_evals.py scripts/test_party_context.py scripts/test_metadata.py scripts/test_intelligence_assertions.py
+          python -m coverage xml
+      - name: Upload coverage to Repowise
+        if: success()
+        continue-on-error: true
+        env:
+          REPORTS: "coverage.xml${{ github.event_name == 'push' && ' .coverage' || '' }}"   # space-separated paths or globs
+          PATH_PREFIX: ""   # folder the report's paths are relative to (e.g. packages/api), else empty
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          shopt -s globstar nullglob
+          files=()
+          for pattern in $REPORTS; do for f in $pattern; do [ -f "$f" ] && files+=(-F "report=@$f"); done; done
+          if [ ${#files[@]} -eq 0 ]; then echo "::warning::Repowise: no coverage report found at: $REPORTS"; exit 0; fi
+          auth=()
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
+            token=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=repowise" | jq -r '.value // empty' || true)
+            [ -n "$token" ] && auth=(-H "Authorization: Bearer $token")
+          fi
+          curl -sS --fail-with-body --max-time 60 "${auth[@]}" "${files[@]}" \
+            -F "repository=$GITHUB_REPOSITORY" -F "head_sha=$HEAD_SHA" -F "pr_number=$PR_NUMBER" \
+            -F "event=$GITHUB_EVENT_NAME" -F "run_url=$RUN_URL" -F "workspace=$GITHUB_WORKSPACE" \
+            -F "path_prefix=$PATH_PREFIX" \
+            https://api.repowise.dev/ci/coverage \
+            || echo "::warning::Repowise: coverage upload failed; see the message above."
