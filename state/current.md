@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 04:58 UTC / 2026-12-25 10:58 UTC+6
-Updated by: Grok (comprehensive DAMA-aligned data governance policy)
+Last updated: 2026-12-25 04:59 UTC / 2026-12-25 10:59 UTC+6
+Updated by: Grok (data lineage approach and evaluation note)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -16,7 +16,8 @@ PHA-56 / AUD006: repository evidence and live platform state are recorded separa
 
 - Startup contract: `AGENTS.md`; universal boot prompt: `prompts/bootstrap.md`.
 - Frameworks: `frameworks/` (ecosystem-only context, intake, retrieval, analysis, output contracts; on-demand platform assessment).
-- Policies: `policies/` (including new comprehensive `policies/data-governance.md` on this branch). Registry: `registry/`. Registers: `registers/` (including `registers/forecasts/`, the Git home for `FCST-*`).
+- Policies: `policies/` (including comprehensive `policies/data-governance.md` on this branch). Registry: `registry/`. Registers: `registers/` (including `registers/forecasts/`, the Git home for `FCST-*`).
+- Knowledge patterns: `knowledge/patterns/data-lineage-evaluation.md` (lightweight tool comparison, on-demand).
 - Database: `db/neon-schema.sql`, `db/README.md`, `db/security-remediation.md`.
 - Security reporting: `SECURITY.md`.
 - Approval gateway: `runtime/guardrails/approval_gateway.py`, CLI `scripts/approval_gateway.py`.
@@ -34,7 +35,8 @@ Source: `main` @ `1982085` (merge of PR #59), recorded 2026-12-25 04:35 UTC / 10
 - PHA-61 / AUD011 and PHA-62 / AUD012 landed on `main` in PR #58.
 - PHA-58 / AUD-008 fail-closed approval gateway landed on `main` in PR #59.
 - This branch proposes PHA-59 / AUD-009 executable AI evaluations. Deterministic CI replay is distinct from opt-in live-model evaluation.
-- This branch also proposes a comprehensive DAMA-aligned data governance policy (`policies/data-governance.md`) that integrates authority, quality dimensions, lineage, security, and continuous improvement under the single-owner model.
+- This branch proposes a comprehensive DAMA-aligned data governance policy (`policies/data-governance.md`) that integrates authority, quality dimensions, lineage, security, and continuous improvement under the single-owner model. It includes an explicit lineage approach distinguishing governance lineage from future technical lineage.
+- Lightweight data lineage tools evaluation note added at `knowledge/patterns/data-lineage-evaluation.md`.
 
 ## Live platform state
 
@@ -92,7 +94,7 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 - PRs #1–#59 are merged into main (tip `1982085`, merge of PR #59).
 - CircleCI native `validate-repository` is the routine check on this private repository.
 - This branch proposes PHA-59 / AUD-009: executable deterministic evaluation replay for prompt injection, confidentiality/tenant isolation, groundedness, and regression thresholds. Offline CI reports `live_model_status: not_executed_in_offline_ci`. Live-model evaluation is opt-in and is not claimed by CI.
-- This branch proposes a comprehensive DAMA-aligned data governance policy that integrates authority, data-quality dimensions, lineage, security, architecture, and continuous improvement while preserving single-owner residual control.
+- This branch proposes a comprehensive DAMA-aligned data governance policy that integrates authority, data-quality dimensions, lineage, security, architecture, and continuous improvement while preserving single-owner residual control. Includes explicit lineage approach and a supporting evaluation note.
 - PHA-69 / PHA-70: production Neon is live at schema v15, with `oih_owner` registered and the two-company seed applied. Rehearsal branches and snapshot `snap-blue-hat-bix95ttn` remain pending owner cleanup decision.
 - PHA-56 / AUD006: this snapshot records repository evidence and live platform state separately.
 - PHA-52 / AUD-002: compatibility review found no redundant tenant restriction that can be removed without changing v15 behavior. Evidence is in `db/security-remediation.md`.
@@ -118,5 +120,5 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 
 1. Keep CircleCI `validate-repository` as the routine check on pushes and pull requests. Disable Codespaces prebuilds in repository settings if they are still enabled.
 2. Owner review of the PHA-59 evaluation-runner pull request. Live-model evaluation stays opt-in until an adapter is configured.
-3. Owner review of the comprehensive data governance policy on this branch.
+3. Owner review of the comprehensive data governance policy and lineage evaluation note on this branch.
 4. Focus on real operational value: verify the 6 seeded buyers and 4 products and record 3–5 real OPP-* pursuits and suppliers. Configure Git-to-Neon sync only after owner approval (PHA-57).
