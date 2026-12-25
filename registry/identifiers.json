@@ -10266,6 +10266,22 @@
       ],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001107-FIL-GLB-GITHUB-WORKFLOWS-REPOWISE-COVERAGE-YML",
+      "locator": "file:.github/workflows/repowise-coverage.yml",
+      "parent_uid": "OIH-0000000004-FLD-GLB-GITHUB-WORKFLOWS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001108-WFL-GLB-REPOWISE-COVERAGE",
+      "locator": "logical:.github/workflows/repowise-coverage.yml",
+      "parent_uid": "OIH-0000001107-FIL-GLB-GITHUB-WORKFLOWS-REPOWISE-COVERAGE-YML",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }
