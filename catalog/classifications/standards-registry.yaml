@@ -189,3 +189,41 @@ standards:
     code_format: "SI unit symbols"
     role: core_reference
     storage: {spine: "Used directly in records", full_table: null}
+
+  # Edition-specific public reference subset (PHA-99)
+  - id: ISIC_REV5
+    name: "International Standard Industrial Classification of All Economic Activities"
+    family: economic_activity
+    governs: "Economic activity; distinct from regulatory mandate or commercial role"
+    authority: "United Nations Statistics Division (UNSD)"
+    edition: "Revision 5"
+    code_format: "Section letter; 2-digit division; 3-digit group; 4-digit class"
+    role: primary_global
+    storage: {spine: "catalog/classifications/reference-codes.json", full_table: "ref_classification_codes (not yet loaded for this edition)"}
+    source_url: "https://unstats.un.org/unsd/econstats/classifications/isic"
+    notes: "Selected verified codes only; not a complete hierarchy or crosswalk."
+
+  - id: ISCO_08
+    name: "International Standard Classification of Occupations"
+    family: occupation
+    governs: "Occupations by work performed, not job title or employer industry"
+    authority: "International Labour Organization (ILO)"
+    edition: "2008"
+    code_format: "1 to 4 digits, preserve exact code"
+    role: primary_global
+    storage: {spine: "catalog/classifications/reference-codes.json", full_table: "ref_classification_codes (not yet loaded for this edition)"}
+    source_url: "https://www.ilo.org/publications/international-standard-classification-occupations-2008-isco-08-structure"
+    notes: "Selected verified codes only; not a complete hierarchy or crosswalk."
+
+  - id: COFOG_1999
+    name: "Classification of the Functions of Government"
+    family: government_function
+    governs: "Government purposes; not evidence of legal authority"
+    authority: "United Nations Statistics Division (UNSD)"
+    edition: "1999"
+    code_format: "2-digit division; dotted group/class (e.g. 04.5.2)"
+    role: primary_global
+    storage: {spine: "catalog/classifications/reference-codes.json", full_table: "ref_classification_codes (not yet loaded for this edition)"}
+    source_url: "https://unstats.un.org/unsd/econstats/classifications/cofog/revision"
+    notes: "Selected verified codes only; not a complete hierarchy or crosswalk."
+
