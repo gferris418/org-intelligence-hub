@@ -79,6 +79,18 @@ Quality is multi-dimensional and managed end-to-end.
 - Lineage is explicit: Git is sole authority for policies and registry; Neon for operational/temporal data; M365 for raw confidential bodies. Sync is one-way from the authority.
 - Conflict-of-interest and principal-agent checks (master-entity-registry) are part of data-quality assurance for role and decision data.
 
+### Lineage approach
+
+The hub currently implements **governance lineage** (accountability, source of record, provenance tier, bitemporal history, supersession, and source-of-truth boundaries) rather than automated technical column-level or pipeline-execution lineage.
+
+| Layer | Current practice | Future option (owner-approved only) |
+|-------|------------------|-------------------------------------|
+| Governance lineage | Source-of-truth map, provenance tiers, bitemporal events, Decision Ontology supersession, universal UIDs | Strengthen documentation and validation of these links |
+| Technical / column lineage | Not implemented | OpenLineage events + lightweight backend (Marquez) or catalog (OpenMetadata) if pipelines grow; SQL parsers for Neon queries |
+| Impact analysis | Manual via Git history, schemas, and owner review | Add only when change volume justifies the operational cost |
+
+No external lineage platform is adopted by default. Any introduction of OpenLineage, Marquez, OpenMetadata, DataHub, or similar requires an owner-approved decision, impact analysis, and compatibility with the existing Git source-of-truth and free-tier constraints. See `knowledge/patterns/data-lineage-evaluation.md` for a lightweight comparison.
+
 ## 7. Architecture and security integration
 
 Governance is enforced through the hybrid architecture:
@@ -111,5 +123,6 @@ This policy is the integrating frame. Detailed rules remain in:
 - `policies/learning-loop.md` and `policies/forecasting-and-calibration.md` (improvement and measurement)
 - `catalog/storage-routing.yaml` (architecture and authority boundaries)
 - `scripts/validate.py` and related validators (structural enforcement)
+- `knowledge/patterns/data-lineage-evaluation.md` (lightweight tool comparison)
 
 Agents must apply this policy together with the referenced policies rather than in isolation.
