@@ -115,3 +115,5 @@ Main 7fd1526 includes PRs #72–76; six CI checks green, 977 existing UIDs. PHA-
 ## PHA-94 — typed intelligence intake proposal
 
 PR #77 merged to main 6a5d9dc; post-merge core CI failed, AI-evals/dependency-audit/secret-scan passed. PHA-98 urgent CI repair tracked separately; exact job output unavailable. PHA-94 first increment adds typed assertion intake validation and two provisional taxonomy concepts, nine local synthetic tests (missing validator failures then 9/9 passed on equivalent implementation), six additive UIDs (989 proposed). Full CI pending. Persistent versioned assertions, external codes, real-source data and competency retrieval remain open. No production changes or extra dependencies.
+
+PHA-98: reproduced missing optional date-time validation locally; PR #79 proposes explicit standard-library date/timestamp format checking without changing dependencies. This branch includes the same repair plus a malformed qualifier regression. Focused typed tests 10/10 passed and independent timestamp checker regression passed. CI still required; merge #79 before #78. No production changes.

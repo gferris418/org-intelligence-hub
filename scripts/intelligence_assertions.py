@@ -7,6 +7,11 @@ from pathlib import Path
 import jsonschema
 import yaml
 
+if __package__:
+    from .validate_metadata import intake_format_checker
+else:
+    from validate_metadata import intake_format_checker
+
 ROOT = Path(__file__).resolve().parents[1]
 TEXT = {'type': 'string', 'minLength': 1, 'pattern': r'\S'}
 DAY = {'type': 'string', 'format': 'date'}
@@ -42,16 +47,18 @@ RULES = {
 
 
 def stamp(value):
-    return datetime.fromisoformat(value.replace('Z', '+00:00'))
+    return datetime.fromisoformat(value.upper().replace('Z', '+00:00'))
 
 
 def validate_assertion(row, kinds):
-    checker = jsonschema.FormatChecker()
+    checker = intake_format_checker()
     errors = [f'{e.json_path}: {e.message}' for e in jsonschema.Draft202012Validator(SCHEMA, format_checker=checker).iter_errors(row)]
     if errors:
         return sorted(errors)
     subjects, objects, schema = RULES[row['predicate']]
     errors.extend(f'qualifiers: {e.message}' for e in jsonschema.Draft202012Validator(schema, format_checker=checker).iter_errors(row['qualifiers']))
+    if errors:
+        return sorted(errors)
     if kinds.get(row['subject_uid']) not in subjects or kinds.get(row['object_uid']) not in objects:
         errors.append('unresolved or incompatible subject/object kind')
     if row['predicate'] == 'government_mandate' and kinds.get(row['qualifiers'].get('function_uid')) != 'function':
@@ -75,7 +82,10 @@ def validate_assertion(row, kinds):
 
 
 def load_kinds(root):
-    from party_context import registry_index, validate_registry
+    if __package__:
+        from .party_context import registry_index, validate_registry
+    else:
+        from party_context import registry_index, validate_registry
     ledger = json.loads((root / 'registry/identifiers.json').read_text(encoding='utf-8'))
     parties = json.loads((root / 'catalog/contextual-parties.json').read_text(encoding='utf-8'))
     errors = validate_registry(parties, ledger)

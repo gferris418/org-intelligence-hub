@@ -80,3 +80,15 @@ class MetadataTests(unittest.TestCase):
         data = record()
         data['labels'][0]['evidence'][0]['captured_at'] = '2026-12-25'
         self.assertTrue(self.validate(data))
+
+    def test_capture_time_without_optional_format_checkers(self):
+        from unittest.mock import patch
+        import jsonschema
+
+        with patch.dict(jsonschema.FormatChecker.checkers, {}, clear=True):
+            for value in ('2026-12-25', '2026-12-25T00:00:00',
+                          '2026-02-30T00:00:00Z', '2026-12-25T00:00:00+00:60'):
+                data = record()
+                data['labels'][0]['evidence'][0]['captured_at'] = value
+                self.assertTrue(self.validate(data), value)
+            self.assertEqual([], self.validate(record()))

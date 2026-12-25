@@ -68,3 +68,13 @@ class IntelligenceTests(unittest.TestCase):
         row = fact(participation='operator')
         row['evidence'][0]['captured_at'] = '2026-12-26T00:00:00Z'
         self.assertTrue(self.validate(row))
+
+    def test_bad_qualifier_and_timestamp_are_rejected_without_optional_checkers(self):
+        from unittest.mock import patch
+        import jsonschema
+        with patch.dict(jsonschema.FormatChecker.checkers, {}, clear=True):
+            row = fact(participation='operator')
+            row['recorded_at'] = '2026-12-25'
+            self.assertTrue(self.validate(row))
+            row = fact('government_mandate', target='garments', mandate_kind='regulation', legal_basis_ref='fixture law', function_uid=[])
+            self.assertTrue(self.validate(row))

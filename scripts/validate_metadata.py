@@ -1,6 +1,8 @@
 """Read-only intake validation; no factual verification or persistence."""
 import argparse
 import json
+import re
+from datetime import date, datetime
 from pathlib import Path
 
 import jsonschema
@@ -11,9 +13,32 @@ SCHEMA_PATH = ROOT / 'schemas/object-metadata.schema.json'
 FACETS = {'sector': 'sectors', 'domain': 'domains', 'industry': 'industries'}
 
 
+
+def intake_format_checker():
+    """Validate intake dates without optional jsonschema format extras."""
+    checker = jsonschema.FormatChecker()
+
+    @checker.checks('date', raises=ValueError)
+    def check_date(value):
+        if not isinstance(value, str):
+            return True
+        return bool(re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', value)) and bool(date.fromisoformat(value))
+
+    @checker.checks('date-time', raises=ValueError)
+    def check_timestamp(value):
+        if not isinstance(value, str):
+            return True
+        pattern = r'[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])'
+        if not re.fullmatch(pattern, value):
+            return False
+        return datetime.fromisoformat(value.upper().replace('Z', '+00:00')).tzinfo is not None
+
+    return checker
+
+
 def validate_metadata(data, ledger, taxonomy):
     schema = json.loads(SCHEMA_PATH.read_text(encoding='utf-8'))
-    validator = jsonschema.Draft202012Validator(schema, format_checker=jsonschema.FormatChecker())
+    validator = jsonschema.Draft202012Validator(schema, format_checker=intake_format_checker())
     errors = [f'{e.json_path}: {e.message}' for e in validator.iter_errors(data)]
     if errors:
         return sorted(errors)
