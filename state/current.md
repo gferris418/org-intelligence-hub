@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 05:02 UTC / 2026-12-25 11:02 UTC+6
-Updated by: Grok (Git-to-Neon sync skeleton)
+Last updated: 2026-12-25 05:04 UTC / 2026-12-25 11:04 UTC+6
+Updated by: Grok (Git-to-Neon sync design approved; dry-run functional)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -23,7 +23,7 @@ PHA-56 / AUD006: repository evidence and live platform state are recorded separa
 - Approval gateway: `runtime/guardrails/approval_gateway.py`, CLI `scripts/approval_gateway.py`.
 - AI evaluations (proposed on this branch): `runtime/evals/`, CLI `scripts/run_evals.py`, thresholds `evals/manifest.json`.
 - Source-of-truth authority: `catalog/storage-routing.yaml` (`source_of_truth`) and `frameworks/context-and-memory.md` section 5.
-- Sync (proposed skeleton on this branch): `catalog/sync-manifest.yaml` and `scripts/sync_git_to_neon.py` (dry-run only; not activated).
+- Sync (on this branch): `catalog/sync-manifest.yaml` (status: approved-skeleton) and `scripts/sync_git_to_neon.py` (functional dry-run; production writes disabled).
 
 ## Repository evidence
 
@@ -31,14 +31,14 @@ Source: `main` @ `1982085` (merge of PR #59), recorded 2026-12-25 04:35 UTC / 10
 
 - `db/neon-schema.sql` defines schema v15. Existing v13 databases upgrade with `db/migrations/014-authenticated-tenant-scope.sql`.
 - Canonical own companies in `registry/companies.yaml`: `OWN-BD-ACCESS-ASIA`, `OWN-AE-ACCESS-ASIA-MENA`.
-- Git remains the source of truth for policies, registries, and registers. Git-to-Neon sync is not configured (skeleton proposed on this branch only).
+- Git remains the source of truth for policies, registries, and registers. Git-to-Neon production sync is not enabled (design approved; dry-run only).
 - PHA-52 repository review is recorded in `db/security-remediation.md`. Schema v15 tenant restrictions were left unchanged.
 - PHA-61 / AUD011 and PHA-62 / AUD012 landed on `main` in PR #58.
 - PHA-58 / AUD-008 fail-closed approval gateway landed on `main` in PR #59.
 - This branch proposes PHA-59 / AUD-009 executable AI evaluations. Deterministic CI replay is distinct from opt-in live-model evaluation.
 - This branch proposes a comprehensive DAMA-aligned data governance policy (`policies/data-governance.md`) that integrates authority, quality dimensions, lineage, security, and continuous improvement under the single-owner model. It includes an explicit lineage approach distinguishing governance lineage from future technical lineage.
 - Lightweight data lineage tools evaluation note added at `knowledge/patterns/data-lineage-evaluation.md`.
-- Git-to-Neon sync skeleton (manifest + script) proposed on this branch; not activated and requires owner-approved decision.
+- Git-to-Neon sync design approved by owner (2026-12-25). Dry-run is functional; production writes remain disabled pending an explicit DEC-*.
 
 ## Live platform state
 
@@ -59,6 +59,7 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 | Change workflow | Branch + pull request for every change; no direct pushes to `main` | 2026-12-24 |
 | Context | Ecosystem-only; no reliance on assistant memory or chat history | 2026-12-24 |
 | Assistant division of labor | ChatGPT and other AI assistants execute development work; Grok performs post-merge review after every PR merge (to conserve Grok usage) | 2026-12-25 |
+| Git-to-Neon sync design | Approved (skeleton + functional dry-run); production writes still require separate DEC-* | 2026-12-25 |
 
 ## Seeded registry entries
 
@@ -97,7 +98,7 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 - CircleCI native `validate-repository` is the routine check on this private repository.
 - This branch proposes PHA-59 / AUD-009: executable deterministic evaluation replay for prompt injection, confidentiality/tenant isolation, groundedness, and regression thresholds. Offline CI reports `live_model_status: not_executed_in_offline_ci`. Live-model evaluation is opt-in and is not claimed by CI.
 - This branch proposes a comprehensive DAMA-aligned data governance policy that integrates authority, data-quality dimensions, lineage, security, architecture, and continuous improvement while preserving single-owner residual control. Includes explicit lineage approach and a supporting evaluation note.
-- This branch proposes a Git-to-Neon sync skeleton (`catalog/sync-manifest.yaml` + `scripts/sync_git_to_neon.py`). Dry-run only; not activated; requires owner-approved decision.
+- Git-to-Neon sync design approved by owner. Functional dry-run implemented; production writes remain disabled.
 - PHA-69 / PHA-70: production Neon is live at schema v15, with `oih_owner` registered and the two-company seed applied. Rehearsal branches and snapshot `snap-blue-hat-bix95ttn` remain pending owner cleanup decision.
 - PHA-56 / AUD006: this snapshot records repository evidence and live platform state separately.
 - PHA-52 / AUD-002: compatibility review found no redundant tenant restriction that can be removed without changing v15 behavior. Evidence is in `db/security-remediation.md`.
@@ -110,7 +111,7 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 ## Open questions / next decisions
 
 1. Enrich the two own-company entries when updated evidence arrives; verify current standing, activities, ownership and operating territories before activating domain packs. Verify seeded buyers and products next.
-2. Owner manages Neon credentials natively; never store credentials in Git. Git-to-Neon sync remains unconfigured (PHA-57); skeleton proposed on this branch.
+2. Owner manages Neon credentials natively; never store credentials in Git. Git-to-Neon production sync remains disabled (design approved; dry-run functional).
 3. Owner decision on cleanup of rehearsal branches `v15-rehearsal-20261225` and `pha-70-restore-rehearsal-20261225`, and retention of snapshot `snap-blue-hat-bix95ttn`.
 4. Define which Microsoft 365 mailboxes participate in automated email sync.
 5. Confirm the AI CEO advisor's top 3 priorities and risk boundaries (`personas/ceo-advisor.md`).
@@ -123,5 +124,5 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 
 1. Keep CircleCI `validate-repository` as the routine check on pushes and pull requests. Disable Codespaces prebuilds in repository settings if they are still enabled.
 2. Owner review of the PHA-59 evaluation-runner pull request. Live-model evaluation stays opt-in until an adapter is configured.
-3. Owner review of the comprehensive data governance policy, lineage evaluation note, and Git-to-Neon sync skeleton on this branch.
-4. Focus on real operational value: verify the 6 seeded buyers and 4 products and record 3–5 real OPP-* pursuits and suppliers. Configure Git-to-Neon sync only after owner approval (PHA-57).
+3. Owner review of the comprehensive data governance policy and lineage evaluation note on this branch.
+4. Focus on real operational value: verify the 6 seeded buyers and 4 products and record 3–5 real OPP-* pursuits and suppliers. Production Git-to-Neon writes only after an explicit DEC-*.
