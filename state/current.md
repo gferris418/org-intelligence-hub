@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 05:21 UTC / 2026-12-25 11:21 UTC+6
-Updated by: Grok (PR #62 opened)
+Last updated: 2026-12-25 05:24 UTC / 2026-12-25 11:24 UTC+6
+Updated by: Grok (identifier ledger updated for CI)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -46,6 +46,7 @@ Source: `main` @ `1982085` (merge of PR #59), recorded 2026-12-25 04:35 UTC / 10
 - RRF hyperparameter k: default 60 (recommended start). Smaller k rewards single-list top ranks more; larger k flattens and rewards multi-list appearance more. Tune only with labelled evaluation data (nDCG/MRR etc.); record any change in state/current.md.
 - Learning-to-rank investigation: current pipeline uses rule-based reranker after RRF (exact ID → dimension → provenance → recency). LTR (pointwise/pairwise/listwise; LambdaMART most practical) is optional later if labelled eval data shows rules are insufficient. Requires owner DEC-* before activation. No LTR model exists yet.
 - Linear: PHA-63 (hybrid RAG) and PHA-65 (agent contracts) moved to In Review. PR #62 opened for RRF/LTR/Linear progress notes.
+- Identifier ledger updated (registry/identifiers.json) to allocate UIDs for new files (data-governance.md, sync-manifest.yaml, data-lineage-evaluation.md, sync_git_to_neon.py). Local validation now passes; CI re-running.
 
 ## Live platform state
 
@@ -102,7 +103,7 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 ## Active work
 
 - PRs #1–#59 are merged into main (tip `1982085`, merge of PR #59).
-- PR #62 is open for RRF hyperparameter guidance, LTR investigation, and Linear progress notes.
+- PR #62 is open for RRF hyperparameter guidance, LTR investigation, and Linear progress notes. Identifier ledger updated to fix validation failure.
 - CircleCI native `validate-repository` is the routine check on this private repository.
 - This branch proposes PHA-59 / AUD-009: executable deterministic evaluation replay for prompt injection, confidentiality/tenant isolation, groundedness, and regression thresholds. Offline CI reports `live_model_status: not_executed_in_offline_ci`. Live-model evaluation is opt-in and is not claimed by CI.
 - This branch proposes a comprehensive DAMA-aligned data governance policy that integrates authority, data-quality dimensions, lineage, security, architecture, and continuous improvement while preserving single-owner residual control. Includes explicit lineage approach and a supporting evaluation note.
