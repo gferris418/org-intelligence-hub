@@ -353,9 +353,12 @@ jobs:
             export PGDATABASE=oih_context_rehearsal
             psql -X -v ON_ERROR_STOP=1 -f db/neon-schema.sql
             psql -X -v ON_ERROR_STOP=1 -f db/migrations/016-contextual-parties.sql
+            psql -X -v ON_ERROR_STOP=1 -f db/migrations/017-knowledge-projection.sql
+            psql -X -v ON_ERROR_STOP=1 -f db/migrations/017-knowledge-projection.sql
             plan="$(python scripts/party_context.py --migration-plan)"
-            psql -X -v ON_ERROR_STOP=1 --set=plan="$plan" -f db/tests/contextual-materialization.sql
-            unset plan
+            knowledge="$(python scripts/intelligence_assertions.py --knowledge-projection)"
+            psql -X -v ON_ERROR_STOP=1 --set=plan="$plan" --set=knowledge="$knowledge" -f db/tests/contextual-materialization.sql
+            unset plan knowledge
       - run:
           name: Exercise v13 upgrade migration and recheck isolation
           command: |

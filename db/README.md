@@ -259,3 +259,31 @@ The CI SQL job creates a dedicated empty local PostgreSQL database named oih_con
 ### Historical officeholder pilot (PHA-95)
 
 Migration 016 already supports position-scoped role assignments and numbered revisions. The PHA-95 pilot adds five actual-source historical terms to the existing materialization-plan input; the CI rehearsal verifies those rows in disposable Postgres. Source records remain in the canonical Git evidence register, and public person/post labels remain in Git under the current plan's name-omission rule. A queryable Neon evidence/label projection and source-linked assertion tables are still needed for independent database retrieval; do not claim the existing role tables alone constitute the complete knowledge base. A read-only production catalog check on 2026-12-25 found 17 public base tables and two oih_security base tables, no oih_context. No migration was applied to production.
+
+### Migration 017 — canonical knowledge projection (PHA-99 / PHA-95)
+
+Migration `db/migrations/017-knowledge-projection.sql` follows 016 and creates six query-projection tables in `oih_knowledge`: sources, objects, reference_codes, assertions, assertion_revisions and revision_evidence. It does not replace the contextual identity or appointment tables. Object UIDs refer to contextual nodes or registered taxonomy/classification terms; code editions and source UIDs retain their exact Git identities. Source-backed new-model public labels and shared vocabulary are included; legacy names and notes remain excluded. The first scope is the reviewed public-source catalogue, not a general private-person or document corpus.
+
+Run the candidate export without a database connection:
+
+```bash
+python scripts/party_context.py --migration-plan --summary
+python scripts/intelligence_assertions.py --knowledge-projection --summary
+```
+
+Without `--summary` the export contains ordered typed row data, counts, a deterministic digest and the matching contextual plan digest. Keep exports private. Git remains authoritative. The disposable CI rehearsal applies 016 and 017 (017 twice), loads both plans into a transaction, verifies full typed row parity, exact edition-code lookup, maritime and garments mandates, historical officeholder and known-time queries, then rolls back. Do not execute the rehearsal on production.
+
+After a separately approved materialization, example read-only database queries:
+
+```sql
+SELECT subject_label, object_label, temporal_status, evidence
+FROM oih_knowledge.assertions_as_of('2026-12-26T00:00:00Z','2026-12-25')
+WHERE predicate='government_mandate' AND jurisdiction_ref='BD';
+
+SELECT person_name, post_name, valid_from, valid_to, source_url
+FROM oih_knowledge.officeholders_as_of(
+  (SELECT node_uid FROM oih_context.aliases WHERE alias='POST-BD-MHA-MINISTER'),
+  '2021-06-01','2026-12-26T00:00:00Z');
+```
+
+The SQL query follows latest-known revision before effective-date/status filtering; unknown effective intervals remain uncertain. This is an initial projection, not an independently editable database master or automatic synchronization service. Still required: actual-source review queues, production reconciliation and separately approved cutover, incremental idempotent refresh, full classification import and text/semantic retrieval. No production migration was applied by this change.

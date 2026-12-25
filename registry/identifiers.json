@@ -9670,6 +9670,14 @@
       ],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001047-FIL-GLB-DB-MIGRATIONS-017-KNOWLEDGE-PROJECTION-SQL",
+      "locator": "file:db/migrations/017-knowledge-projection.sql",
+      "parent_uid": "OIH-0000000009-FLD-GLB-DB-MIGRATIONS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }

@@ -80,12 +80,87 @@ BEGIN
   RAISE EXCEPTION 'legacy reference projection mismatch';
  END IF;
 END $load$;
+
+-- Load the second, independently validated plan into the disposable projection.
+CREATE TEMP TABLE knowledge_plan (payload jsonb NOT NULL);
+INSERT INTO knowledge_plan VALUES (:'knowledge'::jsonb);
+DO $knowledge$
+DECLARE
+ p jsonb := (SELECT payload FROM knowledge_plan);
+ table_name text;
+ mismatch boolean;
+ expected_count integer;
+ actual_count integer;
+ post_uid text;
+BEGIN
+ IF p->>'status' <> 'review_required' OR p->>'writes_performed' <> 'false'
+ OR p->>'context_plan_sha256' IS DISTINCT FROM (SELECT payload->>'plan_sha256' FROM contextual_plan) THEN
+  RAISE EXCEPTION 'knowledge plan is not bound to contextual plan';
+ END IF;
+ FOREACH table_name IN ARRAY ARRAY['sources','objects','reference_codes','assertions','assertion_revisions','revision_evidence'] LOOP
+  IF NOT (p->'records' ? table_name) THEN
+   RAISE EXCEPTION 'missing projection table %',table_name;
+  END IF;
+  EXECUTE format('INSERT INTO oih_knowledge.%I SELECT * FROM jsonb_populate_recordset(NULL::oih_knowledge.%I,$1)',table_name,table_name)
+   USING p->'records'->table_name;
+  expected_count := jsonb_array_length(p->'records'->table_name);
+  EXECUTE format('SELECT count(*) FROM oih_knowledge.%I',table_name) INTO actual_count;
+  IF actual_count <> expected_count OR actual_count <> (p->'counts'->>table_name)::integer THEN
+   RAISE EXCEPTION 'knowledge count mismatch for %',table_name;
+  END IF;
+  EXECUTE format($query$
+    WITH expected AS (
+      SELECT to_jsonb(x) AS row FROM jsonb_populate_recordset(NULL::oih_knowledge.%I,$1) AS x
+    ), actual AS (
+      SELECT to_jsonb(x) AS row FROM oih_knowledge.%I AS x
+    )
+    SELECT EXISTS ((SELECT row FROM expected EXCEPT ALL SELECT row FROM actual)
+                   UNION ALL (SELECT row FROM actual EXCEPT ALL SELECT row FROM expected))
+  $query$,table_name,table_name) INTO mismatch USING p->'records'->table_name;
+  IF mismatch THEN RAISE EXCEPTION 'knowledge typed parity failed for %',table_name; END IF;
+  RAISE NOTICE 'Verified knowledge table %: % rows',table_name,actual_count;
+ END LOOP;
+ IF NOT EXISTS (SELECT 1 FROM oih_knowledge.reference_codes
+    WHERE standard_code='ISIC_REV5' AND code='14' AND label='Manufacture of wearing apparel')
+ OR NOT EXISTS (SELECT 1 FROM oih_knowledge.reference_codes
+    WHERE standard_code='COFOG_1999' AND code='04.5.2') THEN
+  RAISE EXCEPTION 'edition-specific reference lookup failed';
+ END IF;
+ IF (SELECT count(*) FROM oih_knowledge.assertions_as_of('2026-12-26T00:00:00Z', '2026-12-25')
+   WHERE predicate='government_mandate' AND jurisdiction_ref='BD' AND
+   object_uid='OIH-0000000989-TAX-GLB-TAXONOMY-SECTORS-MARITIME' AND temporal_status='uncertain'
+   AND subject_label IS NOT NULL AND jsonb_array_length(evidence)>0) < 3 THEN
+  RAISE EXCEPTION 'maritime mandate retrieval failed';
+ END IF;
+ IF (SELECT count(*) FROM oih_knowledge.assertions_as_of('2026-12-26T00:00:00Z', '2026-12-25')
+   WHERE predicate='government_mandate' AND jurisdiction_ref='BD' AND
+   object_uid='OIH-0000000988-TAX-GLB-TAXONOMY-INDUSTRIES-GARMENT-MANUFACTURING'
+   AND subject_label IS NOT NULL AND jsonb_array_length(evidence)>0) < 2 THEN
+  RAISE EXCEPTION 'garments mandate retrieval failed';
+ END IF;
+ IF EXISTS (SELECT 1 FROM oih_knowledge.assertions_as_of('2020-01-01T00:00:00Z',NULL)) THEN
+  RAISE EXCEPTION 'knowledge-time filtering failed';
+ END IF;
+ SELECT node_uid INTO post_uid FROM oih_context.aliases WHERE alias='POST-BD-MHA-MINISTER';
+ IF post_uid IS NULL OR (SELECT count(*) FROM oih_knowledge.officeholders_as_of(post_uid,'2021-06-01','2026-12-26T00:00:00Z')
+   WHERE person_name='Asaduzzaman Khan' AND source_url LIKE 'https://moha.gov.bd/%'
+   AND temporal_status='supported') <> 1 THEN
+  RAISE EXCEPTION 'historical officeholder retrieval failed';
+ END IF;
+ IF EXISTS (SELECT 1 FROM oih_knowledge.officeholders_as_of(post_uid,'2021-06-01','2020-01-01T00:00:00Z')) THEN
+  RAISE EXCEPTION 'historical officeholder knowledge-time filtering failed';
+ END IF;
+END $knowledge$;
+
 ROLLBACK;
 DO $verify$
 BEGIN
  IF EXISTS (SELECT 1 FROM public.own_companies)
  OR EXISTS (SELECT 1 FROM oih_context.nodes)
- OR EXISTS (SELECT 1 FROM oih_context.role_revisions) THEN
+ OR EXISTS (SELECT 1 FROM oih_context.role_revisions)
+ OR EXISTS (SELECT 1 FROM oih_knowledge.objects)
+ OR EXISTS (SELECT 1 FROM oih_knowledge.sources)
+ OR EXISTS (SELECT 1 FROM oih_knowledge.assertion_revisions) THEN
   RAISE EXCEPTION 'rehearsal rollback failed';
  END IF;
 END $verify$;
