@@ -33,7 +33,7 @@
     "owner": { "type": ["string", "null"] },
     "authority_limit": { "type": ["string", "null"] },
     "timestamp": { "type": "string", "minLength": 1 },
-    "execution_outcome": { "enum": ["executed", "denied", "failed", "verified"] },
+    "execution_outcome": { "enum": ["executed", "denied", "failed", "verified", "simulated"] },
     "target_type": { "type": ["string", "null"] },
     "target_id": { "type": ["string", "null"] },
     "state": { "type": ["string", "null"] },

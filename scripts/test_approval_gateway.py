@@ -123,7 +123,7 @@ class AllowAndDenyTests(unittest.TestCase):
         result = gw.execute(action, owner_approval(action))
         self.assertTrue(result.allowed)
         self.assertEqual(result.decision, "allow")
-        self.assertEqual(result.execution_outcome, "executed")
+        self.assertEqual(result.execution_outcome, "simulated")
         self.assertIsNone(result.denial_reason)
 
     def test_automatic_read_allowed_without_approval(self):
@@ -136,7 +136,7 @@ class AllowAndDenyTests(unittest.TestCase):
         }
         result = gw.execute(action, approval=None)
         self.assertTrue(result.allowed)
-        self.assertEqual(result.execution_outcome, "executed")
+        self.assertEqual(result.execution_outcome, "simulated")
 
     def test_unapproved_sensitive_action_denied(self):
         gw = gateway()
@@ -288,6 +288,21 @@ class PolicyPrecedenceTests(unittest.TestCase):
         result = gw.execute(action, approval)
         self.assertFalse(result.allowed)
         self.assertEqual(result.denial_reason, "SCOPE_MISMATCH")
+
+
+class ContainmentTests(unittest.TestCase):
+    def test_approval_scope_cannot_be_broader_than_request(self):
+        scoped = send_action()
+        action = send_action(scope={})
+        approval = owner_approval(scoped, action_digest=action_digest(action))
+        result = gateway().execute(action, approval)
+        self.assertFalse(result.allowed)
+        self.assertEqual(result.denial_reason, "SCOPE_MISMATCH")
+
+    def test_untrusted_gateway_cannot_accept_external_executor(self):
+        from runtime.guardrails.approval_gateway import GatewayError
+        with self.assertRaises(GatewayError):
+            ApprovalGateway(executor=lambda action: "executed")
 
 
 class AuditLogTests(unittest.TestCase):

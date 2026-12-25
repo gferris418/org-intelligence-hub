@@ -6,8 +6,9 @@ Commands:
   verify   evaluate an action and approval without consuming the approval
   execute  evaluate, consume a matching approval, and dry-run the action
 
-The default executor records a dry-run outcome and never sends, publishes,
-deletes, or pays. Native platform login remains the access boundary.
+Simulation only: caller-supplied approvals are not authenticated. No external
+executor is available. An allow result is not live authorization. The execute
+command reports a simulated outcome and never sends, publishes, deletes, or pays.
 """
 from __future__ import annotations
 
@@ -54,7 +55,7 @@ def main(argv: list[str] | None = None) -> int:
         cmd = sub.add_parser(name)
         cmd.add_argument("--action-file", required=True)
         cmd.add_argument("--approval-file")
-        cmd.add_argument("--now", help="UTC ISO-8601 instant for deterministic checks")
+        cmd.add_argument("--now", help="UTC ISO-8601 instant for deterministic simulation only")
         cmd.add_argument("--consumed-store", help="JSONL consumed-approval store")
         cmd.add_argument("--audit-log", help="JSONL append-only audit log")
 
