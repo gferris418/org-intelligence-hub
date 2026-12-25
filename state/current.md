@@ -12,11 +12,11 @@ This is the canonical current operational snapshot. Historical evidence lives in
 
 ## Repository evidence
 
-Observed main baseline: `de9409c0b3808726fb0b593ce0c0ac7a2f71adbe` (PR #86 merged). All six post-merge CI checks passed. [Workflow evidence](https://app.circleci.com/workflow/005f015d-793f-44a0-992e-d0896fefdea6).
+Observed main baseline: `13ec3cac27988e6be82d420c0868da8811f58307` (PR #87 merged). Core, SQL, semantic and AI evaluation checks passed at initial observation; remaining contexts checked separately. [Workflow evidence](https://app.circleci.com/workflow/be81a154-700c-4329-bab1-40b9672437ce).
 
 - Git contains the role-neutral contextual catalogue, revision-aware role assignments, additive migration 016, deterministic source reconciliation and disposable materialization rehearsal (PRs #72–#75). Legacy identities and existing UIDs are preserved. Actual-source review and owner-approved production cutover remain separate.
 - The metadata application profile, ledger-linked intake checks and typed assertions for sector participation, government mandates and appointments are merged (PRs #76–#78). PHA-98 deterministic timestamp repair (PR #79) is merged.
-- The identifier ledger contains 1,030 entries at the observed baseline. PHA-95 historical officeholder proposal adds 16 identifiers (1,046 total); prior allocations preserved. `registry/identifiers.json` remains authoritative.
+- The identifier ledger contains 1,046 entries at the observed baseline; PHA-99 proposes one additional migration file UID (1,047 total), preserving earlier allocations.
 - PR #80 restricts the approval gateway to simulation, rejects asymmetric scope and external executors, and labels simulated outcomes. Caller-supplied approvals are not authenticated. No live execution authorization follows from an allow result.
 - Deterministic AI replay is implemented in CI; live-model evidence is not implied by an offline pass.
 
@@ -49,9 +49,9 @@ A further read-only query confirmed two own-company rows, 7,727 classification r
 ## Active work and next steps
 
 - Urgent: PHA-86/89 — canonical entity migration, reconciliation, source evidence and owner-approved production cutover.
-- Urgent: PHA-99 — public-source assertion persistence and edition-specific classification references. PR #85 merged the first three port authorities, three mandates and four evidence sources. PR #86 merged three edition references, eight selected code records, exact lookup and typed predicates; full reference hierarchies and Neon projection remain outstanding.
-- Urgent: PHA-95 — full temporal and evidence-grounded competency queries, including canonical post and appointment history; assertion query merged; historical public officeholder query and five sourced appointment terms proposed.
-- Urgent: PHA-96 — public-source Bangladesh maritime and garments intelligence pilot; first port authority batch merged. PR #86 merged two garments agencies and scoped registration/inspection mandates; PHA-95 proposes historical Home Affairs ministerial terms. Port positions and broader agency coverage remain next.
+- Urgent: PHA-99 — public-source assertion persistence and edition-specific classification references. PR #85 merged the first three port authorities, three mandates and four evidence sources. PR #86 merged three edition references, eight selected code records, exact lookup and typed predicates; full reference hierarchies remain outstanding. Migration 017 and deterministic public knowledge export proposed; disposable SQL parity and competency query checks required before cutover.
+- Urgent: PHA-95 — full temporal and evidence-grounded competency queries, including canonical post and appointment history; assertion query merged; historical public officeholder query and five sourced appointment terms merged in PR #87; SQL projection proposed.
+- Urgent: PHA-96 — public-source Bangladesh maritime and garments intelligence pilot; first port authority batch merged. PR #86 merged two garments agencies and scoped registration/inspection mandates; PHA-95 merged selected historical Home Affairs ministerial terms. Port positions and broader agency coverage remain next.
 - Deferred at owner direction: PHA-100/53/102/103 additional security and release-control work. Existing controls remain; focus on canonical data and knowledge collection. PHA-101 documentation reconciliation merged; inventory-drift improvements when relevant.
 - Continue PHA-81, PHA-63/PHA-65 and PHA-57 under existing security and source-of-truth rules.
 
