@@ -328,6 +328,7 @@ class SignedReceiptTests(unittest.TestCase):
             expires_at=(now + timedelta(hours=1)).isoformat(),
             not_before=(now - timedelta(minutes=1)).isoformat())
         self.db = self.root / "receipts.sqlite"
+        self.gateway_type(self.pub.read_bytes(), "fixture", self.db, initialize=True)
 
     def sign(self, approval, audience="fixture"):
         payload = self.root / "payload"
@@ -400,7 +401,9 @@ class SignedReceiptTests(unittest.TestCase):
         self.assertEqual(self.verifier().execute(changed, self.approval, signature).denial_reason,
                          "ACTION_MISMATCH")
         from datetime import timedelta
-        expired = dict(self.approval, expires_at=(datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat(), not_before=None)
+        now = datetime.now(timezone.utc)
+        expired = dict(self.approval, expires_at=(now - timedelta(minutes=1)).isoformat(),
+                       not_before=(now - timedelta(hours=1)).isoformat())
         self.assertEqual(self.verifier().execute(self.action, expired, self.sign(expired)).denial_reason,
                          "EXPIRED")
 
@@ -438,6 +441,16 @@ class SignedReceiptTests(unittest.TestCase):
         with self.assertRaises(GatewayError):
             self.gateway_type(self.pub.read_bytes(), "fixture", self.db)
         self.assertFalse(self.db.exists())
+
+    def test_initialization_cannot_overwrite_existing_store(self):
+        from runtime.guardrails.approval_gateway import GatewayError
+        gw = self.verifier()
+        signature = self.sign(self.approval)
+        self.assertTrue(gw.execute(self.action, self.approval, signature).allowed)
+        with self.assertRaises(GatewayError):
+            self.gateway_type(self.pub.read_bytes(), "fixture", self.db, initialize=True)
+        self.assertEqual(self.verifier().execute(self.action, self.approval, signature).denial_reason,
+                         "REPLAY")
 
     def test_store_is_bound_to_deployment_audience(self):
         from runtime.guardrails.approval_gateway import GatewayError
