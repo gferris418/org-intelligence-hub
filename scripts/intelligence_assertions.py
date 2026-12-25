@@ -390,9 +390,134 @@ def materialization_sql(root):
     return "SELECT oih_knowledge.materialize_snapshot(" + literal(context) + "," + literal(knowledge) + ");"
 
 
+
+# Complete published hierarchy targets; a changed publisher edition requires
+# explicit review, not a relaxed count check.
+CLASSIFICATION_LEVELS = {
+    'ISIC_REV5': ('section', 'division', 'group', 'class'),
+    'ISCO_08': ('major_group', 'sub_major_group', 'minor_group', 'unit_group'),
+    'COFOG_1999': ('division', 'group', 'class'),
+}
+CLASSIFICATION_COUNTS = {
+    'ISIC_REV5': (22, 87, 258, 463),
+    'ISCO_08': (10, 43, 131, 436),
+    'COFOG_1999': (10, 69, 109),
+}
+CLASSIFICATION_PATTERNS = {
+    'ISIC_REV5': (r'[A-V]', r'[0-9]{2}', r'[0-9]{3}', r'[0-9]{4}'),
+    'ISCO_08': (r'[0-9]', r'[0-9]{2}', r'[0-9]{3}', r'[0-9]{4}'),
+    'COFOG_1999': (r'(0[1-9]|10)', r'(0[1-9]|10)\.[0-9]', r'(0[1-9]|10)\.[0-9]\.[0-9]'),
+}
+
+
+def parse_classification_csv(text, edition):
+    """Normalized UTF-8 CSV, not an unverified adapter for publisher formats."""
+    import csv
+    import io
+    import re
+    if edition not in CLASSIFICATION_LEVELS:
+        raise ValueError('unsupported classification edition')
+    levels = CLASSIFICATION_LEVELS[edition]
+    reader = csv.DictReader(io.StringIO(text, newline=''), strict=True)
+    if reader.fieldnames != ['code', 'label', 'level', 'parent_code']:
+        raise ValueError('required CSV header: code,label,level,parent_code')
+    rows = {}
+    for raw in reader:
+        if None in raw or any(v is None for v in raw.values()):
+            raise ValueError('malformed classification CSV row')
+        code, label, level, parent = (raw[k].strip() for k in reader.fieldnames)
+        if code in rows or level not in levels or not label:
+            raise ValueError(f'duplicate, missing label, or invalid level: {code}')
+        rank = levels.index(level)
+        if not re.fullmatch(CLASSIFICATION_PATTERNS[edition][rank], code):
+            raise ValueError(f'invalid code for level: {code}')
+        if bool(parent) != bool(rank):
+            raise ValueError(f'invalid parent presence: {code}')
+        rows[code] = dict(code=code, label=label, level=level, parent_code=parent or None)
+    if not rows:
+        raise ValueError('empty classification CSV')
+    for row in rows.values():
+        parent = row['parent_code']
+        if parent is None:
+            continue
+        rank = levels.index(row['level'])
+        if parent not in rows or rows[parent]['level'] != levels[rank - 1]:
+            raise ValueError(f'missing or wrong-level parent: {row["code"]}')
+        # ISIC division-to-section needs an explicit publisher relationship.
+        if edition == 'ISIC_REV5' and rank == 1:
+            continue
+        prefix = row['code'].rsplit('.', 1)[0] if edition == 'COFOG_1999' else row['code'][:-1]
+        if parent != prefix:
+            raise ValueError(f'parent code mismatch: {row["code"]}')
+    return sorted(rows.values(), key=lambda row: (levels.index(row['level']), row['code']))
+
+
+def reconcile_classification_rows(existing, proposed, edition, standard_uid, source_url, verified_on):
+    """Keep existing rows verbatim; differences are reviewed, never overwritten."""
+    old = {r['code']: r for r in existing if r['standard_code'] == edition}
+    result = list(existing)
+    conflicts = []
+    incoming = {r['code'] for r in proposed}
+    for row in proposed:
+        code = row['code']
+        if code in old:
+            prior = old[code]
+            if (prior['label'], prior['level']) != (row['label'], row['level']):
+                conflicts.append(dict(code=code, existing_label=prior['label'],
+                    source_label=row['label'], existing_level=prior['level'], source_level=row['level']))
+            continue
+        result.append(dict(id=edition + ':' + code, standard_code=edition, standard_uid=standard_uid,
+            code=code, label=row['label'], level=row['level'], source_url=source_url, verified_on=verified_on))
+    return dict(codes=result, conflicts=conflicts, missing_existing_codes=sorted(set(old)-incoming))
+
+
+def stage_classification(root, edition, normalized_bytes, publisher_bytes, source_url, verified_on):
+    """Produce a review candidate and parent edges; never modify Git or Neon.
+
+    Raw publisher bytes and normalized bytes are independently fingerprinted.
+    A human must verify normalization against the source before accepting.
+    """
+    import hashlib
+    from collections import Counter
+    from urllib.parse import urlsplit
+    if not publisher_bytes or urlsplit(source_url).scheme != 'https' or not urlsplit(source_url).hostname:
+        raise ValueError('raw publisher file and HTTPS source URL required')
+    date.fromisoformat(verified_on)
+    rows = parse_classification_csv(normalized_bytes.decode('utf-8-sig'), edition)
+    levels = CLASSIFICATION_LEVELS[edition]
+    coverage = dict(Counter(r['level'] for r in rows))
+    expected = dict(zip(levels, CLASSIFICATION_COUNTS[edition]))
+    if coverage != expected:
+        raise ValueError(f'classification coverage mismatch: expected {expected}, got {coverage}')
+    # Every non-terminal parent must have at least one immediate child.
+    parent_keys = {r['parent_code'] for r in rows if r['parent_code'] is not None}
+    if any(r['level'] != levels[-1] and r['code'] not in parent_keys for r in rows):
+        raise ValueError('classification coverage includes a parent without children')
+    references = load_reference_codes(root)
+    data = json.loads((root / REFERENCE_PATH).read_text(encoding='utf-8'))
+    standard_uids = {r['standard_uid'] for (scheme, _), r in references.items() if scheme == edition}
+    if len(standard_uids) != 1:
+        raise ValueError('edition not uniquely registered')
+    reconciled = reconcile_classification_rows(data['codes'], rows, edition, standard_uids.pop(),
+                                              source_url, verified_on)
+    additions = len(reconciled['codes']) - len(data['codes'])
+    return dict(status='review_required', writes_performed=False, edition=edition,
+        source_url=source_url, verified_on=verified_on,
+        publisher_sha256=hashlib.sha256(publisher_bytes).hexdigest(),
+        normalized_sha256=hashlib.sha256(normalized_bytes).hexdigest(),
+        coverage=coverage, expected_coverage=expected, additions=additions,
+        conflicts=reconciled['conflicts'], missing_existing_codes=reconciled['missing_existing_codes'],
+        hierarchy=[dict(code=r['code'], parent_code=r['parent_code'], level=r['level']) for r in rows],
+        candidate_catalogue=dict(data, codes=reconciled['codes']))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path)
+    parser.add_argument('--stage-classification', nargs=2, metavar=('EDITION', 'NORMALIZED_CSV'))
+    parser.add_argument('--publisher-file', type=Path)
+    parser.add_argument('--source-url')
+    parser.add_argument('--verified-on')
     parser.add_argument('--knowledge-projection', action='store_true', help='export reviewed candidate SQL rows, no writes')
     parser.add_argument('--materialization-sql', action='store_true', help='emit reviewed import SQL without connecting to Neon')
     parser.add_argument('--summary', action='store_true', help='omit projected row data')
@@ -408,6 +533,19 @@ def main():
     jsonschema.Draft202012Validator.check_schema(SCHEMA)
     for _, _, schema in RULES.values():
         jsonschema.Draft202012Validator.check_schema(schema)
+    if args.stage_classification:
+        if not args.publisher_file or not args.source_url or not args.verified_on:
+            parser.error('--stage-classification requires --publisher-file, --source-url and --verified-on')
+        edition, normalized = args.stage_classification
+        try:
+            staged = stage_classification(ROOT, edition, Path(normalized).read_bytes(),
+                args.publisher_file.read_bytes(), args.source_url, args.verified_on)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        if args.summary:
+            staged = {k:v for k,v in staged.items() if k not in ('candidate_catalogue', 'hierarchy')}
+        print(json.dumps(staged, ensure_ascii=False, sort_keys=True, indent=2))
+        return 0
     if args.materialization_sql:
         print(materialization_sql(ROOT))
         return 0
