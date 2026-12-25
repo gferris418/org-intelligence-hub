@@ -283,9 +283,93 @@ def assertions_as_of(data, known_at, *, valid_on=None, subject_uid=None,
     return results
 
 
+
+PROJECTION_ORDER = ['sources', 'objects', 'reference_codes', 'assertions', 'assertion_revisions', 'revision_evidence']
+
+
+def knowledge_projection(root):
+    """Export a deterministic reviewed Git snapshot; never connect to a database."""
+    import hashlib
+    if __package__:
+        from . import party_context as pc
+    else:
+        import party_context as pc
+    def read(path):
+        return json.loads((root / path).read_text(encoding='utf-8'))
+    ledger = read('registry/identifiers.json')
+    data = read(REGISTRY_PATH)
+    parties = read(pc.REGISTRY_PATH)
+    kinds = load_kinds(root)
+    errors = validate_assertion_registry(data, ledger, kinds)
+    errors += pc.validate_officeholder_evidence(parties, ledger, data)
+    if errors:
+        raise ValueError('; '.join(errors))
+    plan = pc.migration_plan(parties, ledger, pc.load_legacy_sources(root))
+    active = {r['locator']: r['uid'] for r in ledger['entries'] if r['status'] == 'active'}
+    records = {k: [] for k in PROJECTION_ORDER}
+    def uid(collection, row):
+        return active[f'record:{REGISTRY_PATH}#{collection}/{row["id"]}']
+    for row in data['sources']:
+        records['sources'].append(dict(source_uid=uid('sources', row), **row))
+    source_uids = {r['source_uid'] for r in records['sources']}
+    labels = {}
+    for collection in ('organizations', 'people', 'units', 'positions'):
+        for row in parties[collection]:
+            # Only new-model public-source labels; legacy names/notes excluded.
+            if row.get('evidence_ref') in source_uids:
+                key = active[f'record:{pc.REGISTRY_PATH}#{collection}/{row["id"]}']
+                labels[key] = (row['name'], row['evidence_ref'])
+    for n in plan['records']['nodes']:
+        label, source = labels.get(n['uid'], (n.get('name'), None))
+        records['objects'].append(dict(uid=n['uid'], node_uid=n['uid'], kind=n['kind'],
+                                      label=label, label_source_uid=source,
+                                      source_locator=n['source_ref']))
+    taxonomy = yaml.safe_load((root / 'registry/taxonomy.yaml').read_text(encoding='utf-8'))
+    for collection in ('sectors', 'domains', 'industries'):
+        for row in taxonomy[collection]:
+            loc = f'record:registry/taxonomy.yaml#{collection}/{row["slug"]}'
+            key = active.get(loc)
+            if kinds.get(key) in {'sector', 'domain', 'industry'}:
+                records['objects'].append(dict(uid=key, node_uid=None, kind=kinds[key],
+                    label=row['label'], label_source_uid=None, source_locator=loc))
+    for row in load_reference_codes(root).values():
+        key = row['uid']
+        records['objects'].append(dict(uid=key, node_uid=None, kind=kinds[key],
+            label=row['label'], label_source_uid=None,
+            source_locator=f'record:{REFERENCE_PATH}#codes/{row["id"]}'))
+        records['reference_codes'].append(dict(code_uid=key, **{k:v for k,v in row.items() if k != 'uid'}))
+    object_uids = {r['uid'] for r in records['objects']}
+    if len(object_uids) != len(records['objects']):
+        raise ValueError('duplicate projected object UID')
+    assertion_ids = {r['id']: uid('assertions', r) for r in data['assertions']}
+    for row in data['assertions']:
+        if not {row['subject_uid'], row['object_uid']} <= object_uids:
+            raise ValueError('assertion references unprojected object')
+        records['assertions'].append(dict(assertion_uid=assertion_ids[row['id']], **row))
+    for row in data['revisions']:
+        rev = uid('revisions', row)
+        records['assertion_revisions'].append(dict(revision_uid=rev,
+            assertion_uid=assertion_ids[row['assertion_id']],
+            **{k:v for k,v in row.items() if k not in ('assertion_id','evidence')}))
+        for ordinal, evidence in enumerate(row['evidence'], 1):
+            records['revision_evidence'].append(dict(revision_uid=rev, ordinal=ordinal,
+                source_uid=evidence['source_ref'], captured_at=evidence['captured_at'],
+                provenance_tier=evidence['provenance_tier']))
+    for table in PROJECTION_ORDER:
+        records[table].sort(key=lambda r: json.dumps(r, sort_keys=True, ensure_ascii=False))
+    digest = hashlib.sha256(json.dumps(records, sort_keys=True, ensure_ascii=False,
+                                       separators=(',', ':')).encode('utf-8')).hexdigest()
+    return dict(status='review_required', writes_performed=False,
+                context_plan_sha256=plan['plan_sha256'], plan_sha256=digest,
+                insert_order=PROJECTION_ORDER[:],
+                counts={k: len(v) for k,v in records.items()}, records=records)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path)
+    parser.add_argument('--knowledge-projection', action='store_true', help='export reviewed candidate SQL rows, no writes')
+    parser.add_argument('--summary', action='store_true', help='omit projected row data')
     parser.add_argument('--base-ref', help='verify append-only registry against this Git revision')
     parser.add_argument('--classification', nargs=2, metavar=('EDITION', 'CODE'), help='exact reviewed classification lookup')
     parser.add_argument('--known-at', help='read-only as-of query (ISO-8601 timestamp)')
@@ -298,6 +382,12 @@ def main():
     jsonschema.Draft202012Validator.check_schema(SCHEMA)
     for _, _, schema in RULES.values():
         jsonschema.Draft202012Validator.check_schema(schema)
+    if args.knowledge_projection:
+        plan = knowledge_projection(ROOT)
+        if args.summary:
+            plan = {k:v for k,v in plan.items() if k != 'records'}
+        print(json.dumps(plan, ensure_ascii=False, sort_keys=True, indent=2))
+        return 0
     if args.classification:
         try:
             print(json.dumps(classification_reference(load_reference_codes(ROOT), *args.classification), ensure_ascii=False, indent=2))
