@@ -30,7 +30,7 @@ SCHEMA = {'$schema': 'https://json-schema.org/draft/2020-12/schema', **obj(
     ['subject_uid', 'predicate', 'object_uid', 'qualifiers', 'jurisdiction_ref',
      'valid_from', 'valid_to', 'end_state', 'recorded_at', 'status', 'evidence'], dict(
         subject_uid=TEXT, object_uid=TEXT, jurisdiction_ref=TEXT,
-        predicate={'enum': ['sector_participation', 'government_mandate', 'appointment', 'professional_function']},
+        predicate={'enum': ['sector_participation', 'government_mandate', 'appointment', 'professional_function', 'economic_activity', 'occupation_classification', 'government_function_classification']},
         qualifiers={'type': 'object'}, valid_from=NULL_DAY, valid_to=NULL_DAY,
         end_state={'enum': ['unknown', 'ongoing', 'ended']}, ongoing_checked_on=DAY,
         recorded_at=STAMP, status={'enum': ['candidate', 'confirmed', 'conflicting', 'retracted']},
@@ -44,6 +44,10 @@ RULES = {
     'appointment': ({'person'}, {'position'}, obj(['appointment_kind'],
         {'appointment_kind': {'enum': ['substantive', 'acting', 'interim', 'unknown']}})),
     'professional_function': ({'person'}, {'function'}, obj([], {})),
+    'economic_activity': ({'organization', 'unit'}, {'economic_activity_code'},
+        obj(['activity_role'], {'activity_role': {'enum': ['primary', 'secondary', 'unspecified']}})),
+    'occupation_classification': ({'person', 'position'}, {'occupation_code'}, obj([], {})),
+    'government_function_classification': ({'organization', 'unit'}, {'government_function_code'}, obj([], {})),
 }
 
 
@@ -82,6 +86,65 @@ def validate_assertion(row, kinds):
     return sorted(set(errors))
 
 
+REFERENCE_PATH = 'catalog/classifications/reference-codes.json'
+STANDARDS_PATH = 'catalog/classifications/standards-registry.yaml'
+CODE_KINDS = {'ISIC_REV5': 'economic_activity_code',
+              'ISCO_08': 'occupation_code', 'COFOG_1999': 'government_function_code'}
+
+
+def load_reference_codes(root):
+    """Resolve only reviewed, exact edition-specific codes, never inferred crosswalks."""
+    data = json.loads((root / REFERENCE_PATH).read_text(encoding='utf-8'))
+    schema = obj(['schema_version', 'coverage', 'codes'], dict(
+        schema_version={'const': 1}, coverage={'const': 'selected_codes_only'},
+        codes={'type': 'array', 'minItems': 1, 'items': obj(
+            ['id','standard_code','standard_uid','code','label','level','source_url','verified_on'],
+            dict(id=TEXT, standard_code={'enum': sorted(CODE_KINDS)}, standard_uid=TEXT,
+                 code=TEXT, label=TEXT, level={'enum': ['section','division','group','class',
+                     'major_group','sub_major_group','minor_group','unit_group']},
+                 source_url={'type':'string','pattern':r'^https://\S+$'}, verified_on=DAY))}))
+    errors = sorted(e.message for e in jsonschema.Draft202012Validator(
+        schema, format_checker=intake_format_checker()).iter_errors(data))
+    if errors:
+        raise ValueError('; '.join(errors))
+    ledger = json.loads((root / 'registry/identifiers.json').read_text(encoding='utf-8'))
+    active = {r['locator']: r for r in ledger['entries'] if r['status'] == 'active'}
+    standards = yaml.safe_load((root / STANDARDS_PATH).read_text(encoding='utf-8'))['standards']
+    standard_ids = {s['id'] for s in standards}
+    result = {}
+    patterns = {
+        'ISIC_REV5': {'section': r'[A-Z]', 'division':r'[0-9]{2}', 'group':r'[0-9]{3}', 'class':r'[0-9]{4}'},
+        'ISCO_08': {'major_group':r'[0-9]', 'sub_major_group':r'[0-9]{2}',
+                    'minor_group':r'[0-9]{3}', 'unit_group':r'[0-9]{4}'},
+        'COFOG_1999': {'division':r'[0-9]{2}', 'group':r'[0-9]{2}\.[0-9]',
+                       'class':r'[0-9]{2}\.[0-9]\.[0-9]'}}
+    import re
+    for row in data['codes']:
+        edition, code = row['standard_code'], row['code']
+        key = (edition, code)
+        if row['id'] != edition + ':' + code or key in result:
+            raise ValueError(f"duplicate or noncanonical classification key: {row['id']}")
+        pattern = patterns[edition].get(row['level'])
+        if pattern is None or not re.fullmatch(pattern, code):
+            raise ValueError(f"invalid classification level/code: {row['id']}")
+        standard = active.get(f"record:{STANDARDS_PATH}#standards/{edition}")
+        entry = active.get(f"record:{REFERENCE_PATH}#codes/{row['id']}")
+        if edition not in standard_ids or not standard or standard['uid'] != row['standard_uid']:
+            raise ValueError(f"unregistered classification edition: {edition}")
+        if not entry or ('classification:reference:' + row['id']) not in entry['aliases']:
+            raise ValueError(f"unregistered classification code: {row['id']}")
+        result[key] = dict(row, uid=entry['uid'])
+    return result
+
+
+def classification_reference(references, standard_code, code):
+    """Fail on missing edition/code pairs, including unloaded valid codes."""
+    try:
+        return references[(standard_code, code)]
+    except (KeyError, TypeError) as exc:
+        raise ValueError(f"classification code not in reviewed subset: {standard_code}:{code}") from exc
+
+
 def load_kinds(root):
     if __package__:
         from .party_context import registry_index, validate_registry
@@ -101,6 +164,8 @@ def load_kinds(root):
                for term in taxonomy[collection] if term['status'] in ('active', 'provisional') and term['slug'] != 'unclassified'}
     kinds.update({r['uid']: allowed[r['locator']] for r in ledger['entries']
                   if r['status'] == 'active' and r['locator'] in allowed})
+    for row in load_reference_codes(root).values():
+        kinds[row['uid']] = CODE_KINDS[row['standard_code']]
     return kinds
 
 
@@ -222,6 +287,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path)
     parser.add_argument('--base-ref', help='verify append-only registry against this Git revision')
+    parser.add_argument('--classification', nargs=2, metavar=('EDITION', 'CODE'), help='exact reviewed classification lookup')
     parser.add_argument('--known-at', help='read-only as-of query (ISO-8601 timestamp)')
     parser.add_argument('--valid-on', help='optional effective date, ISO-8601')
     parser.add_argument('--subject-uid')
@@ -232,6 +298,13 @@ def main():
     jsonschema.Draft202012Validator.check_schema(SCHEMA)
     for _, _, schema in RULES.values():
         jsonschema.Draft202012Validator.check_schema(schema)
+    if args.classification:
+        try:
+            print(json.dumps(classification_reference(load_reference_codes(ROOT), *args.classification), ensure_ascii=False, indent=2))
+        except ValueError as exc:
+            print(str(exc))
+            return 1
+        return 0
     if args.input:
         errors = validate_assertion(json.loads(args.input.read_text(encoding='utf-8')), load_kinds(ROOT))
         if errors:

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "coverage": "selected_codes_only",
+  "codes": [
+    {
+      "id": "ISIC_REV5:14",
+      "standard_code": "ISIC_REV5",
+      "code": "14",
+      "label": "Manufacture of wearing apparel",
+      "level": "division",
+      "source_url": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2095/14",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:50",
+      "standard_code": "ISIC_REV5",
+      "code": "50",
+      "label": "Water transport",
+      "level": "division",
+      "source_url": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2095/50",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISIC_REV5:5222",
+      "standard_code": "ISIC_REV5",
+      "code": "5222",
+      "label": "Service activities incidental to water transportation",
+      "level": "class",
+      "source_url": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/2095/5222",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5"
+    },
+    {
+      "id": "ISCO_08:3151",
+      "standard_code": "ISCO_08",
+      "code": "3151",
+      "label": "Ships' Engineers",
+      "level": "unit_group",
+      "source_url": "https://webapps.ilo.org/ilostat-files/ISCO/newdocs-08-2021/ISCO-08/ISCO-08%20EN%20Vol%201.pdf#page=86",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001017-STD-GLB-STANDARD-ISCO-08"
+    },
+    {
+      "id": "ISCO_08:3152",
+      "standard_code": "ISCO_08",
+      "code": "3152",
+      "label": "Ships' Deck Officers and Pilots",
+      "level": "unit_group",
+      "source_url": "https://webapps.ilo.org/ilostat-files/ISCO/newdocs-08-2021/ISCO-08/ISCO-08%20EN%20Vol%201.pdf#page=86",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001017-STD-GLB-STANDARD-ISCO-08"
+    },
+    {
+      "id": "COFOG_1999:04",
+      "standard_code": "COFOG_1999",
+      "code": "04",
+      "label": "Economic affairs",
+      "level": "division",
+      "source_url": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/4/04",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001016-STD-GLB-STANDARD-COFOG-1999"
+    },
+    {
+      "id": "COFOG_1999:04.5",
+      "standard_code": "COFOG_1999",
+      "code": "04.5",
+      "label": "Transport",
+      "level": "group",
+      "source_url": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/4/04_5",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001016-STD-GLB-STANDARD-COFOG-1999"
+    },
+    {
+      "id": "COFOG_1999:04.5.2",
+      "standard_code": "COFOG_1999",
+      "code": "04.5.2",
+      "label": "Water transport",
+      "level": "class",
+      "source_url": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/EN/4/04_5_2",
+      "verified_on": "2026-12-25",
+      "standard_uid": "OIH-0000001016-STD-GLB-STANDARD-COFOG-1999"
+    }
+  ]
+}

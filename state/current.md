@@ -12,11 +12,11 @@ This is the canonical current operational snapshot. Historical evidence lives in
 
 ## Repository evidence
 
-Observed main baseline: `a6deaa61b5f68d1ac8d7753f7b998152819e1f9a` (PR #84 merged). All six CircleCI contexts reported success: validate, validate-sql, semantic-pilot, ai-evals, dependency-audit and secret-scan.
+Observed main baseline: `0e31ee07df52a74f58201c473e2782fdbf07dd14` (PR #85 merged). All six post-merge CI contexts passed. [Workflow evidence](https://app.circleci.com/workflow/596bb241-d62a-4ca6-a5c4-8754d8413106).
 
 - Git contains the role-neutral contextual catalogue, revision-aware role assignments, additive migration 016, deterministic source reconciliation and disposable materialization rehearsal (PRs #72–#75). Legacy identities and existing UIDs are preserved. Actual-source review and owner-approved production cutover remain separate.
 - The metadata application profile, ledger-linked intake checks and typed assertions for sector participation, government mandates and appointments are merged (PRs #76–#78). PHA-98 deterministic timestamp repair (PR #79) is merged.
-- The identifier ledger contains 989 entries at the observed baseline; the PHA-99 proposal adds 17 entries (three neutral organizations, one function, four source records, three assertions, three revisions and three file/schema allocations), preserving every prior allocation. `registry/identifiers.json` remains authoritative.
+- The identifier ledger contains 1,006 entries at the observed baseline. The next PHA-99/96 proposal adds 24 identifiers (1,030 total), preserving every prior allocation. `registry/identifiers.json` remains authoritative.
 - PR #80 restricts the approval gateway to simulation, rejects asymmetric scope and external executors, and labels simulated outcomes. Caller-supplied approvals are not authenticated. No live execution authorization follows from an allow result.
 - Deterministic AI replay is implemented in CI; live-model evidence is not implied by an offline pass.
 
@@ -49,9 +49,9 @@ A further read-only query confirmed two own-company rows, 7,727 classification r
 ## Active work and next steps
 
 - Urgent: PHA-86/89 — canonical entity migration, reconciliation, source evidence and owner-approved production cutover.
-- Urgent: PHA-99 — public-source assertion persistence and edition-specific classification references. First data collection proposal adds three Bangladesh port authorities and their scoped legal mandates, four registered sources, versioned schema and a read-only query; Neon projection and classification code validation remain outstanding.
+- Urgent: PHA-99 — public-source assertion persistence and edition-specific classification references. PR #85 merged the first three port authorities, three mandates and four evidence sources. The next proposal adds three edition references, eight selected code records, exact classification lookup and typed predicates; full reference hierarchies and Neon projection remain outstanding.
 - Urgent: PHA-95 — full temporal and evidence-grounded competency queries, including canonical post and appointment history; first assertion query proposed.
-- Urgent: PHA-96 — public-source Bangladesh maritime and garments intelligence pilot; first port authority batch proposed. Next extend to agency mandates, port positions and historical officeholders.
+- Urgent: PHA-96 — public-source Bangladesh maritime and garments intelligence pilot; first port authority batch merged. Next proposal adds two garments agencies and scoped registration/inspection mandates; port positions, broader agency coverage and historical officeholders remain next.
 - Deferred at owner direction: PHA-100/53/102/103 additional security and release-control work. Existing controls remain; focus on canonical data and knowledge collection. PHA-101 documentation reconciliation merged; inventory-drift improvements when relevant.
 - Continue PHA-81, PHA-63/PHA-65 and PHA-57 under existing security and source-of-truth rules.
 
