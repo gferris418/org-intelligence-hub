@@ -9272,6 +9272,244 @@
       ],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "locator": "file:catalog/classifications/reference-codes.json",
+      "parent_uid": "OIH-0000000007-FLD-GLB-CATALOG-CLASSIFICATIONS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001008-CLS-GLB-CLASSIFICATION-REFERENCE-COFOG-1999-04",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/COFOG_1999:04",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:COFOG_1999:04"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001009-CLS-GLB-CLASSIFICATION-REFERENCE-COFOG-1999-04-5",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/COFOG_1999:04.5",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:COFOG_1999:04.5"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001010-CLS-GLB-CLASSIFICATION-REFERENCE-COFOG-1999-04-5-2",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/COFOG_1999:04.5.2",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:COFOG_1999:04.5.2"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001011-CLS-GLB-CLASSIFICATION-REFERENCE-ISCO-08-3151",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISCO_08:3151",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISCO_08:3151"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001012-CLS-GLB-CLASSIFICATION-REFERENCE-ISCO-08-3152",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISCO_08:3152",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISCO_08:3152"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001013-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-14",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:14",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:14"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001014-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-50",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:50",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:50"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001015-CLS-GLB-CLASSIFICATION-REFERENCE-ISIC-REV5-5222",
+      "locator": "record:catalog/classifications/reference-codes.json#codes/ISIC_REV5:5222",
+      "parent_uid": "OIH-0000001007-FIL-GLB-CATALOG-CLASSIFICATIONS-REFERENCE-CODES-JSON",
+      "aliases": [
+        "classification:reference:ISIC_REV5:5222"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001016-STD-GLB-STANDARD-COFOG-1999",
+      "locator": "record:catalog/classifications/standards-registry.yaml#standards/COFOG_1999",
+      "parent_uid": "OIH-0000000073-FIL-GLB-CATALOG-CLASSIFICATIONS-STANDARDS-REGISTRY-YAML",
+      "aliases": [
+        "standard:COFOG_1999"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001017-STD-GLB-STANDARD-ISCO-08",
+      "locator": "record:catalog/classifications/standards-registry.yaml#standards/ISCO_08",
+      "parent_uid": "OIH-0000000073-FIL-GLB-CATALOG-CLASSIFICATIONS-STANDARDS-REGISTRY-YAML",
+      "aliases": [
+        "standard:ISCO_08"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001018-STD-GLB-STANDARD-ISIC-REV5",
+      "locator": "record:catalog/classifications/standards-registry.yaml#standards/ISIC_REV5",
+      "parent_uid": "OIH-0000000073-FIL-GLB-CATALOG-CLASSIFICATIONS-STANDARDS-REGISTRY-YAML",
+      "aliases": [
+        "standard:ISIC_REV5"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001019-FUNC-GLB-FUNC-LABOUR-INSPECTION",
+      "locator": "record:catalog/contextual-parties.json#functions/FUNC-LABOUR-INSPECTION",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "FUNC-LABOUR-INSPECTION"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001020-FUNC-GLB-FUNC-TEXTILE-REGISTRATION",
+      "locator": "record:catalog/contextual-parties.json#functions/FUNC-TEXTILE-REGISTRATION",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "FUNC-TEXTILE-REGISTRATION"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001021-ORG-GLB-ORG-BD-DEPARTMENT-OF-TEXTILES",
+      "locator": "record:catalog/contextual-parties.json#organizations/ORG-BD-DEPARTMENT-OF-TEXTILES",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ORG-BD-DEPARTMENT-OF-TEXTILES"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001022-ORG-GLB-ORG-BD-DIFE",
+      "locator": "record:catalog/contextual-parties.json#organizations/ORG-BD-DIFE",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ORG-BD-DIFE"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001023-INT-GLB-AST-BD-DIFE-GARMENTS-MANDATE",
+      "locator": "record:catalog/intelligence-assertions.json#assertions/AST-BD-DIFE-GARMENTS-MANDATE",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "AST-BD-DIFE-GARMENTS-MANDATE"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001024-INT-GLB-AST-BD-DOT-GARMENTS-MANDATE",
+      "locator": "record:catalog/intelligence-assertions.json#assertions/AST-BD-DOT-GARMENTS-MANDATE",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "AST-BD-DOT-GARMENTS-MANDATE"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001025-REV-GLB-ARV-BD-DIFE-GARMENTS-MANDATE-1",
+      "locator": "record:catalog/intelligence-assertions.json#revisions/ARV-BD-DIFE-GARMENTS-MANDATE-1",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "ARV-BD-DIFE-GARMENTS-MANDATE-1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001026-REV-GLB-ARV-BD-DOT-GARMENTS-MANDATE-1",
+      "locator": "record:catalog/intelligence-assertions.json#revisions/ARV-BD-DOT-GARMENTS-MANDATE-1",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "ARV-BD-DOT-GARMENTS-MANDATE-1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001027-EVD-GLB-SRC-BD-DIFE-LIMA",
+      "locator": "record:catalog/intelligence-assertions.json#sources/SRC-BD-DIFE-LIMA",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "SRC-BD-DIFE-LIMA"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001028-EVD-GLB-SRC-BD-LABOUR-ACT-2006-INSPECTION",
+      "locator": "record:catalog/intelligence-assertions.json#sources/SRC-BD-LABOUR-ACT-2006-INSPECTION",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "SRC-BD-LABOUR-ACT-2006-INSPECTION"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001029-EVD-GLB-SRC-BD-TEXTILES-ACT-2018",
+      "locator": "record:catalog/intelligence-assertions.json#sources/SRC-BD-TEXTILES-ACT-2018",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "SRC-BD-TEXTILES-ACT-2018"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001030-EVD-GLB-SRC-ILO-BD-RMG-INSPECTION-CHECKLIST",
+      "locator": "record:catalog/intelligence-assertions.json#sources/SRC-ILO-BD-RMG-INSPECTION-CHECKLIST",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "SRC-ILO-BD-RMG-INSPECTION-CHECKLIST"
+      ],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }
