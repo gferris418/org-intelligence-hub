@@ -191,3 +191,32 @@ class ClassificationReferenceTests(unittest.TestCase):
         self.assertGreaterEqual(len(rows), 2)
         self.assertTrue(all(load_kinds(ROOT)[r["assertion"]["subject_uid"]] == "organization" for r in rows))
         self.assertTrue({"inspection", "administration"} <= {r["assertion"]["qualifiers"]["mandate_kind"] for r in rows})
+
+
+class KnowledgeProjectionTests(unittest.TestCase):
+    def test_export_is_deterministic_and_source_linked(self):
+        from scripts.intelligence_assertions import ROOT, knowledge_projection
+        p = knowledge_projection(ROOT)
+        self.assertEqual(p, knowledge_projection(ROOT))
+        self.assertFalse(p["writes_performed"])
+        self.assertEqual("review_required", p["status"])
+        rows = p["records"]
+        for table in p["insert_order"]:
+            self.assertEqual(len(rows[table]), p["counts"][table])
+        self.assertGreaterEqual(len(rows["sources"]), 9)
+        self.assertGreaterEqual(len(rows["reference_codes"]), 8)
+        self.assertGreaterEqual(len(rows["assertions"]), 5)
+        objects = {r["uid"]: r for r in rows["objects"]}
+        sources = {r["source_uid"] for r in rows["sources"]}
+        for r in rows["assertions"]:
+            self.assertIn(r["subject_uid"], objects)
+            self.assertIn(r["object_uid"], objects)
+        for r in rows["revision_evidence"]:
+            self.assertIn(r["source_uid"], sources)
+        people = [r for r in rows["objects"] if r["kind"] == "person" and r["label"]]
+        self.assertIn("Asaduzzaman Khan", [r["label"] for r in people])
+        self.assertTrue(all(r["label_source_uid"] in sources for r in people))
+        self.assertTrue(all(r["node_uid"] == r["uid"] for r in people))
+        self.assertTrue(all(r["label"] is None for r in rows["objects"]
+                           if r["source_locator"].startswith("record:registry/people.yaml#")))
+        self.assertEqual(len(objects), len(rows["objects"]))
