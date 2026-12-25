@@ -1,119 +1,59 @@
 # Current State
 
 Last updated: 2026-12-25 (Asia/Dhaka)
-Updated by: ChatGPT (PHA-87 contextual registry proposal)
+Updated by: ChatGPT (PHA-101)
 Paper definition version: v0.3
 
-This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
-
-PHA-56 / AUD006: repository evidence and live platform state are recorded separately below. Do not treat a Git schema version as proof of live Neon state, and do not treat a live observation as a Git merge.
+This is the canonical current operational snapshot. Historical evidence lives in `state/handoff-log.md` and Git history; live task status lives in Linear. The repository revision below is an observed baseline, not a claim about the current HEAD of this file.
 
 ## Summary
 
-`org-intelligence-hub` (private) is the model-agnostic policy and context hub for the AI Intelligence & Opportunity System (Paper Definition v0.3): multi-company, multi-country, multi-sector, domain-neutral. Two own-company identities are recorded in the canonical registry and seeded on live Neon. No opportunities, suppliers, projects, decisions or forecasts exist yet.
-
-## Where things are
-
-- Startup contract: `AGENTS.md`; universal boot prompt: `prompts/bootstrap.md`.
-- Frameworks: `frameworks/` (Portable Agent Runtime Kit — five core + four on-demand; ecosystem-only, zero-vendor-memory).
-- Policies: `policies/` (including comprehensive `policies/data-governance.md`). Registry: `registry/`. Registers: `registers/` (including `registers/forecasts/`, the Git home for `FCST-*`).
-- Knowledge: domain packs under `knowledge/domains/` (including new `bangladesh-government-structure.md`).
-- Database: `db/neon-schema.sql`, `db/README.md`, `db/security-remediation.md`.
-- Security reporting: `SECURITY.md`.
-- Approval gateway: `runtime/guardrails/approval_gateway.py`, CLI `scripts/approval_gateway.py`.
-- AI evaluations: `runtime/evals/`, CLI `scripts/run_evals.py`, thresholds `evals/manifest.json`.
-- Source-of-truth authority: `catalog/storage-routing.yaml` (`source_of_truth`) and `frameworks/context-and-memory.md` section 5.
-- Sync: `catalog/sync-manifest.yaml` (status: approved-skeleton) and `scripts/sync_git_to_neon.py` (functional dry-run; production writes disabled).
+`org-intelligence-hub` is the private, model-agnostic policy and context hub for the AI Intelligence & Opportunity System: multi-company, multi-country, multi-sector and domain-neutral. Keep identity separate from contextual roles, and distinguish evidence-bearing assertions from classification tags. See `AGENTS.md` for startup.
 
 ## Repository evidence
 
-Source: main @ `956d0aa`; PRs #66–#71 merged, PHA-84 repaired and PHA-85 pilot merged.
+Observed main baseline: `0090ed7c63b10466569a6aa23039b67407caaaa8` (PR #80 merged). All six CircleCI contexts reported success: validate, validate-sql, semantic-pilot, ai-evals, dependency-audit and secret-scan. [Workflow evidence](https://app.circleci.com/workflow/418983db-cf29-4d25-9871-be33aea298f3).
 
-- New domain pack `knowledge/domains/bangladesh-government-structure.md` (Pack ID: `bd-government-structure`) added with hierarchical overview of Bangladesh ministries, divisions, and key agencies (sourced from Rules of Business / official portals as of 2026-12-25). Indexed in `knowledge/domains/README.md`.
-- Existing maritime pack unchanged. Canonical buyer registry now contains 50 entries (6 seeded, 44 unverified candidates on this repair branch).
-- Git remains the source of truth for knowledge packs. Neon production writes remain disabled.
-- Existing 882 UIDs retained; PHA-84 proposes 48 additional TAX UIDs.
+- Git contains the role-neutral contextual catalogue, revision-aware role assignments, additive migration 016, deterministic source reconciliation and disposable materialization rehearsal (PRs #72–#75). Legacy identities and existing UIDs are preserved. Actual-source review and owner-approved production cutover remain separate.
+- The metadata application profile, ledger-linked intake checks and typed assertions for sector participation, government mandates and appointments are merged (PRs #76–#78). PHA-98 deterministic timestamp repair (PR #79) is merged.
+- The identifier ledger contains 989 entries at the observed baseline; `registry/identifiers.json` remains authoritative.
+- PR #80 restricts the approval gateway to simulation, rejects asymmetric scope and external executors, and labels simulated outcomes. Caller-supplied approvals are not authenticated. No live execution authorization follows from an allow result.
+- Deterministic AI replay is implemented in CI; live-model evidence is not implied by an offline pass.
 
 ## Live platform state
 
-Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against Neon project `org-intelligence-hub` (`dawn-paper-29377443`). Cutover facts below match the verified observation window of 2026-12-25 ~02:50 UTC / 08:50 UTC+6. No synthetic write fixtures were run on production.
+Previously verified cutover: Neon production schema v15, 2026-12-25 03:54 UTC / 09:54 Asia/Dhaka. Project `dawn-paper-29377443`, branch `br-wandering-silence-bik1qqw3`, database `neondb`, region `aws-ap-southeast-1`, PostgreSQL 17.12. Two own-company seed rows and 7,727 classification rows were recorded at cutover; all other public tables were empty then. See `db/README.md` section 18 for dated evidence.
 
-- **Neon production:** region `aws-ap-southeast-1`, Postgres 17.12, branch `main` / `br-wandering-silence-bik1qqw3`, database `neondb`. Schema v15. Two own-company rows seeded (`status='unknown'`). All other public tables empty.
+Read-only catalog reinspection on 2026-12-25 confirmed PostgreSQL 17.12, 12 forced-RLS tables, 12 public policies, four invoker views and five shared tables without RLS. The application owner login has no superuser, bypass-RLS, role-creation or database-creation privilege, no role memberships and no direct CRUD privileges on internal mapping tables. Broad public CRUD remains available to the owner login. Inspection used the administrative connection; actual service-client privilege segregation and scoped access remain unverified (PHA-102). No production writes were made.
+
+Migration 016 is present in Git but production cutover is not authorized by that fact. Git-to-Neon production synchronization remains disabled pending a separate owner decision.
+
+## Where things are
+
+- Startup: `AGENTS.md`, `prompts/bootstrap.md`; frameworks under `frameworks/`.
+- Policies and schemas: `policies/`, `schemas/`; canonical registries: `registry/`; registers: `registers/`.
+- Domain packs: `knowledge/domains/README.md`; verify government buyer candidates before operational reliance.
+- Database: `db/neon-schema.sql`, `db/README.md`, `db/security-remediation.md`.
+- Security: `SECURITY.md`; simulation gateway: `runtime/guardrails/approval_gateway.py`, `scripts/approval_gateway.py`.
+- AI evaluation: `runtime/evals/`, `scripts/run_evals.py`, `evals/manifest.json`.
+- Data authority: `catalog/storage-routing.yaml`, `frameworks/context-and-memory.md` section 5.
+- Sync: `catalog/sync-manifest.yaml`, `scripts/sync_git_to_neon.py` (dry-run).
 
 ## Confirmed decisions
 
-| Decision | Choice | Date |
-|---|---|---|
-| Primary structured database | Neon (Serverless Postgres + pgvector); live production schema v15 | 2026-12-25 |
-| Source of truth | Git for policies, registries, and registers; Neon for intelligence notes corpus, temporal events, indicators, telemetry | 2026-12-24 |
-| Change workflow | Branch + pull request for every change; no direct pushes to `main` | 2026-12-24 |
-| Context | Ecosystem-only; no reliance on assistant memory or chat history | 2026-12-24 |
-| Git-to-Neon sync design | Approved (skeleton + functional dry-run); production writes still require separate DEC-* | 2026-12-25 |
+- Git is authoritative for policies, registries and registers; Neon for the intelligence-notes corpus, temporal events, indicators and telemetry.
+- Use owner-reviewed branches and PRs, not direct pushes to main. Enforced branch protection remains to be verified (PHA-53).
+- Use ecosystem-only context, native platform access, free/current tiers and explicit approvals; no new paid services or production permission changes without owner approval.
+- Identity remains immutable; business roles and classifications are contextual and time-bounded. Production identity cutover requires a separate owner decision.
 
-## Seeded registry entries
+## Active work and next steps
 
-- Buyers: `ENT-BUY-BD-NAVY`, `ENT-BUY-BD-BCG`, `ENT-BUY-BD-MOS`, `ENT-BUY-BD-MOD`, `ENT-BUY-BD-MHA`, `ENT-BUY-BD-DGDP`
-- Products: `PRD-MAR-COASTAL-RADAR`, `PRD-MAR-VTS`, `PRD-SEC-BORDER-SURV`, `PRD-DEF-COMMS`
-- Own companies: `OWN-BD-ACCESS-ASIA`, `OWN-AE-ACCESS-ASIA-MENA`
+- Urgent: PHA-100 — trusted approval issuer and verification, trusted time, atomic durable replay and audit; keep external execution disabled until verified.
+- Urgent: PHA-53 — verify enforceable branch protection or owner-controlled write credentials.
+- High: PHA-101 — canonical status and documentation reconciliation (this proposal; full CI and owner review required).
+- High: PHA-102 — finish live catalog/access verification and record residual risks; no production synthetic writes.
+- High: PHA-103 — controlled live-model release evidence, with synthetic data and approved budget/provider.
+- PHA-86/89 — actual-source identity migration and owner-approved cutover; PHA-94/95/96/99 — assertion persistence, external reference validation, competency queries and pilot. Verify latest issue status in Linear rather than treating this work list as a status mirror.
+- Continue PHA-81, PHA-63/PHA-65 and PHA-57 under existing security and source-of-truth rules.
 
-
-## Recent changes
-- Branch `registry/bd-gov-complete-list`: expanded `registry/buyers.yaml` with 36 ministries + 8 key departments/divisions (total 50 buyers). Status: candidate (unverified) on repair branch. Source: Rules of Business Schedule I / e-procure Department Tree (captured 2026-12-25). Universal identities allocated. Domain pack updated with canonical ID table.
-
-## Active work
-
-- PRs #66 and #67 merged. PHA-84 repairs invalid candidate status and missing taxonomy slugs. PRs #68/#69 remain open with failing validate checks.
-- CircleCI `validate-repository` is the routine check.
-- Git-to-Neon production writes remain disabled pending an explicit DEC-*.
-
-## Next steps
-
-1. Review PHA-84 repair and verify full CircleCI before merge; then rebase/revalidate PRs #68 and #69.
-2. Verify candidate buyer records against authoritative sources and review provisional taxonomy terms before operational reliance.
-3. Continue PHA-81, PHA-63/PHA-65, and PHA-57 with evidence-backed implementation; no automatic production writes.
-
-## PHA-84 validation repair
-
-Live main and both open PRs reported CircleCI validate failure. Record comparison reproduced 132 invalid field values (44 unsupported statuses; 88 missing controlled tags); after repair, focused field comparison returns zero. Added 29 sector and 19 domain concepts as provisional, no external crosswalk assertion; no existing IDs changed. Full CircleCI and allocator validation pending; exact failed job logs not available through connector. No buyer promoted to verified; no production changes.
-
-## PR #68 — data quality verification proposal
-
-ISO 8000-informed local workflow and traceability dimension retained; clarified reference-only publication metadata for Parts 8, 61 and 63, with no clause-level conformity or certification assertion. This branch incorporates PHA-84 repair and preserves its state snapshot. Merge order: #70, then #68, then #69; full CI required for each. No new dependency or runtime change.
-
-## PR #69 — lineage evaluation proposal
-
-Preserves PHA-84 and PR #68 state; source-backed capability review of OpenLineage/Marquez, OpenMetadata, DataHub and SQLLineage. Removed unsupported market dominance/release cadence assertions. No adoption, new service or dependency. Merge order #70 → #68 → #69; owner review and green CI required.
-
-## PHA-85 — contextual party and organization architecture proposal
-
-Main 09082e3 includes PRs #70, #68 and #69; 930 existing UIDs. Owner identified role-coded identities, shared department names and AI role/instance conflation. Proposed neutral architecture in master-entity-registry section 0, with read-only compatibility index and synthetic contextual assignment pilot. Local focused tests: RED import failure before implementation, GREEN 10/10. Four additive physical/logical script UIDs (934 proposed), no business identity rekey, no actual department or role assertion, no production SQL, no new dependencies. Legacy registries/schema remain authoritative until reviewed migration. Full CI pending. Next: neutral identity authority and scoped bitemporal assignments, reviewed equivalence and SQL migration rehearsal.
-
-## PHA-87 — durable contextual registry proposal
-
-Main 956d0aa verified six green CircleCI checks; PHA-85 merged. PHA-86 In Progress; PHA-87/88/89 Urgent. Added JSON Schema and role-neutral catalogue, 10 function definitions, 17 role definitions, empty factual collections, revision-aware as-of query and historical record guard. Tests-first commit d7dd6e4 CircleCI validate failed; implementation CI pending. 30 proposed new UIDs; all 934 prior rows preserved (964 total). No production change, new dependency, inferred role or duplicate organization. Remaining: SQL persistence, real-source reconciliation, compatibility and migration rehearsal.
-
-## PHA-88 — additive PostgreSQL persistence proposal
-
-PHA-87 PR #72 six CircleCI checks passed; owner merge pending. PHA-88 stacked branch contains SQL tests-first commit 3156fab whose validate-sql check failed; exact log unavailable. Add migration 016, six relational tables, two views, private staging schema, typed references and revision-aware SQL query. Disposable CI tests reapply migration with synthetic existing records and roll back role fixture. 12 new physical/logical/SQL UIDs versus PHA-87 (976 total); existing 964 unchanged. Live Neon v15 untouched, no factual backfill or new grants. SQL green check pending. PHA-89 actual-source rehearsal and owner cutover decision outstanding.
-
-## PHA-90 — source reconciliation plan proposal
-
-PHA-87 and PHA-88 PRs #72/#73 all six checks passed. PHA-90 adds deterministic source/UID reconciliation and ordered candidate records, review queues and aggregate digest, wired to CI. No new IDs/files, factual role inference, SQL execution or live changes. Tests-first commit 9632844; implementation CI pending. PHA-89 remains open for disposable actual-source materialization and owner-approved cutover.
-
-## PHA-91 — actual-source-shaped materialization proposal
-
-PR #74 six CI checks passed; 82 candidate nodes from 52 legacy organization records, 3 agent definitions and 27 role/function concepts, 82 exact aliases; no actual assignments. Added local disposable SQL materialization, typed row parity and rollback verification to existing CI; one additional test-file UID (977 proposed). Full CI pending. Production v15 unchanged. No live role inference, grant or new service. PHA-89 actual-source review and cutover remain open.
-
-## PHA-92/93 — metadata-driven intelligence requirements
-
-Owner clarified four competency questions on maritime participants, current port authority professionals, garments-industry public mandates and historical ministerial appointments. PHA-92 urgent; PHA-93/94/95 urgent, PHA-96 high. Proposed policy application profile and intake/retrieval acceptance criteria using existing UID/role/taxonomy architecture; no factual records, schema changes or production writes. PHA-93 machine-readable profile/validation, PHA-94 assertions, PHA-95 query tests and PHA-96 pilot remain open. Identity PRs #72–#75 verified green before this proposal; merge sequence remains owner-controlled.
-
-## PHA-97 — metadata intake validator proposal
-
-Main 7fd1526 includes PRs #72–76; six CI checks green, 977 existing UIDs. PHA-93 auto-closed on policy merge; PHA-97 explicitly tracks executable profile. Implemented transient JSON Schema v1 and read-only UID/taxonomy-linked intake validator, seven focused synthetic tests (local missing-validator failures then 7/7 passing on equivalent code). Six new physical/logical UIDs; 983 proposed, all prior allocations unchanged. Full CI pending. No production writes, factual backfill or additional dependency. PHA-94/95/96 remain outstanding.
-
-## PHA-94 — typed intelligence intake proposal
-
-PR #77 merged to main 6a5d9dc; post-merge core CI failed, AI-evals/dependency-audit/secret-scan passed. PHA-98 urgent CI repair tracked separately; exact job output unavailable. PHA-94 first increment adds typed assertion intake validation and two provisional taxonomy concepts, nine local synthetic tests (missing validator failures then 9/9 passed on equivalent implementation), six additive UIDs (989 proposed). Full CI pending. Persistent versioned assertions, external codes, real-source data and competency retrieval remain open. No production changes or extra dependencies.
-
-PHA-98: reproduced missing optional date-time validation locally; PR #79 proposes explicit standard-library date/timestamp format checking without changing dependencies. This branch includes the same repair plus a malformed qualifier regression. Focused typed tests 10/10 passed and independent timestamp checker regression passed. CI still required; merge #79 before #78. No production changes.
+PHA-98: main and PR #80 report all six CI checks successful; the earlier failure is no longer active. Historical failure logs were not available. See Linear for task closure evidence.
