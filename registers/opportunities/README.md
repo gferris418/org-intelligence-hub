@@ -66,4 +66,4 @@ Next sequence for 2026: `001` (no opportunities recorded yet).
 
 ## Pre-Neon award summaries
 
-Neon is live (owner-reported schema v13), but Git to Neon sync is not configured yet, so `AWD-*` award summaries live in the **Post-award** section of the linked `OPP-*` record. Git stays the source of truth for these records; they sync one way, Git to Neon, once sync is configured (see `db/README.md`).
+Neon is live (independently verified schema v15 as of 2026-12-25 ~02:50 UTC / 08:50 UTC+6), but Git to Neon sync is not configured yet, so `AWD-*` award summaries live in the **Post-award** section of the linked `OPP-*` record. Git stays the source of truth for these records; they sync one way, Git to Neon, once sync is configured (see `db/README.md`).

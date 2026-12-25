@@ -33,11 +33,11 @@ Core invariant: **no durable fact lives in an AI assistant's private memory.** E
 | Projects | **Git**: `registers/projects/PRJ-*.md` | Delivery plans; Neon `projects` mirrors it (Git to Neon) |
 | Lessons learned | **Git**: `LL-*` records from `templates/lessons-learned.md`, beside the linked `OPP-*` or `PRJ-*` record | Knowledge Management, `policies/information-science.md` section 17 |
 | Forecasts | Pre-Neon: **Git** `registers/forecasts/FCST-*.md` (from `templates/forecast.md`); Neon `forecasts` after Git to Neon sync | Sync Git to Neon; prediction and `factor_snapshot` never rewritten |
-| Temporal events and indicators | **Neon** `temporal_events` (`TEV-*`), `indicators` (`OBS-*`), append-only, bitemporal | `neon_only_deferred` (no Git home; Neon live, owner-reported v13); views `v_current_temporal_events`, `v_latest_indicators` |
-| Intelligence notes | **Neon** `intelligence_notes` (large / overnight ingested corpus and vectors); small notes may be drafted from `templates/intelligence-note.md` | `neon_only_deferred` (no Git home; Neon live, owner-reported v13) |
+| Temporal events and indicators | **Neon** `temporal_events` (`TEV-*`), `indicators` (`OBS-*`), append-only, bitemporal | `neon_only_deferred` (no Git home; Neon live, verified schema v15 as of 2026-12-25 ~02:50 UTC / 08:50 UTC+6); views `v_current_temporal_events`, `v_latest_indicators` |
+| Intelligence notes | **Neon** `intelligence_notes` (large / overnight ingested corpus and vectors); small notes may be drafted from `templates/intelligence-note.md` | `neon_only_deferred` (no Git home; Neon live, verified schema v15 as of 2026-12-25 ~02:50 UTC / 08:50 UTC+6) |
 | Raw emails and documents | Microsoft 365 SharePoint and Outlook | Raw files stay there; notes link back |
 | Staff tasks and milestones | Linear (mirror only) | Registers remain the source of truth |
-| Telemetry | **Neon** `telemetry_runs`; format `telemetry/schema.json` | `neon_only_deferred` (no Git home; Neon live, owner-reported v13) |
+| Telemetry | **Neon** `telemetry_runs`; format `telemetry/schema.json` | `neon_only_deferred` (no Git home; Neon live, verified schema v15 as of 2026-12-25 ~02:50 UTC / 08:50 UTC+6) |
 | Credentials and secrets | Secret vault, GitHub Secrets, or git-ignored local `.env` | Never in the repository or in assistant memory |
 
 Routing details: `catalog/storage-routing.yaml`.
@@ -68,7 +68,7 @@ Routing details: `catalog/storage-routing.yaml`.
 Each data class has exactly one authority. Sync is one way, from the authority to any mirror.
 
 - **Git is the sole source of truth** (one-way sync Git to Neon when Neon is live): `policies/`, `frameworks/`, `skills/`, `schemas/`, `catalog/`, `registry/*.yaml`, `knowledge/`, `registers/decisions/DEC-*.md`, `registers/opportunities/OPP-*.md`, `registers/projects/PRJ-*.md`, plus pre-Neon `registers/forecasts/FCST-*.md`, `AWD-*` summaries in the linked `OPP-*.md`, and `LL-*` records beside the linked `OPP-*` or `PRJ-*`.
-- **Neon is the sole source of truth** (live, owner-reported schema v13): `intelligence_notes` (large/overnight ingested corpus and vectors), `temporal_events` (`TEV-*`), `indicators` (`OBS-*`), and `telemetry_runs`. These are marked `neon_only_deferred` in repository metadata because they have no Git home; agents say so rather than inventing one.
+- **Neon is the sole source of truth** (live, independently verified schema v15 as of 2026-12-25 ~02:50 UTC / 08:50 UTC+6): `intelligence_notes` (large/overnight ingested corpus and vectors), `temporal_events` (`TEV-*`), `indicators` (`OBS-*`), and `telemetry_runs`. These are marked `neon_only_deferred` in repository metadata because they have no Git home; agents say so rather than inventing one. Repository schema evidence and live Neon state stay recorded separately (PHA-56 / AUD006).
 - Raw emails and documents stay in SharePoint/Microsoft 365; credentials stay in the vault.
 
 ## 6. Confidential content in shared state
