@@ -54,7 +54,7 @@ Routine CI runs `.circleci/config.yml` on every push and pull request. `.github/
 ```bash
 pip install --require-hashes -r requirements-dev.txt   # hash-pinned pyyaml, jsonschema, rdflib, and transitives
 python scripts/validate.py
-python -m unittest -v scripts/test_helpers.py scripts/test_identifiers.py scripts/test_standards.py
+python -m unittest -v scripts/test_helpers.py scripts/test_identifiers.py scripts/test_standards.py scripts/test_approval_gateway.py
 python scripts/validate_ids.py check
 ```
 

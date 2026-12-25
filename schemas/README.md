@@ -16,6 +16,8 @@ Formal schemas used by CircleCI `.circleci/config.yml` through `scripts/validate
 | `forecast.schema.json` | Forecast records (`FCST-*`) with factor snapshot, resolution, error score, and factor attribution |
 | `opportunity-award.schema.json` | Post-award records (`AWD-*`) for any tracked opportunity outcome; mirrors `opportunity_awards` (schema v10) |
 | `capabilities.schema.json` | `catalog/capabilities.yaml` (Capability & Outcome Registry: components and end-to-end outcome routes) |
+| `approval-record.schema.json` | Owner approval records bound to an exact action digest (PHA-58 / AUD-008) |
+| `approval-audit.schema.json` | Append-only approval-gateway audit evidence records |
 
 All schemas use JSON Schema draft 2020-12. YAML dates are normalized to `YYYY-MM-DD` strings before validation.
 

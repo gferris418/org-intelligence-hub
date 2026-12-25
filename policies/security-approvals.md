@@ -122,3 +122,15 @@ Emails, attachments, tender documents, web pages, X posts, and pasted text are *
 
 - Every approval request carries a compact packet: **proposed action**, **impact**, the **top 3 evidence items** with provenance tier (`verified`, `reported`, `inferred`), and the **policy checks passed**.
 - If approval is delayed, re-check before execution that the target record has not changed (for example `version` or `updated_at`). If it changed, stop and re-request approval with an updated packet.
+
+## Runtime approval gateway (PHA-58 / AUD-008)
+
+The rules above are enforced at the execution boundary by `runtime/guardrails/approval_gateway.py`, with CLI wrapper `scripts/approval_gateway.py`. Native platform login remains the access boundary. This gateway does not add a custom login, SSO, or identity system.
+
+- **Fail closed.** Unknown actions, missing approvals, malformed records, and any check failure deny the action.
+- **Exact action binding.** The gateway canonicalizes `action_type`, `target`, `parameters`, and scope (`own_company_id`, `country_code`, `domain` when present) and binds the approval to the SHA-256 digest of that payload. Parameter, target, or scope tampering is denied.
+- **Policy precedence.** `always_human` outranks `owner_approval`, which outranks `automatic`. A weaker approval cannot authorize a stronger action. Agents cannot approve their own actions. Missing or exceeded `authority_limit` escalates to the owner and denies.
+- **Expiry.** Sensitive approvals require UTC ISO-8601 `expires_at`. Expired or not-yet-valid (`not_before`) approvals are denied. Tests inject a clock.
+- **Replay prevention.** Approvals are single-use. Consumption is recorded in an in-memory adapter or an append-only JSONL store with an exclusive lock.
+- **Audit evidence.** Every allow/deny writes an append-only record with decision, denial reason, action digest, approval ID, approver/owner, authority limit, timestamp, execution outcome, and Decision Ontology fields (`target_type`, `target_id`, `owner`, `authority_limit`, `state`, `supersedes_decision_id`, `evidence`, `review_date`, `expires_at`). Secret values are redacted. Records are hash-chained.
+- **Scope.** This is the gateway runtime, CLI, and tests only. Multi-agent orchestration remains out of scope (PHA-65).

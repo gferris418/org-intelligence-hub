@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/gferris418/org-intelligence-hub/schemas/approval-record.schema.json",
+  "title": "Approval gateway record",
+  "description": "Owner approval bound to an exact action digest. Aligns with the Decision Ontology fields used at the execution boundary.",
+  "type": "object",
+  "required": [
+    "approval_id",
+    "action_digest",
+    "approver",
+    "approver_type",
+    "owner",
+    "authority_limit",
+    "policy_class",
+    "state",
+    "target_type",
+    "target_id",
+    "expires_at",
+    "evidence"
+  ],
+  "properties": {
+    "approval_id": { "type": "string", "minLength": 1 },
+    "action_digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "approver": { "type": "string", "minLength": 1 },
+    "approver_type": { "enum": ["human", "owner"] },
+    "owner": { "type": "string", "minLength": 1 },
+    "authority_limit": { "type": "string", "minLength": 1 },
+    "policy_class": { "enum": ["automatic", "owner_approval", "always_human"] },
+    "state": { "enum": ["proposed", "active", "superseded"] },
+    "target_type": {
+      "enum": ["own_company", "buyer", "supplier", "product", "opportunity", "project", "policy", "subscription", "other"]
+    },
+    "target_id": { "type": ["string", "null"], "minLength": 1 },
+    "own_company_id": { "type": ["string", "null"], "pattern": "^OWN-[A-Z]{2}-[A-Z0-9-]+$" },
+    "country_code": { "type": ["string", "null"], "pattern": "^[A-Z]{2}$" },
+    "domain": { "type": ["string", "null"] },
+    "supersedes_decision_id": {
+      "anyOf": [
+        { "type": "string", "pattern": "^DEC-[0-9]{4}-[0-9]{3,}$" },
+        { "type": "null" }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "provenance_tier"],
+        "properties": {
+          "source": { "type": "string", "minLength": 1 },
+          "provenance_tier": { "enum": ["verified", "reported", "inferred"] },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "review_date": { "type": ["string", "null"], "format": "date" },
+    "expires_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|\\+00:00)$"
+    },
+    "not_before": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|\\+00:00)$"
+    }
+  },
+  "additionalProperties": false
+}

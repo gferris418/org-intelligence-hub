@@ -62,7 +62,7 @@ jobs:
         run: python scripts/validate.py
 
       - name: Run deterministic helper tests
-        run: python -m unittest -v scripts/test_helpers.py scripts/test_identifiers.py scripts/test_standards.py
+        run: python -m unittest -v scripts/test_helpers.py scripts/test_identifiers.py scripts/test_standards.py scripts/test_approval_gateway.py
 
       - name: Validate universal identity inventory
         env:
