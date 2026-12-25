@@ -559,3 +559,7 @@ PHA-98: reproduced missing optional date-time validation locally; PR #79 propose
 ## 2026-12-25 (Asia/Dhaka) — ChatGPT
 
 - PHA-100: PR #82 merged at c00abb9; all six PR and post-merge main CI checks passed, including earlier errored security checks. Next increment proposes explicit first-time replay-store initialization, audience/key fingerprint binding, 24-hour maximum receipt validity, atomic rotation/revocation and persistent key lifecycle history. Tests-first 2f2d7e7 reported core validation failure; exact logs unavailable. Additional tests cover store loss/overwrite, deployment mismatch, stale instances, revoked key reuse and bounded validity. No production keys, permissions, service, SQL changes or live executor; owner-only setup and recovery acceptance remain mandatory.
+
+## 2026-12-25 (Asia/Dhaka) — ChatGPT
+
+- PHA-100: PR #83 merged at dec7e42; all six PR and main CI checks green. Added two disposable backup/recovery regressions to existing test module (current snapshot parity and fresh-process replay refusal; stale snapshot mismatch after consumption/revocation). Proposed owner operational checklist in security policy, clarified synthetic versus native isolation evidence. No runtime changes, actual key generation outside synthetic test, new dependencies, new UIDs or live deployment. PHA-53 official GitHub protected-branch documentation rechecked; personal Free private repo limitation remains, actual account settings unverified. No credential or plan change. Full CI for this proposal pending.
