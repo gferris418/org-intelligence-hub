@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "SRC-BD-MOS-AGENCIES",
+      "url": "https://mos.gov.bd/pages/static-pages/694032a535ce18e1c055fe77",
+      "title": "Ministry of Shipping — subordinate departments and agencies",
+      "publisher": "Ministry of Shipping, Bangladesh",
+      "source_date": "2025-05-01",
+      "date_kind": "updated"
+    },
+    {
+      "id": "SRC-BD-CPA-ACT-2022-S11",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1404/section-51072.html",
+      "title": "Chittagong Port Authority Act 2022, section 11 (functions)",
+      "publisher": "Legislative and Parliamentary Affairs Division, Bangladesh",
+      "source_date": "2022-04-13",
+      "date_kind": "enacted"
+    },
+    {
+      "id": "SRC-BD-MPA-ACT-2022-S10",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1403/section-50983.html",
+      "title": "Mongla Port Authority Act 2022, section 10 (functions)",
+      "publisher": "Legislative and Parliamentary Affairs Division, Bangladesh",
+      "source_date": null,
+      "date_kind": "unknown"
+    },
+    {
+      "id": "SRC-BD-PPA-ACT-2013-S11",
+      "url": "https://bdlaws.minlaw.gov.bd/act-1135/section-43407.html",
+      "title": "Payra Port Authority Act 2013, section 11 (functions)",
+      "publisher": "Legislative and Parliamentary Affairs Division, Bangladesh",
+      "source_date": "2013-11-10",
+      "date_kind": "enacted"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "AST-BD-CPA-PORT-ADMINISTRATION",
+      "subject_uid": "OIH-0000000994-ORG-GLB-ORG-BD-CHITTAGONG-PORT-AUTHORITY",
+      "predicate": "government_mandate",
+      "object_uid": "OIH-0000000989-TAX-GLB-TAXONOMY-SECTORS-MARITIME",
+      "qualifiers": {
+        "mandate_kind": "administration",
+        "legal_basis_ref": "OIH-0000001003-EVD-GLB-SRC-BD-CPA-ACT-2022-S11",
+        "function_uid": "OIH-0000000993-FUNC-GLB-FUNC-PORT-ADMINISTRATION",
+        "mandate_scope": "Management, development and operation of Chittagong Port; port services and regulation of vessel movement within the port."
+      },
+      "jurisdiction_ref": "BD"
+    },
+    {
+      "id": "AST-BD-MPA-PORT-ADMINISTRATION",
+      "subject_uid": "OIH-0000000995-ORG-GLB-ORG-BD-MONGLA-PORT-AUTHORITY",
+      "predicate": "government_mandate",
+      "object_uid": "OIH-0000000989-TAX-GLB-TAXONOMY-SECTORS-MARITIME",
+      "qualifiers": {
+        "mandate_kind": "administration",
+        "legal_basis_ref": "OIH-0000001005-EVD-GLB-SRC-BD-MPA-ACT-2022-S10",
+        "function_uid": "OIH-0000000993-FUNC-GLB-FUNC-PORT-ADMINISTRATION",
+        "mandate_scope": "Port service facilities and control of vessel movement and anchoring within Mongla Port, as specified in section 10."
+      },
+      "jurisdiction_ref": "BD"
+    },
+    {
+      "id": "AST-BD-PPA-PORT-ADMINISTRATION",
+      "subject_uid": "OIH-0000000996-ORG-GLB-ORG-BD-PAYRA-PORT-AUTHORITY",
+      "predicate": "government_mandate",
+      "object_uid": "OIH-0000000989-TAX-GLB-TAXONOMY-SECTORS-MARITIME",
+      "qualifiers": {
+        "mandate_kind": "administration",
+        "legal_basis_ref": "OIH-0000001006-EVD-GLB-SRC-BD-PPA-ACT-2013-S11",
+        "function_uid": "OIH-0000000993-FUNC-GLB-FUNC-PORT-ADMINISTRATION",
+        "mandate_scope": "Management, development and operation of Payra Port; port services and regulation of vessel movement within the port."
+      },
+      "jurisdiction_ref": "BD"
+    }
+  ],
+  "revisions": [
+    {
+      "id": "ARV-BD-CPA-PORT-ADMINISTRATION-1",
+      "assertion_id": "AST-BD-CPA-PORT-ADMINISTRATION",
+      "revision_no": 1,
+      "valid_from": null,
+      "valid_to": null,
+      "end_state": "unknown",
+      "recorded_at": "2026-12-25T11:58:59Z",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "source_ref": "OIH-0000001003-EVD-GLB-SRC-BD-CPA-ACT-2022-S11",
+          "captured_at": "2026-12-25T11:58:59Z",
+          "provenance_tier": "verified"
+        },
+        {
+          "source_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+          "captured_at": "2026-12-25T11:58:59Z",
+          "provenance_tier": "verified"
+        }
+      ]
+    },
+    {
+      "id": "ARV-BD-MPA-PORT-ADMINISTRATION-1",
+      "assertion_id": "AST-BD-MPA-PORT-ADMINISTRATION",
+      "revision_no": 1,
+      "valid_from": null,
+      "valid_to": null,
+      "end_state": "unknown",
+      "recorded_at": "2026-12-25T11:58:59Z",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "source_ref": "OIH-0000001005-EVD-GLB-SRC-BD-MPA-ACT-2022-S10",
+          "captured_at": "2026-12-25T11:58:59Z",
+          "provenance_tier": "verified"
+        },
+        {
+          "source_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+          "captured_at": "2026-12-25T11:58:59Z",
+          "provenance_tier": "verified"
+        }
+      ]
+    },
+    {
+      "id": "ARV-BD-PPA-PORT-ADMINISTRATION-1",
+      "assertion_id": "AST-BD-PPA-PORT-ADMINISTRATION",
+      "revision_no": 1,
+      "valid_from": null,
+      "valid_to": null,
+      "end_state": "unknown",
+      "recorded_at": "2026-12-25T11:58:59Z",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "source_ref": "OIH-0000001006-EVD-GLB-SRC-BD-PPA-ACT-2013-S11",
+          "captured_at": "2026-12-25T11:58:59Z",
+          "provenance_tier": "verified"
+        },
+        {
+          "source_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
+          "captured_at": "2026-12-25T11:58:59Z",
+          "provenance_tier": "verified"
+        }
+      ]
+    }
+  ]
+}
