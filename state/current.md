@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 05:07 UTC / 2026-12-25 11:07 UTC+6
-Updated by: Grok (Portable Agent Runtime Kit exploration)
+Last updated: 2026-12-25 05:09 UTC / 2026-12-25 11:09 UTC+6
+Updated by: Grok (Retrieval Protocol examination)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -40,6 +40,7 @@ Source: `main` @ `1982085` (merge of PR #59), recorded 2026-12-25 04:35 UTC / 10
 - Lightweight data lineage tools evaluation note added at `knowledge/patterns/data-lineage-evaluation.md`.
 - Git-to-Neon sync design approved by owner (2026-12-25). Dry-run is functional; production writes remain disabled pending an explicit DEC-*.
 - Portable Agent Runtime Kit (`frameworks/`) confirmed as implemented Markdown specifications with composition flow, five core frameworks, and four on-demand frameworks. Ecosystem-only / zero-vendor-memory invariant holds.
+- Retrieval Protocol (`frameworks/retrieval-protocol.md`) examined: fixed 5-step order (canonical lookup → repo knowledge → Neon hybrid + RRF → external gap → normalize/dedupe/grade). Embedding metadata discipline and provenance tiers (`verified`/`reported`/`inferred`) enforced. Complements agent-operations and information-science policies.
 
 ## Live platform state
 
