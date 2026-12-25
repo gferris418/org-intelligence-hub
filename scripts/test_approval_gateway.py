@@ -360,6 +360,35 @@ class SignedReceiptTests(unittest.TestCase):
                          "UNAUTHENTICATED_APPROVAL")
         self.assertTrue(gw.execute(self.action, self.approval, signature).allowed)
 
+    def test_receipt_signed_by_untrusted_key_is_denied(self):
+        other_key = self.root / "other.key"
+        subprocess.run(["/usr/bin/openssl", "genpkey", "-algorithm", "Ed25519",
+                        "-out", str(other_key)], check=True, capture_output=True)
+        self.key = other_key
+        signature = self.sign(self.approval)
+        self.assertEqual(self.verifier().execute(self.action, self.approval, signature).denial_reason,
+                         "UNAUTHENTICATED_APPROVAL")
+
+    def test_unbound_scope_dimension_is_denied(self):
+        signature = self.sign(self.approval)
+        changed = send_action()
+        changed["scope"]["industry"] = "unexpected"
+        self.assertFalse(self.verifier().execute(changed, self.approval, signature).allowed)
+
+    def test_signed_audit_chain_survives_process_restart(self):
+        import sqlite3
+        from runtime.guardrails.approval_gateway import _verify_chain
+        signature = self.sign(self.approval)
+        self.verifier().execute(self.action, self.approval, signature)
+        self.verifier().execute(self.action, self.approval, signature)
+        with sqlite3.connect(self.db) as conn:
+            records = [json.loads(row[0]) for row in
+                       conn.execute("SELECT record FROM receipt_audit ORDER BY seq")]
+        self.assertEqual(len(records), 2)
+        self.assertTrue(_verify_chain(records))
+        self.assertEqual(records[0]["execution_outcome"], "simulated")
+        self.assertEqual(records[1]["denial_reason"], "REPLAY")
+
     def test_signature_cannot_cross_deployment_audience(self):
         signature = self.sign(self.approval, "other")
         self.assertEqual(self.verifier().execute(self.action, self.approval, signature).denial_reason,
@@ -370,7 +399,8 @@ class SignedReceiptTests(unittest.TestCase):
         changed = send_action(target="different")
         self.assertEqual(self.verifier().execute(changed, self.approval, signature).denial_reason,
                          "ACTION_MISMATCH")
-        expired = dict(self.approval, expires_at=PAST, not_before=None)
+        from datetime import timedelta
+        expired = dict(self.approval, expires_at=(datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat(), not_before=None)
         self.assertEqual(self.verifier().execute(self.action, expired, self.sign(expired)).denial_reason,
                          "EXPIRED")
 
