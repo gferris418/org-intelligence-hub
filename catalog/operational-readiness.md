@@ -15,7 +15,7 @@ Defined: documented requirements. Implemented: code or configuration exists. Val
 | Work tracking | Linear / native connector or owner-authorized agent | Operational for issue updates; native automatic sync not established |
 | CRM | HubSpot / authorized connector | Defined; workflow execution not demonstrated |
 | Derived intelligence | Neon / designated Actions or Worker job | Defined; sync configuration pending |
-| Approval gateway | `runtime/guardrails/approval_gateway.py` | Simulation only; no authenticated issuer or live executor; see PHA-100 |
+| Approval gateway | `runtime/guardrails/approval_gateway.py` | Simulation only; signed receipt verification, atomic replay/audit and key lifecycle merged; owner operational acceptance and recovery rehearsal tracked in PHA-100. No deployed issuer, verifier or live executor. |
 | AI evaluation | evals/ / `scripts/run_evals.py` | Implemented deterministic replay in CI; live-model evaluation remains opt-in and is not executed in offline CI |
 | Alerts and dashboards | Cloudflare / authorized Worker | Defined; publication approval pending |
 
