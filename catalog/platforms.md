@@ -119,7 +119,7 @@ Use the current connected tool first; do not provision a second service for the 
 | PORT-CHAT | Current ChatGPT/Grok sessions and existing Teams | Owner dashboard or approved Telegram bot for nonsensitive alerts |
 | PORT-WORKFLOW | Python scripts, GitHub Actions, existing M365 standard connectors | Cloudflare Workers/Cron for lightweight authorized jobs; n8n Community self-hosted candidate under its fair-code terms (hosting not inherently free) |
 | PORT-SECRETS | GitHub Secrets, platform-native credentials, existing local credential manager | Existing optional Infisical candidate; no second vault needed |
-| PORT-COMPUTE | Local Python/Node; GitHub standard Actions and Codespaces within allowances | InstaBox candidate only after current plan and commercial-use eligibility confirmed; no card, upgrade or runner migration in this PR |
+| PORT-COMPUTE | Local Python/Node; GitHub standard Actions and Codespaces within allowances | Connected Render Free for actual HTTP runtime needs; InstaBox candidate for sandbox/CI after eligibility confirmed |
 | PORT-VISUALIZE | Markdown, Mermaid, Obsidian/local browser | Local Streamlit or static HTML; Cloudflare Workers/Pages only for owner-approved private access or non-sensitive public output |
 | AI research and coding | Owner's existing ChatGPT, Grok and other authorized AI host sessions/connectors | Existing Gemini/Claude where available; manual handoff; do not assume subscriptions include API credits |
 | Automated model inference | Defer until a real workflow needs it; local Ollama or deterministic logic where sufficient | Provider free API only if approved data use, commercial terms and quotas fit; otherwise report paid dependency and obtain approval |
@@ -142,3 +142,11 @@ Use the current connected tool first; do not provision a second service for the 
 - [n8n documentation](https://docs.n8n.io/): self-hostable fair-code option, not a guarantee of free hosting or unrestricted licensing.
 
 Treat quotas as planning evidence, not account balance verification. The owner controls actual plans, budgets and sign-ins. Do not add subscriptions or provision infrastructure for speculative features. If a quota is reached, pause nonessential work, use approved local/current-tier fallback, or seek owner approval for a specific paid requirement. Never rotate accounts or split work to evade vendor limits.
+
+## Render standby runtime (PHA-83)
+
+The owner confirmed My Workspace; read-only inventory on 2026-12-25 returned no services, Postgres, Key Value or projects. Render is connected, not deployed. PLAT-RENDER is the canonical platform alias; render_free is an optional PORT-COMPUTE adapter. GitHub, Neon and Cloudflare keep their current roles. Render Free is suitable for lightweight development HTTP APIs, FastAPI/Flask or Node prototypes, and public synthetic dashboards; do not use the Free plan for production. No separate application authentication system is required merely to register the platform. Public HTTP endpoints require appropriate access before private data is exposed.
+
+Published Free compute: 0.1 CPU / 512 MB, 750 instance-hours per workspace/month, sleeps after 15 minutes idle, approximately one-minute wake, ephemeral disk. Bandwidth and build minutes have separate allowances and possible charges; check actual entitlement and spend settings before a deployment. Free Postgres expires after 30 days; keep Neon instead. Paid workers, cron, private services, persistent disks and usage-based Sandboxes/Workflows are not adopted. See [Free service limits](https://render.com/docs/free), [compute plans](https://render.com/docs/compute-plans) and [pricing](https://render.com/pricing).
+
+When a real HTTP runtime requirement exists: choose the smallest free web service; prepare a version-controlled render.yaml for a narrowly scoped workload and validate it; use synthetic fixtures and minimal dependencies; retain owner approval for actual deployment and any private data access. No empty runtime scaffold, live database credential, speculative service or paid upgrade.

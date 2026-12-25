@@ -395,3 +395,7 @@ Format:
 ## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
 
 - PHA-82 follow-up: local disposable Git fixture passed all six CI scope-selection scenarios. Updated catalog/platform-capabilities.yaml and catalog/platforms.md to reconcile Neon connection status and add optional object storage reference; updated state. No actual account balance, new service, production data or permission change. Full CI pending.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- PHA-83: owner-approved Render standby registration. Workspace inventory verified empty; official Free compute documentation reviewed. Proposed one new platform UID OIH-0000000768-PLT-GLB-PLAT-RENDER; all 767 prior entries preserved. Updated catalog/platform-capabilities.yaml, catalog/port-adapters.yaml, catalog/platforms.md, registry/identifiers.json, state/current.md and state/handoff-log.md. No active adapter changes, resource provisioning, new service, payment, credential or production change; full repository CI pending.
