@@ -373,6 +373,27 @@
       "key": "id",
       "type": "REV",
       "alias": ""
+    },
+    {
+      "path": "catalog/intelligence-assertions.json",
+      "collection": "sources",
+      "key": "id",
+      "type": "EVD",
+      "alias": ""
+    },
+    {
+      "path": "catalog/intelligence-assertions.json",
+      "collection": "assertions",
+      "key": "id",
+      "type": "INT",
+      "alias": ""
+    },
+    {
+      "path": "catalog/intelligence-assertions.json",
+      "collection": "revisions",
+      "key": "id",
+      "type": "REV",
+      "alias": ""
     }
   ],
   "component_equivalences": {

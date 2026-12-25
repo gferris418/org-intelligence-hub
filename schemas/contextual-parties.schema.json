@@ -42,6 +42,33 @@
             "type": "string",
             "minLength": 1,
             "pattern": "\\S"
+          },
+          "country_code": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "organization_kind": {
+            "enum": [
+              "company",
+              "government_ministry",
+              "government_agency",
+              "public_authority",
+              "association",
+              "nonprofit",
+              "educational_institution",
+              "international_organization",
+              "other",
+              "unknown"
+            ]
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "steward": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         },
         "additionalProperties": false
