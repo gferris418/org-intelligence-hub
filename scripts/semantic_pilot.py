@@ -62,7 +62,17 @@ def compare_schemas(canonical, candidate, ledger):
         "status": "active",
         "previous_locators": [],
     }]}
-    cases = {"current_ledger": ledger, "valid_root": base}
+    # Probe nullability independently from field constraints. The non-null
+    # child is a schema-only fixture; parent existence is a separate invariant
+    # of the authoritative ledger validator.
+    child = copy.deepcopy(base)
+    child["entries"][0].update(uid="OIH-0000000002-FIL-GLB-EXAMPLE",
+                               locator="file:example",
+                               parent_uid=base["entries"][0]["uid"])
+    cases = {"current_ledger": ledger, "valid_root": base, "valid_child": child}
+    validators = [jsonschema.validators.validator_for(s)(s) for s in (canonical, candidate)]
+    if not all(v.is_valid(child) for v in validators):
+        raise ValueError("compatibility probes require a valid non-null child baseline")
     for name, field, value in (
         ("bad_uid", "uid", "not-a-uid"),
         ("bad_status", "status", "invented"),
@@ -70,17 +80,16 @@ def compare_schemas(canonical, candidate, ledger):
         ("duplicate_aliases", "aliases", ["a", "a"]),
         ("empty_alias", "aliases", [""]),
     ):
-        case = copy.deepcopy(base)
+        case = copy.deepcopy(child)
         case["entries"][0][field] = value
         cases[name] = case
     for name, field in (("missing_parent", "parent_uid"), ("missing_aliases", "aliases")):
-        case = copy.deepcopy(base)
+        case = copy.deepcopy(child)
         del case["entries"][0][field]
         cases[name] = case
-    cases["unknown_root_field"] = dict(base, extra="unexpected")
-    cases["wrong_version"] = dict(base, schema_version=2)
+    cases["unknown_root_field"] = dict(child, extra="unexpected")
+    cases["wrong_version"] = dict(child, schema_version=2)
     cases["empty_entries"] = dict(base, entries=[])
-    validators = [jsonschema.validators.validator_for(s)(s) for s in (canonical, candidate)]
     return {name: dict(zip(("canonical", "candidate"),
                           (v.is_valid(value) for v in validators)))
             for name, value in cases.items()}

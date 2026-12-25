@@ -367,3 +367,15 @@ Format:
 ## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
 
 - PHA-76 PR #47 merged `1bf98ed`; PR and post-merge CI passed, 737 UIDs. PHA-77 isolated LinkML 1.12.2 and pySHACL 0.40.2 in separate CI venv; RED run 51691669589 confirmed dependency resolution and two expected missing-pilot failures. Added candidate schema acceptance matrix and local SHACL positive/negative tests; four new physical/logical script UIDs (741 total proposed). Files: `scripts/semantic_pilot.py`, `scripts/test_semantic_pilot.py`, `.github/workflows/validate.yml`, `registry/identifiers.json`, `frameworks/universal-identification.md`, `state/current.md`, `state/handoff-log.md`. Existing authority/requirements and 737 UIDs unchanged. Latest CI/review pending. Full dependency audit, DCAT and external adapters outstanding. No production or external writes.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- PHA-77 PR #48 merged `5462a04`; PR/post-merge CI passed, but Codex P2 raised null-parent probe isolation issue. PHA-78 adds independent valid-child baseline, synthetic regression, separately scoped dependency audits (pip-audit 2.10.1), declared license metadata, resolved versions and CycloneDX SBOM artifacts; RED run 51692277752 exposed missing child case. Files: `scripts/semantic_pilot.py`, `scripts/test_semantic_pilot.py`, `.github/workflows/validate.yml`, `frameworks/universal-identification.md`, `state/current.md`, `state/handoff-log.md`. No new files, UID changes, package runtime changes, production or external writes. Full license clearance, vulnerability remediation (if findings), hash lock and operational adoption still require evidence/review.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- PHA-78 initial core dependency audit 51692502172 found 12 advisory rows (six distinct PYSEC IDs) for bundled pip 25.0.1, with no skipped packages. Pinned pip 26.3.1 wheel hash from PyPI before installing dependencies in validation, semantic and audit environments; tightened separate audit exit checks. Files: `.github/workflows/validate.yml`, `frameworks/universal-identification.md`, `state/handoff-log.md`. Re-audit required; no waiver or ignored advisory.
+
+## 2026-12-25 (Asia/Dhaka, UTC+6) — ChatGPT
+
+- PHA-78 initial semantic audit 51692502172 identified Docutils 0.22.4 advisories CVE-2026-144963 and CVE-2026-144966 as well as pip. Moved only isolated semantic pilot and matching audit to Python 3.13 with Sphinx 9.2.0 and Docutils 0.23.2 pins; core unchanged. Corrected compatibility regression green (3 tests; 11/13 cases match, missing parent and duplicate alias still differ). Both audit environments retained license metadata and SBOM artifacts. Files: `.github/workflows/validate.yml`, `frameworks/universal-identification.md`, `state/handoff-log.md`. Fresh CI and security audit required before merge; no vulnerability waivers or production changes.

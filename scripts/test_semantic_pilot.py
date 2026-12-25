@@ -25,6 +25,7 @@ class SemanticCompatibilityPilot(unittest.TestCase):
         report = pilot.compare_schemas(schema, candidate, load(ROOT, LEDGER))
         self.assertTrue(report["current_ledger"]["canonical"])
         self.assertTrue(report["valid_root"]["canonical"])
+        self.assertEqual({"canonical": True, "candidate": True}, report["valid_child"])
         for name in ("bad_uid", "bad_status", "unknown_entry_field"):
             self.assertFalse(report[name]["canonical"])
             self.assertFalse(report[name]["candidate"], name)
@@ -32,6 +33,22 @@ class SemanticCompatibilityPilot(unittest.TestCase):
                      "duplicate_aliases","empty_alias","unknown_root_field","wrong_version"):
             self.assertIn("candidate", report[name])
         print("LINKML COMPATIBILITY (canonical/candidate): " + json.dumps(report, sort_keys=True))
+
+    def test_field_probes_independent_of_null_parent(self):
+        # Simulate a candidate that rejects null, but fails to enforce UID/status.
+        # Its independent child probes must expose the weakened constraints.
+        pilot = self.pilot()
+        canonical = load(ROOT, SCHEMA)
+        candidate = copy.deepcopy(canonical)
+        fields = candidate["properties"]["entries"]["items"]["properties"]
+        fields["parent_uid"] = {"type": "string"}
+        fields["uid"].pop("pattern")
+        fields["status"] = {"type": "string"}
+        report = pilot.compare_schemas(canonical, candidate, load(ROOT, LEDGER))
+        self.assertEqual({"canonical": True, "candidate": False}, report["valid_root"])
+        self.assertEqual({"canonical": True, "candidate": True}, report["valid_child"])
+        self.assertEqual({"canonical": False, "candidate": True}, report["bad_uid"])
+        self.assertEqual({"canonical": False, "candidate": True}, report["bad_status"])
 
     def test_shacl_current_graph_and_negative_constraints(self):
         pilot = self.pilot()
