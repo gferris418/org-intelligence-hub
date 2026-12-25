@@ -312,6 +312,7 @@
     "templates": "TPL",
     "schemas": "SCH",
     "scripts": "SCR",
+    "runtime": "SCR",
     "personas": "PSN",
     "knowledge": "KNW",
     "diagrams": "DOC"
