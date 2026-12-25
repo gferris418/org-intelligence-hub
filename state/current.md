@@ -1,7 +1,7 @@
 # Current State
 
-Last updated: 2026-12-25 05:24 UTC / 2026-12-25 11:24 UTC+6
-Updated by: Grok (identifier ledger updated for CI)
+Last updated: 2026-12-25 05:25 UTC / 2026-12-25 11:25 UTC+6
+Updated by: Grok (CI validation scripts exploration)
 Paper definition version: v0.3
 
 This file is a lean live snapshot. History lives in `state/handoff-log.md` and the Git log.
@@ -47,6 +47,7 @@ Source: `main` @ `1982085` (merge of PR #59), recorded 2026-12-25 04:35 UTC / 10
 - Learning-to-rank investigation: current pipeline uses rule-based reranker after RRF (exact ID → dimension → provenance → recency). LTR (pointwise/pairwise/listwise; LambdaMART most practical) is optional later if labelled eval data shows rules are insufficient. Requires owner DEC-* before activation. No LTR model exists yet.
 - Linear: PHA-63 (hybrid RAG) and PHA-65 (agent contracts) moved to In Review. PR #62 opened for RRF/LTR/Linear progress notes.
 - Identifier ledger updated (registry/identifiers.json) to allocate UIDs for new files (data-governance.md, sync-manifest.yaml, data-lineage-evaluation.md, sync_git_to_neon.py). Local validation now passes; CI re-running.
+- CI validation scripts explored: CircleCI is the routine gate (.circleci/config.yml); GitHub Actions is manual fallback. scripts/validate.py runs 19 deterministic checks (YAML/JSON, canonical IDs, schemas, skills, secrets, links, catalogs, taxonomy, relations, capabilities, diagrams, classifications, topology, standards). Followed by unit tests, validate_ids.py check, and run_evals.py. Optional change-scoped SQL and semantic suites. Gitleaks secret scan and pip-audit dependency audit. Fail-closed, hash-pinned, same checks locally and in CI.
 
 ## Live platform state
 
