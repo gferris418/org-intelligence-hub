@@ -452,3 +452,11 @@ Format:
 ## 2026-12-25 (Asia/Dhaka) — ChatGPT
 
 - PHA-84: inspected live main 0bf6f76 and Linear; main and PRs #68/#69 CircleCI validate failed. Focused field comparison found 132 invalid fields; repaired 44 candidate statuses and added 48 provisional sector/domain concepts. Existing 882 ledger rows unchanged, 930 total unique UIDs proposed. Focused comparison now zero invalid fields; full CI pending. State and government domain pack status reconciled. No data verification claims, production writes or paid infrastructure.
+
+## 2026-12-25 (Asia/Dhaka) — ChatGPT
+
+- PR #68 review: incorporate PHA-84 repair without force-push, preserve current-state evidence, clarify ISO 8000-informed local quality procedure with official part references. No compliance certification or new dependency; owner merge after green CI.
+
+## 2026-12-25 (Asia/Dhaka) — ChatGPT
+
+- PR #69 review: incorporate PHA-84 and PR #68 via non-force merge, retain state, replace unsupported landscape trend assertions with official capability references. No technical lineage installation or production changes.

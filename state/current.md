@@ -75,3 +75,11 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 ## PHA-84 validation repair
 
 Live main and both open PRs reported CircleCI validate failure. Record comparison reproduced 132 invalid field values (44 unsupported statuses; 88 missing controlled tags); after repair, focused field comparison returns zero. Added 29 sector and 19 domain concepts as provisional, no external crosswalk assertion; no existing IDs changed. Full CircleCI and allocator validation pending; exact failed job logs not available through connector. No buyer promoted to verified; no production changes.
+
+## PR #68 — data quality verification proposal
+
+ISO 8000-informed local workflow and traceability dimension retained; clarified reference-only publication metadata for Parts 8, 61 and 63, with no clause-level conformity or certification assertion. This branch incorporates PHA-84 repair and preserves its state snapshot. Merge order: #70, then #68, then #69; full CI required for each. No new dependency or runtime change.
+
+## PR #69 — lineage evaluation proposal
+
+Preserves PHA-84 and PR #68 state; source-backed capability review of OpenLineage/Marquez, OpenMetadata, DataHub and SQLLineage. Removed unsupported market dominance/release cadence assertions. No adoption, new service or dependency. Merge order #70 → #68 → #69; owner review and green CI required.
