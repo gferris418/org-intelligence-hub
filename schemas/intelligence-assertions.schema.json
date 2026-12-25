@@ -80,7 +80,10 @@
               "sector_participation",
               "government_mandate",
               "professional_function",
-              "appointment"
+              "appointment",
+              "economic_activity",
+              "occupation_classification",
+              "government_function_classification"
             ]
           },
           "object_uid": {
