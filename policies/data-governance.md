@@ -1,6 +1,6 @@
 # Policy: Data Governance (Comprehensive DAMA-aligned)
 
-Holistic data governance operating model aligned with DAMA-DMBOK. Domain-neutral: applies to every operating company, country, sector, and domain. This policy integrates authority, accountability, quality, security, architecture, lineage, and continuous improvement into a single coherent system. It does not replace existing policies; it provides the overarching governance frame that binds them.
+Holistic data governance operating model aligned with DAMA-DMBOK and ISO 8000 data-quality principles. Domain-neutral: applies to every operating company, country, sector, and domain. This policy integrates authority, accountability, quality, security, architecture, lineage, and continuous improvement into a single coherent system. It does not replace existing policies; it provides the overarching governance frame that binds them.
 
 Owner: Managing Director. Agents propose improvements and flag issues; the owner retains residual control through approval gates and the Decision Ontology.
 
@@ -49,9 +49,9 @@ No separate data-governance committee is created. Residual control remains with 
 | Data Quality | Defined dimensions, structural validation, issue flagging, outcome-based improvement | Section 5, validate.py, learning-loop |
 | Data Warehousing & BI | Telemetry metric tree, commercial performance, forecast calibration | learning-loop, forecasting-and-calibration |
 
-## 5. Data quality framework
+## 5. Data quality framework (ISO 8000 aligned)
 
-Quality is multi-dimensional and managed end-to-end.
+Quality is multi-dimensional and managed end-to-end. The dimensions below map to ISO 8000 data-quality characteristics.
 
 | Dimension | Definition | Enforcement today | Holistic measurement and remediation |
 |-----------|------------|-------------------|--------------------------------------|
@@ -62,6 +62,18 @@ Quality is multi-dimensional and managed end-to-end.
 | Accuracy | Alignment with source of record | Provenance tier + `verified_at` | Re-verification cadence; raise tier when evidence improves |
 | Timeliness | Current state reflected; history append-only and bias-free | Status lifecycle, bitemporal rules, review/expiry dates | Learning-loop and calibration reviews; decision expiry monitoring |
 | Relevance | Fitness for the dimension slice and use case | Focus lists, dimension tagging | Outcome feedback (win/loss, calibration) drives relevance adjustments |
+| Traceability | Origin and transformation history are known | Provenance tier, source_of_record, universal UIDs, Decision Ontology | Governance lineage; technical lineage deferred |
+
+### ISO 8000 verification steps (lightweight application)
+
+1. **Define requirements and scope** — Identify the asset class (registry object, decision, opportunity, forecast) and the dimensions that matter for its use.
+2. **Establish measurement criteria** — Use schema constraints, provenance tier, `verified_at`, steward presence, and controlled-vocabulary membership as measurable rules.
+3. **Collect and sample** — Full population for structural checks (CI); sampled or targeted review for accuracy against source of record.
+4. **Apply verification rules** — Run `scripts/validate.py` and `validate_ids.py`; review provenance tier and source_of_record; check parent and role consistency.
+5. **Record findings** — Note defects on the object or as a proposed decision; systemic issues enter the learning loop.
+6. **Analyse root causes** — Distinguish input-process gaps, missing stewardship, stale verification, or taxonomy gaps.
+7. **Remediate and re-verify** — Correct via supersession or new version (never silent overwrite of history); re-run validation.
+8. **Report and monitor** — Structural compliance is continuous via CI; outcome-based quality is reviewed in the learning loop once operational data exists.
 
 ### Quality issue lifecycle
 
