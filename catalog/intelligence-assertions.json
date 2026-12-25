@@ -32,6 +32,38 @@
       "publisher": "Legislative and Parliamentary Affairs Division, Bangladesh",
       "source_date": "2013-11-10",
       "date_kind": "enacted"
+    },
+    {
+      "id": "SRC-BD-TEXTILES-ACT-2018",
+      "url": "https://bdlaws.minlaw.gov.bd/act-print-1254.html",
+      "title": "Textiles Act 2018 (Act 37), sections 1, 2, 3, 12 and 13",
+      "publisher": "Legislative and Parliamentary Affairs Division, Bangladesh",
+      "source_date": "2018-10-01",
+      "date_kind": "enacted"
+    },
+    {
+      "id": "SRC-BD-LABOUR-ACT-2006-INSPECTION",
+      "url": "https://bdlaws.minlaw.gov.bd/act-952/act-chapter-print-1050.html",
+      "title": "Bangladesh Labour Act 2006 — labour administration and inspection provisions",
+      "publisher": "Legislative and Parliamentary Affairs Division, Bangladesh",
+      "source_date": null,
+      "date_kind": "unknown"
+    },
+    {
+      "id": "SRC-BD-DIFE-LIMA",
+      "url": "https://lima.dife.gov.bd/en",
+      "title": "Labour Inspection Management Application — licensing and inspection services",
+      "publisher": "Department of Inspection for Factories and Establishments, Bangladesh",
+      "source_date": null,
+      "date_kind": "unknown"
+    },
+    {
+      "id": "SRC-ILO-BD-RMG-INSPECTION-CHECKLIST",
+      "url": "https://www.ilo.org/resource/news/inspection-checklist-new-step-labour-inspectorate-reform",
+      "title": "Inspection checklist a new step in labour inspectorate reform",
+      "publisher": "International Labour Organization",
+      "source_date": null,
+      "date_kind": "unknown"
     }
   ],
   "assertions": [
@@ -71,6 +103,32 @@
         "legal_basis_ref": "OIH-0000001006-EVD-GLB-SRC-BD-PPA-ACT-2013-S11",
         "function_uid": "OIH-0000000993-FUNC-GLB-FUNC-PORT-ADMINISTRATION",
         "mandate_scope": "Management, development and operation of Payra Port; port services and regulation of vessel movement within the port."
+      },
+      "jurisdiction_ref": "BD"
+    },
+    {
+      "id": "AST-BD-DOT-GARMENTS-MANDATE",
+      "subject_uid": "OIH-0000001021-ORG-GLB-ORG-BD-DEPARTMENT-OF-TEXTILES",
+      "predicate": "government_mandate",
+      "object_uid": "OIH-0000000988-TAX-GLB-TAXONOMY-INDUSTRIES-GARMENT-MANUFACTURING",
+      "qualifiers": {
+        "mandate_kind": "administration",
+        "legal_basis_ref": "OIH-0000001029-EVD-GLB-SRC-BD-TEXTILES-ACT-2018",
+        "function_uid": "OIH-0000001020-FUNC-GLB-FUNC-TEXTILE-REGISTRATION",
+        "mandate_scope": "Registration of textile industries, including garment manufacturing, through the Department of Textiles registrar under sections 2 and 12 of the Textiles Act 2018; subject to statutory definitions and applicable exceptions."
+      },
+      "jurisdiction_ref": "BD"
+    },
+    {
+      "id": "AST-BD-DIFE-GARMENTS-MANDATE",
+      "subject_uid": "OIH-0000001022-ORG-GLB-ORG-BD-DIFE",
+      "predicate": "government_mandate",
+      "object_uid": "OIH-0000000988-TAX-GLB-TAXONOMY-INDUSTRIES-GARMENT-MANUFACTURING",
+      "qualifiers": {
+        "mandate_kind": "inspection",
+        "legal_basis_ref": "OIH-0000001028-EVD-GLB-SRC-BD-LABOUR-ACT-2006-INSPECTION",
+        "function_uid": "OIH-0000001019-FUNC-GLB-FUNC-LABOUR-INSPECTION",
+        "mandate_scope": "Labour-law inspection and workplace compliance in covered garment factories; applicable jurisdiction and separate special-regime rules must be checked for individual establishments."
       },
       "jurisdiction_ref": "BD"
     }
@@ -138,6 +196,50 @@
         {
           "source_ref": "OIH-0000001004-EVD-GLB-SRC-BD-MOS-AGENCIES",
           "captured_at": "2026-12-25T11:58:59Z",
+          "provenance_tier": "verified"
+        }
+      ]
+    },
+    {
+      "id": "ARV-BD-DOT-GARMENTS-MANDATE-1",
+      "assertion_id": "AST-BD-DOT-GARMENTS-MANDATE",
+      "revision_no": 1,
+      "valid_from": "2018-10-01",
+      "valid_to": null,
+      "end_state": "unknown",
+      "recorded_at": "2026-12-25T12:11:25Z",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "source_ref": "OIH-0000001029-EVD-GLB-SRC-BD-TEXTILES-ACT-2018",
+          "captured_at": "2026-12-25T12:11:25Z",
+          "provenance_tier": "verified"
+        }
+      ]
+    },
+    {
+      "id": "ARV-BD-DIFE-GARMENTS-MANDATE-1",
+      "assertion_id": "AST-BD-DIFE-GARMENTS-MANDATE",
+      "revision_no": 1,
+      "valid_from": null,
+      "valid_to": null,
+      "end_state": "unknown",
+      "recorded_at": "2026-12-25T12:11:25Z",
+      "status": "confirmed",
+      "evidence": [
+        {
+          "source_ref": "OIH-0000001028-EVD-GLB-SRC-BD-LABOUR-ACT-2006-INSPECTION",
+          "captured_at": "2026-12-25T12:11:25Z",
+          "provenance_tier": "verified"
+        },
+        {
+          "source_ref": "OIH-0000001027-EVD-GLB-SRC-BD-DIFE-LIMA",
+          "captured_at": "2026-12-25T12:11:25Z",
+          "provenance_tier": "verified"
+        },
+        {
+          "source_ref": "OIH-0000001030-EVD-GLB-SRC-ILO-BD-RMG-INSPECTION-CHECKLIST",
+          "captured_at": "2026-12-25T12:11:25Z",
           "provenance_tier": "verified"
         }
       ]
