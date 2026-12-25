@@ -283,6 +283,20 @@
       "key": "code",
       "type": "CLS",
       "alias": "classification:isic-rev4-sections:divisions:"
+    },
+    {
+      "path": "catalog/enterprise-standards.json",
+      "collection": "standards",
+      "key": "id",
+      "type": "STD",
+      "alias": "standard:"
+    },
+    {
+      "path": "catalog/enterprise-standards.json",
+      "collection": "profiles",
+      "key": "id",
+      "type": "FRM",
+      "alias": "standards-profile:"
     }
   ],
   "component_equivalences": {

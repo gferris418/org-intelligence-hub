@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "standards": [
+    {
+      "id": "OECD_CG_2023",
+      "authority": "OECD",
+      "reference": "G20/OECD Principles of Corporate Governance",
+      "edition": "2023",
+      "kind": "guidance",
+      "source_url": "https://www.oecd.org/en/publications/g20-oecd-principles-of-corporate-governance-2023_ed750b30-en.html",
+      "rights": "reference-only",
+      "reviewed_at": "2026-12-25",
+      "steward": "owner",
+      "status": "proposed",
+      "why": "Assess decision accountability and governance boundaries."
+    },
+    {
+      "id": "ISO_31000_2018",
+      "authority": "ISO",
+      "reference": "ISO 31000",
+      "edition": "2018",
+      "kind": "guidance",
+      "source_url": "https://www.iso.org/standard/31000",
+      "rights": "reference-only",
+      "reviewed_at": "2026-12-25",
+      "steward": "owner",
+      "status": "proposed",
+      "why": "Structure enterprise risk review."
+    },
+    {
+      "id": "ISO_9001_2026",
+      "authority": "ISO",
+      "reference": "ISO 9001",
+      "edition": "2026",
+      "kind": "standard",
+      "source_url": "https://www.iso.org/standard/9001",
+      "rights": "reference-only",
+      "reviewed_at": "2026-12-25",
+      "steward": "owner",
+      "status": "proposed",
+      "why": "Evaluate quality and acceptance records; check transition requirements before use."
+    },
+    {
+      "id": "ISO_IEC_27001_2022",
+      "authority": "ISO/IEC",
+      "reference": "ISO/IEC 27001",
+      "edition": "2022",
+      "kind": "standard",
+      "source_url": "https://www.iso.org/standard/27001",
+      "rights": "reference-only",
+      "reviewed_at": "2026-12-25",
+      "steward": "owner",
+      "status": "proposed",
+      "why": "Map information security governance and evidence; review applicable amendments."
+    },
+    {
+      "id": "ISO_IEC_42001_2023",
+      "authority": "ISO/IEC",
+      "reference": "ISO/IEC 42001",
+      "edition": "2023",
+      "kind": "standard",
+      "source_url": "https://www.iso.org/standard/42001",
+      "rights": "reference-only",
+      "reviewed_at": "2026-12-25",
+      "steward": "owner",
+      "status": "proposed",
+      "why": "Assess AI management controls and human oversight; review amendments."
+    },
+    {
+      "id": "ISO_20400_2017",
+      "authority": "ISO",
+      "reference": "ISO 20400",
+      "edition": "2017",
+      "kind": "guidance",
+      "source_url": "https://www.iso.org/standard/63026.html",
+      "rights": "reference-only",
+      "reviewed_at": "2026-12-25",
+      "steward": "owner",
+      "status": "proposed",
+      "why": "Evaluate sustainable procurement decision records."
+    },
+    {
+      "id": "NIST_CSF_2",
+      "authority": "NIST",
+      "reference": "Cybersecurity Framework",
+      "edition": "2.0",
+      "kind": "framework",
+      "source_url": "https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20",
+      "rights": "reference-only",
+      "reviewed_at": "2026-12-25",
+      "steward": "owner",
+      "status": "proposed",
+      "why": "Map cybersecurity outcomes to local controls."
+    },
+    {
+      "id": "NIST_AI_RMF_1",
+      "authority": "NIST",
+      "reference": "AI Risk Management Framework",
+      "edition": "1.0",
+      "kind": "framework",
+      "source_url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "rights": "reference-only",
+      "reviewed_at": "2026-12-25",
+      "steward": "owner",
+      "status": "proposed",
+      "why": "Map AI risks and evaluation evidence."
+    },
+    {
+      "id": "OCDS_1_1_5",
+      "authority": "Open Contracting Partnership",
+      "reference": "Open Contracting Data Standard",
+      "edition": "1.1.5",
+      "kind": "open-specification",
+      "source_url": "https://standard.open-contracting.org/latest/en/governance/",
+      "rights": "reference-only",
+      "reviewed_at": "2026-12-25",
+      "steward": "owner",
+      "status": "proposed",
+      "why": "Evaluate internal procurement lifecycle exchange; no publication authority."
+    },
+    {
+      "id": "IETF_RFC_9562",
+      "authority": "IETF",
+      "reference": "RFC 9562",
+      "edition": "May 2024",
+      "kind": "open-specification",
+      "source_url": "https://datatracker.ietf.org/doc/rfc9562/",
+      "rights": "reference-only",
+      "reviewed_at": "2026-12-25",
+      "steward": "owner",
+      "status": "proposed",
+      "why": "Evaluate optional UUID aliases without replacing serial UIDs."
+    },
+    {
+      "id": "W3C_JSON_LD_1_1",
+      "authority": "W3C",
+      "reference": "JSON-LD",
+      "edition": "1.1 (2020 Recommendation)",
+      "kind": "open-specification",
+      "source_url": "https://www.w3.org/TR/2020/REC-json-ld11-20200716/",
+      "rights": "reference-only",
+      "reviewed_at": "2026-12-25",
+      "steward": "owner",
+      "status": "proposed",
+      "why": "Reference existing internal semantic projection; no new authoritative schema."
+    },
+    {
+      "id": "IALA_S1040_2",
+      "authority": "IALA",
+      "reference": "S1040 Vessel Traffic Services",
+      "edition": "2.0",
+      "kind": "standard",
+      "source_url": "https://www.iala.int/product/s1040/",
+      "rights": "reference-only",
+      "reviewed_at": "2026-12-25",
+      "steward": "owner",
+      "status": "proposed",
+      "why": "Identify candidate VTS quality and procurement references; determine actual contractual scope."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "corporate-governance",
+      "standard_ids": [
+        "OECD_CG_2023",
+        "ISO_31000_2018"
+      ],
+      "classification_refs": [
+        "ISIC_REV4"
+      ],
+      "sectors": [],
+      "industries": [],
+      "domains": [],
+      "departments": [
+        "executive",
+        "risk-compliance"
+      ],
+      "categories": [
+        "governance",
+        "risk"
+      ],
+      "scope_note": "Generic screening profile only; not applicable by default to any entity.",
+      "status": "proposed"
+    },
+    {
+      "id": "quality-management",
+      "standard_ids": [
+        "ISO_9001_2026"
+      ],
+      "classification_refs": [],
+      "sectors": [],
+      "industries": [],
+      "domains": [],
+      "departments": [
+        "operations",
+        "quality"
+      ],
+      "categories": [
+        "quality"
+      ],
+      "scope_note": "Check organizational scope, contract and transition before use.",
+      "status": "proposed"
+    },
+    {
+      "id": "information-security",
+      "standard_ids": [
+        "ISO_IEC_27001_2022",
+        "NIST_CSF_2"
+      ],
+      "classification_refs": [],
+      "sectors": [],
+      "industries": [],
+      "domains": [],
+      "departments": [
+        "it-security",
+        "risk-compliance"
+      ],
+      "categories": [
+        "security",
+        "risk"
+      ],
+      "scope_note": "Review information assets and legal/contractual obligations; no control assessment.",
+      "status": "proposed"
+    },
+    {
+      "id": "ai-management",
+      "standard_ids": [
+        "ISO_IEC_42001_2023",
+        "NIST_AI_RMF_1"
+      ],
+      "classification_refs": [],
+      "sectors": [],
+      "industries": [],
+      "domains": [],
+      "departments": [
+        "ai",
+        "risk-compliance"
+      ],
+      "categories": [
+        "ai",
+        "risk"
+      ],
+      "scope_note": "Screen AI use cases; does not activate policy or certify systems.",
+      "status": "proposed"
+    },
+    {
+      "id": "procurement",
+      "standard_ids": [
+        "ISO_20400_2017",
+        "OCDS_1_1_5"
+      ],
+      "classification_refs": [
+        "UNSPSC",
+        "CPV",
+        "HS_2022"
+      ],
+      "sectors": [],
+      "industries": [],
+      "domains": [],
+      "departments": [
+        "procurement",
+        "logistics"
+      ],
+      "categories": [
+        "procurement",
+        "logistics"
+      ],
+      "scope_note": "Review public/private contract requirements and confidentiality; no external publication.",
+      "status": "proposed"
+    },
+    {
+      "id": "semantic-identity",
+      "standard_ids": [
+        "IETF_RFC_9562",
+        "W3C_JSON_LD_1_1"
+      ],
+      "classification_refs": [],
+      "sectors": [],
+      "industries": [],
+      "domains": [],
+      "departments": [
+        "data",
+        "engineering"
+      ],
+      "categories": [
+        "identity",
+        "data"
+      ],
+      "scope_note": "Existing native and serial IDs remain authoritative; UUID adoption optional.",
+      "status": "proposed"
+    },
+    {
+      "id": "maritime-vts",
+      "standard_ids": [
+        "IALA_S1040_2",
+        "ISO_9001_2026"
+      ],
+      "classification_refs": [
+        "ISIC_REV4"
+      ],
+      "sectors": [
+        "maritime-traffic-management",
+        "transport-and-shipping"
+      ],
+      "industries": [],
+      "domains": [
+        "maritime"
+      ],
+      "departments": [
+        "engineering",
+        "procurement"
+      ],
+      "categories": [
+        "technical",
+        "quality",
+        "procurement"
+      ],
+      "scope_note": "Candidate search profile for VTS; buyer contract and applicable provisions determine obligations.",
+      "status": "proposed"
+    }
+  ]
+}

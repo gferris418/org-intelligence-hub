@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "standards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "authority": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "kind": {
+            "enum": [
+              "standard",
+              "framework",
+              "guidance",
+              "open-specification"
+            ]
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "rights": {
+            "enum": [
+              "reference-only"
+            ]
+          },
+          "reviewed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "steward": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "status": {
+            "enum": [
+              "proposed"
+            ]
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "authority",
+          "reference",
+          "edition",
+          "kind",
+          "source_url",
+          "rights",
+          "reviewed_at",
+          "steward",
+          "status",
+          "why"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "standard_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "classification_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            },
+            "uniqueItems": true,
+            "minItems": 0
+          },
+          "sectors": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "uniqueItems": true,
+            "minItems": 0
+          },
+          "industries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "uniqueItems": true,
+            "minItems": 0
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "uniqueItems": true,
+            "minItems": 0
+          },
+          "departments": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "executive",
+                "risk-compliance",
+                "finance",
+                "procurement",
+                "operations",
+                "quality",
+                "it-security",
+                "data",
+                "ai",
+                "engineering",
+                "logistics"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "governance",
+                "risk",
+                "quality",
+                "security",
+                "procurement",
+                "data",
+                "ai",
+                "identity",
+                "technical",
+                "finance",
+                "logistics"
+              ]
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "scope_note": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "status": {
+            "enum": [
+              "proposed"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "standard_ids",
+          "classification_refs",
+          "sectors",
+          "industries",
+          "domains",
+          "departments",
+          "categories",
+          "scope_note",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "standards",
+    "profiles"
+  ],
+  "additionalProperties": false
+}

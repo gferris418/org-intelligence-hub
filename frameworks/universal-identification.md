@@ -210,3 +210,15 @@ Open specification, free-to-read reference, open-source software and redistribut
 4. P1/P2: Evaluate process and sector profiles only when triggered by real work; reuse common controls, document coverage gaps and exceptions, preserve native platform permissions. Review standards changes periodically or when requirements change; no automated upgrades or active-policy changes without owner approval.
 
 Acceptance: reviewed issuer metadata and applicable scope; deduplicated, stable IDs and classification crosswalks; no contradictory authority, false compliance statements or copied restricted texts; focused negative tests and green repository CI before machine-readable adoption. PHA-79 tracks this expansion; PHA-75 remains the semantic adoption workstream and PHA-78 remains the dependency assurance workstream. No production deployment or external sharing.
+
+## PHA-80 — initial machine-readable catalogue
+
+The [enterprise standards catalogue](../catalog/enterprise-standards.json) holds 12 edition-specific reference proposals and seven screening profiles. Existing classification IDs remain authoritative in the international classification registry; profiles reference those IDs rather than duplicating records. Department/category values are controlled profile facets, not additions to the canonical business taxonomy. Empty scope lists mean unspecified, never universally applicable. Publication metadata is checked against issuer pages; reference-only means no reproduction permission or licence clearance is asserted. ISO 9001:2026 is a distinct edition (published 16 September 2026); check transitional contractual requirements. No profile is an applicability determination or a compliance assertion. Candidate rights, effective dates, amendments, local obligations, controls, evidence, lifecycle transitions and actual business workflow verification remain follow-on work.
+
+The catalogue and profiles use the existing STD/FRM discovery rule mechanism. Proposed serial allocations follow the existing deterministic ordering, parent and mnemonic conventions; existing rows are unchanged. Validate with the canonical identifier checker and review against the current base before merge. Run:
+
+```sh
+python scripts/validate_standards.py
+python -m unittest -v scripts/test_standards.py
+python scripts/validate_ids.py check
+````
