@@ -1,0 +1,2 @@
+# Direct dependency-audit tool pin. Compile with hashes into requirements-audit.txt.
+pip-audit==2.10.1

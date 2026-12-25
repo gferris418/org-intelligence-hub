@@ -1,0 +1,9 @@
+# Direct semantic-pilot dependencies, including core validator packages.
+# Compile with hashes into requirements-semantic.txt on Python 3.13.
+pyyaml==6.0.5
+jsonschema==4.26.0
+rdflib==7.6.0
+linkml==1.12.2
+pyshacl==0.40.2
+sphinx==9.2.0
+docutils==0.23.2

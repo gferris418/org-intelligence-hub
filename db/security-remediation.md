@@ -10,12 +10,12 @@ PHA-56 / AUD006: repository evidence and live platform state are recorded separa
 
 ## Repository evidence
 
-Source: `main` @ `ab3c3f1` (PR #56), recorded 2026-12-25 03:54 UTC / 09:54 UTC+6.
+Source: `main` @ `1999cf9` (PR #57), recorded 2026-12-25 04:10 UTC / 10:10 UTC+6.
 
 - Schema v15 is defined in `db/neon-schema.sql`. The v13-to-v15 upgrade path is `db/migrations/014-authenticated-tenant-scope.sql`.
-- CircleCI native `validate-repository` (`validate`, `validate-sql`, `semantic-pilot`) passed on `main` (`ab3c3f1`, PR #56). GitHub check: CircleCI workflow `30c6dac3-6fca-48bf-aa4d-02a98c22c801`, completed 2026-12-25 03:31:42 UTC / 09:31:42 UTC+6.
 - Canonical company records remain in `registry/companies.yaml`. Git-to-Neon sync is tracked separately (PHA-57) and is not configured.
 - PHA-52 repository review of tenant restrictions is recorded below. That review does not change schema v15 and does not by itself prove live Neon state.
+- Vulnerability reporting is defined in `SECURITY.md`. This branch proposes PHA-61 / AUD011 and PHA-62 / AUD012 controls; they are not closed on `main` until the pull request merges.
 
 ## Live platform state
 
@@ -33,12 +33,13 @@ Independently re-checked read-only on 2026-12-25 03:54 UTC / 09:54 UTC+6 against
 - AUD-002: preserve confidentiality, data integrity and existing access safeguards. PHA-52 compatibility review is recorded below. No independent live grant audit required.
 - AUD-003: owner must enable enforceable branch protection or restrict write credentials; no production launch without verification.
 - AUD-004: retain repository regression and migration tests; test company attribution and consolidated reporting without requiring live access verification.
-- AUD-005/006: repository schema v15 is on `main` @ `ab3c3f1`. Live Neon production is independently verified at schema v15 as of 2026-12-25 03:54 UTC / 09:54 UTC+6. Keep those two records separate on later updates.
+- AUD-005/006: repository schema v15 is on `main` @ `1999cf9`. Live Neon production is independently verified at schema v15 as of 2026-12-25 03:54 UTC / 09:54 UTC+6. Keep those two records separate on later updates.
 - AUD-007: Git-to-Neon worker must use revision checkpoints, idempotency, reconciliation and retry/dead-letter handling.
 - AUD-008: approval gateway must bind authenticated approver, tenant, action, payload digest, expiry and single-use execution key; deny by default.
 - AUD-009: run seeded agent scenarios with isolated fixtures and no real external side effects.
 - AUD-010: M365 is authority for confidential originals; derived data inherits classification. No confidential replica until scope and retention are approved.
-- AUD-011/012: full-history secret scan, immutable CI dependencies and dependency integrity verification remain open.
+- AUD-011 / PHA-61: proposed on this branch. CircleCI `secret-scan` installs Gitleaks 8.30.1 after SHA-256 verification of the release tarball and scans full Git history plus the working tree. Local full-history scan on 2026-12-25 found no leaks. Working-tree regex checks in `scripts/validate.py` remain in place. No `.gitleaks.toml` allowlist is used.
+- AUD-012 / PHA-62: proposed on this branch. CircleCI Docker images are pinned to manifest-list digests; Python dependencies install with `--require-hashes` from `requirements-dev.txt`, `requirements-semantic.txt`, and `requirements-audit.txt`; CircleCI `dependency-audit` runs `pip-audit` and writes CycloneDX SBOMs. Local hash installs succeeded. Local `pip-audit` of the core set (10 packages) and semantic set (96 packages) reported no known vulnerabilities and no skipped packages.
 
 ## PHA-52 / AUD-002 tenant-restriction compatibility review
 

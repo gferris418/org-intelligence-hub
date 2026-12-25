@@ -52,7 +52,7 @@ Follow `policies/security-approvals.md`. In short:
 Routine CI runs `.circleci/config.yml` on every push and pull request. `.github/workflows/validate.yml` remains available through manual `workflow_dispatch` only. To run the same core checks locally (requires Python 3 with `pyyaml`, `jsonschema`, and `rdflib`):
 
 ```bash
-pip install -r requirements-dev.txt   # pins pyyaml, jsonschema, and rdflib
+pip install --require-hashes -r requirements-dev.txt   # hash-pinned pyyaml, jsonschema, rdflib, and transitives
 python scripts/validate.py
 python -m unittest -v scripts/test_helpers.py scripts/test_identifiers.py scripts/test_standards.py
 python scripts/validate_ids.py check
@@ -66,7 +66,8 @@ The checks cover:
 - Required governance files exist (`AGENTS.md`, `CONTRIBUTING.md`, `.github/CODEOWNERS`, `.github/pull_request_template.md`)
 - Skills follow `skills/<slug>/SKILL.md` with `name` and `description`, and are at most 500 lines
 - Internal Markdown links and referenced repository paths resolve
-- Accidental secret scan
+- Accidental secret scan (`scripts/validate.py` working tree; CircleCI also runs a checksum-verified full-history Gitleaks scan)
+- Hash-pinned dependency install and CircleCI `pip-audit`
 - `catalog/platform-capabilities.yaml` structure, required keys, `verified_at`, and `source_url`
 
 ## Schemas

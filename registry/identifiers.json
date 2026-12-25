@@ -7120,6 +7120,46 @@
       ],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000772-FIL-GLB-REQUIREMENTS-AUDIT-IN",
+      "locator": "file:requirements-audit.in",
+      "parent_uid": "OIH-0000000001-FLD-GLB-ROOT",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000773-FIL-GLB-REQUIREMENTS-AUDIT-TXT",
+      "locator": "file:requirements-audit.txt",
+      "parent_uid": "OIH-0000000001-FLD-GLB-ROOT",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000774-FIL-GLB-REQUIREMENTS-DEV-IN",
+      "locator": "file:requirements-dev.in",
+      "parent_uid": "OIH-0000000001-FLD-GLB-ROOT",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000775-FIL-GLB-REQUIREMENTS-SEMANTIC-IN",
+      "locator": "file:requirements-semantic.in",
+      "parent_uid": "OIH-0000000001-FLD-GLB-ROOT",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000000776-FIL-GLB-REQUIREMENTS-SEMANTIC-TXT",
+      "locator": "file:requirements-semantic.txt",
+      "parent_uid": "OIH-0000000001-FLD-GLB-ROOT",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }

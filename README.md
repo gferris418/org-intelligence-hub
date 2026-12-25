@@ -10,7 +10,7 @@ This repository is the **policy and context hub** for the AI Intelligence & Oppo
 
 The core is **multi-company, multi-country, multi-sector, and domain-neutral**. Country-, sector-, and domain-specific knowledge lives in pluggable packs under `knowledge/domains/`.
 
-Primary structured database: **Neon (Serverless Postgres + pgvector)**, chosen by the owner. Repository schema is v15 (`db/neon-schema.sql`) on `main` @ `ab3c3f1`. Live Neon production is independently verified at schema v15 on Postgres 17.12 as of 2026-12-25 03:54 UTC / 09:54 UTC+6. Keep those two records separate (PHA-56 / AUD006). See `db/README.md` and `db/neon-schema.sql`. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown/YAML/SQL.
+Primary structured database: **Neon (Serverless Postgres + pgvector)**, chosen by the owner. Repository schema is v15 (`db/neon-schema.sql`) on `main` @ `1999cf9`. Live Neon production is independently verified at schema v15 on Postgres 17.12 as of 2026-12-25 03:54 UTC / 09:54 UTC+6. Keep those two records separate (PHA-56 / AUD006). See `db/README.md` and `db/neon-schema.sql`. The storage layer stays interoperable in principle: routing lives in `catalog/storage-routing.yaml`, and records are plain Markdown/YAML/SQL.
 
 ---
 
@@ -202,7 +202,7 @@ Country- and domain-specific scope lives in `knowledge/domains/`, indexed in `kn
 
 ## Status
 
-As of Dec 25, 2026: PRs #1–#56 are merged into `main` (`ab3c3f1`). Repository schema v15 is on `main` and CircleCI `validate-repository` passed. Live Neon production is independently verified at schema v15, with `oih_owner` registered and the two own-company rows seeded (`status='unknown'`). No opportunities, suppliers, projects, decisions, or forecasts have been recorded yet. See `state/current.md` for open decisions.
+As of Dec 25, 2026: PRs #1–#57 are merged into `main` (`1999cf9`). Repository schema v15 is on `main`. Live Neon production is independently verified at schema v15, with `oih_owner` registered and the two own-company rows seeded (`status='unknown'`). Security reporting is in `SECURITY.md`. CircleCI runs a full-history Gitleaks scan, hash-pinned dependency installs, digest-pinned images, and `pip-audit`. No opportunities, suppliers, projects, decisions, or forecasts have been recorded yet. See `state/current.md` for open decisions.
 
 ## Governance on GitHub Free (private repository)
 

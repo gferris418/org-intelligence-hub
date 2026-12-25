@@ -1,22 +1,22 @@
 # Routine repository validation. Mirrors the checks in .github/workflows/validate.yml.
-# GitHub Actions remains available through workflow_dispatch for manual runs,
-# including the dependency-audit job.
+# GitHub Actions remains available through workflow_dispatch for manual runs.
+# Docker images are pinned to immutable manifest-list digests verified 2026-12-25.
 version: 2.1
 
 executors:
   python312:
     resource_class: small
     docker:
-      - image: cimg/python:3.12
+      - image: cimg/python:3.12@sha256:a78dfb790fe48e58b792c6499495de0630d33edb377a92840e726d40320a33ea
   python313:
     resource_class: small
     docker:
-      - image: cimg/python:3.13
+      - image: cimg/python:3.13@sha256:9f006263378fea9e9aca04cbcc05f343ccf589a53127e07ad40fb55e50144329
   sql:
     resource_class: small
     docker:
-      - image: cimg/python:3.12
-      - image: pgvector/pgvector:pg17
+      - image: cimg/python:3.12@sha256:a78dfb790fe48e58b792c6499495de0630d33edb377a92840e726d40320a33ea
+      - image: pgvector/pgvector:pg17@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
         environment:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
@@ -51,6 +51,49 @@ commands:
             fi
 
 jobs:
+  secret-scan:
+    executor: python312
+    environment:
+      GITLEAKS_VERSION: "8.30.1"
+      GITLEAKS_LINUX_X64_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+      GITLEAKS_LINUX_ARM64_SHA256: "e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080"
+    steps:
+      - checkout
+      - run:
+          name: Install checksum-verified Gitleaks
+          command: |
+            set -euo pipefail
+            arch="$(uname -m)"
+            case "$arch" in
+              x86_64)
+                asset="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+                expected="$GITLEAKS_LINUX_X64_SHA256"
+                ;;
+              aarch64|arm64)
+                asset="gitleaks_${GITLEAKS_VERSION}_linux_arm64.tar.gz"
+                expected="$GITLEAKS_LINUX_ARM64_SHA256"
+                ;;
+              *)
+                echo "Unsupported architecture for pinned Gitleaks binary: $arch"
+                exit 1
+                ;;
+            esac
+            curl -fsSL -o /tmp/gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${asset}"
+            echo "${expected}  /tmp/gitleaks.tgz" | sha256sum -c -
+            tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+            /tmp/gitleaks version
+      - run:
+          name: Scan full Git history for secrets
+          command: |
+            set -euo pipefail
+            if [ -f .git/shallow ]; then
+              git fetch --unshallow --tags origin || git fetch --deepen=1000 --tags origin
+            fi
+            git fetch --tags origin "+refs/heads/*:refs/remotes/origin/*" || true
+            echo "shallow=$(git rev-parse --is-shallow-repository) commits_all=$(git rev-list --all --count)"
+            /tmp/gitleaks git --redact --verbose --log-opts="--all"
+            /tmp/gitleaks dir --redact --verbose .
+
   validate:
     executor: python312
     environment:
@@ -63,7 +106,7 @@ jobs:
           command: |
             set -euo pipefail
             printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | python -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
-            python -m pip install -r requirements-dev.txt
+            python -m pip install --require-hashes -r requirements-dev.txt
       - run:
           name: Run validation checks
           command: python scripts/validate.py
@@ -101,6 +144,9 @@ jobs:
               scripts/test_identifiers.py \
               schemas/identifier.schema.json \
               requirements-dev.txt \
+              requirements-dev.in \
+              requirements-semantic.txt \
+              requirements-semantic.in \
               .github/workflows/validate.yml \
               .circleci/config.yml; then
               echo "export RUN_SEMANTIC=false" >> "$BASH_ENV"
@@ -119,7 +165,7 @@ jobs:
             fi
             python -m venv /tmp/oih-semantic-pilot
             printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | /tmp/oih-semantic-pilot/bin/python -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
-            /tmp/oih-semantic-pilot/bin/python -m pip install -r requirements-dev.txt linkml==1.12.2 pyshacl==0.40.2 sphinx==9.2.0 docutils==0.23.2
+            /tmp/oih-semantic-pilot/bin/python -m pip install --require-hashes -r requirements-semantic.txt
             /tmp/oih-semantic-pilot/bin/python -m pip check
       - run:
           name: Run semantic compatibility pilot
@@ -130,6 +176,70 @@ jobs:
               exit 0
             fi
             /tmp/oih-semantic-pilot/bin/python -m unittest -v scripts/test_semantic_pilot.py
+
+  dependency-audit:
+    executor: python313
+    environment:
+      PIP_BOOTSTRAP_REQUIREMENT: "pip==26.3.1 --hash=sha256:5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"
+    steps:
+      - checkout
+      - run:
+          name: Install hash-pinned audit tooling
+          command: |
+            set -euo pipefail
+            python -m venv /tmp/oih-audit-tool
+            printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | /tmp/oih-audit-tool/bin/python -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
+            /tmp/oih-audit-tool/bin/python -m pip install --require-hashes -r requirements-audit.txt
+            /tmp/oih-audit-tool/bin/python -m pip check
+      - run:
+          name: Audit core and semantic dependency sets
+          command: |
+            set -euo pipefail
+            evidence=/tmp/oih-audit-evidence
+            mkdir -p "$evidence"
+            audit_scope() {
+              local scope="$1"
+              local req="$2"
+              local target="/tmp/oih-audit-${scope}"
+              local site rc sbom_rc
+              python -m venv "$target"
+              printf '%s\n' "$PIP_BOOTSTRAP_REQUIREMENT" | "$target/bin/python" -m pip install --upgrade --require-hashes --only-binary=:all: -r /dev/stdin
+              "$target/bin/python" -m pip install --require-hashes -r "$req"
+              "$target/bin/python" -m pip check
+              site="$("$target/bin/python" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
+              rc=0
+              sbom_rc=0
+              /tmp/oih-audit-tool/bin/python -m pip_audit --strict --path "$site" --progress-spinner off --format json --output "$evidence/${scope}-vulnerabilities.json" || rc=$?
+              /tmp/oih-audit-tool/bin/python -m pip_audit --strict --path "$site" --progress-spinner off --format cyclonedx-json --output "$evidence/${scope}-sbom.cdx.json" || sbom_rc=$?
+              printf '%s audit_exit=%s sbom_exit=%s\n' "$scope" "$rc" "$sbom_rc" | tee -a "$evidence/scan-status.txt"
+              python - "$evidence/${scope}-vulnerabilities.json" "$evidence/${scope}-sbom.cdx.json" \<<'PY'
+            import json, sys
+            vulns = json.load(open(sys.argv[1], encoding="utf-8"))
+            sbom = json.load(open(sys.argv[2], encoding="utf-8"))
+            deps = vulns.get("dependencies") or []
+            skipped = [{"name": d.get("name"), "skip_reason": d.get("skip_reason")} for d in deps if d.get("skip_reason")]
+            findings = [
+                {"name": d.get("name"), "version": d.get("version"), "vulns": [{"id": v.get("id"), "fix_versions": v.get("fix_versions")} for v in (d.get("vulns") or [])]}
+                for d in deps if d.get("vulns")
+            ]
+            print({"audited": len(deps), "skipped": skipped, "findings": findings})
+            if sbom.get("bomFormat") != "CycloneDX" or not sbom.get("components"):
+                raise SystemExit("SBOM missing CycloneDX components")
+            if skipped or findings:
+                raise SystemExit("dependency audit reported findings or skipped packages")
+            PY
+              test "$rc" = 0
+              test "$sbom_rc" = 0
+            }
+            rc=0
+            audit_scope core requirements-dev.txt || rc=$?
+            audit_scope semantic requirements-semantic.txt || rc=$?
+            mkdir -p dependency-audit-evidence
+            cp -a /tmp/oih-audit-evidence/. dependency-audit-evidence/ || true
+            exit "$rc"
+      - store_artifacts:
+          path: dependency-audit-evidence
+          destination: dependency-audit
 
   validate-sql:
     executor: sql
@@ -234,7 +344,9 @@ jobs:
 workflows:
   validate-repository:
     jobs:
+      - secret-scan
       - validate
+      - dependency-audit
       - semantic-pilot:
           requires:
             - validate
