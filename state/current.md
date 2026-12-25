@@ -111,3 +111,7 @@ Owner clarified four competency questions on maritime participants, current port
 ## PHA-97 — metadata intake validator proposal
 
 Main 7fd1526 includes PRs #72–76; six CI checks green, 977 existing UIDs. PHA-93 auto-closed on policy merge; PHA-97 explicitly tracks executable profile. Implemented transient JSON Schema v1 and read-only UID/taxonomy-linked intake validator, seven focused synthetic tests (local missing-validator failures then 7/7 passing on equivalent code). Six new physical/logical UIDs; 983 proposed, all prior allocations unchanged. Full CI pending. No production writes, factual backfill or additional dependency. PHA-94/95/96 remain outstanding.
+
+## PHA-94 — typed intelligence intake proposal
+
+PR #77 merged to main 6a5d9dc; post-merge core CI failed, AI-evals/dependency-audit/secret-scan passed. PHA-98 urgent CI repair tracked separately; exact job output unavailable. PHA-94 first increment adds typed assertion intake validation and two provisional taxonomy concepts, nine local synthetic tests (missing validator failures then 9/9 passed on equivalent implementation), six additive UIDs (989 proposed). Full CI pending. Persistent versioned assertions, external codes, real-source data and competency retrieval remain open. No production changes or extra dependencies.

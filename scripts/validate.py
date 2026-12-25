@@ -34,6 +34,7 @@ CHECKS = [
     ,["Validate enterprise standards catalogue","import subprocess, sys\nsys.exit(subprocess.call([sys.executable, \"scripts/validate_standards.py\"]))"]
     ,["Validate contextual party registry","import subprocess, sys\nsys.exit(subprocess.call([sys.executable, \"scripts/party_context.py\"]))"]
     ,["Validate metadata intake schema","import subprocess, sys\nsys.exit(subprocess.call([sys.executable, \"scripts/validate_metadata.py\"]))"]
+    ,["Validate typed intelligence intake schema","import subprocess, sys\nsys.exit(subprocess.call([sys.executable, \"scripts/intelligence_assertions.py\"]))"]
 ]
 
 

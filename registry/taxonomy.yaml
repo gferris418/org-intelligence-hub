@@ -429,6 +429,17 @@ sectors:
     steward: owner
     source_of_record: "PHA-84 controlled vocabulary discovery from existing Bangladesh buyer registry; no external classification equivalence asserted"
     verified_at: null
+  - slug: maritime
+    label: "Maritime"
+    description: "Maritime ecosystem and market segment across transport, ports, shipbuilding, services and associated institutions."
+    scope_note: "Sector participation does not imply a specific economic activity, legal mandate, or commercial role. Use a typed assertion and evidence."
+    aliases: []
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-92 owner intelligence requirements; proposed PHA-94 local concept"
+    verified_at: null
+
 domains:
   - slug: maritime
     label: "Maritime"
@@ -762,3 +773,13 @@ industries:
     steward: owner
     source_of_record: "Sentinel term required by classification governance"
     verified_at: "2026-12-24"
+  - slug: garment-manufacturing
+    label: "Garment manufacturing"
+    description: "Manufacture of clothing and wearing apparel."
+    scope_note: "Use for actual manufacturing activity, not regulatory, inspection, promotion or supplier relationships to the industry."
+    aliases: ["garments manufacturing", "apparel manufacturing"]
+    status: provisional
+    version: 1
+    steward: owner
+    source_of_record: "PHA-92 owner intelligence requirements; proposed PHA-94 local concept"
+    verified_at: null
