@@ -491,6 +491,72 @@ class SignedReceiptTests(unittest.TestCase):
         with self.assertRaises(GatewayError):
             self.verifier()
 
+    def _snapshot_checkpoint(self, path):
+        """Test-only checkpoint; an operator retains production evidence separately."""
+        import hashlib
+        import sqlite3
+        from contextlib import closing
+        from runtime.guardrails.approval_gateway import _verify_chain
+        with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as conn:
+            self.assertEqual(conn.execute("PRAGMA integrity_check").fetchall(), [("ok",)])
+            self.assertEqual(conn.execute("PRAGMA foreign_key_check").fetchall(), [])
+            state = {
+                "consumed": conn.execute("SELECT * FROM consumed_receipts ORDER BY approval_id").fetchall(),
+                "audit": conn.execute("SELECT * FROM receipt_audit ORDER BY seq").fetchall(),
+                "keys": conn.execute("SELECT * FROM receipt_keys ORDER BY fingerprint").fetchall(),
+                "config": conn.execute("SELECT * FROM receipt_config ORDER BY id").fetchall(),
+            }
+        self.assertTrue(_verify_chain([json.loads(row[1]) for row in state["audit"]]))
+        return hashlib.sha256(json.dumps(state, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+    def _backup_fixture(self, target):
+        import sqlite3
+        from contextlib import closing
+        with closing(sqlite3.connect(self.db.as_uri() + "?mode=ro", uri=True)) as source:
+            with closing(sqlite3.connect(target)) as destination:
+                source.backup(destination)
+
+    def test_current_backup_restores_consumed_receipt_in_fresh_process(self):
+        signature = self.sign(self.approval)
+        self.assertTrue(self.verifier().execute(self.action, self.approval, signature).allowed)
+        checkpoint = self._snapshot_checkpoint(self.db)
+        restored = self.root / "restored.sqlite"
+        self._backup_fixture(restored)
+        self.assertEqual(checkpoint, self._snapshot_checkpoint(restored))
+        # Separate process gets public key and request only, never private-key bytes.
+        # This is restart/recovery evidence, not an OS permission isolation test.
+        request = json.dumps({"action": self.action, "approval": self.approval,
+                              "signature": signature.hex()})
+        code = (
+            "import json,sys; from pathlib import Path; "
+            "from runtime.guardrails.approval_gateway import SignedApprovalGateway; "
+            "q=json.load(sys.stdin); "
+            "g=SignedApprovalGateway(Path(sys.argv[1]).read_bytes(),'fixture',sys.argv[2]); "
+            "print(json.dumps(g.execute(q['action'],q['approval'],bytes.fromhex(q['signature'])).to_dict()))"
+        )
+        result = subprocess.run([sys.executable, "-c", code, str(self.pub), str(restored)],
+                                input=request, text=True, capture_output=True, check=True,
+                                cwd=ROOT, timeout=30)
+        self.assertEqual(json.loads(result.stdout)["denial_reason"], "REPLAY")
+        self.assertNotEqual(checkpoint, self._snapshot_checkpoint(restored))
+
+    def test_stale_backup_fails_checkpoint_comparison_after_consumption_and_revocation(self):
+        stale = self.root / "stale.sqlite"
+        self._backup_fixture(stale)
+        gw = self.verifier()
+        self.assertTrue(gw.execute(self.action, self.approval, self.sign(self.approval)).allowed)
+        gw.revoke_key()
+        frozen_checkpoint = self._snapshot_checkpoint(self.db)
+        # A structurally valid but stale backup cannot be accepted against
+        # the independently retained latest checkpoint.
+        self.assertNotEqual(self._snapshot_checkpoint(stale), frozen_checkpoint)
+        current = self.root / "current.sqlite"
+        self._backup_fixture(current)
+        self.assertEqual(self._snapshot_checkpoint(current), frozen_checkpoint)
+        from runtime.guardrails.approval_gateway import GatewayError
+        with self.assertRaises(GatewayError):
+            self.gateway_type(self.pub.read_bytes(), "fixture", current)
+
     def test_concurrent_consumption_has_one_winner(self):
         from concurrent.futures import ThreadPoolExecutor
         signature = self.sign(self.approval)
