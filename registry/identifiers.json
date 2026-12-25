@@ -9510,6 +9510,166 @@
       ],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001031-ROLE-GLB-ASG-BD-MHA-MINISTER-20090107",
+      "locator": "record:catalog/contextual-parties.json#assignments/ASG-BD-MHA-MINISTER-20090107",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ASG-BD-MHA-MINISTER-20090107"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001032-ROLE-GLB-ASG-BD-MHA-MINISTER-20120918",
+      "locator": "record:catalog/contextual-parties.json#assignments/ASG-BD-MHA-MINISTER-20120918",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ASG-BD-MHA-MINISTER-20120918"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001033-ROLE-GLB-ASG-BD-MHA-MINISTER-20150715",
+      "locator": "record:catalog/contextual-parties.json#assignments/ASG-BD-MHA-MINISTER-20150715",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ASG-BD-MHA-MINISTER-20150715"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001034-ROLE-GLB-ASG-BD-MHA-MINISTER-20190107",
+      "locator": "record:catalog/contextual-parties.json#assignments/ASG-BD-MHA-MINISTER-20190107",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ASG-BD-MHA-MINISTER-20190107"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001035-ROLE-GLB-ASG-BD-MHA-MINISTER-20240111",
+      "locator": "record:catalog/contextual-parties.json#assignments/ASG-BD-MHA-MINISTER-20240111",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "ASG-BD-MHA-MINISTER-20240111"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001036-PER-GLB-PERSON",
+      "locator": "record:catalog/contextual-parties.json#people/PERSON-BD-ASADUZZAMAN-KHAN",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "PERSON-BD-ASADUZZAMAN-KHAN"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001037-PER-GLB-PERSON",
+      "locator": "record:catalog/contextual-parties.json#people/PERSON-BD-MOHIUDDIN-KHAN-ALAMGIR",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "PERSON-BD-MOHIUDDIN-KHAN-ALAMGIR"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001038-PER-GLB-PERSON",
+      "locator": "record:catalog/contextual-parties.json#people/PERSON-BD-SAHARA-KHATUN",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "PERSON-BD-SAHARA-KHATUN"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001039-POST-GLB-POST-BD-MHA-MINISTER",
+      "locator": "record:catalog/contextual-parties.json#positions/POST-BD-MHA-MINISTER",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "POST-BD-MHA-MINISTER"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001040-REV-GLB-REV-BD-MHA-MINISTER-20090107-1",
+      "locator": "record:catalog/contextual-parties.json#revisions/REV-BD-MHA-MINISTER-20090107-1",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "REV-BD-MHA-MINISTER-20090107-1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001041-REV-GLB-REV-BD-MHA-MINISTER-20120918-1",
+      "locator": "record:catalog/contextual-parties.json#revisions/REV-BD-MHA-MINISTER-20120918-1",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "REV-BD-MHA-MINISTER-20120918-1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001042-REV-GLB-REV-BD-MHA-MINISTER-20150715-1",
+      "locator": "record:catalog/contextual-parties.json#revisions/REV-BD-MHA-MINISTER-20150715-1",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "REV-BD-MHA-MINISTER-20150715-1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001043-REV-GLB-REV-BD-MHA-MINISTER-20190107-1",
+      "locator": "record:catalog/contextual-parties.json#revisions/REV-BD-MHA-MINISTER-20190107-1",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "REV-BD-MHA-MINISTER-20190107-1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001044-REV-GLB-REV-BD-MHA-MINISTER-20240111-1",
+      "locator": "record:catalog/contextual-parties.json#revisions/REV-BD-MHA-MINISTER-20240111-1",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "REV-BD-MHA-MINISTER-20240111-1"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001045-RLD-GLB-RLD-PUBLIC-OFFICEHOLDER",
+      "locator": "record:catalog/contextual-parties.json#role_definitions/RLD-PUBLIC-OFFICEHOLDER",
+      "parent_uid": "OIH-0000000935-FIL-GLB-CATALOG-CONTEXTUAL-PARTIES-JSON",
+      "aliases": [
+        "RLD-PUBLIC-OFFICEHOLDER"
+      ],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001046-EVD-GLB-SRC-BD-MHA-FORMER-MINISTERS",
+      "locator": "record:catalog/intelligence-assertions.json#sources/SRC-BD-MHA-FORMER-MINISTERS",
+      "parent_uid": "OIH-0000000990-FIL-GLB-CATALOG-INTELLIGENCE-ASSERTIONS-JSON",
+      "aliases": [
+        "SRC-BD-MHA-FORMER-MINISTERS"
+      ],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }
