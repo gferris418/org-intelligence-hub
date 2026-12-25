@@ -2,6 +2,7 @@ name: Validate repository
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -15,12 +16,35 @@ env:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    outputs:
+      sql_changed: ${{ steps.scope.outputs.sql_changed }}
+      semantic_changed: ${{ steps.scope.outputs.semantic_changed }}
     steps:
       - name: Check out repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
           fetch-depth: 0
+
+      - name: Determine change-relevant regression scope
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          # Unknown or unavailable baseline: run the relevant suites conservatively.
+          changed() {
+            if [ "$EVENT_NAME" = workflow_dispatch ] || [ -z "$BASE_SHA" ] || ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+              echo true
+            elif git diff --quiet "$BASE_SHA" HEAD -- "$@"; then
+              echo false
+            else
+              echo true
+            fi
+          }
+          echo "sql_changed=$(changed db/ .github/workflows/validate.yml)" >> "$GITHUB_OUTPUT"
+          echo "semantic_changed=$(changed scripts/semantic_pilot.py scripts/test_semantic_pilot.py scripts/validate_ids.py scripts/test_identifiers.py schemas/identifier.schema.json requirements-dev.txt .github/workflows/validate.yml)" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -49,6 +73,8 @@ jobs:
           fi
 
   semantic-pilot:
+    needs: validate
+    if: needs.validate.outputs.semantic_changed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -73,6 +99,8 @@ jobs:
         run: /tmp/oih-semantic-pilot/bin/python -m unittest -v scripts/test_semantic_pilot.py
 
   dependency-audit:
+    # Explicit assurance run, not a routine development gate. Failures remain visible.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -148,6 +176,8 @@ jobs:
           retention-days: 14
 
   validate-sql:
+    needs: validate
+    if: needs.validate.outputs.sql_changed == 'true'
     runs-on: ubuntu-latest
     services:
       postgres:

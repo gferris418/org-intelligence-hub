@@ -6,6 +6,8 @@ Status: proposed implementation roadmap; not an operational runtime.
 Retain the vendor-neutral policy/context hub and existing ports. Governance applies across knowledge (canonical entities, documents, relationships), intelligence (retrieval, forecasting, models), application (skills), workflow (orchestration), and infrastructure. Add runtime modules only alongside tested behavior; no empty scaffold or new server required. Existing policies prevail. Native permissions and owner approvals remain mandatory; no custom IAM, production deployment or paid service without approval.
 
 ## Delivery gates
+
+Apply the single-owner development assurance profile in [security approvals](../policies/security-approvals.md#free-first-single-owner-development-assurance-profile-pha-82). Use the [free/current-tier capability routing](platforms.md#single-owner-freecurrent-tier-capability-routing-pha-82-2026-12-25). Existing native login and authorized connectors suffice for private development; do not add speculative IAM, extra services or broad assurance gates. Focused regression tests remain required when behavior changes. Full dependency/SBOM and production/expanded-user assurance are separately scoped.
 For each substantial change, record intent, spec, plan, test/eval results, review, deployment record and production signals in Git/Linear. Small changes may use the PR and issue instead of separate files. Use failing focused tests before logic changes, then passing tests and existing validation CI. Record commit, model/skill versions and evidence. Deployment approval is separate from merge. Never treat valid JSON as proof of grounded reasoning.
 
 ## Incremental work packages
