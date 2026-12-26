@@ -30,3 +30,5 @@ See `state/current.md` for the current operational snapshot, `state/handoff-log.
 
 ## AI runtime delivery
 See [AI runtime architecture and delivery roadmap](ai-runtime-roadmap.md) for incremental implementation packages and acceptance evidence. Roadmap entries are defined, not operational, until validated and configured.
+
+The Semantic Backbone is a logical end-to-end intelligence architecture, not a claim that all runtime work packages are deployed. Use the synthetic end-to-end acceptance scenario in the runtime roadmap to test the complete chain; retain evidence per stage, and record authorization and actual outcome separately from deterministic tests. The repository is the governing artifact store, not a replacement for canonical data-class authorities.

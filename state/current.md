@@ -51,7 +51,9 @@ PR #91 merged at 4520049128999e219e684a2d51675d19094f1883; all six post-merge CI
 
 ## Active work and next steps
 
-- PHA-104/107: Proposed three portable engineering playbook adaptations (secret-scan-and-rotation, improve-codebase, pr-reviewer) on a reviewed branch. Source attribution, capability registration and nine additive asset UIDs included. `CLAUDE.md` remains a pointer to `AGENTS.md`. Adoption awaits CI and owner review; no live agent execution, new provider, or changes to approval authority.
+- Proposed architecture alignment: retain the Semantic Backbone as the shared identity, evidence, temporal and context architecture; use the end-to-end acceptance scenario in `catalog/ai-runtime-roadmap.md`. Existing work packages remain the implementation authority; no operational readiness inferred. Reconcile substantive concepts and tested changes with existing Linear work.
+
+- PHA-104/107: Three portable engineering playbook adaptations merged in PR #95 (secret-scan-and-rotation, improve-codebase, pr-reviewer) after review. Source attribution, capability registration and nine additive asset UIDs registered. `CLAUDE.md` remains a pointer to `AGENTS.md`. The merged skills are available; no live agent execution, new provider, or changes to approval authority.
 
 - Urgent: PHA-86/89 — canonical entity reconciliation and source enrichment; initial production cutover completed.
 - Urgent: PHA-99 — public-source assertion persistence and edition-specific classification references. PR #85 merged the first three port authorities, three mandates and four evidence sources. PR #86 merged three edition references, eight selected code records, exact lookup and typed predicates; full reference hierarchies remain outstanding. Migration 017 and deterministic public knowledge export merged in PR #88; disposable SQL parity and competency queries passed. Migration 018 merged and deployed; initial/repeat imports verified in live Neon. PR #91 merged and materialized the three top-level classification spines (49 total reviewed code records). Bulk source staging proposed; complete authoritative source files and persistent parent hierarchy remain outstanding.
