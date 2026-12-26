@@ -14,7 +14,7 @@ Principles:
 """
 
 import argparse
-import os
+import re
 import sys
 from pathlib import Path
 
@@ -32,44 +32,105 @@ def load_manifest(manifest_path: Path) -> dict:
         raise RuntimeError(
             "PyYAML is required for dry-run. Install with: pip install pyyaml"
         )
-    with manifest_path.open() as f:
+    with manifest_path.open(encoding="utf-8") as f:
         data = yaml.safe_load(f)
-    if not isinstance(data, dict) or "sync_classes" not in data:
-        raise ValueError("Invalid manifest: missing sync_classes")
+    validate_manifest(data)
     return data
 
 
+def validate_pattern(pattern):
+    """Accept only relative POSIX paths with simple, nonrecursive * globs."""
+    if not isinstance(pattern, str) or not pattern or any(
+        part in ('', '.', '..') or '**' in part or
+        not re.fullmatch(r'[A-Za-z0-9_.*-]+', part)
+        for part in pattern.split('/')
+    ):
+        raise ValueError(f"invalid or unsupported source pattern: {pattern!r}")
+
+
+def validate_manifest(manifest):
+    """Validate inventory configuration, not record schemas or projection rows."""
+    if not isinstance(manifest, dict) or manifest.get('schema_version') != 2:
+        raise ValueError('Invalid manifest: schema_version must be 2')
+    classes = manifest.get('sync_classes')
+    if not isinstance(classes, list) or not classes:
+        raise ValueError('Invalid manifest: sync_classes must be a nonempty list')
+    seen = set()
+    for cls in classes:
+        if not isinstance(cls, dict) or any(
+            not isinstance(cls.get(field), str) or not cls[field].strip()
+            for field in ('class_id', 'target_table', 'key')
+        ):
+            raise ValueError('Invalid manifest: class_id, target_table and key required')
+        name = cls['class_id']
+        if name in seen:
+            raise ValueError(f'duplicate class: {name}')
+        seen.add(name)
+        sources = cls.get('sources')
+        if 'source' in cls or not isinstance(sources, list) or not sources:
+            raise ValueError(f'{name}: sources must be a nonempty structured list')
+        for source in sources:
+            if not isinstance(source, dict) or set(source) != {'path', 'required'} or type(source['required']) is not bool:
+                raise ValueError(f'{name}: source requires path and boolean required')
+            validate_pattern(source['path'])
+
+
+def matching_source_files(repo_root: Path, pattern: str) -> set[Path]:
+    """Return distinct regular files; do not traverse or accept symlinks."""
+    validate_pattern(pattern)
+    root = repo_root.resolve(strict=True)
+    if not root.is_dir():
+        raise ValueError('repository root must be a directory')
+    # Expand one path segment at a time so wildcard directories cannot traverse
+    # a symlink before the check. pathlib supplies the actual glob semantics.
+    paths = [root]
+    for segment in pattern.split('/'):
+        matches = []
+        for parent in paths:
+            if not parent.is_dir():
+                continue
+            for path in sorted(parent.glob(segment)):
+                if path.is_symlink():
+                    raise ValueError(f'symlink source path rejected: {path.relative_to(root)}')
+                matches.append(path)
+        paths = matches
+    return {path.relative_to(root) for path in paths if path.is_file()}
+
+
 def count_source_files(repo_root: Path, source_pattern: str) -> int:
-    """Rough count of matching files for the dry-run report."""
-    # Very simple glob handling for the patterns used in the manifest.
-    if source_pattern.endswith("*.yaml"):
-        parent = repo_root / source_pattern.replace("*.yaml", "").rstrip("/")
-        return len(list(parent.glob("*.yaml"))) if parent.is_dir() else 0
-    if source_pattern.endswith("*.md"):
-        parent = repo_root / source_pattern.replace("*.md", "").rstrip("/")
-        return len(list(parent.glob("*.md"))) if parent.is_dir() else 0
-    path = repo_root / source_pattern
-    return 1 if path.is_file() else 0
+    """Count files, not business records or prospective database rows."""
+    return len(matching_source_files(repo_root, source_pattern))
 
 
 def dry_run(manifest: dict, repo_root: Path) -> int:
-    """Print what would be upserted; return 0 if clean."""
-    print("DRY-RUN: Git → Neon sync plan (no writes performed)")
+    """Validate and report the source inventory; never perform writes."""
+    validate_manifest(manifest)
+    reports = []
+    all_files = set()
+    for cls in manifest['sync_classes']:
+        files = set()
+        details = []
+        for source in cls['sources']:
+            pattern = source['path']
+            matches = matching_source_files(repo_root, pattern)
+            if not matches and source['required']:
+                raise ValueError(f"{cls['class_id']}: required source missing: {pattern}")
+            files.update(matches)
+            details.append(f"    {pattern}: {len(matches)} file(s)" +
+                           (' (optional source empty)' if not matches else ''))
+        if files & all_files:
+            raise ValueError(f"{cls['class_id']}: source files assigned to multiple classes")
+        all_files.update(files)
+        reports.append((cls['class_id'], len(files), details))
+    print('DRY-RUN: Git → Neon source inventory (no writes performed)')
     print(f"Manifest status: {manifest.get('status', 'unknown')}")
-    print(f"Repo root: {repo_root.resolve()}")
-    print()
-    total = 0
-    for cls in manifest.get("sync_classes", []):
-        src = cls.get("source", "")
-        count = count_source_files(repo_root, src)
-        total += count
-        print(
-            f"  - {cls['class_id']:16}  {src}  →  {cls['target_table']:20}  "
-            f"(key={cls.get('key')}, files≈{count})"
-        )
-    print()
-    print(f"DRY-RUN complete. {total} source file(s) would be considered. No changes made.")
-    print("Production writes are disabled pending an explicit owner-approved DEC-*.")
+    for name, count, details in reports:
+        print(f'  - {name}: {count} distinct source file(s)')
+        for detail in details:
+            print(detail)
+    print(f'DRY-RUN complete. {len(all_files)} distinct source file(s). No changes made.')
+    print('File counts are not record counts; projection mappings remain subject to review.')
+    print('Production writes are disabled pending an explicit owner-approved DEC-*.')
     return 0
 
 

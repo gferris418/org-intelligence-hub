@@ -37,7 +37,7 @@ jobs:
           dynamic_context = test_function
           relative_files = True
           EOF
-          python -m coverage run -m unittest -v scripts/test_helpers.py scripts/test_identifiers.py scripts/test_standards.py scripts/test_approval_gateway.py scripts/test_evals.py scripts/test_party_context.py scripts/test_metadata.py scripts/test_intelligence_assertions.py
+          python -m coverage run -m unittest -v scripts/test_helpers.py scripts/test_identifiers.py scripts/test_standards.py scripts/test_approval_gateway.py scripts/test_evals.py scripts/test_party_context.py scripts/test_metadata.py scripts/test_intelligence_assertions.py scripts/test_sync_git_to_neon.py
           python -m coverage xml
       - name: Upload coverage to Repowise
         if: success()
