@@ -352,3 +352,55 @@ class ClassificationStagingTests(unittest.TestCase):
         self.assertFalse(result["writes_performed"])
         self.assertEqual(188, len(result["hierarchy"]))
         self.assertEqual("review_required", result["status"])
+
+    def test_complete_isco08_hierarchy_stages_without_writes(self):
+        import csv
+        import io
+        from scripts.intelligence_assertions import stage_classification, load_reference_codes, ROOT
+        # Synthetic codes and labels exercise the published level totals, not
+        # a claim that the generated hierarchy is the official ILO dataset.
+        refs = load_reference_codes(ROOT)
+        rows = []
+        def add(code, level, parent):
+            prior = refs.get(("ISCO_08", code))
+            rows.append((code, prior["label"] if prior else "Synthetic " + code, level, parent))
+
+        subgroups = []
+        for i in range(10):
+            major = str(i)
+            add(major, "major_group", "")
+            for j in range(5 if i < 3 else 4):
+                subgroup = major + str(j)
+                add(subgroup, "sub_major_group", major)
+                subgroups.append(subgroup)
+        minors = []
+        for i, subgroup in enumerate(subgroups):
+            for j in ((0, 1, 5, 6) if i == 0 else (0, 1, 5)):
+                minor = subgroup + str(j)
+                add(minor, "minor_group", subgroup)
+                minors.append(minor)
+        for i, minor in enumerate(minors):
+            for j in range(1, 5 if i < 46 else 4):
+                add(minor + str(j), "unit_group", minor)
+
+        def normalized(data):
+            output = io.StringIO(newline="")
+            writer = csv.writer(output)
+            writer.writerow(["code", "label", "level", "parent_code"])
+            writer.writerows(data)
+            return output.getvalue().encode("utf-8")
+
+        expected = {"major_group": 10, "sub_major_group": 43,
+                    "minor_group": 130, "unit_group": 436}
+        result = stage_classification(ROOT, "ISCO_08", normalized(rows),
+                                      b"synthetic fixture", "https://example.org/fixture.csv", "2026-12-25")
+        self.assertEqual(expected, result["coverage"])
+        self.assertEqual(expected, result["expected_coverage"])
+        self.assertEqual([], result["missing_existing_codes"])
+        self.assertEqual([], result["conflicts"])
+        self.assertFalse(result["writes_performed"])
+        self.assertEqual("review_required", result["status"])
+        with self.assertRaisesRegex(ValueError, "coverage"):
+            stage_classification(ROOT, "ISCO_08", normalized(rows[:-1]),
+                                 b"synthetic fixture", "https://example.org/fixture.csv", "2026-12-25")
+
