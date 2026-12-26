@@ -513,7 +513,7 @@ Full source import targets: the UNSD [ISIC Rev.5 source page](https://unstats.un
 Use the official publisher's exact edition source, not manually invented lower-level codes or a draft revision. Source entry points:
 
 - ISIC Rev.5: https://unstats.un.org/unsd/econstats/classifications/isic (structure CSV; compare to UNSD registry https://unstats.un.org/unsd/classifications/Family/Detail/2095, 22/87/258/463 section/division/group/class).
-- ISCO-08: https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/ (10/43/131/436 major/sub-major/minor/unit groups; filter other editions out).
+- ISCO-08: https://ilostat.ilo.org/methods/concepts-and-definitions/classification-occupation/ (10/43/130/436 major/sub-major/minor/unit groups; filter other editions out).
 - COFOG 1999: https://unstats.un.org/unsd/classifications/Family/Detail/4 (10/69/109 division/group/class, count corroboration https://www.dst.dk/en/Statistik/dokumentation/nomenklaturer/cofog).
 
 Preserve original publisher bytes and normalize in a separate UTF-8 CSV with header `code,label,level,parent_code`. Preserve leading zeros and dots; use the publisher's explicit section relationship for ISIC divisions, never infer it from the numeric prefix. Root rows use an empty parent. This normalization is an explicit source-review step; the staging tool does not claim a raw-file-format adapter or verify that normalized content was faithfully derived from the supplied original.
