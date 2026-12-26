@@ -10360,6 +10360,22 @@
       ],
       "status": "active",
       "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001118-FIL-GLB-SCRIPTS-TEST-SYNC-GIT-TO-NEON-PY",
+      "locator": "file:scripts/test_sync_git_to_neon.py",
+      "parent_uid": "OIH-0000000034-FLD-GLB-SCRIPTS",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
+    },
+    {
+      "uid": "OIH-0000001119-TST-GLB-SCRIPTS-TEST-SYNC-GIT-TO-NEON-PY",
+      "locator": "logical:scripts/test_sync_git_to_neon.py",
+      "parent_uid": "OIH-0000001118-FIL-GLB-SCRIPTS-TEST-SYNC-GIT-TO-NEON-PY",
+      "aliases": [],
+      "status": "active",
+      "previous_locators": []
     }
   ]
 }

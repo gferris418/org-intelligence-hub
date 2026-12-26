@@ -3,7 +3,7 @@
 # Sync is never automatic; production runs require owner approval.
 # Aligns with catalog/storage-routing.yaml source_of_truth and policies/data-governance.md.
 
-schema_version: 1
+schema_version: 2
 last_reviewed: 2026-12-25
 status: approved-skeleton  # design approved by owner 2026-12-25; production writes remain disabled
 
@@ -15,43 +15,54 @@ principles:
   - "Dry-run by default; production run requires explicit owner approval and is logged."
   - "Uses the oih_owner (or dedicated service) login so RLS is respected."
 
-# Eligible classes (Git-authoritative). Neon-authoritative classes are excluded.
+# Inventory sources only; target mappings are draft and not executed.
+# Required files must exist; optional register patterns may be empty.
+# Counts are distinct files, not records or prospective upserts.
 sync_classes:
   - class_id: own_companies
-    source: "registry/companies.yaml"
+    sources:
+      - {path: "registry/companies.yaml", required: true}
     target_table: own_companies
     key: id
     notes: "Canonical OWN-* records. Already partially seeded."
 
   - class_id: entities
-    source: "registry/*.yaml (buyers, suppliers, products, etc.)"
+    sources:
+      - {path: "registry/buyers.yaml", required: true}
+      - {path: "registry/suppliers.yaml", required: true}
+      - {path: "registry/products.yaml", required: true}
     target_table: entities
     key: id
     notes: "Business Ontology objects; also populates entity_aliases."
 
   - class_id: relations
-    source: "registry/relations.yaml"
+    sources:
+      - {path: "registry/relations.yaml", required: true}
     target_table: entity_edges
     key: "from_id + relation + to_id"
-    notes: "Controlled predicates only."
+    notes: "Vocabulary inventory only. Edge projection mapping unresolved (PHA-57 RS-002); never materialize predicate definitions as relationship instances."
 
   - class_id: decisions
-    source: "registers/decisions/DEC-*.md"
+    sources:
+      - {path: "registers/decisions/DEC-*.md", required: false}
     target_table: decisions
     key: id
     notes: "Frontmatter required; body stored as text or markdown."
 
   - class_id: opportunities
-    source: "registers/opportunities/OPP-*.md"
+    sources:
+      - {path: "registers/opportunities/OPP-*.md", required: false}
     target_table: opportunities
     key: id
     notes: "Frontmatter required."
 
   - class_id: projects
-    source: "registers/projects/PRJ-*.md"
+    sources:
+      - {path: "registry/projects.yaml", required: true}
+      - {path: "registers/projects/PRJ-*/plan.md", required: false}
     target_table: projects
     key: id
-    notes: "Frontmatter required."
+    notes: "Master registry plus nested plan files; one project identity, not one record per file."
 
   # Deferred until Git home is retired:
   # - forecasts (registers/forecasts/FCST-*.md)
